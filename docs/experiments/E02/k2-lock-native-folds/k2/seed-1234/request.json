@@ -1,0 +1,47 @@
+{
+  "fingerprint": "e0777267fc37b4c403ea7573b89bb26c6297d323abbf85bbf5141beaf140ca36",
+  "seed": 1234,
+  "method": "k2",
+  "images": {
+    "E01-001": {
+      "file": "native-folds/E01-001-folds.png",
+      "sha256": "0678de2ce39f205607c7c74c7085e70c69f27784d91ab52490f8a3a57ba297cf"
+    },
+    "E01-002": {
+      "file": "native-folds/E01-002-folds.png",
+      "sha256": "cb7af61fb842b2412ca72fd1f90dd1462c6054d5568fa396278882c25e714e91"
+    },
+    "E01-003": {
+      "file": "native-folds/E01-003-folds.png",
+      "sha256": "2d0c2474e247ce5a12c427138b2251d33420ca588d54146c4e5e5bdcdfc1cdcb"
+    },
+    "E01-004": {
+      "file": "native-folds/E01-004-folds.png",
+      "sha256": "6c1d409cd7980ee15fb37087a6df7ceff0b4936033d61a51282995196f3020dc"
+    },
+    "E01-005": {
+      "file": "native-folds/E01-005-folds.png",
+      "sha256": "5024929065909412917617b65b02e61ce87e2f9d07b1c256f34577b879201ab3"
+    },
+    "E01-006": {
+      "file": "native-folds/E01-006-folds.png",
+      "sha256": "63434941eee77255fefac6f3f1fd85eadf763d4547008642524637d4aefd0786"
+    },
+    "E01-007": {
+      "file": "native-folds/E01-007-folds.png",
+      "sha256": "fa1b678b15bbe552422767ae876e4f2cb46b013055e011fadfadd7fdbb2afcbc"
+    },
+    "E01-008": {
+      "file": "native-folds/E01-008-folds.png",
+      "sha256": "3c935ee59715d642b2cece65e3d7fe6238fc17f39869bc0bf36901e5a2e30cb4"
+    },
+    "E01-009": {
+      "file": "native-folds/E01-009-folds.png",
+      "sha256": "0795a4232311ceed9ad8ab83681fd41277b67f332414459500fc723090399348"
+    },
+    "E01-010": {
+      "file": "native-folds/E01-010-folds.png",
+      "sha256": "5137745570d27c4ebca75a6f510a960d7e62f1eb215480b8b908ddd6b3f6a7e8"
+    }
+  }
+}

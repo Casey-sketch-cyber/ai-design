@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-任务 22 已完成。无候选通过硬筛，双种子原 J0 归档作为参照。种子 42 4/5，v1 1.7209（上限 1.2528）。种子 1234 5/5，v1 1.3026（上限 1.3832）。停在 Step 1，等 Claude 审查。 [盖面贴片和暗带修复报告](experiments/E02/PANEL-FIX.md)
+任务 24 已完成。未锁定配置。K2 种子 42 5/5，v1 1.2263（上限 1.2528），盖面标记 1/0。K2 种子 1234 5/5，v1 1.2798（上限 1.3832），盖面标记 0/0。停在 Step 1，等 Claude 审查。 [K2 双种子复验与 K5 报告](experiments/E02/K2-LOCK.md)
 
 ## 待办
 
@@ -44,7 +44,7 @@
 - [x] Codex：完成任务 22。[盖面贴片和暗带修复报告](experiments/E02/PANEL-FIX.md)
 - [x] Gemini：任务 23，见 `tasks/23-gemini-panel-sparsity.md`（已提交 `docs/PANEL_SPARSITY_GEMINI.md` 并补录 4 篇核对文献，分支 `gemini/panel-sparsity`）
 - [x] Claude：审查并合并 PR #23（任务 22）、PR #22（任务 23，解决冲突），形成任务 24、25（2026-11-29）
-- [ ] Codex：任务 24，见 `tasks/24-codex-k2-lock.md`（做完停下等审查）
+- [x] Codex：完成任务 24。[K2 双种子复验与 K5 报告](experiments/E02/K2-LOCK.md)
 - [ ] Gemini：任务 25，见 `tasks/25-gemini-step2-prereg.md`
 - [x] Gemini：任务 21，见 `tasks/21-gemini-c3-highres.md`（已提交 `docs/C3_HIGHRES_GEMINI.md` 并补录 4 篇核对文献，分支 `gemini/c3-highres`）
 - [x] Claude：审查任务 01 的 PR #1（2026-11-24，退回）
@@ -63,6 +63,12 @@
 ---
 
 ## 工作记录
+
+### 2026-11-28 · Codex · K2 双种子复验与盖面盲评
+
+- 使用任务 22 的 K2 原配置复验种子 1234，在 RTX 3090 比较两档 K5。
+- 同一盖面判读口径逐图盲评，封存后揭盲。目视上限按同种子 J0 和盲评最佳基线中较严格者执行。
+- 未锁定配置。K2 种子 42 5/5，v1 1.2263（上限 1.2528），盖面标记 1/0。K2 种子 1234 5/5，v1 1.2798（上限 1.3832），盖面标记 0/0。停在 Step 1，等 Claude 审查。 [K2 双种子复验与 K5 报告](experiments/E02/K2-LOCK.md)
 
 ### 2026-11-29 · claude · main
 - **完成**：审查并合并 PR #23（任务 22）、PR #22（任务 23）；下达任务 24（Codex）和任务 25（Gemini）。

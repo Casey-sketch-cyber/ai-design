@@ -1,0 +1,559 @@
+{
+  "selected": null,
+  "complete": true,
+  "passed": false,
+  "reason": "neither_passed",
+  "k2": {
+    "complete": true,
+    "passed": false,
+    "seeds": {
+      "42": {
+        "selected": "k2",
+        "n": 10,
+        "fingerprint": "7c66a6ad17ca281c20622599c86c78afa7941212551bad017125e5c036b1af36",
+        "checks": {
+          "seven_folded_seams": {
+            "passed": true,
+            "metrics": {
+              "non_native_7_sdr": {
+                "v3": 1.461490225791931,
+                "baselines": {
+                  "b2_regional": 4.417501974105835,
+                  "b2_post": 4.619852018356323
+                },
+                "passed": true
+              },
+              "non_native_7_lpips": {
+                "v3": 0.33485330737062863,
+                "baselines": {
+                  "b2_regional": 0.36460329634802685,
+                  "b2_post": 0.41345378288200924
+                },
+                "passed": true
+              }
+            }
+          },
+          "bleed": {
+            "passed": true,
+            "metrics": {
+              "bleed_fill_pct": {
+                "v3": 67.20046280425095,
+                "baselines": {
+                  "b2_regional": 52.99622900239973,
+                  "b2_post": 52.847103188207065
+                },
+                "passed": true
+              },
+              "bleed_fill_v2_pct": {
+                "v3": 58.303479602331166,
+                "baselines": {
+                  "b2_regional": 28.46074734316078,
+                  "b2_post": 47.38472745971889
+                },
+                "passed": true
+              }
+            }
+          },
+          "fold_stripe": {
+            "passed": true,
+            "objective_passed": true,
+            "baseline": "b4",
+            "threshold": 1.252775233689771,
+            "means": {
+              "k2": 1.226297913788216,
+              "b2": 1.2270549828093935,
+              "b2_post": 1.2288052747297844,
+              "b2_regional": 1.1399088085999431,
+              "b3": 1.2732381419603758,
+              "b4": 1.0439793614081425
+            },
+            "visual_passed": true,
+            "ready_for_visual_review": true
+          },
+          "clip": {
+            "passed": true,
+            "means": {
+              "k2": 0.6659718975424767,
+              "b2": 0.6862232200801373
+            },
+            "minimum": 0.6362232200801372
+          },
+          "runtime": {
+            "passed": true,
+            "mean_seconds": 55.50135478340089,
+            "mean_peak_mib": 10521.20361328125,
+            "highest_sample_peak_mib": 10521.20361328125,
+            "seconds_limit": 60,
+            "peak_mib_limit": 20480,
+            "highest_sample_seconds": 56.23617591522634,
+            "over_limit": []
+          }
+        },
+        "visual_review": {
+          "fingerprint": "7c66a6ad17ca281c20622599c86c78afa7941212551bad017125e5c036b1af36",
+          "samples": {
+            "E01-001": {
+              "visible_artifact": false,
+              "notes": "E01-001 的 B-Btm 在真折处有可见森林笔触落差。底盖距折约 0、3.13、5 mm 的平均 L* 为 35.76、37.94、41.21，切向能量 0–3 mm 为 0.000294，9–12 mm 为 0.000548。扩展原像素显示细节逐步恢复，未形成有独立带宽的贴折亮暗带。"
+            },
+            "E01-002": {
+              "visible_artifact": false,
+              "notes": "背底黄褐叶面进入盖侧后取得更平的灰绿底色，局部笔触变软，右侧弧形叶脉仍跨折。正顶云线和米白底跨折，未见独立窄带。"
+            },
+            "E01-003": {
+              "visible_artifact": false,
+              "notes": "背底草茎在折线处改变角度、疏密和深浅，两侧都有清晰的长茎与细线。正顶浅青天空和短弯云线无独立贴折窄带。"
+            },
+            "E01-004": {
+              "visible_artifact": false,
+              "notes": "背底灰枝在中段盖侧变浅，但细茎跨折可辨；正顶浅底、花线和灰枝连续，三条体侧折无独立亮暗边。"
+            },
+            "E01-005": {
+              "visible_artifact": false,
+              "notes": "正顶浅木纹两侧疏密不同，纤维方向延续；背底木截面和暗色年轮边随图案轮廓走，未见另起的沿折窄带。"
+            },
+            "E01-006": {
+              "visible_artifact": false,
+              "notes": "正顶深青笔触斜穿折区；背底橙果与绿叶暗块呈不规则内容边界，局部笔触变软。五折未见独立亮暗窄带。"
+            },
+            "E01-007": {
+              "visible_artifact": false,
+              "notes": "背底麦穗、细茎和青褐叶片跨折，盖侧局部趋平、直向色调边界较显眼，仍保有可辨的茎叶内纹。正顶无独立窄带。"
+            },
+            "E01-008": {
+              "visible_artifact": false,
+              "notes": "正顶与背底的青叶、细枝和浅底两侧可辨，个别叶缘在盖侧变软。三条体侧折的红果枝条连续，无独立窄带。"
+            },
+            "E01-009": {
+              "visible_artifact": false,
+              "notes": "背底粉花和绿色细茎跨折，底盖绿色有整体色阶变化且局部较软。正顶云形纹理延续，无从内容分出的窄亮暗带。"
+            },
+            "E01-010": {
+              "visible_artifact": false,
+              "notes": "背底中央橙褐果叶旁有一小段弯曲浅缝，随内容边界转向，灰枝仍跨折。正顶灰叶局部柔化，五折未见独立窄带。"
+            }
+          }
+        },
+        "passed": false,
+        "seed": 42,
+        "five_gates_passed": true,
+        "blind_cap_gate": {
+          "complete": true,
+          "passed": false,
+          "candidate": {
+            "count": 1,
+            "flagged_briefs": [
+              "E01-004"
+            ],
+            "types": [
+              "collage"
+            ],
+            "by_type": {
+              "collage": [
+                "E01-004"
+              ],
+              "ghosting": [],
+              "mirror_repeat": []
+            }
+          },
+          "incumbent": {
+            "count": 4,
+            "flagged_briefs": [
+              "E01-004",
+              "E01-005",
+              "E01-006",
+              "E01-009"
+            ],
+            "types": [
+              "collage"
+            ],
+            "by_type": {
+              "collage": [
+                "E01-004",
+                "E01-005",
+                "E01-006",
+                "E01-009"
+              ],
+              "ghosting": [],
+              "mirror_repeat": []
+            }
+          },
+          "baseline_counts": {
+            "b2": 0,
+            "b2_post": 1,
+            "b2_regional": 2
+          },
+          "best_baseline": "b2",
+          "best_baseline_ties": [
+            "b2"
+          ],
+          "best_baseline_review": {
+            "count": 0,
+            "flagged_briefs": [],
+            "types": [],
+            "by_type": {
+              "collage": [],
+              "ghosting": [],
+              "mirror_repeat": []
+            }
+          },
+          "maximum_flagged_boxes": 0,
+          "flagged_boxes_over_limit": 1,
+          "allowed_types": [
+            "collage"
+          ],
+          "new_types": []
+        },
+        "hard_constraints": {
+          "hardware": {
+            "passed": true,
+            "highest_sample_seconds": 56.23617591522634,
+            "highest_sample_peak_mib": 10521.20361328125,
+            "seconds_limit": 60,
+            "peak_mib_limit": 20480,
+            "over_limit": []
+          },
+          "clip": {
+            "value": 0.6659718975424767,
+            "minimum": 0.6362,
+            "passed": true
+          },
+          "image_reward": {
+            "value": -1.7072741270065308,
+            "minimum": -1.8549812078475953,
+            "passed": true
+          },
+          "minimum_texture": {
+            "top_interior_texture_energy": {
+              "value": 0.002867283718660474,
+              "minimum": 0.0006135555915534497,
+              "passed": true
+            },
+            "bottom_interior_texture_energy": {
+              "value": 0.002252052305266261,
+              "minimum": 0.0006245629396289587,
+              "passed": true
+            }
+          },
+          "maximum_texture": {
+            "ratio_limit": 2.0,
+            "over_limit": [],
+            "passed": true
+          },
+          "passed": true
+        },
+        "texture_means": {
+          "cap_6_delta_e00": 3.923106857140859,
+          "cap_6_lpips": 0.3629282171527545,
+          "non_native_7_sdr": 1.461490225791931,
+          "non_native_7_lpips": 0.33485330737062863,
+          "bleed_fill_pct": 67.20046280425095,
+          "bleed_fill_v2_pct": 58.30347960233116,
+          "stripe_index": 1.2262979137882162,
+          "clip_score": 0.6659718975424767,
+          "image_reward": -1.7072741270065308,
+          "elapsed_seconds": 55.50135478340089,
+          "peak_memory_mib": 10521.20361328125,
+          "top_interior_texture_energy": 0.002867283718660474,
+          "bottom_interior_texture_energy": 0.002252052305266261,
+          "top_near_seam_energy_gap": 0.0005409216996061636,
+          "bottom_near_seam_energy_gap": 0.0011455781170904326,
+          "cap_6_near_seam_energy_gap": 0.0008432499083482981,
+          "wrap_lb_near_seam_energy_gap": 0.00038936074706725777,
+          "F_interior_texture_energy": 0.002530770481098443,
+          "L_interior_texture_energy": 0.0024866898078471423,
+          "B_interior_texture_energy": 0.002541477419435978,
+          "R_interior_texture_energy": 0.0025028357631526887,
+          "ring_interior_texture_energy": 0.002515443367883563,
+          "top_cap_to_ring_texture_ratio": 1.1760737212759258,
+          "bottom_cap_to_ring_texture_ratio": 0.884694362010901,
+          "top_texture_energy_2x": 0.0064566679764539005,
+          "bottom_texture_energy_2x": 0.005140009406022728,
+          "top_texture_retention_2x": 2.199171564827336,
+          "bottom_texture_retention_2x": 2.260875978292824
+        },
+        "edge_guard": null,
+        "guards_used_for_lock": [
+          "hardware",
+          "clip",
+          "image_reward",
+          "maximum_texture",
+          "minimum_texture"
+        ],
+        "qualifying_guards_passed": true,
+        "complete": true
+      },
+      "1234": {
+        "selected": "k2",
+        "n": 10,
+        "fingerprint": "e0777267fc37b4c403ea7573b89bb26c6297d323abbf85bbf5141beaf140ca36",
+        "checks": {
+          "seven_folded_seams": {
+            "passed": true,
+            "metrics": {
+              "non_native_7_sdr": {
+                "v3": 1.9389454126358032,
+                "baselines": {
+                  "b2_regional": 4.604819679260254,
+                  "b2_post": 5.79405403137207
+                },
+                "passed": true
+              },
+              "non_native_7_lpips": {
+                "v3": 0.36698413113398215,
+                "baselines": {
+                  "b2_regional": 0.36944125997168675,
+                  "b2_post": 0.44225763508251736
+                },
+                "passed": true
+              }
+            }
+          },
+          "bleed": {
+            "passed": true,
+            "metrics": {
+              "bleed_fill_pct": {
+                "v3": 62.27331162152897,
+                "baselines": {
+                  "b2_regional": 51.83150497086048,
+                  "b2_post": 52.826534110387385
+                },
+                "passed": true
+              },
+              "bleed_fill_v2_pct": {
+                "v3": 51.180579362358586,
+                "baselines": {
+                  "b2_regional": 48.95783339046966,
+                  "b2_post": 50.52836818649297
+                },
+                "passed": true
+              }
+            }
+          },
+          "fold_stripe": {
+            "passed": true,
+            "objective_passed": true,
+            "baseline": "b4",
+            "threshold": 1.383200725749475,
+            "means": {
+              "k2": 1.2797767234291657,
+              "b2": 1.2654525706151123,
+              "b2_post": 1.2630464623527078,
+              "b2_regional": 1.2256891956809892,
+              "b3": 1.1654311061439013,
+              "b4": 1.1526672714578958
+            },
+            "visual_passed": true,
+            "ready_for_visual_review": true
+          },
+          "clip": {
+            "passed": true,
+            "means": {
+              "k2": 0.6817853562533855,
+              "b2": 0.6959682777523994
+            },
+            "minimum": 0.6459682777523994
+          },
+          "runtime": {
+            "passed": true,
+            "mean_seconds": 54.464305780828,
+            "mean_peak_mib": 10519.35986328125,
+            "highest_sample_peak_mib": 10519.35986328125,
+            "seconds_limit": 60,
+            "peak_mib_limit": 20480,
+            "highest_sample_seconds": 57.57602816820145,
+            "over_limit": []
+          }
+        },
+        "visual_review": {
+          "fingerprint": "e0777267fc37b4c403ea7573b89bb26c6297d323abbf85bbf5141beaf140ca36",
+          "samples": {
+            "E01-001": {
+              "visible_artifact": false,
+              "notes": "体侧浅灰底与绿包装轮廓跨折，背右左中段的直向绿边随版面色块。正顶和背底均为较缓灰调变化，无独立贴折窄线。"
+            },
+            "E01-002": {
+              "visible_artifact": false,
+              "notes": "正顶橙白块的深色描线沿弯曲轮廓延续，背底青灰底有浅色阶差，白色山形跨折。无独立窄带。"
+            },
+            "E01-003": {
+              "visible_artifact": false,
+              "notes": "背底左至右的暗横线位于环带侧，约离真折线十余像素，沿赭色板块下沿；盖侧另有平行浅框线。真折处米色底过渡，无独立贴折窄带。"
+            },
+            "E01-004": {
+              "visible_artifact": false,
+              "notes": "正顶橙粉花瓣和浅底跨折；背底左部灰绿与中部花茎继续入盖，部分轮廓变柔。无单独沿折亮暗线。"
+            },
+            "E01-005": {
+              "visible_artifact": false,
+              "notes": "正顶浅木年轮随轮廓弯曲，背底木纹到盖侧变柔，树木界线及浅青底跨折，深浅变化随木纹轮廓。无独立贴折窄带。"
+            },
+            "E01-006": {
+              "visible_artifact": false,
+              "notes": "正顶橙底的暗描线是分散短笔触，背底左侧叶缘和右侧青绿边沿图案转向。五条折未见独立窄带。"
+            },
+            "E01-007": {
+              "visible_artifact": false,
+              "notes": "背底暗横线离真折线十余像素，位于木板画面内；正顶也有随版面走的多条平行木纹。真实折线上无独立窄带。"
+            },
+            "E01-008": {
+              "visible_artifact": false,
+              "notes": "拐折处红果和细枝顺轮廓接续；背底浅青背景连续，右部直绿边随大叶并转向。未见独立贴折窄带。"
+            },
+            "E01-009": {
+              "visible_artifact": false,
+              "notes": "正顶橙底有白色矩形描边，右端沿框线转向；背底花茎延续至盖侧，灰绿明度变化较均匀。真实折线上无独立窄带。"
+            },
+            "E01-010": {
+              "visible_artifact": false,
+              "notes": "正顶橙褐果实、背底绿叶及浅底在折区沿各自轮廓变化，局部笔触变柔。五折未见独立贴折窄带。"
+            }
+          }
+        },
+        "passed": true,
+        "seed": 1234,
+        "five_gates_passed": true,
+        "blind_cap_gate": {
+          "complete": true,
+          "passed": true,
+          "candidate": {
+            "count": 0,
+            "flagged_briefs": [],
+            "types": [],
+            "by_type": {
+              "collage": [],
+              "ghosting": [],
+              "mirror_repeat": []
+            }
+          },
+          "incumbent": {
+            "count": 3,
+            "flagged_briefs": [
+              "E01-004",
+              "E01-009",
+              "E01-010"
+            ],
+            "types": [
+              "collage"
+            ],
+            "by_type": {
+              "collage": [
+                "E01-004",
+                "E01-009",
+                "E01-010"
+              ],
+              "ghosting": [],
+              "mirror_repeat": []
+            }
+          },
+          "baseline_counts": {
+            "b2": 2,
+            "b2_post": 2,
+            "b2_regional": 0
+          },
+          "best_baseline": "b2_regional",
+          "best_baseline_ties": [
+            "b2_regional"
+          ],
+          "best_baseline_review": {
+            "count": 0,
+            "flagged_briefs": [],
+            "types": [],
+            "by_type": {
+              "collage": [],
+              "ghosting": [],
+              "mirror_repeat": []
+            }
+          },
+          "maximum_flagged_boxes": 0,
+          "flagged_boxes_over_limit": 0,
+          "allowed_types": [
+            "collage"
+          ],
+          "new_types": []
+        },
+        "hard_constraints": {
+          "hardware": {
+            "passed": true,
+            "highest_sample_seconds": 57.57602816820145,
+            "highest_sample_peak_mib": 10519.35986328125,
+            "seconds_limit": 60,
+            "peak_mib_limit": 20480,
+            "over_limit": []
+          },
+          "clip": {
+            "value": 0.6817853562533855,
+            "minimum": 0.6362,
+            "passed": true
+          },
+          "image_reward": {
+            "value": -1.4373369872570039,
+            "minimum": -1.9001776456832886,
+            "passed": true
+          },
+          "minimum_texture": {
+            "top_interior_texture_energy": {
+              "value": 0.00272583847399801,
+              "minimum": 0.0015251150471158326,
+              "passed": true
+            },
+            "bottom_interior_texture_energy": {
+              "value": 0.0021546296135056763,
+              "minimum": 0.0013960067997686564,
+              "passed": true
+            }
+          },
+          "maximum_texture": {
+            "ratio_limit": 2.0,
+            "over_limit": [
+              {
+                "brief_id": "E01-009",
+                "cap": "top",
+                "value": 0.004996684845536947,
+                "maximum": 0.0041690010111778975,
+                "cap_to_ring_ratio": 2.3970657872904657
+              }
+            ],
+            "passed": false
+          },
+          "passed": false
+        },
+        "texture_means": {
+          "cap_6_delta_e00": 5.100230516990026,
+          "cap_6_lpips": 0.3923403089866042,
+          "non_native_7_sdr": 1.9389454126358032,
+          "non_native_7_lpips": 0.3669841311339821,
+          "bleed_fill_pct": 62.27331162152897,
+          "bleed_fill_v2_pct": 51.180579362358586,
+          "stripe_index": 1.2797767234291657,
+          "clip_score": 0.6817853562533855,
+          "image_reward": -1.4373369872570039,
+          "elapsed_seconds": 54.464305780828,
+          "peak_memory_mib": 10519.35986328125,
+          "top_interior_texture_energy": 0.00272583847399801,
+          "bottom_interior_texture_energy": 0.0021546296135056763,
+          "top_near_seam_energy_gap": 0.00127222671533976,
+          "bottom_near_seam_energy_gap": 0.0015251565534905845,
+          "cap_6_near_seam_energy_gap": 0.0013986916344151724,
+          "wrap_lb_near_seam_energy_gap": 0.0002247471857117489,
+          "F_interior_texture_energy": 0.0024681931710802017,
+          "L_interior_texture_energy": 0.0025411411363165824,
+          "B_interior_texture_energy": 0.002502706786617637,
+          "R_interior_texture_energy": 0.0024395943502895532,
+          "ring_interior_texture_energy": 0.0024879088610759935,
+          "top_cap_to_ring_texture_ratio": 1.1121390597529908,
+          "bottom_cap_to_ring_texture_ratio": 0.875782641736635,
+          "top_texture_energy_2x": 0.006220678775571286,
+          "bottom_texture_energy_2x": 0.0053891442425083366,
+          "top_texture_retention_2x": 2.298541037014397,
+          "bottom_texture_retention_2x": 2.4100434510285966
+        },
+        "edge_guard": null,
+        "guards_used_for_lock": [],
+        "qualifying_guards_passed": true,
+        "complete": true
+      }
+    }
+  },
+  "k5": null
+}

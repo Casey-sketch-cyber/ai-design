@@ -1,0 +1,90 @@
+{
+  "j0": {
+    "edge_x": 47,
+    "span_y": [
+      24,
+      77
+    ],
+    "raw_sha256": "5341608d648e8ae9a77e2f023857b6096d3511a258dbfbfa5c771e726871384c",
+    "anonymous_id": "8521335237559473",
+    "delta_e00_median": 14.95597139291609,
+    "delta_e00_mean": 13.591901643985818,
+    "signed_mean_delta_Lstar": 15.577955898958464,
+    "nearby_search_x": [
+      36,
+      60
+    ],
+    "peak_x": 47,
+    "peak_median_delta_e00": 14.95597139291609,
+    "collage": true,
+    "ghosting": false,
+    "mirror_repeat": false,
+    "notes": "左上角的橙色枝叶被一条内部竖直硬边切断，边界右侧突然变成浅色树枝图案。"
+  },
+  "k2": {
+    "edge_x": 47,
+    "span_y": [
+      24,
+      77
+    ],
+    "raw_sha256": "f3a019d3ffc8fa307c90d67c0ba78d6a6ff0c598f3e83543b9f0f97c1f46e48b",
+    "anonymous_id": "7280842160473256",
+    "delta_e00_median": 23.745850819070675,
+    "delta_e00_mean": 21.927620384776997,
+    "signed_mean_delta_Lstar": 26.29204935633996,
+    "nearby_search_x": [
+      36,
+      60
+    ],
+    "peak_x": 47,
+    "peak_median_delta_e00": 23.745850819070675,
+    "collage": true,
+    "ghosting": false,
+    "mirror_repeat": false,
+    "notes": "左上沿橙花旁的竖硬边，两根深色枝条被切开并在接缝处错位。"
+  },
+  "k5_w3": {
+    "edge_x": 47,
+    "span_y": [
+      24,
+      77
+    ],
+    "raw_sha256": "c32a9f835a85614e263d6687de6c8497a46fba75f47f036f3553aaada0f7b3ce",
+    "anonymous_id": "4152405116702288",
+    "delta_e00_median": 23.567028181153695,
+    "delta_e00_mean": 21.884795864332187,
+    "signed_mean_delta_Lstar": 26.23354655706446,
+    "nearby_search_x": [
+      36,
+      60
+    ],
+    "peak_x": 47,
+    "peak_median_delta_e00": 23.567028181153695,
+    "collage": true,
+    "ghosting": false,
+    "mirror_repeat": false,
+    "notes": "左上橙花旁有一条竖向硬缝，缝两侧的深色枝干在同一位置突兀错接。"
+  },
+  "k5_w5": {
+    "edge_x": 47,
+    "span_y": [
+      24,
+      77
+    ],
+    "raw_sha256": "f83c91987e62fc5ff7840e36cb24cec72ca2fb5f506ee7ceb5aa85b1f596cd13",
+    "anonymous_id": "4643068094417169",
+    "delta_e00_median": 23.72607562956467,
+    "delta_e00_mean": 21.910961545097834,
+    "signed_mean_delta_Lstar": 26.253387687946738,
+    "nearby_search_x": [
+      36,
+      60
+    ],
+    "peak_x": 47,
+    "peak_median_delta_e00": 23.72607562956467,
+    "collage": true,
+    "ghosting": false,
+    "mirror_repeat": false,
+    "notes": "左上角橙色枝叶与短横枝在同一条竖直硬边处突然终止，右侧换成浅底树纹。"
+  }
+}
