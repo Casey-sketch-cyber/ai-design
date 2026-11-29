@@ -36,18 +36,18 @@
 
 ---
 
-## 二、仓库内锚定示例（2 张 `collage` 正例 + 2 张无伪影负例）
+## 二、去标签单面锚定示例（2 张 `collage` 正例 + 2 张无伪影负例）
 
-以下 4 张均取自仓库内已归档的 DEV（`E01-001` 至 `E01-010`）原像素对照图，用于统一三位判读人（Claude、Gemini、Qwen2.5-VL）的尺度边界：
+以下 4 张均为已去除方法标签、面板标题与白边的 `448 × 288 px` 原像素单面盖图（单张均 `< 300 KB`），用于统一三位判读人（Claude、Gemini、Qwen2.5-VL）的尺度边界。为维持盲评隔离，本手册不披露来源方法或样本编号（审计用来源映射独立存放于 `docs/rubric-anchors/SOURCES.md`，**评审不得阅读**）：
 
-| 类型 | 编号 | 仓库图片路径 | 锚定区域与判定 | 示范要点 |
+| 类型 | 编号 | 锚定图路径 | 标准判定 | 示范要点 |
 | --- | --- | --- | --- | --- |
-| **`collage` 正例 1** | Anchor-P1 | `docs/experiments/E02/panel-fix-examples/seed-42/E01-004-lids.png` | 下排中图（`K0 \| Btm`）与下排右图（`K2 \| Btm`）：**`collage = true`**，`ghosting = false`，`mirror_repeat = false` | 左上 `x ≈ 47 px` 处存在明显竖直硬边，突兀截断橙色花朵与深色枝干，硬边两侧笔触错位且色调换片，属典型“直边截断贴片”。 |
-| **`collage` 正例 2** | Anchor-P2 | `docs/experiments/E02/joint-cap-diagnosis/e01-009-all-bottoms.png` | 上排左图（`J0 bottom cap`）与上排中图（`J1 bottom cap`）：**`collage = true`**，`ghosting = false`，`mirror_repeat = false` | 底盖中央偏右存在无题材依据的浅绿色半透明矩形亮阶，水平上缘与右侧竖直边硬切同一花田的绿叶与橙花，属典型“独立矩形亮阶贴片”。（另可参看 `docs/experiments/E02/joint-cap-examples/seed-42/E01-003-lids.png` 中上 `J0 \| T` 的带白边内嵌风景卡。） |
-| **无伪影负例 1** | Anchor-N1 | `docs/experiments/E02/k2-lock-examples/seed-1234/k2/E01-008-lids.png` | 上图（`K2 \| T`）与下图（`K2 \| Btm`）：**三项全 `false`** | 青叶、红果、白花与飞鸟的轮廓在统一浅底上连续自然交叠，无直边截断贴片、无半透明双轮廓、无机械镜像。 |
-| **无伪影负例 2** | Anchor-N2 | `docs/experiments/E02/k2-lock-examples/seed-1234/k2/E01-001-lids.png` | 上图（`K2 \| T`）与下图（`K2 \| Btm`）：**三项全 `false`** | 顶盖莲蓬卷叶线稿连贯；底盖含两只水墨鸟但朝向、姿态与羽毛细节各异，示范“同题材多主体 ≠ `mirror_repeat`”，背景浅灰均匀，无贴片或重影。 |
+| **`collage` 正例 1** | Anchor-P1 | `docs/rubric-anchors/P1.png` | **`collage = true`**，`ghosting = false`，`mirror_repeat = false` | 画面中上方至偏右区域存在明显的横平竖直硬边与独立色阶/半透明矩形亮阶，硬直边突兀截断底层的花朵、花茎与绿叶并导致边界两侧内容错位，属典型“矩形亮阶贴片 + 直边截断”。 |
+| **`collage` 正例 2** | Anchor-P2 | `docs/rubric-anchors/P2.png` | **`collage = true`**，`ghosting = false`，`mirror_repeat = false` | 画面上方约 1/8 处存在一条贯穿全宽的硬水平直边，将下方草花纹样突然收断，并与上方灰绿横带及其上残留的三角形枝叶拼块生硬相接，属典型“直边截断换片”。 |
+| **无伪影负例 1** | Anchor-N1 | `docs/rubric-anchors/N1.png` | **三项全 `false`** | 菌盖、菌褶与林间枝叶线条沿各自自然轮廓连续伸展，前后遮挡自然，无直边截断贴片、无半透明双轮廓重影、无机械镜像复制。 |
+| **无伪影负例 2** | Anchor-N2 | `docs/rubric-anchors/N2.png` | **三项全 `false`** | 多片叶片与主茎叶脉在统一底色上自然交错，各片叶形、朝向与叶脉走向彼此独立，示范“同题材多叶片 ≠ `mirror_repeat`”，且无贴片或重影。 |
 
-> 说明：DEV 10 盒均为自然题材、不含几何/建筑题材，故上述负例取无伪影自然题材；在 Step 2 留出集（含竹编、窗棂、白墙黛瓦等 8 盒）与压力测试集（含极简几何、边框礼盒、包豪斯网格等）中，必须严格执行第一节第 1 条的“合法几何题材排除条款”。
+> 说明：上述 4 张锚定示例均为自然题材；在 Step 2 留出集（含竹编、窗棂、白墙黛瓦等几何/工艺题材）与压力测试集（含极简几何、边框礼盒、包豪斯网格等）中，必须严格执行第一节第 1 条的“合法几何题材排除条款”。
 
 ---
 
@@ -136,4 +136,4 @@ Claude 与 Gemini 提交至分支 `review/step2-blind` 的汇总文件（如 `re
 {"id": "{image_id}", "collage": false, "ghosting": false, "mirror_repeat": false, "reason": "一句话中文理由"}
 ```
 
-> **锚定示例对齐说明**：若需在本地脚本中开启 few-shot 锚定校准，可将第二节的 4 张图裁出对应单面（`Anchor-P1` 取 `E01-004` 的 `K2 | Btm`、`Anchor-P2` 取 `E01-009` 的 `J0 | Btm`、`Anchor-N1` 取 `E01-008` 的 `K2 | T`、`Anchor-N2` 取 `E01-001` 的 `K2 | Btm`）按相同 User/Assistant 轮次前置注入；无论采用 zero-shot 还是固定 4-shot，必须对所有方法的全部盲评图使用完全相同的调用配置并在报告中记录脚本哈希。
+> **锚定示例对齐说明**：若需在本地脚本中开启 few-shot 锚定校准，可直接读取第二节的 4 张去标签单面原像素 PNG（`docs/rubric-anchors/P1.png`、`docs/rubric-anchors/P2.png`、`docs/rubric-anchors/N1.png`、`docs/rubric-anchors/N2.png`）并按相同 User/Assistant 轮次前置注入；无论采用 zero-shot 还是固定 4-shot，必须对所有方法的全部盲评图使用完全相同的调用配置并在报告中记录脚本哈希。

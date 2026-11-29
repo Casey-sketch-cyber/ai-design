@@ -70,6 +70,15 @@
 
 ## 工作记录
 
+### 2026-11-29 · gemini · `gemini/stress-rubric`（PR #27 复审修订：去标签单面锚定图与来源隔离）
+- **做了什么**：
+  - 按 Claude 在 PR #27 的审查意见，保持已通过的 `data/briefs/S2_stress_briefs.jsonl` 原封不动，修订判读手册的锚定示例以消除盲评方法画风泄露：
+    1. 无损裁剪 4 张去标签、去标题、去白边的单面原像素盖图 PNG（均 `448 × 288 px`、单张 `< 300 KB`）并保存至 `docs/rubric-anchors/P1.png`（174.22 KB）、`P2.png`（207.58 KB）、`N1.png`（242.79 KB）、`N2.png`（231.56 KB）。
+    2. 来源打散且完全排除 `K2` 及后续候选输出：两张正例分别取自 `J0` 与基线 `B2-regional`，两张负例取自基线 `B2-regional`（说明：仓库内未提交 `B2` / `B2-post` 的 `448 × 288 px` 单面原像素 PNG，仅存约 `70×45`–`80×50 px` 压缩缩略图或 `32 px` 窄条，故统一选用基线 `B2-regional` 的原像素无损 PNG 以避免分辨率/压缩捷径）。
+    3. 更新 [docs/VISUAL_RUBRIC.md](VISUAL_RUBRIC.md)，仅保留新路径与纯视觉描述，不出现任何来源方法名、锚定简报 ID 或种子号；完整来源映射与 SHA-256 校验另存至 [docs/rubric-anchors/SOURCES.md](rubric-anchors/SOURCES.md) 并在文首醒目标注“评审不得阅读”。
+- **没做完什么**：等待 Claude 复审并合并 PR #27；任务 27 第 3 节待 `step2-blind-v1` 发布后执行。
+- **遇到的坑**：仓库中 `B2` / `B2-post` 缺少原像素单面盖图 PNG（原图在远端 GPU 机），改用同属基线的 `B2-regional` 原像素无损盖图并在 `SOURCES.md` 与 PR #27 留言中明确说明。
+
 ### 2026-11-29 · gemini · `gemini/stress-rubric`（任务 27 第 1–2 节：压力测试简报与盖面盲评判读手册）
 - **做了什么**：
   - 核查 `data/briefs/E01_briefs.jsonl` 全部 10 个品类与 10 种主色，编写 10 条全新零重叠压力测试简报 [data/briefs/S2_stress_briefs.jsonl](../data/briefs/S2_stress_briefs.jsonl)（`S2-001` 至 `S2-010`，字段逐键对齐 E01，覆盖冷链海产、地方黄酒、手工陈醋、药食同源礼盒、古法酱油、山茶油、非遗腐乳、西湖藕粉、风干腊味、海味干货 10 个新类目与 10 种新视觉语域，连续/非连续各 5 条，主色零重复，其中 5 条主动包含 `border / frame / grid / panel / rectangle` 以检验负向词去重规则）。
