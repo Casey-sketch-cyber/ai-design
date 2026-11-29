@@ -1,0 +1,3944 @@
+{
+  "selected": null,
+  "verdict": {
+    "selected": null,
+    "complete": true,
+    "passed": false,
+    "reason": "neither_passed",
+    "k2": {
+      "complete": true,
+      "passed": false,
+      "seeds": {
+        "42": {
+          "selected": "k2",
+          "n": 10,
+          "fingerprint": "7c66a6ad17ca281c20622599c86c78afa7941212551bad017125e5c036b1af36",
+          "checks": {
+            "seven_folded_seams": {
+              "passed": true,
+              "metrics": {
+                "non_native_7_sdr": {
+                  "v3": 1.461490225791931,
+                  "baselines": {
+                    "b2_regional": 4.417501974105835,
+                    "b2_post": 4.619852018356323
+                  },
+                  "passed": true
+                },
+                "non_native_7_lpips": {
+                  "v3": 0.33485330737062863,
+                  "baselines": {
+                    "b2_regional": 0.36460329634802685,
+                    "b2_post": 0.41345378288200924
+                  },
+                  "passed": true
+                }
+              }
+            },
+            "bleed": {
+              "passed": true,
+              "metrics": {
+                "bleed_fill_pct": {
+                  "v3": 67.20046280425095,
+                  "baselines": {
+                    "b2_regional": 52.99622900239973,
+                    "b2_post": 52.847103188207065
+                  },
+                  "passed": true
+                },
+                "bleed_fill_v2_pct": {
+                  "v3": 58.303479602331166,
+                  "baselines": {
+                    "b2_regional": 28.46074734316078,
+                    "b2_post": 47.38472745971889
+                  },
+                  "passed": true
+                }
+              }
+            },
+            "fold_stripe": {
+              "passed": true,
+              "objective_passed": true,
+              "baseline": "b4",
+              "threshold": 1.252775233689771,
+              "means": {
+                "k2": 1.226297913788216,
+                "b2": 1.2270549828093935,
+                "b2_post": 1.2288052747297844,
+                "b2_regional": 1.1399088085999431,
+                "b3": 1.2732381419603758,
+                "b4": 1.0439793614081425
+              },
+              "visual_passed": true,
+              "ready_for_visual_review": true
+            },
+            "clip": {
+              "passed": true,
+              "means": {
+                "k2": 0.6659718975424767,
+                "b2": 0.6862232200801373
+              },
+              "minimum": 0.6362232200801372
+            },
+            "runtime": {
+              "passed": true,
+              "mean_seconds": 55.50135478340089,
+              "mean_peak_mib": 10521.20361328125,
+              "highest_sample_peak_mib": 10521.20361328125,
+              "seconds_limit": 60,
+              "peak_mib_limit": 20480,
+              "highest_sample_seconds": 56.23617591522634,
+              "over_limit": []
+            }
+          },
+          "visual_review": {
+            "fingerprint": "7c66a6ad17ca281c20622599c86c78afa7941212551bad017125e5c036b1af36",
+            "samples": {
+              "E01-001": {
+                "visible_artifact": false,
+                "notes": "E01-001 的 B-Btm 在真折处有可见森林笔触落差。底盖距折约 0、3.13、5 mm 的平均 L* 为 35.76、37.94、41.21，切向能量 0–3 mm 为 0.000294，9–12 mm 为 0.000548。扩展原像素显示细节逐步恢复，未形成有独立带宽的贴折亮暗带。"
+              },
+              "E01-002": {
+                "visible_artifact": false,
+                "notes": "背底黄褐叶面进入盖侧后取得更平的灰绿底色，局部笔触变软，右侧弧形叶脉仍跨折。正顶云线和米白底跨折，未见独立窄带。"
+              },
+              "E01-003": {
+                "visible_artifact": false,
+                "notes": "背底草茎在折线处改变角度、疏密和深浅，两侧都有清晰的长茎与细线。正顶浅青天空和短弯云线无独立贴折窄带。"
+              },
+              "E01-004": {
+                "visible_artifact": false,
+                "notes": "背底灰枝在中段盖侧变浅，但细茎跨折可辨；正顶浅底、花线和灰枝连续，三条体侧折无独立亮暗边。"
+              },
+              "E01-005": {
+                "visible_artifact": false,
+                "notes": "正顶浅木纹两侧疏密不同，纤维方向延续；背底木截面和暗色年轮边随图案轮廓走，未见另起的沿折窄带。"
+              },
+              "E01-006": {
+                "visible_artifact": false,
+                "notes": "正顶深青笔触斜穿折区；背底橙果与绿叶暗块呈不规则内容边界，局部笔触变软。五折未见独立亮暗窄带。"
+              },
+              "E01-007": {
+                "visible_artifact": false,
+                "notes": "背底麦穗、细茎和青褐叶片跨折，盖侧局部趋平、直向色调边界较显眼，仍保有可辨的茎叶内纹。正顶无独立窄带。"
+              },
+              "E01-008": {
+                "visible_artifact": false,
+                "notes": "正顶与背底的青叶、细枝和浅底两侧可辨，个别叶缘在盖侧变软。三条体侧折的红果枝条连续，无独立窄带。"
+              },
+              "E01-009": {
+                "visible_artifact": false,
+                "notes": "背底粉花和绿色细茎跨折，底盖绿色有整体色阶变化且局部较软。正顶云形纹理延续，无从内容分出的窄亮暗带。"
+              },
+              "E01-010": {
+                "visible_artifact": false,
+                "notes": "背底中央橙褐果叶旁有一小段弯曲浅缝，随内容边界转向，灰枝仍跨折。正顶灰叶局部柔化，五折未见独立窄带。"
+              }
+            }
+          },
+          "passed": false,
+          "seed": 42,
+          "five_gates_passed": true,
+          "blind_cap_gate": {
+            "complete": true,
+            "passed": false,
+            "candidate": {
+              "count": 1,
+              "flagged_briefs": [
+                "E01-004"
+              ],
+              "types": [
+                "collage"
+              ],
+              "by_type": {
+                "collage": [
+                  "E01-004"
+                ],
+                "ghosting": [],
+                "mirror_repeat": []
+              }
+            },
+            "incumbent": {
+              "count": 4,
+              "flagged_briefs": [
+                "E01-004",
+                "E01-005",
+                "E01-006",
+                "E01-009"
+              ],
+              "types": [
+                "collage"
+              ],
+              "by_type": {
+                "collage": [
+                  "E01-004",
+                  "E01-005",
+                  "E01-006",
+                  "E01-009"
+                ],
+                "ghosting": [],
+                "mirror_repeat": []
+              }
+            },
+            "baseline_counts": {
+              "b2": 0,
+              "b2_post": 1,
+              "b2_regional": 2
+            },
+            "best_baseline": "b2",
+            "best_baseline_ties": [
+              "b2"
+            ],
+            "best_baseline_review": {
+              "count": 0,
+              "flagged_briefs": [],
+              "types": [],
+              "by_type": {
+                "collage": [],
+                "ghosting": [],
+                "mirror_repeat": []
+              }
+            },
+            "maximum_flagged_boxes": 0,
+            "flagged_boxes_over_limit": 1,
+            "allowed_types": [
+              "collage"
+            ],
+            "new_types": []
+          },
+          "hard_constraints": {
+            "hardware": {
+              "passed": true,
+              "highest_sample_seconds": 56.23617591522634,
+              "highest_sample_peak_mib": 10521.20361328125,
+              "seconds_limit": 60,
+              "peak_mib_limit": 20480,
+              "over_limit": []
+            },
+            "clip": {
+              "value": 0.6659718975424767,
+              "minimum": 0.6362,
+              "passed": true
+            },
+            "image_reward": {
+              "value": -1.7072741270065308,
+              "minimum": -1.8549812078475953,
+              "passed": true
+            },
+            "minimum_texture": {
+              "top_interior_texture_energy": {
+                "value": 0.002867283718660474,
+                "minimum": 0.0006135555915534497,
+                "passed": true
+              },
+              "bottom_interior_texture_energy": {
+                "value": 0.002252052305266261,
+                "minimum": 0.0006245629396289587,
+                "passed": true
+              }
+            },
+            "maximum_texture": {
+              "ratio_limit": 2.0,
+              "over_limit": [],
+              "passed": true
+            },
+            "passed": true
+          },
+          "texture_means": {
+            "cap_6_delta_e00": 3.923106857140859,
+            "cap_6_lpips": 0.3629282171527545,
+            "non_native_7_sdr": 1.461490225791931,
+            "non_native_7_lpips": 0.33485330737062863,
+            "bleed_fill_pct": 67.20046280425095,
+            "bleed_fill_v2_pct": 58.30347960233116,
+            "stripe_index": 1.2262979137882162,
+            "clip_score": 0.6659718975424767,
+            "image_reward": -1.7072741270065308,
+            "elapsed_seconds": 55.50135478340089,
+            "peak_memory_mib": 10521.20361328125,
+            "top_interior_texture_energy": 0.002867283718660474,
+            "bottom_interior_texture_energy": 0.002252052305266261,
+            "top_near_seam_energy_gap": 0.0005409216996061636,
+            "bottom_near_seam_energy_gap": 0.0011455781170904326,
+            "cap_6_near_seam_energy_gap": 0.0008432499083482981,
+            "wrap_lb_near_seam_energy_gap": 0.00038936074706725777,
+            "F_interior_texture_energy": 0.002530770481098443,
+            "L_interior_texture_energy": 0.0024866898078471423,
+            "B_interior_texture_energy": 0.002541477419435978,
+            "R_interior_texture_energy": 0.0025028357631526887,
+            "ring_interior_texture_energy": 0.002515443367883563,
+            "top_cap_to_ring_texture_ratio": 1.1760737212759258,
+            "bottom_cap_to_ring_texture_ratio": 0.884694362010901,
+            "top_texture_energy_2x": 0.0064566679764539005,
+            "bottom_texture_energy_2x": 0.005140009406022728,
+            "top_texture_retention_2x": 2.199171564827336,
+            "bottom_texture_retention_2x": 2.260875978292824
+          },
+          "edge_guard": null,
+          "guards_used_for_lock": [
+            "hardware",
+            "clip",
+            "image_reward",
+            "maximum_texture",
+            "minimum_texture"
+          ],
+          "qualifying_guards_passed": true,
+          "complete": true
+        },
+        "1234": {
+          "selected": "k2",
+          "n": 10,
+          "fingerprint": "e0777267fc37b4c403ea7573b89bb26c6297d323abbf85bbf5141beaf140ca36",
+          "checks": {
+            "seven_folded_seams": {
+              "passed": true,
+              "metrics": {
+                "non_native_7_sdr": {
+                  "v3": 1.9389454126358032,
+                  "baselines": {
+                    "b2_regional": 4.604819679260254,
+                    "b2_post": 5.79405403137207
+                  },
+                  "passed": true
+                },
+                "non_native_7_lpips": {
+                  "v3": 0.36698413113398215,
+                  "baselines": {
+                    "b2_regional": 0.36944125997168675,
+                    "b2_post": 0.44225763508251736
+                  },
+                  "passed": true
+                }
+              }
+            },
+            "bleed": {
+              "passed": true,
+              "metrics": {
+                "bleed_fill_pct": {
+                  "v3": 62.27331162152897,
+                  "baselines": {
+                    "b2_regional": 51.83150497086048,
+                    "b2_post": 52.826534110387385
+                  },
+                  "passed": true
+                },
+                "bleed_fill_v2_pct": {
+                  "v3": 51.180579362358586,
+                  "baselines": {
+                    "b2_regional": 48.95783339046966,
+                    "b2_post": 50.52836818649297
+                  },
+                  "passed": true
+                }
+              }
+            },
+            "fold_stripe": {
+              "passed": true,
+              "objective_passed": true,
+              "baseline": "b4",
+              "threshold": 1.383200725749475,
+              "means": {
+                "k2": 1.2797767234291657,
+                "b2": 1.2654525706151123,
+                "b2_post": 1.2630464623527078,
+                "b2_regional": 1.2256891956809892,
+                "b3": 1.1654311061439013,
+                "b4": 1.1526672714578958
+              },
+              "visual_passed": true,
+              "ready_for_visual_review": true
+            },
+            "clip": {
+              "passed": true,
+              "means": {
+                "k2": 0.6817853562533855,
+                "b2": 0.6959682777523994
+              },
+              "minimum": 0.6459682777523994
+            },
+            "runtime": {
+              "passed": true,
+              "mean_seconds": 54.464305780828,
+              "mean_peak_mib": 10519.35986328125,
+              "highest_sample_peak_mib": 10519.35986328125,
+              "seconds_limit": 60,
+              "peak_mib_limit": 20480,
+              "highest_sample_seconds": 57.57602816820145,
+              "over_limit": []
+            }
+          },
+          "visual_review": {
+            "fingerprint": "e0777267fc37b4c403ea7573b89bb26c6297d323abbf85bbf5141beaf140ca36",
+            "samples": {
+              "E01-001": {
+                "visible_artifact": false,
+                "notes": "体侧浅灰底与绿包装轮廓跨折，背右左中段的直向绿边随版面色块。正顶和背底均为较缓灰调变化，无独立贴折窄线。"
+              },
+              "E01-002": {
+                "visible_artifact": false,
+                "notes": "正顶橙白块的深色描线沿弯曲轮廓延续，背底青灰底有浅色阶差，白色山形跨折。无独立窄带。"
+              },
+              "E01-003": {
+                "visible_artifact": false,
+                "notes": "背底左至右的暗横线位于环带侧，约离真折线十余像素，沿赭色板块下沿；盖侧另有平行浅框线。真折处米色底过渡，无独立贴折窄带。"
+              },
+              "E01-004": {
+                "visible_artifact": false,
+                "notes": "正顶橙粉花瓣和浅底跨折；背底左部灰绿与中部花茎继续入盖，部分轮廓变柔。无单独沿折亮暗线。"
+              },
+              "E01-005": {
+                "visible_artifact": false,
+                "notes": "正顶浅木年轮随轮廓弯曲，背底木纹到盖侧变柔，树木界线及浅青底跨折，深浅变化随木纹轮廓。无独立贴折窄带。"
+              },
+              "E01-006": {
+                "visible_artifact": false,
+                "notes": "正顶橙底的暗描线是分散短笔触，背底左侧叶缘和右侧青绿边沿图案转向。五条折未见独立窄带。"
+              },
+              "E01-007": {
+                "visible_artifact": false,
+                "notes": "背底暗横线离真折线十余像素，位于木板画面内；正顶也有随版面走的多条平行木纹。真实折线上无独立窄带。"
+              },
+              "E01-008": {
+                "visible_artifact": false,
+                "notes": "拐折处红果和细枝顺轮廓接续；背底浅青背景连续，右部直绿边随大叶并转向。未见独立贴折窄带。"
+              },
+              "E01-009": {
+                "visible_artifact": false,
+                "notes": "正顶橙底有白色矩形描边，右端沿框线转向；背底花茎延续至盖侧，灰绿明度变化较均匀。真实折线上无独立窄带。"
+              },
+              "E01-010": {
+                "visible_artifact": false,
+                "notes": "正顶橙褐果实、背底绿叶及浅底在折区沿各自轮廓变化，局部笔触变柔。五折未见独立贴折窄带。"
+              }
+            }
+          },
+          "passed": true,
+          "seed": 1234,
+          "five_gates_passed": true,
+          "blind_cap_gate": {
+            "complete": true,
+            "passed": true,
+            "candidate": {
+              "count": 0,
+              "flagged_briefs": [],
+              "types": [],
+              "by_type": {
+                "collage": [],
+                "ghosting": [],
+                "mirror_repeat": []
+              }
+            },
+            "incumbent": {
+              "count": 3,
+              "flagged_briefs": [
+                "E01-004",
+                "E01-009",
+                "E01-010"
+              ],
+              "types": [
+                "collage"
+              ],
+              "by_type": {
+                "collage": [
+                  "E01-004",
+                  "E01-009",
+                  "E01-010"
+                ],
+                "ghosting": [],
+                "mirror_repeat": []
+              }
+            },
+            "baseline_counts": {
+              "b2": 2,
+              "b2_post": 2,
+              "b2_regional": 0
+            },
+            "best_baseline": "b2_regional",
+            "best_baseline_ties": [
+              "b2_regional"
+            ],
+            "best_baseline_review": {
+              "count": 0,
+              "flagged_briefs": [],
+              "types": [],
+              "by_type": {
+                "collage": [],
+                "ghosting": [],
+                "mirror_repeat": []
+              }
+            },
+            "maximum_flagged_boxes": 0,
+            "flagged_boxes_over_limit": 0,
+            "allowed_types": [
+              "collage"
+            ],
+            "new_types": []
+          },
+          "hard_constraints": {
+            "hardware": {
+              "passed": true,
+              "highest_sample_seconds": 57.57602816820145,
+              "highest_sample_peak_mib": 10519.35986328125,
+              "seconds_limit": 60,
+              "peak_mib_limit": 20480,
+              "over_limit": []
+            },
+            "clip": {
+              "value": 0.6817853562533855,
+              "minimum": 0.6362,
+              "passed": true
+            },
+            "image_reward": {
+              "value": -1.4373369872570039,
+              "minimum": -1.9001776456832886,
+              "passed": true
+            },
+            "minimum_texture": {
+              "top_interior_texture_energy": {
+                "value": 0.00272583847399801,
+                "minimum": 0.0015251150471158326,
+                "passed": true
+              },
+              "bottom_interior_texture_energy": {
+                "value": 0.0021546296135056763,
+                "minimum": 0.0013960067997686564,
+                "passed": true
+              }
+            },
+            "maximum_texture": {
+              "ratio_limit": 2.0,
+              "over_limit": [
+                {
+                  "brief_id": "E01-009",
+                  "cap": "top",
+                  "value": 0.004996684845536947,
+                  "maximum": 0.0041690010111778975,
+                  "cap_to_ring_ratio": 2.3970657872904657
+                }
+              ],
+              "passed": false
+            },
+            "passed": false
+          },
+          "texture_means": {
+            "cap_6_delta_e00": 5.100230516990026,
+            "cap_6_lpips": 0.3923403089866042,
+            "non_native_7_sdr": 1.9389454126358032,
+            "non_native_7_lpips": 0.3669841311339821,
+            "bleed_fill_pct": 62.27331162152897,
+            "bleed_fill_v2_pct": 51.180579362358586,
+            "stripe_index": 1.2797767234291657,
+            "clip_score": 0.6817853562533855,
+            "image_reward": -1.4373369872570039,
+            "elapsed_seconds": 54.464305780828,
+            "peak_memory_mib": 10519.35986328125,
+            "top_interior_texture_energy": 0.00272583847399801,
+            "bottom_interior_texture_energy": 0.0021546296135056763,
+            "top_near_seam_energy_gap": 0.00127222671533976,
+            "bottom_near_seam_energy_gap": 0.0015251565534905845,
+            "cap_6_near_seam_energy_gap": 0.0013986916344151724,
+            "wrap_lb_near_seam_energy_gap": 0.0002247471857117489,
+            "F_interior_texture_energy": 0.0024681931710802017,
+            "L_interior_texture_energy": 0.0025411411363165824,
+            "B_interior_texture_energy": 0.002502706786617637,
+            "R_interior_texture_energy": 0.0024395943502895532,
+            "ring_interior_texture_energy": 0.0024879088610759935,
+            "top_cap_to_ring_texture_ratio": 1.1121390597529908,
+            "bottom_cap_to_ring_texture_ratio": 0.875782641736635,
+            "top_texture_energy_2x": 0.006220678775571286,
+            "bottom_texture_energy_2x": 0.0053891442425083366,
+            "top_texture_retention_2x": 2.298541037014397,
+            "bottom_texture_retention_2x": 2.4100434510285966
+          },
+          "edge_guard": null,
+          "guards_used_for_lock": [],
+          "qualifying_guards_passed": true,
+          "complete": true
+        }
+      }
+    },
+    "k5": null
+  },
+  "k5": {
+    "seed": 42,
+    "complete": true,
+    "selected": null,
+    "methods": {
+      "k5_w3": {
+        "checks": {
+          "default_guards": true,
+          "edge_guard": true,
+          "zero_flagged_boxes": false,
+          "at_least_four_noninferior": true,
+          "stripe_at_or_below_limit": true
+        },
+        "eligible": false,
+        "no_worse_count": 4,
+        "objectives_vs_k2": {
+          "cap_6_delta_e00": {
+            "value": 3.920697895685832,
+            "k2": 3.923106857140859,
+            "difference": -0.0024089614550271143,
+            "no_worse": true
+          },
+          "cap_6_lpips": {
+            "value": 0.36315135955810546,
+            "k2": 0.3629282171527545,
+            "difference": 0.0002231424053509845,
+            "no_worse": false
+          },
+          "non_native_7_sdr": {
+            "value": 1.4612671494483949,
+            "k2": 1.461490225791931,
+            "difference": -0.00022307634353624373,
+            "no_worse": true
+          },
+          "non_native_7_lpips": {
+            "value": 0.3350445722895009,
+            "k2": 0.33485330737062863,
+            "difference": 0.00019126491887228037,
+            "no_worse": false
+          },
+          "bleed_fill_pct": {
+            "value": 67.26645526225575,
+            "k2": 67.20046280425095,
+            "difference": 0.06599245800479991,
+            "no_worse": true
+          },
+          "bleed_fill_v2_pct": {
+            "value": 58.3411895783339,
+            "k2": 58.30347960233116,
+            "difference": 0.03770997600274484,
+            "no_worse": true
+          }
+        },
+        "means": {
+          "cap_6_delta_e00": 3.920697895685832,
+          "cap_6_lpips": 0.36315135955810546,
+          "non_native_7_sdr": 1.4612671494483949,
+          "non_native_7_lpips": 0.3350445722895009,
+          "bleed_fill_pct": 67.26645526225575,
+          "bleed_fill_v2_pct": 58.3411895783339,
+          "stripe_index": 1.225294247174658,
+          "clip_score": 0.6674089133739471,
+          "image_reward": -1.7036778569221496,
+          "elapsed_seconds": 55.979504751972854,
+          "peak_memory_mib": 10519.76171875,
+          "top_interior_texture_energy": 0.0028384867357090114,
+          "bottom_interior_texture_energy": 0.002264373959042132,
+          "top_near_seam_energy_gap": 0.0005354488870276934,
+          "bottom_near_seam_energy_gap": 0.001132880815809282,
+          "cap_6_near_seam_energy_gap": 0.0008341648514184878,
+          "wrap_lb_near_seam_energy_gap": 0.00038936074706725777,
+          "F_interior_texture_energy": 0.002530770481098443,
+          "L_interior_texture_energy": 0.0024866898078471423,
+          "B_interior_texture_energy": 0.002541477419435978,
+          "R_interior_texture_energy": 0.0025028357631526887,
+          "ring_interior_texture_energy": 0.002515443367883563,
+          "top_cap_to_ring_texture_ratio": 1.1633091929584705,
+          "bottom_cap_to_ring_texture_ratio": 0.8909161563226606,
+          "top_texture_energy_2x": 0.0063917738618329166,
+          "bottom_texture_energy_2x": 0.005175190407317132,
+          "top_texture_retention_2x": 2.2016402755223923,
+          "bottom_texture_retention_2x": 2.2599673748765317
+        },
+        "stripe": {
+          "value": 1.225294247174658,
+          "threshold": 1.252775233689771,
+          "baseline": "b4",
+          "over_limit": 0.0
+        },
+        "edge_comparisons": {
+          "T_native": {
+            "value": 0.0008411639093537815,
+            "reference": 0.000848053208028432,
+            "minimum": 0.0008056505476270103,
+            "ratio": 0.991876336756432,
+            "applies_to_gate": true,
+            "within_5_percent": true,
+            "per_box": {
+              "E01-001": {
+                "value": 0.00034992050495930016,
+                "reference": 0.00034775701351463795,
+                "ratio": 1.0062212733621003
+              },
+              "E01-002": {
+                "value": 0.00042523385491222143,
+                "reference": 0.0004150579625274986,
+                "ratio": 1.0245167983834274
+              },
+              "E01-003": {
+                "value": 0.00013718185073230416,
+                "reference": 0.00013857825251761824,
+                "ratio": 0.9899233699375987
+              },
+              "E01-004": {
+                "value": 0.0005163899040780962,
+                "reference": 0.0005155508406460285,
+                "ratio": 1.0016275086100455
+              },
+              "E01-005": {
+                "value": 0.0007279450655914843,
+                "reference": 0.0007789241499267519,
+                "ratio": 0.9345519273730806
+              },
+              "E01-006": {
+                "value": 0.00010021112393587828,
+                "reference": 0.00010026624659076333,
+                "ratio": 0.9994502371759258
+              },
+              "E01-007": {
+                "value": 0.00037149875424802303,
+                "reference": 0.00037411242374219,
+                "ratio": 0.9930136789684159
+              },
+              "E01-008": {
+                "value": 0.003442412940785289,
+                "reference": 0.003460140200331807,
+                "ratio": 0.9948767221788243
+              },
+              "E01-009": {
+                "value": 0.0003168587863910943,
+                "reference": 0.00030434943619184196,
+                "ratio": 1.041101933211295
+              },
+              "E01-010": {
+                "value": 0.0020239863079041243,
+                "reference": 0.0020457955542951822,
+                "ratio": 0.989339479037742
+              }
+            }
+          },
+          "T_non_native": {
+            "value": 0.0011713592895830516,
+            "reference": 0.0011832030635559932,
+            "minimum": 0.0011240429103781934,
+            "ratio": 0.9899900749602977,
+            "applies_to_gate": false,
+            "within_5_percent": true,
+            "per_box": {
+              "E01-001": {
+                "value": 0.0010964318838280935,
+                "reference": 0.0010908925711798172,
+                "ratio": 1.0050777801541773
+              },
+              "E01-002": {
+                "value": 0.0006715715329240387,
+                "reference": 0.000700593440948675,
+                "ratio": 0.9585752501688601
+              },
+              "E01-003": {
+                "value": 0.0003359667340797993,
+                "reference": 0.00033742325225224096,
+                "ratio": 0.9956834090042117
+              },
+              "E01-004": {
+                "value": 0.0009320115981002649,
+                "reference": 0.0009268952223161856,
+                "ratio": 1.0055199073863972
+              },
+              "E01-005": {
+                "value": 0.0011048581606398027,
+                "reference": 0.0011070361942984164,
+                "ratio": 0.9980325542472493
+              },
+              "E01-006": {
+                "value": 0.0004461445447911198,
+                "reference": 0.00044776843666719895,
+                "ratio": 0.9963733668050254
+              },
+              "E01-007": {
+                "value": 0.0007348457487144818,
+                "reference": 0.0007512030521562943,
+                "ratio": 0.9782251903864613
+              },
+              "E01-008": {
+                "value": 0.0039037594106048346,
+                "reference": 0.00393431494012475,
+                "ratio": 0.9922335832324225
+              },
+              "E01-009": {
+                "value": 0.0003485476045170799,
+                "reference": 0.0003502653077399979,
+                "ratio": 0.995095993851058
+              },
+              "E01-010": {
+                "value": 0.0021394556776310005,
+                "reference": 0.0021856382178763547,
+                "ratio": 0.9788699978488541
+              }
+            }
+          },
+          "Btm_native": {
+            "value": 0.0018059754773275926,
+            "reference": 0.0017878804152132942,
+            "minimum": 0.0016984863944526296,
+            "ratio": 1.010120957733149,
+            "applies_to_gate": true,
+            "within_5_percent": true,
+            "per_box": {
+              "E01-001": {
+                "value": 0.0002953984367195517,
+                "reference": 0.00029434196767397225,
+                "ratio": 1.003589257264019
+              },
+              "E01-002": {
+                "value": 0.0006737920339219272,
+                "reference": 0.0006746311555616558,
+                "ratio": 0.9987561771601996
+              },
+              "E01-003": {
+                "value": 0.0026796760503202677,
+                "reference": 0.002650588983669877,
+                "ratio": 1.0109738125486805
+              },
+              "E01-004": {
+                "value": 0.0029026989359408617,
+                "reference": 0.002875518286600709,
+                "ratio": 1.0094524348764564
+              },
+              "E01-005": {
+                "value": 0.0016026034718379378,
+                "reference": 0.0015789489261806011,
+                "ratio": 1.0149811974694811
+              },
+              "E01-006": {
+                "value": 0.0011445648269727826,
+                "reference": 0.001136601553298533,
+                "ratio": 1.0070062139640223
+              },
+              "E01-007": {
+                "value": 0.0015513058751821518,
+                "reference": 0.0015512186801061034,
+                "ratio": 1.0000562106923845
+              },
+              "E01-008": {
+                "value": 0.003951376769691706,
+                "reference": 0.003888607956469059,
+                "ratio": 1.0161417180454577
+              },
+              "E01-009": {
+                "value": 0.0008880404639057815,
+                "reference": 0.0008884491981007159,
+                "ratio": 0.9995399464642344
+              },
+              "E01-010": {
+                "value": 0.002370297908782959,
+                "reference": 0.002339897444471717,
+                "ratio": 1.0129922208270568
+              }
+            }
+          },
+          "Btm_non_native": {
+            "value": 0.0013366430134434874,
+            "reference": 0.0013380103113983448,
+            "minimum": 0.0012711097958284275,
+            "ratio": 0.9989781110480169,
+            "applies_to_gate": false,
+            "within_5_percent": true,
+            "per_box": {
+              "E01-001": {
+                "value": 0.00039805293393631774,
+                "reference": 0.0003995689330622554,
+                "ratio": 0.9962059134219491
+              },
+              "E01-002": {
+                "value": 0.00040813794475980103,
+                "reference": 0.00040672908653505147,
+                "ratio": 1.0034638737955814
+              },
+              "E01-003": {
+                "value": 0.00219363944294552,
+                "reference": 0.0021846580784767866,
+                "ratio": 1.0041111076178086
+              },
+              "E01-004": {
+                "value": 0.0017135953918720286,
+                "reference": 0.00170797905108581,
+                "ratio": 1.0032882960611538
+              },
+              "E01-005": {
+                "value": 0.0007218178943730891,
+                "reference": 0.0007350648520514369,
+                "ratio": 0.981978518437689
+              },
+              "E01-006": {
+                "value": 0.0009407615289092064,
+                "reference": 0.0009312651430567106,
+                "ratio": 1.010197295499889
+              },
+              "E01-007": {
+                "value": 0.0011730299253637593,
+                "reference": 0.0011678894904131691,
+                "ratio": 1.004401473763388
+              },
+              "E01-008": {
+                "value": 0.003146416818102201,
+                "reference": 0.0031563430869330964,
+                "ratio": 0.9968551362898447
+              },
+              "E01-009": {
+                "value": 0.000884400971699506,
+                "reference": 0.0008836414199322462,
+                "ratio": 1.0008595701266676
+              },
+              "E01-010": {
+                "value": 0.001786577282473445,
+                "reference": 0.0018069639724368851,
+                "ratio": 0.9887177108816694
+              }
+            }
+          }
+        },
+        "blind_review": {
+          "count": 1,
+          "flagged_briefs": [
+            "E01-004"
+          ],
+          "types": [
+            "collage"
+          ],
+          "by_type": {
+            "collage": [
+              "E01-004"
+            ],
+            "ghosting": [],
+            "mirror_repeat": []
+          }
+        },
+        "hard_constraints": {
+          "hardware": {
+            "passed": true,
+            "highest_sample_seconds": 59.25146850012243,
+            "highest_sample_peak_mib": 10519.76171875,
+            "seconds_limit": 60,
+            "peak_mib_limit": 20480,
+            "over_limit": []
+          },
+          "clip": {
+            "value": 0.6674089133739471,
+            "minimum": 0.6362,
+            "passed": true
+          },
+          "image_reward": {
+            "value": -1.7036778569221496,
+            "minimum": -1.8549812078475953,
+            "passed": true
+          },
+          "minimum_texture": {
+            "top_interior_texture_energy": {
+              "value": 0.0028384867357090114,
+              "minimum": 0.0006135555915534497,
+              "passed": true
+            },
+            "bottom_interior_texture_energy": {
+              "value": 0.002264373959042132,
+              "minimum": 0.0006245629396289587,
+              "passed": true
+            }
+          },
+          "maximum_texture": {
+            "ratio_limit": 2.0,
+            "over_limit": [],
+            "passed": true
+          },
+          "passed": true
+        }
+      },
+      "k5_w5": {
+        "checks": {
+          "default_guards": true,
+          "edge_guard": true,
+          "zero_flagged_boxes": false,
+          "at_least_four_noninferior": false,
+          "stripe_at_or_below_limit": true
+        },
+        "eligible": false,
+        "no_worse_count": 2,
+        "objectives_vs_k2": {
+          "cap_6_delta_e00": {
+            "value": 3.9247936447461447,
+            "k2": 3.923106857140859,
+            "difference": 0.0016867876052857333,
+            "no_worse": false
+          },
+          "cap_6_lpips": {
+            "value": 0.3631143239637216,
+            "k2": 0.3629282171527545,
+            "difference": 0.00018610681096714599,
+            "no_worse": false
+          },
+          "non_native_7_sdr": {
+            "value": 1.4628389358520508,
+            "k2": 1.461490225791931,
+            "difference": 0.0013487100601197177,
+            "no_worse": false
+          },
+          "non_native_7_lpips": {
+            "value": 0.3350128274943147,
+            "k2": 0.33485330737062863,
+            "difference": 0.00015952012368608548,
+            "no_worse": false
+          },
+          "bleed_fill_pct": {
+            "value": 67.29002399725745,
+            "k2": 67.20046280425095,
+            "difference": 0.089561193006503,
+            "no_worse": true
+          },
+          "bleed_fill_v2_pct": {
+            "value": 58.33604730887899,
+            "k2": 58.30347960233116,
+            "difference": 0.032567706547830255,
+            "no_worse": true
+          }
+        },
+        "means": {
+          "cap_6_delta_e00": 3.9247936447461447,
+          "cap_6_lpips": 0.3631143239637216,
+          "non_native_7_sdr": 1.4628389358520508,
+          "non_native_7_lpips": 0.3350128274943147,
+          "bleed_fill_pct": 67.29002399725745,
+          "bleed_fill_v2_pct": 58.33604730887899,
+          "stripe_index": 1.2253737168174064,
+          "clip_score": 0.6685418821871281,
+          "image_reward": -1.7024936556816102,
+          "elapsed_seconds": 55.44525631610304,
+          "peak_memory_mib": 10521.60546875,
+          "top_interior_texture_energy": 0.002810856676660478,
+          "bottom_interior_texture_energy": 0.0022530864807777107,
+          "top_near_seam_energy_gap": 0.0005262374749690935,
+          "bottom_near_seam_energy_gap": 0.0011279840032026793,
+          "cap_6_near_seam_energy_gap": 0.0008271107390858864,
+          "wrap_lb_near_seam_energy_gap": 0.00038936074706725777,
+          "F_interior_texture_energy": 0.002530770481098443,
+          "L_interior_texture_energy": 0.0024866898078471423,
+          "B_interior_texture_energy": 0.002541477419435978,
+          "R_interior_texture_energy": 0.0025028357631526887,
+          "ring_interior_texture_energy": 0.002515443367883563,
+          "top_cap_to_ring_texture_ratio": 1.1529883326850603,
+          "bottom_cap_to_ring_texture_ratio": 0.8867215358590828,
+          "top_texture_energy_2x": 0.0063566785305738446,
+          "bottom_texture_energy_2x": 0.005122180469334126,
+          "top_texture_retention_2x": 2.2102932102172375,
+          "bottom_texture_retention_2x": 2.2511984864340886
+        },
+        "stripe": {
+          "value": 1.2253737168174064,
+          "threshold": 1.252775233689771,
+          "baseline": "b4",
+          "over_limit": 0.0
+        },
+        "edge_comparisons": {
+          "T_native": {
+            "value": 0.0008447191976301838,
+            "reference": 0.000848053208028432,
+            "minimum": 0.0008056505476270103,
+            "ratio": 0.9960686306393449,
+            "applies_to_gate": true,
+            "within_5_percent": true,
+            "per_box": {
+              "E01-001": {
+                "value": 0.0003512633265927434,
+                "reference": 0.00034775701351463795,
+                "ratio": 1.0100826523746238
+              },
+              "E01-002": {
+                "value": 0.00043152528814971447,
+                "reference": 0.0004150579625274986,
+                "ratio": 1.0396747613801647
+              },
+              "E01-003": {
+                "value": 0.00013837002916261554,
+                "reference": 0.00013857825251761824,
+                "ratio": 0.9984974312258972
+              },
+              "E01-004": {
+                "value": 0.0005216875579208136,
+                "reference": 0.0005155508406460285,
+                "ratio": 1.0119032242622186
+              },
+              "E01-005": {
+                "value": 0.0007244341541081667,
+                "reference": 0.0007789241499267519,
+                "ratio": 0.9300445417904821
+              },
+              "E01-006": {
+                "value": 9.822982974583283e-05,
+                "reference": 0.00010026624659076333,
+                "ratio": 0.9796899064822668
+              },
+              "E01-007": {
+                "value": 0.00038349826354533434,
+                "reference": 0.00037411242374219,
+                "ratio": 1.025088286855751
+              },
+              "E01-008": {
+                "value": 0.003449662821367383,
+                "reference": 0.003460140200331807,
+                "ratio": 0.9969719784870511
+              },
+              "E01-009": {
+                "value": 0.0003243674582336098,
+                "reference": 0.00030434943619184196,
+                "ratio": 1.0657731530317336
+              },
+              "E01-010": {
+                "value": 0.002024153247475624,
+                "reference": 0.0020457955542951822,
+                "ratio": 0.9894210803351685
+              }
+            }
+          },
+          "T_non_native": {
+            "value": 0.001166883586605157,
+            "reference": 0.0011832030635559932,
+            "minimum": 0.0011240429103781934,
+            "ratio": 0.986207374326948,
+            "applies_to_gate": false,
+            "within_5_percent": true,
+            "per_box": {
+              "E01-001": {
+                "value": 0.0010967157625903685,
+                "reference": 0.0010908925711798172,
+                "ratio": 1.005338006293556
+              },
+              "E01-002": {
+                "value": 0.0006772151634019489,
+                "reference": 0.000700593440948675,
+                "ratio": 0.9666307501893401
+              },
+              "E01-003": {
+                "value": 0.00033325791931323084,
+                "reference": 0.00033742325225224096,
+                "ratio": 0.9876554656171226
+              },
+              "E01-004": {
+                "value": 0.0009339058694119254,
+                "reference": 0.0009268952223161856,
+                "ratio": 1.0075635810034937
+              },
+              "E01-005": {
+                "value": 0.0010927260154858232,
+                "reference": 0.0011070361942984164,
+                "ratio": 0.9870734318477615
+              },
+              "E01-006": {
+                "value": 0.00043537701518895727,
+                "reference": 0.00044776843666719895,
+                "ratio": 0.9723262729939772
+              },
+              "E01-007": {
+                "value": 0.0007271729312681904,
+                "reference": 0.0007512030521562943,
+                "ratio": 0.9680111511539702
+              },
+              "E01-008": {
+                "value": 0.0039032618515193462,
+                "reference": 0.00393431494012475,
+                "ratio": 0.992107116720956
+              },
+              "E01-009": {
+                "value": 0.00034470105310902,
+                "reference": 0.0003502653077399979,
+                "ratio": 0.9841141714351331
+              },
+              "E01-010": {
+                "value": 0.00212450228476276,
+                "reference": 0.0021856382178763547,
+                "ratio": 0.9720283381698017
+              }
+            }
+          },
+          "Btm_native": {
+            "value": 0.0018176068813772872,
+            "reference": 0.0017878804152132942,
+            "minimum": 0.0016984863944526296,
+            "ratio": 1.0166266523818075,
+            "applies_to_gate": true,
+            "within_5_percent": true,
+            "per_box": {
+              "E01-001": {
+                "value": 0.0002953387738671154,
+                "reference": 0.00029434196767397225,
+                "ratio": 1.003386558162332
+              },
+              "E01-002": {
+                "value": 0.0006790407933294773,
+                "reference": 0.0006746311555616558,
+                "ratio": 1.0065363684014124
+              },
+              "E01-003": {
+                "value": 0.002672577975317836,
+                "reference": 0.002650588983669877,
+                "ratio": 1.0082958888697688
+              },
+              "E01-004": {
+                "value": 0.0028942041099071503,
+                "reference": 0.002875518286600709,
+                "ratio": 1.0064982453401576
+              },
+              "E01-005": {
+                "value": 0.0016351031372323632,
+                "reference": 0.0015789489261806011,
+                "ratio": 1.035564298579053
+              },
+              "E01-006": {
+                "value": 0.0011784672969952226,
+                "reference": 0.001136601553298533,
+                "ratio": 1.036834142602736
+              },
+              "E01-007": {
+                "value": 0.0015574319986626506,
+                "reference": 0.0015512186801061034,
+                "ratio": 1.0040054433563952
+              },
+              "E01-008": {
+                "value": 0.003935025539249182,
+                "reference": 0.003888607956469059,
+                "ratio": 1.011936812170253
+              },
+              "E01-009": {
+                "value": 0.0008983004954643548,
+                "reference": 0.0008884491981007159,
+                "ratio": 1.0110881943331127
+              },
+              "E01-010": {
+                "value": 0.0024305786937475204,
+                "reference": 0.002339897444471717,
+                "ratio": 1.038754369124189
+              }
+            }
+          },
+          "Btm_non_native": {
+            "value": 0.0013387651599866027,
+            "reference": 0.0013380103113983448,
+            "minimum": 0.0012711097958284275,
+            "ratio": 1.0005641575269095,
+            "applies_to_gate": false,
+            "within_5_percent": true,
+            "per_box": {
+              "E01-001": {
+                "value": 0.00039882404962554574,
+                "reference": 0.0003995689330622554,
+                "ratio": 0.9981357824017976
+              },
+              "E01-002": {
+                "value": 0.0004090805014129728,
+                "reference": 0.00040672908653505147,
+                "ratio": 1.0057812803553174
+              },
+              "E01-003": {
+                "value": 0.00218456758496662,
+                "reference": 0.0021846580784767866,
+                "ratio": 0.9999585777238744
+              },
+              "E01-004": {
+                "value": 0.0017128096660599113,
+                "reference": 0.00170797905108581,
+                "ratio": 1.0028282635966936
+              },
+              "E01-005": {
+                "value": 0.0007184206624515355,
+                "reference": 0.0007350648520514369,
+                "ratio": 0.9773568419800641
+              },
+              "E01-006": {
+                "value": 0.0009587788566326102,
+                "reference": 0.0009312651430567106,
+                "ratio": 1.0295444469075592
+              },
+              "E01-007": {
+                "value": 0.001164687875037392,
+                "reference": 0.0011678894904131691,
+                "ratio": 0.9972586315725432
+              },
+              "E01-008": {
+                "value": 0.0031654772659142814,
+                "reference": 0.0031563430869330964,
+                "ratio": 1.0028939119511435
+              },
+              "E01-009": {
+                "value": 0.0008851095917634666,
+                "reference": 0.0008836414199322462,
+                "ratio": 1.0016615018242727
+              },
+              "E01-010": {
+                "value": 0.0017898955460016925,
+                "reference": 0.0018069639724368851,
+                "ratio": 0.9905540859167358
+              }
+            }
+          }
+        },
+        "blind_review": {
+          "count": 1,
+          "flagged_briefs": [
+            "E01-004"
+          ],
+          "types": [
+            "collage"
+          ],
+          "by_type": {
+            "collage": [
+              "E01-004"
+            ],
+            "ghosting": [],
+            "mirror_repeat": []
+          }
+        },
+        "hard_constraints": {
+          "hardware": {
+            "passed": true,
+            "highest_sample_seconds": 55.96632735617459,
+            "highest_sample_peak_mib": 10521.60546875,
+            "seconds_limit": 60,
+            "peak_mib_limit": 20480,
+            "over_limit": []
+          },
+          "clip": {
+            "value": 0.6685418821871281,
+            "minimum": 0.6362,
+            "passed": true
+          },
+          "image_reward": {
+            "value": -1.7024936556816102,
+            "minimum": -1.8549812078475953,
+            "passed": true
+          },
+          "minimum_texture": {
+            "top_interior_texture_energy": {
+              "value": 0.002810856676660478,
+              "minimum": 0.0006135555915534497,
+              "passed": true
+            },
+            "bottom_interior_texture_energy": {
+              "value": 0.0022530864807777107,
+              "minimum": 0.0006245629396289587,
+              "passed": true
+            }
+          },
+          "maximum_texture": {
+            "ratio_limit": 2.0,
+            "over_limit": [],
+            "passed": true
+          },
+          "passed": true
+        }
+      }
+    },
+    "k2_means": {
+      "cap_6_delta_e00": 3.923106857140859,
+      "cap_6_lpips": 0.3629282171527545,
+      "non_native_7_sdr": 1.461490225791931,
+      "non_native_7_lpips": 0.33485330737062863,
+      "bleed_fill_pct": 67.20046280425095,
+      "bleed_fill_v2_pct": 58.30347960233116,
+      "stripe_index": 1.2262979137882162,
+      "clip_score": 0.6659718975424767,
+      "image_reward": -1.7072741270065308,
+      "elapsed_seconds": 55.50135478340089,
+      "peak_memory_mib": 10521.20361328125,
+      "top_interior_texture_energy": 0.002867283718660474,
+      "bottom_interior_texture_energy": 0.002252052305266261,
+      "top_near_seam_energy_gap": 0.0005409216996061636,
+      "bottom_near_seam_energy_gap": 0.0011455781170904326,
+      "cap_6_near_seam_energy_gap": 0.0008432499083482981,
+      "wrap_lb_near_seam_energy_gap": 0.00038936074706725777,
+      "F_interior_texture_energy": 0.002530770481098443,
+      "L_interior_texture_energy": 0.0024866898078471423,
+      "B_interior_texture_energy": 0.002541477419435978,
+      "R_interior_texture_energy": 0.0025028357631526887,
+      "ring_interior_texture_energy": 0.002515443367883563,
+      "top_cap_to_ring_texture_ratio": 1.1760737212759258,
+      "bottom_cap_to_ring_texture_ratio": 0.884694362010901,
+      "top_texture_energy_2x": 0.0064566679764539005,
+      "bottom_texture_energy_2x": 0.005140009406022728,
+      "top_texture_retention_2x": 2.199171564827336,
+      "bottom_texture_retention_2x": 2.260875978292824
+    },
+    "k2_edge_energy": {
+      "E01-001": {
+        "T_native": 0.00034775701351463795,
+        "T_non_native": 0.0010908925711798172,
+        "Btm_native": 0.00029434196767397225,
+        "Btm_non_native": 0.0003995689330622554
+      },
+      "E01-002": {
+        "T_native": 0.0004150579625274986,
+        "T_non_native": 0.000700593440948675,
+        "Btm_native": 0.0006746311555616558,
+        "Btm_non_native": 0.00040672908653505147
+      },
+      "E01-003": {
+        "T_native": 0.00013857825251761824,
+        "T_non_native": 0.00033742325225224096,
+        "Btm_native": 0.002650588983669877,
+        "Btm_non_native": 0.0021846580784767866
+      },
+      "E01-004": {
+        "T_native": 0.0005155508406460285,
+        "T_non_native": 0.0009268952223161856,
+        "Btm_native": 0.002875518286600709,
+        "Btm_non_native": 0.00170797905108581
+      },
+      "E01-005": {
+        "T_native": 0.0007789241499267519,
+        "T_non_native": 0.0011070361942984164,
+        "Btm_native": 0.0015789489261806011,
+        "Btm_non_native": 0.0007350648520514369
+      },
+      "E01-006": {
+        "T_native": 0.00010026624659076333,
+        "T_non_native": 0.00044776843666719895,
+        "Btm_native": 0.001136601553298533,
+        "Btm_non_native": 0.0009312651430567106
+      },
+      "E01-007": {
+        "T_native": 0.00037411242374219,
+        "T_non_native": 0.0007512030521562943,
+        "Btm_native": 0.0015512186801061034,
+        "Btm_non_native": 0.0011678894904131691
+      },
+      "E01-008": {
+        "T_native": 0.003460140200331807,
+        "T_non_native": 0.00393431494012475,
+        "Btm_native": 0.003888607956469059,
+        "Btm_non_native": 0.0031563430869330964
+      },
+      "E01-009": {
+        "T_native": 0.00030434943619184196,
+        "T_non_native": 0.0003502653077399979,
+        "Btm_native": 0.0008884491981007159,
+        "Btm_non_native": 0.0008836414199322462
+      },
+      "E01-010": {
+        "T_native": 0.0020457955542951822,
+        "T_non_native": 0.0021856382178763547,
+        "Btm_native": 0.002339897444471717,
+        "Btm_non_native": 0.0018069639724368851
+      }
+    },
+    "edge_guard_definition": "Mean of ten cap-side frozen tangential energies on each original native fold, 0–3 mm; the other three sides are diagnostic."
+  },
+  "summary": [
+    {
+      "seed": 42,
+      "method": "b2",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": 0,
+      "cap_review_boxes": 10,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 14.219551372528077,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 4.615584659576416,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.4133970447949001,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 52.75197120329105,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 47.33930407953377,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2270549828093935,
+      "stripe_index_n": 10,
+      "clip_score": 0.6862232200801373,
+      "clip_score_n": 10,
+      "hps_v2": 0.2380356103181839,
+      "hps_v2_n": 10,
+      "image_reward": -1.6015116095542907,
+      "image_reward_n": 10,
+      "elapsed_seconds": 14.054480017349125,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 9928.94111328125,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 14.456770168617368,
+      "max_peak_memory_mib": 9928.96142578125
+    },
+    {
+      "seed": 42,
+      "method": "b2",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": 0,
+      "cap_review_boxes": 10,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 14.219551372528077,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 4.615584659576416,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.4133970447949001,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 52.75197120329105,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 47.33930407953377,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2270549828093935,
+      "stripe_index_n": 10,
+      "clip_score": 0.6862232200801373,
+      "clip_score_n": 10,
+      "hps_v2": 0.2380356103181839,
+      "hps_v2_n": 10,
+      "image_reward": -1.6015116095542907,
+      "image_reward_n": 10,
+      "elapsed_seconds": 14.054480017349125,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 9928.94111328125,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 14.456770168617368,
+      "max_peak_memory_mib": 9928.96142578125
+    },
+    {
+      "seed": 42,
+      "method": "b2_post",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": 1,
+      "cap_review_boxes": 10,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 14.188664436340332,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 4.619852018356323,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.41345378288200924,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 52.847103188207065,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 47.38472745971889,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2288052747297844,
+      "stripe_index_n": 10,
+      "clip_score": 0.6856288649141788,
+      "clip_score_n": 10,
+      "hps_v2": 0.2379353776574135,
+      "hps_v2_n": 10,
+      "image_reward": -1.6005217671394347,
+      "image_reward_n": 10,
+      "elapsed_seconds": 14.250465910881758,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 9928.94111328125,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 14.670583724975586,
+      "max_peak_memory_mib": 9928.96142578125
+    },
+    {
+      "seed": 42,
+      "method": "b2_post",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": 1,
+      "cap_review_boxes": 10,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 14.188664436340332,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 4.619852018356323,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.41345378288200924,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 52.847103188207065,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 47.38472745971889,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2288052747297844,
+      "stripe_index_n": 10,
+      "clip_score": 0.6856288649141788,
+      "clip_score_n": 10,
+      "hps_v2": 0.2379353776574135,
+      "hps_v2_n": 10,
+      "image_reward": -1.6005217671394347,
+      "image_reward_n": 10,
+      "elapsed_seconds": 14.250465910881758,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 9928.94111328125,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 14.670583724975586,
+      "max_peak_memory_mib": 9928.96142578125
+    },
+    {
+      "seed": 42,
+      "method": "b3",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 23.61656436920166,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 18.78353500366211,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.4889107426362378,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 11.898354473774425,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 5.980887898525882,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2732381419603758,
+      "stripe_index_n": 10,
+      "clip_score": 0.6664096713066101,
+      "clip_score_n": 10,
+      "hps_v2": 0.22297428846359252,
+      "hps_v2_n": 10,
+      "image_reward": -1.8155154943466187,
+      "image_reward_n": 10,
+      "elapsed_seconds": 110.7240350311622,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 5011.111376953125,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 112.40025481954217,
+      "max_peak_memory_mib": 5011.41943359375
+    },
+    {
+      "seed": 42,
+      "method": "b3",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 23.61656436920166,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 18.78353500366211,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.4889107426362378,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 11.898354473774425,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 5.980887898525882,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2732381419603758,
+      "stripe_index_n": 10,
+      "clip_score": 0.6664096713066101,
+      "clip_score_n": 10,
+      "hps_v2": 0.22297428846359252,
+      "hps_v2_n": 10,
+      "image_reward": -1.8155154943466187,
+      "image_reward_n": 10,
+      "elapsed_seconds": 110.7240350311622,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 5011.111376953125,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 112.40025481954217,
+      "max_peak_memory_mib": 5011.41943359375
+    },
+    {
+      "seed": 42,
+      "method": "b4",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 11.482668042182922,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 8.004058623313904,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.387180369939389,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 18.993829276654097,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 20.894326362701406,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.0439793614081425,
+      "stripe_index_n": 10,
+      "clip_score": 0.6828617230057716,
+      "clip_score_n": 10,
+      "hps_v2": 0.2238350510597229,
+      "hps_v2_n": 10,
+      "image_reward": -1.714665311574936,
+      "image_reward_n": 10,
+      "elapsed_seconds": 106.0799080600962,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 4224.31435546875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 110.90908179804683,
+      "max_peak_memory_mib": 4225.35888671875
+    },
+    {
+      "seed": 42,
+      "method": "b4",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 11.482668042182922,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 8.004058623313904,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.387180369939389,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 18.993829276654097,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 20.894326362701406,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.0439793614081425,
+      "stripe_index_n": 10,
+      "clip_score": 0.6828617230057716,
+      "clip_score_n": 10,
+      "hps_v2": 0.2238350510597229,
+      "hps_v2_n": 10,
+      "image_reward": -1.714665311574936,
+      "image_reward_n": 10,
+      "elapsed_seconds": 106.0799080600962,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 4224.31435546875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 110.90908179804683,
+      "max_peak_memory_mib": 4225.35888671875
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": 2,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 9.797436571121215,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 4.417501974105835,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.3646032963480268,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 52.99622900239972,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 28.460747343160783,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.1399088085999431,
+      "stripe_index_n": 10,
+      "clip_score": 0.6571861021220684,
+      "clip_score_n": 10,
+      "hps_v2": 0.22895093113183976,
+      "hps_v2_n": 10,
+      "image_reward": -1.7549812078475953,
+      "image_reward_n": 10,
+      "elapsed_seconds": 43.1164291460067,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10453.65625,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 43.98291308991611,
+      "max_peak_memory_mib": 10454.4736328125
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": 2,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 9.797436571121215,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 4.417501974105835,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.3646032963480268,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 52.99622900239972,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 28.460747343160783,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.1399088085999431,
+      "stripe_index_n": 10,
+      "clip_score": 0.6571861021220684,
+      "clip_score_n": 10,
+      "hps_v2": 0.22895093113183976,
+      "hps_v2_n": 10,
+      "image_reward": -1.7549812078475953,
+      "image_reward_n": 10,
+      "elapsed_seconds": 43.1164291460067,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10453.65625,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 43.98291308991611,
+      "max_peak_memory_mib": 10454.4736328125
+    },
+    {
+      "seed": 42,
+      "method": "j0",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": 4,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 4.0988280296325685,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 1.5629969477653503,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.34492763397949083,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 67.46014741172438,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 58.522454576619815,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.7208844875631943,
+      "stripe_index_n": 10,
+      "clip_score": 0.6873757988214493,
+      "clip_score_n": 10,
+      "hps_v2": 0.23586742728948593,
+      "hps_v2_n": 10,
+      "image_reward": -1.6541299104690552,
+      "image_reward_n": 10,
+      "elapsed_seconds": 54.89987895339728,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10529.544921875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 57.59298148192465,
+      "max_peak_memory_mib": 10529.544921875
+    },
+    {
+      "seed": 42,
+      "method": "j0",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": 4,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 4.0988280296325685,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 1.5629969477653503,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.34492763397949083,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 67.46014741172438,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 58.522454576619815,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.7208844875631943,
+      "stripe_index_n": 10,
+      "clip_score": 0.6873757988214493,
+      "clip_score_n": 10,
+      "hps_v2": 0.23586742728948593,
+      "hps_v2_n": 10,
+      "image_reward": -1.6541299104690552,
+      "image_reward_n": 10,
+      "elapsed_seconds": 54.89987895339728,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10529.544921875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 57.59298148192465,
+      "max_peak_memory_mib": 10529.544921875
+    },
+    {
+      "seed": 42,
+      "method": "k2",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": 1,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 3.9433125019073487,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 1.461490225791931,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.33485330737062863,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 67.20046280425095,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 58.30347960233116,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2262979137882162,
+      "stripe_index_n": 10,
+      "clip_score": 0.6659718975424767,
+      "clip_score_n": 10,
+      "hps_v2": 0.23380301147699356,
+      "hps_v2_n": 10,
+      "image_reward": -1.7072741270065308,
+      "image_reward_n": 10,
+      "elapsed_seconds": 55.50135478340089,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10521.20361328125,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 56.23617591522634,
+      "max_peak_memory_mib": 10521.20361328125
+    },
+    {
+      "seed": 42,
+      "method": "k2",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": 1,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 3.9433125019073487,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 1.461490225791931,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.33485330737062863,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 67.20046280425095,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 58.30347960233116,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2262979137882162,
+      "stripe_index_n": 10,
+      "clip_score": 0.6659718975424767,
+      "clip_score_n": 10,
+      "hps_v2": 0.23380301147699356,
+      "hps_v2_n": 10,
+      "image_reward": -1.7072741270065308,
+      "image_reward_n": 10,
+      "elapsed_seconds": 55.50135478340089,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10521.20361328125,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 56.23617591522634,
+      "max_peak_memory_mib": 10521.20361328125
+    },
+    {
+      "seed": 42,
+      "method": "k5_w3",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": 1,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 3.9412476778030396,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 1.4612671494483949,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.3350445722895009,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 67.26645526225575,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 58.3411895783339,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.225294247174658,
+      "stripe_index_n": 10,
+      "clip_score": 0.6674089133739471,
+      "clip_score_n": 10,
+      "hps_v2": 0.23419680148363115,
+      "hps_v2_n": 10,
+      "image_reward": -1.7036778569221496,
+      "image_reward_n": 10,
+      "elapsed_seconds": 55.979504751972854,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10519.76171875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 59.25146850012243,
+      "max_peak_memory_mib": 10519.76171875
+    },
+    {
+      "seed": 42,
+      "method": "k5_w3",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": 1,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 3.9412476778030396,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 1.4612671494483949,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.3350445722895009,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 67.26645526225575,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 58.3411895783339,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.225294247174658,
+      "stripe_index_n": 10,
+      "clip_score": 0.6674089133739471,
+      "clip_score_n": 10,
+      "hps_v2": 0.23419680148363115,
+      "hps_v2_n": 10,
+      "image_reward": -1.7036778569221496,
+      "image_reward_n": 10,
+      "elapsed_seconds": 55.979504751972854,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10519.76171875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 59.25146850012243,
+      "max_peak_memory_mib": 10519.76171875
+    },
+    {
+      "seed": 42,
+      "method": "k5_w5",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": 1,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 3.9447583198547362,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 1.4628389358520508,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.3350128274943147,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 67.29002399725745,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 58.33604730887899,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2253737168174064,
+      "stripe_index_n": 10,
+      "clip_score": 0.6685418821871281,
+      "clip_score_n": 10,
+      "hps_v2": 0.23420924097299575,
+      "hps_v2_n": 10,
+      "image_reward": -1.7024936556816102,
+      "image_reward_n": 10,
+      "elapsed_seconds": 55.44525631610304,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10521.60546875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 55.96632735617459,
+      "max_peak_memory_mib": 10521.60546875
+    },
+    {
+      "seed": 42,
+      "method": "k5_w5",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": 1,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 3.9447583198547362,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 1.4628389358520508,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.3350128274943147,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 67.29002399725745,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 58.33604730887899,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2253737168174064,
+      "stripe_index_n": 10,
+      "clip_score": 0.6685418821871281,
+      "clip_score_n": 10,
+      "hps_v2": 0.23420924097299575,
+      "hps_v2_n": 10,
+      "image_reward": -1.7024936556816102,
+      "image_reward_n": 10,
+      "elapsed_seconds": 55.44525631610304,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10521.60546875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 55.96632735617459,
+      "max_peak_memory_mib": 10521.60546875
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_r1",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 9.291997814178467,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 3.8008494853973387,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.37009895209755217,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 54.367929379499486,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 25.09513198491601,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.0409777911660083,
+      "stripe_index_n": 10,
+      "clip_score": 0.655572310090065,
+      "clip_score_n": 10,
+      "hps_v2": 0.22762429118156433,
+      "hps_v2_n": 10,
+      "image_reward": -1.8300285816192627,
+      "image_reward_n": 10,
+      "elapsed_seconds": 43.00725928507745,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10455.8154296875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 43.10136188194156,
+      "max_peak_memory_mib": 10455.8154296875
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_r1",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 9.291997814178467,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 3.8008494853973387,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.37009895209755217,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 54.367929379499486,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 25.09513198491601,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.0409777911660083,
+      "stripe_index_n": 10,
+      "clip_score": 0.655572310090065,
+      "clip_score_n": 10,
+      "hps_v2": 0.22762429118156433,
+      "hps_v2_n": 10,
+      "image_reward": -1.8300285816192627,
+      "image_reward_n": 10,
+      "elapsed_seconds": 43.00725928507745,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10455.8154296875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 43.10136188194156,
+      "max_peak_memory_mib": 10455.8154296875
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_m2",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 12.839578819274902,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 4.3693548202514645,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.35481528022459574,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 54.611330133699006,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 43.89869729173809,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.0633989426593582,
+      "stripe_index_n": 10,
+      "clip_score": 0.6907524690032005,
+      "clip_score_n": 10,
+      "hps_v2": 0.2372396931052208,
+      "hps_v2_n": 10,
+      "image_reward": -1.6651102483272553,
+      "image_reward_n": 10,
+      "elapsed_seconds": 43.31044018305838,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10458.8525390625,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 44.9267600197345,
+      "max_peak_memory_mib": 10458.8525390625
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_m2",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 12.839578819274902,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 4.3693548202514645,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.35481528022459574,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 54.611330133699006,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 43.89869729173809,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.0633989426593582,
+      "stripe_index_n": 10,
+      "clip_score": 0.6907524690032005,
+      "clip_score_n": 10,
+      "hps_v2": 0.2372396931052208,
+      "hps_v2_n": 10,
+      "image_reward": -1.6651102483272553,
+      "image_reward_n": 10,
+      "elapsed_seconds": 43.31044018305838,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10458.8525390625,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 44.9267600197345,
+      "max_peak_memory_mib": 10458.8525390625
+    },
+    {
+      "seed": 1234,
+      "method": "b2",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": 2,
+      "cap_review_boxes": 10,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 10.107285833358764,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 5.722103714942932,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.4413109234401158,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 52.00462804250943,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 49.87615701062735,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2654525706151123,
+      "stripe_index_n": 10,
+      "clip_score": 0.6959682777523994,
+      "clip_score_n": 10,
+      "hps_v2": 0.23871143758296967,
+      "hps_v2_n": 10,
+      "image_reward": -1.4799091935157775,
+      "image_reward_n": 10,
+      "elapsed_seconds": 14.013216076418757,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 9928.96142578125,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 14.156433684751391,
+      "max_peak_memory_mib": 9928.96142578125
+    },
+    {
+      "seed": 1234,
+      "method": "b2",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": 2,
+      "cap_review_boxes": 10,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 10.107285833358764,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 5.722103714942932,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.4413109234401158,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 52.00462804250943,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 49.87615701062735,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2654525706151123,
+      "stripe_index_n": 10,
+      "clip_score": 0.6959682777523994,
+      "clip_score_n": 10,
+      "hps_v2": 0.23871143758296967,
+      "hps_v2_n": 10,
+      "image_reward": -1.4799091935157775,
+      "image_reward_n": 10,
+      "elapsed_seconds": 14.013216076418757,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 9928.96142578125,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 14.156433684751391,
+      "max_peak_memory_mib": 9928.96142578125
+    },
+    {
+      "seed": 1234,
+      "method": "b2_post",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": 2,
+      "cap_review_boxes": 10,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 10.054311752319336,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 5.79405403137207,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.44225763508251736,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 52.826534110387385,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 50.52836818649297,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2630464623527078,
+      "stripe_index_n": 10,
+      "clip_score": 0.6958786025643349,
+      "clip_score_n": 10,
+      "hps_v2": 0.23849835097789765,
+      "hps_v2_n": 10,
+      "image_reward": -1.4887591421604156,
+      "image_reward_n": 10,
+      "elapsed_seconds": 14.229628285579384,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 9928.96142578125,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 14.359437676146626,
+      "max_peak_memory_mib": 9928.96142578125
+    },
+    {
+      "seed": 1234,
+      "method": "b2_post",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": 2,
+      "cap_review_boxes": 10,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 10.054311752319336,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 5.79405403137207,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.44225763508251736,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 52.826534110387385,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 50.52836818649297,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2630464623527078,
+      "stripe_index_n": 10,
+      "clip_score": 0.6958786025643349,
+      "clip_score_n": 10,
+      "hps_v2": 0.23849835097789765,
+      "hps_v2_n": 10,
+      "image_reward": -1.4887591421604156,
+      "image_reward_n": 10,
+      "elapsed_seconds": 14.229628285579384,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 9928.96142578125,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 14.359437676146626,
+      "max_peak_memory_mib": 9928.96142578125
+    },
+    {
+      "seed": 1234,
+      "method": "b3",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 11.659641456604003,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 9.268271207809448,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.4466518972069025,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 7.209033253342475,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 10.341960918752143,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.1654311061439013,
+      "stripe_index_n": 10,
+      "clip_score": 0.661031037569046,
+      "clip_score_n": 10,
+      "hps_v2": 0.2208427220582962,
+      "hps_v2_n": 10,
+      "image_reward": -1.8374639987945556,
+      "image_reward_n": 10,
+      "elapsed_seconds": 110.61137978732586,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 5011.41943359375,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 110.96914897114038,
+      "max_peak_memory_mib": 5011.41943359375
+    },
+    {
+      "seed": 1234,
+      "method": "b3",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 11.659641456604003,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 9.268271207809448,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.4466518972069025,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 7.209033253342475,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 10.341960918752143,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.1654311061439013,
+      "stripe_index_n": 10,
+      "clip_score": 0.661031037569046,
+      "clip_score_n": 10,
+      "hps_v2": 0.2208427220582962,
+      "hps_v2_n": 10,
+      "image_reward": -1.8374639987945556,
+      "image_reward_n": 10,
+      "elapsed_seconds": 110.61137978732586,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 5011.41943359375,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 110.96914897114038,
+      "max_peak_memory_mib": 5011.41943359375
+    },
+    {
+      "seed": 1234,
+      "method": "b4",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 15.060411167144775,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 9.020752692222596,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.44655889890023637,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 42.23988687007199,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 40.31924922865958,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.1526672714578958,
+      "stripe_index_n": 10,
+      "clip_score": 0.6954880803823471,
+      "clip_score_n": 10,
+      "hps_v2": 0.2245580568909645,
+      "hps_v2_n": 10,
+      "image_reward": -1.5541323840618133,
+      "image_reward_n": 10,
+      "elapsed_seconds": 104.91725370567292,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 4224.21982421875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 108.37598808296025,
+      "max_peak_memory_mib": 4225.35888671875
+    },
+    {
+      "seed": 1234,
+      "method": "b4",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 15.060411167144775,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 9.020752692222596,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.44655889890023637,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 42.23988687007199,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 40.31924922865958,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.1526672714578958,
+      "stripe_index_n": 10,
+      "clip_score": 0.6954880803823471,
+      "clip_score_n": 10,
+      "hps_v2": 0.2245580568909645,
+      "hps_v2_n": 10,
+      "image_reward": -1.5541323840618133,
+      "image_reward_n": 10,
+      "elapsed_seconds": 104.91725370567292,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 4224.21982421875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 108.37598808296025,
+      "max_peak_memory_mib": 4225.35888671875
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": 0,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 12.971366214752198,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 4.604819679260254,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.36944125997168675,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 51.83150497086047,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 48.95783339046966,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2256891956809894,
+      "stripe_index_n": 10,
+      "clip_score": 0.6534147001802921,
+      "clip_score_n": 10,
+      "hps_v2": 0.2301414668560028,
+      "hps_v2_n": 10,
+      "image_reward": -1.8001776456832885,
+      "image_reward_n": 10,
+      "elapsed_seconds": 43.026195971108976,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10455.90625,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 43.266868863254786,
+      "max_peak_memory_mib": 10456.7236328125
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": 0,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 12.971366214752198,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 4.604819679260254,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.36944125997168675,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 51.83150497086047,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 48.95783339046966,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2256891956809894,
+      "stripe_index_n": 10,
+      "clip_score": 0.6534147001802921,
+      "clip_score_n": 10,
+      "hps_v2": 0.2301414668560028,
+      "hps_v2_n": 10,
+      "image_reward": -1.8001776456832885,
+      "image_reward_n": 10,
+      "elapsed_seconds": 43.026195971108976,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10455.90625,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 43.266868863254786,
+      "max_peak_memory_mib": 10456.7236328125
+    },
+    {
+      "seed": 1234,
+      "method": "j0",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": 3,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 4.872000312805175,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 2.0241040229797362,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.3540435766535146,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 62.3478745286253,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 51.24400068563593,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.3025627084118672,
+      "stripe_index_n": 10,
+      "clip_score": 0.7035919018089771,
+      "clip_score_n": 10,
+      "hps_v2": 0.23563228249549867,
+      "hps_v2_n": 10,
+      "image_reward": -1.3773022592067719,
+      "image_reward_n": 10,
+      "elapsed_seconds": 54.50593482963741,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10529.076171875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 55.71052693016827,
+      "max_peak_memory_mib": 10529.076171875
+    },
+    {
+      "seed": 1234,
+      "method": "j0",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": 3,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 4.872000312805175,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 2.0241040229797362,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.3540435766535146,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 62.3478745286253,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 51.24400068563593,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.3025627084118672,
+      "stripe_index_n": 10,
+      "clip_score": 0.7035919018089771,
+      "clip_score_n": 10,
+      "hps_v2": 0.23563228249549867,
+      "hps_v2_n": 10,
+      "image_reward": -1.3773022592067719,
+      "image_reward_n": 10,
+      "elapsed_seconds": 54.50593482963741,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10529.076171875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 55.71052693016827,
+      "max_peak_memory_mib": 10529.076171875
+    },
+    {
+      "seed": 1234,
+      "method": "k2",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": 0,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 4.833884108066559,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 1.9389454126358032,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.3669841311339821,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 62.27331162152897,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 51.180579362358586,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2797767234291657,
+      "stripe_index_n": 10,
+      "clip_score": 0.6817853562533855,
+      "clip_score_n": 10,
+      "hps_v2": 0.23356685936450958,
+      "hps_v2_n": 10,
+      "image_reward": -1.4373369872570039,
+      "image_reward_n": 10,
+      "elapsed_seconds": 54.464305780828,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10519.35986328125,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 57.57602816820145,
+      "max_peak_memory_mib": 10519.35986328125
+    },
+    {
+      "seed": 1234,
+      "method": "k2",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": 0,
+      "cap_review_boxes": 10,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 4.833884108066559,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 1.9389454126358032,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.3669841311339821,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 62.27331162152897,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 51.180579362358586,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.2797767234291657,
+      "stripe_index_n": 10,
+      "clip_score": 0.6817853562533855,
+      "clip_score_n": 10,
+      "hps_v2": 0.23356685936450958,
+      "hps_v2_n": 10,
+      "image_reward": -1.4373369872570039,
+      "image_reward_n": 10,
+      "elapsed_seconds": 54.464305780828,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10519.35986328125,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 57.57602816820145,
+      "max_peak_memory_mib": 10519.35986328125
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_r1",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 11.92117681503296,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 3.7325288534164427,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.36900455419506345,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 47.95251971203291,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 42.80810764484059,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.1256421114960593,
+      "stripe_index_n": 10,
+      "clip_score": 0.6577141508460045,
+      "clip_score_n": 10,
+      "hps_v2": 0.2306996688246727,
+      "hps_v2_n": 10,
+      "image_reward": -1.7905562758445739,
+      "image_reward_n": 10,
+      "elapsed_seconds": 42.98829363808036,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10455.8154296875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 43.046358028426766,
+      "max_peak_memory_mib": 10455.8154296875
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_r1",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 11.92117681503296,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 3.7325288534164427,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.36900455419506345,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 47.95251971203291,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 42.80810764484059,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.1256421114960593,
+      "stripe_index_n": 10,
+      "clip_score": 0.6577141508460045,
+      "clip_score_n": 10,
+      "hps_v2": 0.2306996688246727,
+      "hps_v2_n": 10,
+      "image_reward": -1.7905562758445739,
+      "image_reward_n": 10,
+      "elapsed_seconds": 42.98829363808036,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10455.8154296875,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 43.046358028426766,
+      "max_peak_memory_mib": 10455.8154296875
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_m2",
+      "variant": "raw",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 15.946720123291016,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 4.410702133178711,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.3570680511849267,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 41.786938635584505,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 40.29825162838533,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.078794267830098,
+      "stripe_index_n": 10,
+      "clip_score": 0.6919089928269386,
+      "clip_score_n": 10,
+      "hps_v2": 0.24099583327770233,
+      "hps_v2_n": 10,
+      "image_reward": -1.5865695357322693,
+      "image_reward_n": 10,
+      "elapsed_seconds": 43.111826087720694,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10458.8525390625,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 43.27391652204096,
+      "max_peak_memory_mib": 10458.8525390625
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_m2",
+      "variant": "preflight",
+      "boxes": 10,
+      "cap_flagged_boxes": null,
+      "cap_review_boxes": 0,
+      "hardware": "NVIDIA GeForce RTX 3090",
+      "cap_6_delta_e00": null,
+      "cap_6_delta_e00_n": 0,
+      "cap_6_lpips": null,
+      "cap_6_lpips_n": 0,
+      "non_native_7_delta_e00": 15.946720123291016,
+      "non_native_7_delta_e00_n": 10,
+      "non_native_7_sdr": 4.410702133178711,
+      "non_native_7_sdr_n": 10,
+      "non_native_7_lpips": 0.3570680511849267,
+      "non_native_7_lpips_n": 10,
+      "bleed_fill_pct": 41.786938635584505,
+      "bleed_fill_pct_n": 10,
+      "bleed_fill_v2_pct": 40.29825162838533,
+      "bleed_fill_v2_pct_n": 10,
+      "stripe_index": 1.078794267830098,
+      "stripe_index_n": 10,
+      "clip_score": 0.6919089928269386,
+      "clip_score_n": 10,
+      "hps_v2": 0.24099583327770233,
+      "hps_v2_n": 10,
+      "image_reward": -1.5865695357322693,
+      "image_reward_n": 10,
+      "elapsed_seconds": 43.111826087720694,
+      "elapsed_seconds_n": 10,
+      "peak_memory_mib": 10458.8525390625,
+      "peak_memory_mib_n": 10,
+      "max_elapsed_seconds": 43.27391652204096,
+      "max_peak_memory_mib": 10458.8525390625
+    }
+  ],
+  "incomplete_measurements": [
+    {
+      "seed": 42,
+      "method": "b2",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_post",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_post",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_post",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_post",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b3",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b3",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b3",
+      "variant": "raw",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b3",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b3",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b3",
+      "variant": "preflight",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b4",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b4",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b4",
+      "variant": "raw",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b4",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b4",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b4",
+      "variant": "preflight",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "j0",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "j0",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "j0",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "j0",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "k2",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "k2",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "k2",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "k2",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "k5_w3",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "k5_w3",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "k5_w3",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "k5_w3",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "k5_w5",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "k5_w5",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "k5_w5",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "k5_w5",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_r1",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_r1",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_r1",
+      "variant": "raw",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_r1",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_r1",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_r1",
+      "variant": "preflight",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_m2",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_m2",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_m2",
+      "variant": "raw",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_m2",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_m2",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 42,
+      "method": "b2_regional_m2",
+      "variant": "preflight",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_post",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_post",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_post",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_post",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b3",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b3",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b3",
+      "variant": "raw",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b3",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b3",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b3",
+      "variant": "preflight",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b4",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b4",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b4",
+      "variant": "raw",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b4",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b4",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b4",
+      "variant": "preflight",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "j0",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "j0",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "j0",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "j0",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "k2",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "k2",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "k2",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "k2",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_r1",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_r1",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_r1",
+      "variant": "raw",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_r1",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_r1",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_r1",
+      "variant": "preflight",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_m2",
+      "variant": "raw",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_m2",
+      "variant": "raw",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_m2",
+      "variant": "raw",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_m2",
+      "variant": "preflight",
+      "field": "cap_6_delta_e00",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_m2",
+      "variant": "preflight",
+      "field": "cap_6_lpips",
+      "available": 0,
+      "expected": 10
+    },
+    {
+      "seed": 1234,
+      "method": "b2_regional_m2",
+      "variant": "preflight",
+      "field": "cap_flagged_boxes",
+      "available": 0,
+      "expected": 10
+    }
+  ],
+  "supplemental_sources": {
+    "b2_regional_r1": {
+      "run_id": "35493b7f5869",
+      "provenance": "uniform-ring",
+      "selection_sha256": "c908fc277f6ab4fd71157125200b38bcf6a07212c4829615f4faab42af2e13e1",
+      "input_manifest_sha256": "468142b48577793cebe45e6948ef91a41dce8a95eefe1f0613cd3f604a334341",
+      "registration_sha256": "99a79ce6b5b1e16734b51d7b2a4fd6406c5d2013c62b5565d046859123476a6b",
+      "seeds": {
+        "42": {
+          "E01-001": {
+            "raw_sha256": "6148f4ff099938fdfe3c1632e4d5f562878dd826a170871de621bc11f19d2249",
+            "run_sha256": "353fa1243912f2653d1c3d79e5d7a5ef9cd60535cdaec71d74c5ec3634d251d6",
+            "score_sha256": "78332abbfce8c0cd882a1742cca7aded0e634d7d9134dc04ca0ee21f9ba7e9ff",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-002": {
+            "raw_sha256": "a7e4e5b5a36f1e15da56024fff4dd617fe3ac54950483a8b07c5a82f0e93f466",
+            "run_sha256": "3002d58a83f7e4aa3d11cd96eeae849572af3ff27b08dd90207d47e28946deaa",
+            "score_sha256": "ce901d6519781ddef0db0974e9a76851707e8c52dd7b2cab48ab528769079f9f",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-003": {
+            "raw_sha256": "e17c03dc6e9b15ef8c30142b1e7ef1939bc43f1f25c1ffb27ef19c3fa68707dc",
+            "run_sha256": "d8380229f63627686c22d34a788da8ffd32eeae39ceb26c4ef4be460bf51ab31",
+            "score_sha256": "a85e43354f52f52286efca16dafd694a2fc2fc5d11da07d9c236986239456047",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-004": {
+            "raw_sha256": "ec548bcc824b086eaf9075b1a890cf8d6ad2dd5f3c7bb7d34a6a3815f548f043",
+            "run_sha256": "f81079d5c1a90d60803e7c1574b6d6d4761a85d970013ff4abcee74b8378572f",
+            "score_sha256": "c1d043c62965c8f61da56a5827e83764cfe64cda8ed6578fdc1430f1fe73c369",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-005": {
+            "raw_sha256": "3810d3b1d15a65997d85f18ea609828c362d91caf8e804a82ca24b23040cbef4",
+            "run_sha256": "dd70b76b8dd1dd9bfee06aba6bf2dd626e12b1179a11b06b40b80c4c745920ea",
+            "score_sha256": "fbb13d21ede81c11158222e191d16900e03855087e217910934b75f52df5fb3c",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-006": {
+            "raw_sha256": "a223c501304c336f238002f885a99a15aa37f56fe8c98f221d0592fe77da15db",
+            "run_sha256": "6096d567d372336188bc49fd6b6317539a1a57aa3e5c2f3dd367ff90b5605cc8",
+            "score_sha256": "8f148b64686b155f11c3fe638a497a208ec98f6afa9a41b303a0ddfa716b1146",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-007": {
+            "raw_sha256": "1316f75472cdc195b007b2c73d9696917e8da0271caf38454a2879f127466fac",
+            "run_sha256": "0ed3b64cb66a20928f6bc3a10f96be1ab11d7491c62a7adf5aa205f99334fe86",
+            "score_sha256": "eb6ef593bf9d004c0d421b33a6f86d703a800e69ca2069c114290f452059534f",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-008": {
+            "raw_sha256": "6127b4f0c9b3060f6fb47a9c673d099e34042b0eafdc88d555eac715acbccf7b",
+            "run_sha256": "eaeb0e84081bb2bf13bb5a88f47d7ba28200644d07aa52625c0ba610bd12729d",
+            "score_sha256": "bc28fb6183c96366c32a0414a08b67fc427caa043b49d9707f8c7ebb8cedb87f",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-009": {
+            "raw_sha256": "38439ca413f0683910c8660e6658ddcc1361a0d586fe93b874e5709ceb8f7801",
+            "run_sha256": "7313b2c3fc2baa22626c2f0e63d23afbb35a2a12ec5c2044ac0bf7f714d7deca",
+            "score_sha256": "33e97579eeff2e554c8fb2620b7b8768533c89af08f5af682eead86b15cbc1d8",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-010": {
+            "raw_sha256": "2e14e13dc9f6a2b42b160c5e2406c9f3e87462720a34a6e5030699cdb43d719c",
+            "run_sha256": "b70ead4f174727d6bd46fdafba98b6df6c97b3dfec2a36317bfea8d0c5521296",
+            "score_sha256": "9888cd282c5168b425c6e75b8bbb9384cebd590cfb4c93080f71011d7d562a1e",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          }
+        },
+        "1234": {
+          "E01-001": {
+            "raw_sha256": "65a69572b8861b5292b383ece369f3b810ff6c0d1b1f15ceb448966472eacac6",
+            "run_sha256": "4beca6170832a65cecf8e882eac7cc4dde5afe3d8b00b67321efb72d827e5d35",
+            "score_sha256": "369e23f9a10c39b0c6ffb28106cc146215a8bb33e68a759f17e50b44bb1a5d9f",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-002": {
+            "raw_sha256": "21d414379d2959594dcbbbb92d5523a89c39dd2d292776be801c0015a8c64659",
+            "run_sha256": "a7068c8913b265d72aa2f08fdc95ba9b626e6a8c60c0ffb25222a2905fd9ab8e",
+            "score_sha256": "11f1678b837b540cb9aa40535660261ae8b0304590f6cb8c9e80d5dd00c5b058",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-003": {
+            "raw_sha256": "6a3a622a18e0769eb5f1ad0ebe36127899dbc3b582f27b7211b4a28673673cca",
+            "run_sha256": "8548e247eb115cb7e6ce3adcdc033b8ac107acac486aa372c3e45a7839577ede",
+            "score_sha256": "b006e3603e656b1abda2b9087619b31b212880482a5412988e5835e7ffbbf404",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-004": {
+            "raw_sha256": "438a0e635fa415d4bb1418fba8b323372a5c2153390be28ec2ffbd8983d7e9b6",
+            "run_sha256": "4778c09e541ba4a232f03cb8565bbca982c2273bbe4b11342d850a5211aab18e",
+            "score_sha256": "172e48e12f5193e0646619294cf6e8d4282439b719a349f9e06c8e2ae57444b1",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-005": {
+            "raw_sha256": "29e3d65fe0f069ae973ff36e28b59bf78cbb5301d56ca61d85cd000a76fdd5a0",
+            "run_sha256": "d5ad0fd0dab88ce52569ac6aa4700c021a50d9424cecb949b6b972655d6dfa36",
+            "score_sha256": "a93f37d024e4b5275569f3f2e5aca6f85b92e3b450a5474976488c2ff29ccf3b",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-006": {
+            "raw_sha256": "ee10a471009ed0800242a915a785cbffd85432c6918c6a4adfd773138b21e7fd",
+            "run_sha256": "1c8dcd5ad6701f6a357f7f789b5a9517c9015dd1bc324ff2d38e37077f2feb9f",
+            "score_sha256": "e0d6d150dbdbc0305228375ec1675575b1cc57457ea357890ad411f5985e6927",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-007": {
+            "raw_sha256": "2d3fa78a9756d7cfd9d822f1f3ca929ab5ab04f4e745e8582c8b246bae1a04b3",
+            "run_sha256": "64d7a1a2121cb3b16e988bc35b805311883fe780ec6df1fa5d922983871c407a",
+            "score_sha256": "887ba67080e26b2aa1d988c2378dc01e31a9af759c553bb9a003da01bc2f1e38",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-008": {
+            "raw_sha256": "40c778a093bfb84c3aa9ca5811f381b7bc05a78f3248f9450cf762ead919774d",
+            "run_sha256": "4a61b3bc47f786cf6d812834f6923bd294629374316d2f93503408fdbf6f6645",
+            "score_sha256": "0a9f1b2a9b556c0738a03beec2e3036dd4c9b46d2befb97a2000a01e29594644",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-009": {
+            "raw_sha256": "7830dc4bc528cab9d32cd083ce5ad53d16cefab4a224d13ef00e71b4a108fbcb",
+            "run_sha256": "75805be07b30e3f0d5fda9eabafb3f54b13a11b09a108be4f1bd934eca5f5a62",
+            "score_sha256": "5d8d08f3345e5f6eeb5df334a94c3f376c5a5123b9ac3a2418a1e70c38af1596",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-010": {
+            "raw_sha256": "dfc3602995c4adc908d232ea51c6c6adf174bd1a2899dfce67753e7589afdf2c",
+            "run_sha256": "d450266297708e4701eff7a7512c07d8e3d34e2c8a415dbbf67de99ab2b56779",
+            "score_sha256": "e03fa87d42c7e91c95d80a009f294e503c06e8f11d7f31a6223209a938e87d62",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          }
+        }
+      }
+    },
+    "b2_regional_m2": {
+      "run_id": "c5b232622150",
+      "provenance": "ring-m2m3",
+      "selection_sha256": "e40735f42f32812a7f29e95108dcb987a0c9b6d97a5c177426c9093a3b36175d",
+      "input_manifest_sha256": "dc8826cd88199f69744276c1eb3a807f94bab94dfd3994f7971804b05f5295ca",
+      "registration_sha256": "933f71d63e063af68132f5d1939409f5912a7f0290ae12b1cb31a1eca127faf5",
+      "seeds": {
+        "42": {
+          "E01-001": {
+            "raw_sha256": "28990621a3606ad83bfe2de7df7183ec4a6e62c7fa5fe8c3eb096d191a91ef69",
+            "run_sha256": "e82a2c99db6ca56e433ba709c7f577253a517e54123a1f5f10f8d7d43afbe4af",
+            "score_sha256": "133d8ecb62a714b7ec2ddbf2b0f65bb9f42b0d3a60003130319e36c5200483b7",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-002": {
+            "raw_sha256": "60ea764fbab75da6f848b946de7d4268f646136d483461c4366f4db17deda7fc",
+            "run_sha256": "bcbd988b8d01e290ba127a2cb2a484c8f9ad4828d8545d26ea470d943e526d1e",
+            "score_sha256": "1e9fed3096edbd5328973341d8d58a7aa260fe07e86f7002b81d2b502a94364b",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-003": {
+            "raw_sha256": "1fe8704b5b653b0f4051d0fcca19d3a7e75eac51665a511c663f876bc5ea4f5b",
+            "run_sha256": "ed4fdd1c0a9bcef4246313ed9e55c23b9367bc64c00404f8a4eacde16976d7c9",
+            "score_sha256": "a75da5e1edd9f0b2145ec9d563026ca7047e936590f7cea8ac120a4604374de4",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-004": {
+            "raw_sha256": "dad93835ddd1829da3890410cb7eceefba78550435d69bb1016ac1d3f541deaf",
+            "run_sha256": "f83532615835515db7a4b07f393bfc98a7afdcd35216b2c4031b660de6685baa",
+            "score_sha256": "ca033435eb9cb4422f70b5ed3df50861271bd75e7b07ff91851d44211b5ad633",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-005": {
+            "raw_sha256": "6018ac1aa87425a29631bfaa589b95356dced5b5f7c2e37fb35a6da334b13314",
+            "run_sha256": "5fe6628f23e7455615511d4a5920f24b7e49ac1050c1ef00406a8161f1fe1fe1",
+            "score_sha256": "b3e31d0977ffa618c7f24a87ede0889a405ce95b5ba30f5da6257c1ec41cc026",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-006": {
+            "raw_sha256": "c3e0c9f84a40ed051fec78b4bf5f2fbf1b7a111a1c7acfe34d0073bec76479c9",
+            "run_sha256": "0d0f6b4848b5136a7ecc61feef0c2386eeec4c469d3f87ad9ff50310bff1f360",
+            "score_sha256": "84edab6cc25ac65ebb347ab3b8a655d9496775d96c7bbab5a90ee443649dbdaf",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-007": {
+            "raw_sha256": "b22cd3011ba1890690f21955c61f8802565750b6aa1f37e3fa5510d029c72228",
+            "run_sha256": "5d24a4efe14a2f9ae1e2cf992ca45b2d4b4ec380414c06606249c25c27e7f6d0",
+            "score_sha256": "0e7dd235e262beb189aa11091263dcfa5dbb99b897d1d21ee711ba9c1ec2610b",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-008": {
+            "raw_sha256": "89bb075cc1c343d6b4bd075884da7cfca3f22f53bb46e2e211359eb11f5e55cb",
+            "run_sha256": "a624a554586de084b3c1a22967866a027cdafc54050fd742d5ff4a975fdff8f2",
+            "score_sha256": "0c22dcad83b80ab6e91a3e5f8b2ef6c9fcb906c71c75269a4f47a1b3ea6fd235",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-009": {
+            "raw_sha256": "4c2a4cd503588a9d139dc123d94c9e7ab1f1895cc70552ba01f4ec32fc0791f9",
+            "run_sha256": "df19b337e669e33f02cdd6a8cc149882607ebc2cc8b0c79de4fc998884a550fd",
+            "score_sha256": "41b134d1776e9fa954a19a247a9b32be18c5209923902dcad1d8df9754b8da6a",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-010": {
+            "raw_sha256": "2d4ae36318f949a8b2b35bc9f9449a6e60792e6b856bcaa638e195f739f6b946",
+            "run_sha256": "05ecfd93767b1ed996d6b18c808fb0adf1ba0fd1ce84d3a8438305f476a7a938",
+            "score_sha256": "c129b2832a58a836048768a03c04c3ddb14bbf5631478aa197b0cf70cf587e49",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          }
+        },
+        "1234": {
+          "E01-001": {
+            "raw_sha256": "742912c7be0460ff323fd6b6c44285b230c150be35d75a62daec9e2a904ac381",
+            "run_sha256": "b4c963be5dfc98de0c90c884b597a148bec6719fa9991f4be94bd74100fa3a2f",
+            "score_sha256": "18abd980f8c8c002104131452b9a74b93adca6ad62c7413bfad375200831fd17",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-002": {
+            "raw_sha256": "27812ae44bb151e52b45df85bc947c277b74910e556ed8d76a7112f143c7f278",
+            "run_sha256": "5380a461e487c06a01add5c336e3f6c8e43d5494e99d6c4dfe86d9eccfb4ef9e",
+            "score_sha256": "299345aa2b0e940c1879f3d906185c97d44cf698eff17416ee63ebf707b13a44",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-003": {
+            "raw_sha256": "dcae094dc196ae584571c2f26db6f8a3ecdea6b251c2569ef470c8dd3233d013",
+            "run_sha256": "edcd067b8f480f5bcfbcd6c289c47a13052be1bb9662d403d557e2b359ff39da",
+            "score_sha256": "d034ed9e41da23af9825f543530c5167a7139b5a043bfe37d88c3a9500ca6c4b",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-004": {
+            "raw_sha256": "082065c4696c77e3b4cc52397f68a3c463765b296d39d9757c0fb23755c21843",
+            "run_sha256": "b1148bcde498a0d724ecec7947ea3041cf9e06cb751e399d96ec6a10909d85d5",
+            "score_sha256": "e2c3e7c2f8312948d5522401ccdc603ffb1e5d0c7f4c13672cee7b787696dab6",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-005": {
+            "raw_sha256": "274e4b8ab999705cae0f27ef5727021a7ee3d1bd364eebe3e0be0621f860d770",
+            "run_sha256": "8a72d0fb417fa43da6dd02685c61e663447dc6ae58761a9728864db852aeb40e",
+            "score_sha256": "ccd9d8133786b5716bc6320550e8ef16e30c66ea4e2e954f030c3858ecdb3981",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-006": {
+            "raw_sha256": "93494a3632bc4abb6200bf97cd5923c233b1d7af7867f90072152ef0d9eb4916",
+            "run_sha256": "620f871dca07fba3675dc355c5855ae6de1c7c7140697a1e284716b0f2fb58ab",
+            "score_sha256": "390f77502ca5a57b0bf4e01eeca5ddb05984eecbe481b2c32c8ae9a03cc18ca6",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-007": {
+            "raw_sha256": "b11e98e3335ef6a09b6392c3a5f1613cafbdc40c0bef7bad30363d625d3a07e0",
+            "run_sha256": "2c6f2b610e62d748bcccefc10fbf7665826206297278632a2e50664d9e74320b",
+            "score_sha256": "0f02ab8e0088d66767a9d4644425278ceaaf3cac90c72b2b135f37b8891062d3",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-008": {
+            "raw_sha256": "ae6af9921d5dd48ae30c735d20eb141cb8e5b0654a796167c7f42b71913bdd74",
+            "run_sha256": "0e861f79c372bafc559f04ed29b5266492fa1f7c29889dcbf0d2ed0414cf8d33",
+            "score_sha256": "50d804ff0bea7b06f6cac5e7f8bf1bc7e3691cc921b5248134417fc6cfcac865",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-009": {
+            "raw_sha256": "ca639d8d01522ce61cc9b2a9ca63f99dab4ce86d33680a7867a3ca85d56cabd8",
+            "run_sha256": "480942dea657f91e5cf2c25d9106b4382d21cd41b22046ca8061c660d5ccba19",
+            "score_sha256": "7c3b8ec775950e2ea789a1b00da9b87e35be94808f7ecd68077753f8530b48ed",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          },
+          "E01-010": {
+            "raw_sha256": "1e84a51c5f4d840410c107ca581b5998cb4758bee33d60ec74ff75868a0ab775",
+            "run_sha256": "8c52508c21a4ef45c5dfd8d371dd8d136404e12e406dee88fd4bd9ad4c6654be",
+            "score_sha256": "a5bbeaccebb9a26778d58ee3180875c50817f585216f8fcb5d106cd431538160",
+            "gpu": "NVIDIA GeForce RTX 3090"
+          }
+        }
+      }
+    }
+  }
+}

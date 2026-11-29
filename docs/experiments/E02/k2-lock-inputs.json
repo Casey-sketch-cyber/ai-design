@@ -1,0 +1,77 @@
+{
+  "registration": {
+    "protocol": "e02-v3-k2-lock",
+    "seeds": [
+      42,
+      1234
+    ],
+    "ring": "r0",
+    "blind": {
+      "shuffle_seed": 24042,
+      "validation_shuffle_seed": 25234,
+      "baseline_order": [
+        "b2",
+        "b2_post",
+        "b2_regional"
+      ]
+    },
+    "sega": {
+      "steps": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "concept": "rectangular inset panel, framed box, collage patch, straight vertical or horizontal border, card",
+      "quantile": 0.95,
+      "protected_mm": 3.0,
+      "feather_mm": 2.0,
+      "candidates": {
+        "k5_w3": 3.0,
+        "k5_w5": 5.0
+      },
+      "near_energy_minimum_fraction": 0.95
+    }
+  },
+  "task22_inputs_sha256": "bde4c48fb98debd7ea64e350cb44bdafc32da3634ab8498fe78fd47d3678727b",
+  "task22_selection_sha256": "1d206b2e2052c11230a9c1ec52083c2278f225f7ff70228ab604f6a99017d7b7",
+  "k2_seed42_curve_sha256": "6f14a01632f1116db7e3279dce93d9f4526240d68d15c154cdd2c3efd21985e4",
+  "k2_parameters": {
+    "prompt_mode": "plain",
+    "cap_scale": 2,
+    "inpaint": true,
+    "repaint": false,
+    "tight": true,
+    "strength": 0.85,
+    "aligned_attention": false,
+    "uniform_texture": true,
+    "texture_sigma_px_at_scale_1": 14.0,
+    "clean_prompt": true,
+    "cap_backend": "inpaint",
+    "guidance_gamma": 0.4,
+    "panel_prompt": true,
+    "geometry_repair": null
+  },
+  "r0_caches": {
+    "E01-001-42": "fe8206a1420d09067988e9872118437f7bd7fdb3057df896bd46bd2ce4d46b7d",
+    "E01-002-42": "0065db7fe2cc5cac0007246f17e4a0307c29fc54d2ae477adc0eade81d741282",
+    "E01-003-42": "6b2b14dc11e52ba3c8d93b4740d6898c214ad1a506a6bbf9f5bc304879fb8548",
+    "E01-004-42": "565c091a522589ede335028f54cd9ecbe6974eca726f88f60dc52d58f04e4b38",
+    "E01-005-42": "18c5387d2508350e66f36c81c381096887da047aea5804c746d82278d8cf34fa",
+    "E01-006-42": "c1d1dbf4113f7e03023bd281fe752c91d199ff48ffb82367ef4321cf82f50fef",
+    "E01-007-42": "92842c215739ecf5499a864182b2b35e37539304f7129dcb5c4d3443d59addd9",
+    "E01-008-42": "15e303cbd3230d03daeda46d68be5c0521b5f19c814a4b26a55a89ef8fb499f4",
+    "E01-009-42": "6e770d709d6eb2b98c2f94182f44e44652926f0f6f0e117363fc11dd4eb85ce6",
+    "E01-010-42": "b000782cb6c84be7958a8b6333e90fc4fe182f108850d16b368463b5b228a51d",
+    "E01-001-1234": "bd42591e451df4c1975cfdf598508a886995fc0f253c5aa46fd77863c0e80bba",
+    "E01-002-1234": "223771de874586bfef2f2b6575e74304f47bc697255d3aae42795098664fbefa",
+    "E01-003-1234": "483fac2d8f03b71c71c9bbc64e9fa970059f23928ce2acfd5f1f1effcc480906",
+    "E01-004-1234": "6cbe44cdd2458b2469f5c7b7de0eb259fcee0cdcb345dccf0c0f8e5f79704731",
+    "E01-005-1234": "a33a3c4ec30450f44048ee2da9ee5fc3bf03ee68fb9bfd452972071080e50fec",
+    "E01-006-1234": "3d8f899920bac1404bd3ac2ec74c33cbbed607122eb46e83fa3687f8ce3739d5",
+    "E01-007-1234": "1dc118123fab93f76fa987a8abc4fbb477b4eaa31dd502fdf1a226639ab7885f",
+    "E01-008-1234": "c3acf54de26e1c2d0f19c7c2e5497d4d50ce3fd859c57c971c3b3c3cae38eb07",
+    "E01-009-1234": "4cfe9e6aa0d412a04d7dc80d7b843ced2a83048bc8e52ec4b8c97fd107519710",
+    "E01-010-1234": "16b95e92f2a01a6c73957295ba30ec03cc032119a3d0e475c6910055d3d07448"
+  }
+}

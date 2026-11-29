@@ -1,0 +1,17 @@
+protocol: e02-v3-k2-lock
+seeds: [42, 1234]
+ring: r0
+blind:
+  shuffle_seed: 24042
+  validation_shuffle_seed: 25234
+  baseline_order: [b2, b2_post, b2_regional]
+sega:
+  steps: [4, 6, 8, 10]
+  concept: "rectangular inset panel, framed box, collage patch, straight vertical or horizontal border, card"
+  quantile: 0.95
+  protected_mm: 3.0
+  feather_mm: 2.0
+  candidates:
+    k5_w3: 3.0
+    k5_w5: 5.0
+  near_energy_minimum_fraction: 0.95
