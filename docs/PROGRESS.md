@@ -48,7 +48,7 @@
 - [x] Gemini：任务 25，见 `tasks/25-gemini-step2-prereg.md`（已提交 `docs/STEP2_PREREG_GEMINI.md` 并补录 11 篇统计方法学核对文献，分支 `gemini/step2-prereg`）
 - [x] Claude：审查并合并 PR #25（任务 24）、PR #24（任务 25，解决冲突）；**锁定 K2 为 Step 1 最终配置**，形成任务 26、27（2026-11-29）
 - [ ] Codex：任务 26（Step 2），见 `tasks/26-codex-step2.md`（做完停下等审查）
-- [ ] Gemini：任务 27，见 `tasks/27-gemini-stress-rubric.md`（第 1、2 节尽快交付）
+- [x] Gemini：任务 27，见 `tasks/27-gemini-stress-rubric.md`（第 1、2 节已交付 `data/briefs/S2_stress_briefs.jsonl` 与 `docs/VISUAL_RUBRIC.md`，分支 `gemini/stress-rubric`；第 3 节待 `step2-blind-v1` 发布后执行）
 - [ ] Claude、Gemini：Codex 发布 `step2-blind-v1` 后独立盲评盖面
 - [ ] Gemini：任务 28（环带侧条带能否做到第一，**优先**），见 `tasks/28-gemini-ring-stripe.md`
 - [x] 作者：暂停 Step 2 的主方法生成，先研究条带 v1 的突破；Codex 只做任务 26 的第 0 阶段（2026-11-29）
@@ -69,6 +69,13 @@
 ---
 
 ## 工作记录
+
+### 2026-11-29 · gemini · `gemini/stress-rubric`（任务 27 第 1–2 节：压力测试简报与盖面盲评判读手册）
+- **做了什么**：
+  - 核查 `data/briefs/E01_briefs.jsonl` 全部 10 个品类与 10 种主色，编写 10 条全新零重叠压力测试简报 [data/briefs/S2_stress_briefs.jsonl](../data/briefs/S2_stress_briefs.jsonl)（`S2-001` 至 `S2-010`，字段逐键对齐 E01，覆盖冷链海产、地方黄酒、手工陈醋、药食同源礼盒、古法酱油、山茶油、非遗腐乳、西湖藕粉、风干腊味、海味干货 10 个新类目与 10 种新视觉语域，连续/非连续各 5 条，主色零重复，其中 5 条主动包含 `border / frame / grid / panel / rectangle` 以检验负向词去重规则）。
+  - 核查仓库内 DEV 原像素对照图，撰写 [docs/VISUAL_RUBRIC.md](VISUAL_RUBRIC.md)：明确定义 `collage`、`ghosting`、`mirror_repeat` 的正/反例边界与“合法几何/工艺题材排除条款”，选定 2 张 `collage` 正例与 2 张无伪影负例的仓库锚定路径，规定标准 JSON 输出格式，并给出与人读版逐条一致的 `Qwen2.5-VL-7B-Instruct`（`temperature=0`）完整系统与用户提示词。
+- **没做完什么**：第 3 节（下载 `step2-blind-v1` 独立盲评并提交至 `review/step2-blind`）按任务书待 Codex 发布盲评包并另行通知后执行。
+- **遇到的坑**：无。
 
 ### 2026-11-29 · claude · main（下午）
 - **完成**：审查并合并 PR #25（任务 24）、PR #24（任务 25）。
