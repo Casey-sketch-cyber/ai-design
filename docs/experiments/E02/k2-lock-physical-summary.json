@@ -1,0 +1,1256 @@
+{
+  "42": {
+    "stripes": {
+      "seed": 42,
+      "n": 10,
+      "methods": {
+        "j0": {
+          "mean_whole_stripe_index": 1.7208844875631943,
+          "mean_ring_only_box_floor": 1.2244084290991146,
+          "mean_cap_only_box_floor": 1.615653680119629,
+          "mean_ring_excess_at_max": 0.11726443778718286,
+          "mean_cap_excess_at_max": 0.6036200497760115,
+          "mean_decrease_if_cap_ratios_are_one": 0.49647605846407966,
+          "mean_decrease_if_ring_ratios_are_one": 0.10523080744356512,
+          "controlling_folds": {
+            "B-R": 3,
+            "B-Btm": 6,
+            "F-T": 1
+          },
+          "controlling_fold_larger_excess": {
+            "ring": 4,
+            "cap": 6
+          },
+          "cases": {
+            "E01-001": {
+              "whole_stripe_index": 1.068993754740803,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.06899375474080316,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.068993754740803,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-002": {
+              "whole_stripe_index": 1.5635135185214497,
+              "controlling_fold": "B-Btm",
+              "ring_excess_at_max": 0.0,
+              "cap_excess_at_max": 0.5635135185214497,
+              "larger_excess": "cap",
+              "ring_only_box_floor": 1.0969434046866113,
+              "cap_only_box_floor": 1.5635135185214497
+            },
+            "E01-003": {
+              "whole_stripe_index": 3.1077772169759377,
+              "controlling_fold": "B-Btm",
+              "ring_excess_at_max": 0.0,
+              "cap_excess_at_max": 2.1077772169759377,
+              "larger_excess": "cap",
+              "ring_only_box_floor": 1.21006000426002,
+              "cap_only_box_floor": 3.1077772169759377
+            },
+            "E01-004": {
+              "whole_stripe_index": 1.454983863592032,
+              "controlling_fold": "B-Btm",
+              "ring_excess_at_max": 0.0,
+              "cap_excess_at_max": 0.45498386359203213,
+              "larger_excess": "cap",
+              "ring_only_box_floor": 1.0496944919227131,
+              "cap_only_box_floor": 1.454983863592032
+            },
+            "E01-005": {
+              "whole_stripe_index": 1.0236824201099852,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.023682420109985225,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.0236824201099852,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-006": {
+              "whole_stripe_index": 1.3732305489426424,
+              "controlling_fold": "B-Btm",
+              "ring_excess_at_max": 0.0,
+              "cap_excess_at_max": 0.3732305489426423,
+              "larger_excess": "cap",
+              "ring_only_box_floor": 1.0519584081365472,
+              "cap_only_box_floor": 1.3732305489426424
+            },
+            "E01-007": {
+              "whole_stripe_index": 2.638963467749695,
+              "controlling_fold": "B-Btm",
+              "ring_excess_at_max": 0.09573723521860922,
+              "cap_excess_at_max": 1.5432262325310857,
+              "larger_excess": "cap",
+              "ring_only_box_floor": 1.476384850806136,
+              "cap_only_box_floor": 2.5432262325310857
+            },
+            "E01-008": {
+              "whole_stripe_index": 1.281214812292829,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.2812148122928291,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.281214812292829,
+              "cap_only_box_floor": 1.120336303436177
+            },
+            "E01-009": {
+              "whole_stripe_index": 2.1842013986040847,
+              "controlling_fold": "F-T",
+              "ring_excess_at_max": 0.703016155509602,
+              "cap_excess_at_max": 0.48118524309448296,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.703016155509602,
+              "cap_only_box_floor": 1.481185243094483
+            },
+            "E01-010": {
+              "whole_stripe_index": 1.5122838741024842,
+              "controlling_fold": "B-Btm",
+              "ring_excess_at_max": 0.0,
+              "cap_excess_at_max": 0.5122838741024842,
+              "larger_excess": "cap",
+              "ring_only_box_floor": 1.2821359885258994,
+              "cap_only_box_floor": 1.5122838741024842
+            }
+          }
+        },
+        "k2": {
+          "mean_whole_stripe_index": 1.2262979137882162,
+          "mean_ring_only_box_floor": 1.2244084290991146,
+          "mean_cap_only_box_floor": 1.0479637341852897,
+          "mean_ring_excess_at_max": 0.2097446394381822,
+          "mean_cap_excess_at_max": 0.01655327435003392,
+          "mean_decrease_if_cap_ratios_are_one": 0.0018894846891014839,
+          "mean_decrease_if_ring_ratios_are_one": 0.17833417960292647,
+          "controlling_folds": {
+            "B-R": 5,
+            "B-Btm": 2,
+            "F-T": 2,
+            "F-R": 1
+          },
+          "controlling_fold_larger_excess": {
+            "ring": 8,
+            "cap": 2
+          },
+          "cases": {
+            "E01-001": {
+              "whole_stripe_index": 1.068993754740803,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.06899375474080316,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.068993754740803,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-002": {
+              "whole_stripe_index": 1.107792309069354,
+              "controlling_fold": "B-Btm",
+              "ring_excess_at_max": 0.0,
+              "cap_excess_at_max": 0.107792309069354,
+              "larger_excess": "cap",
+              "ring_only_box_floor": 1.0969434046866113,
+              "cap_only_box_floor": 1.107792309069354
+            },
+            "E01-003": {
+              "whole_stripe_index": 1.21006000426002,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.21006000426002003,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.21006000426002,
+              "cap_only_box_floor": 1.1176827038865254
+            },
+            "E01-004": {
+              "whole_stripe_index": 1.0577404344309853,
+              "controlling_fold": "B-Btm",
+              "ring_excess_at_max": 0.0,
+              "cap_excess_at_max": 0.0577404344309852,
+              "larger_excess": "cap",
+              "ring_only_box_floor": 1.0496944919227131,
+              "cap_only_box_floor": 1.0577404344309853
+            },
+            "E01-005": {
+              "whole_stripe_index": 1.0236824201099852,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.023682420109985225,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.0236824201099852,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-006": {
+              "whole_stripe_index": 1.0519584081365472,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.051958408136547285,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.0519584081365472,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-007": {
+              "whole_stripe_index": 1.476384850806136,
+              "controlling_fold": "F-T",
+              "ring_excess_at_max": 0.4763848508061359,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.476384850806136,
+              "cap_only_box_floor": 1.0845972454714627
+            },
+            "E01-008": {
+              "whole_stripe_index": 1.281214812292829,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.2812148122928291,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.281214812292829,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-009": {
+              "whole_stripe_index": 1.703016155509602,
+              "controlling_fold": "F-T",
+              "ring_excess_at_max": 0.703016155509602,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.703016155509602,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-010": {
+              "whole_stripe_index": 1.2821359885258994,
+              "controlling_fold": "F-R",
+              "ring_excess_at_max": 0.2821359885258994,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.2821359885258994,
+              "cap_only_box_floor": 1.1118246489945691
+            }
+          }
+        },
+        "k5_w3": {
+          "mean_whole_stripe_index": 1.225294247174658,
+          "mean_ring_only_box_floor": 1.2244084290991146,
+          "mean_cap_only_box_floor": 1.0463831801849452,
+          "mean_ring_excess_at_max": 0.21943897990684333,
+          "mean_cap_excess_at_max": 0.005855267267814768,
+          "mean_decrease_if_cap_ratios_are_one": 0.000885818075543443,
+          "mean_decrease_if_ring_ratios_are_one": 0.1789110669897129,
+          "controlling_folds": {
+            "B-R": 5,
+            "F-T": 3,
+            "B-Btm": 1,
+            "F-R": 1
+          },
+          "controlling_fold_larger_excess": {
+            "ring": 9,
+            "cap": 1
+          },
+          "cases": {
+            "E01-001": {
+              "whole_stripe_index": 1.068993754740803,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.06899375474080316,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.068993754740803,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-002": {
+              "whole_stripe_index": 1.0969434046866113,
+              "controlling_fold": "F-T",
+              "ring_excess_at_max": 0.09694340468661122,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.0969434046866113,
+              "cap_only_box_floor": 1.0960647154445122
+            },
+            "E01-003": {
+              "whole_stripe_index": 1.21006000426002,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.21006000426002003,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.21006000426002,
+              "cap_only_box_floor": 1.1105764946500964
+            },
+            "E01-004": {
+              "whole_stripe_index": 1.0585526726781476,
+              "controlling_fold": "B-Btm",
+              "ring_excess_at_max": 0.0,
+              "cap_excess_at_max": 0.05855267267814768,
+              "larger_excess": "cap",
+              "ring_only_box_floor": 1.0496944919227131,
+              "cap_only_box_floor": 1.0585526726781476
+            },
+            "E01-005": {
+              "whole_stripe_index": 1.0236824201099852,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.023682420109985225,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.0236824201099852,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-006": {
+              "whole_stripe_index": 1.0519584081365472,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.051958408136547285,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.0519584081365472,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-007": {
+              "whole_stripe_index": 1.476384850806136,
+              "controlling_fold": "F-T",
+              "ring_excess_at_max": 0.4763848508061359,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.476384850806136,
+              "cap_only_box_floor": 1.0860638613793863
+            },
+            "E01-008": {
+              "whole_stripe_index": 1.281214812292829,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.2812148122928291,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.281214812292829,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-009": {
+              "whole_stripe_index": 1.703016155509602,
+              "controlling_fold": "F-T",
+              "ring_excess_at_max": 0.703016155509602,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.703016155509602,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-010": {
+              "whole_stripe_index": 1.2821359885258994,
+              "controlling_fold": "F-R",
+              "ring_excess_at_max": 0.2821359885258994,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.2821359885258994,
+              "cap_only_box_floor": 1.112574057697309
+            }
+          }
+        },
+        "k5_w5": {
+          "mean_whole_stripe_index": 1.2253737168174064,
+          "mean_ring_only_box_floor": 1.2244084290991146,
+          "mean_cap_only_box_floor": 1.0460220683083121,
+          "mean_ring_excess_at_max": 0.2097446394381822,
+          "mean_cap_excess_at_max": 0.015629077379224164,
+          "mean_decrease_if_cap_ratios_are_one": 0.0009652877182917185,
+          "mean_decrease_if_ring_ratios_are_one": 0.17935164850909427,
+          "controlling_folds": {
+            "B-R": 5,
+            "B-Btm": 2,
+            "F-T": 2,
+            "F-R": 1
+          },
+          "controlling_fold_larger_excess": {
+            "ring": 8,
+            "cap": 2
+          },
+          "cases": {
+            "E01-001": {
+              "whole_stripe_index": 1.068993754740803,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.06899375474080316,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.068993754740803,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-002": {
+              "whole_stripe_index": 1.1012895442880224,
+              "controlling_fold": "B-Btm",
+              "ring_excess_at_max": 0.0,
+              "cap_excess_at_max": 0.10128954428802239,
+              "larger_excess": "cap",
+              "ring_only_box_floor": 1.0969434046866113,
+              "cap_only_box_floor": 1.1012895442880224
+            },
+            "E01-003": {
+              "whole_stripe_index": 1.21006000426002,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.21006000426002003,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.21006000426002,
+              "cap_only_box_floor": 1.1034454236652351
+            },
+            "E01-004": {
+              "whole_stripe_index": 1.0550012295042193,
+              "controlling_fold": "B-Btm",
+              "ring_excess_at_max": 0.0,
+              "cap_excess_at_max": 0.05500122950421926,
+              "larger_excess": "cap",
+              "ring_only_box_floor": 1.0496944919227131,
+              "cap_only_box_floor": 1.0550012295042193
+            },
+            "E01-005": {
+              "whole_stripe_index": 1.0236824201099852,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.023682420109985225,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.0236824201099852,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-006": {
+              "whole_stripe_index": 1.0519584081365472,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.051958408136547285,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.0519584081365472,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-007": {
+              "whole_stripe_index": 1.476384850806136,
+              "controlling_fold": "F-T",
+              "ring_excess_at_max": 0.4763848508061359,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.476384850806136,
+              "cap_only_box_floor": 1.0828921556351472
+            },
+            "E01-008": {
+              "whole_stripe_index": 1.281214812292829,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.2812148122928291,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.281214812292829,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-009": {
+              "whole_stripe_index": 1.703016155509602,
+              "controlling_fold": "F-T",
+              "ring_excess_at_max": 0.703016155509602,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.703016155509602,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-010": {
+              "whole_stripe_index": 1.2821359885258994,
+              "controlling_fold": "F-R",
+              "ring_excess_at_max": 0.2821359885258994,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.2821359885258994,
+              "cap_only_box_floor": 1.1175923299904968
+            }
+          }
+        }
+      },
+      "definition": "Per-fold stripe index is 1 + ring excess + cap excess. Each box takes the maximum across five folds. The ring-only and cap-only floors independently set the other side's ratio to one and then recompute the maximum."
+    },
+    "worst_cases": {
+      "seed": 42,
+      "n": 10,
+      "variant": "preflight",
+      "p90_definition": "Hyndman–Fan type 7 (linear; at n=10, x[8] + 0.1 × (x[9]−x[8]) in zero-based ascending order)",
+      "methods": {
+        "j0": {
+          "cap_6_delta_e00": {
+            "mean": 4.104541639486949,
+            "p90": 4.818210494518279,
+            "worst_two": [
+              {
+                "brief_id": "E01-005",
+                "value": 5.12984824180603
+              },
+              {
+                "brief_id": "E01-006",
+                "value": 4.783584078152974
+              }
+            ]
+          },
+          "stripe_index": {
+            "mean": 1.7208844875631943,
+            "p90": 2.685844842672319,
+            "worst_two": [
+              {
+                "brief_id": "E01-003",
+                "value": 3.1077772169759377
+              },
+              {
+                "brief_id": "E01-007",
+                "value": 2.638963467749695
+              }
+            ]
+          }
+        },
+        "k2": {
+          "cap_6_delta_e00": {
+            "mean": 3.923106857140859,
+            "p90": 4.567260603109996,
+            "worst_two": [
+              {
+                "brief_id": "E01-005",
+                "value": 4.822360674540202
+              },
+              {
+                "brief_id": "E01-006",
+                "value": 4.538916150728862
+              }
+            ]
+          },
+          "stripe_index": {
+            "mean": 1.2262979137882162,
+            "p90": 1.4990479812764825,
+            "worst_two": [
+              {
+                "brief_id": "E01-009",
+                "value": 1.703016155509602
+              },
+              {
+                "brief_id": "E01-007",
+                "value": 1.476384850806136
+              }
+            ]
+          }
+        },
+        "k5_w3": {
+          "cap_6_delta_e00": {
+            "mean": 3.920697895685832,
+            "p90": 4.563414498170217,
+            "worst_two": [
+              {
+                "brief_id": "E01-005",
+                "value": 4.763542016347249
+              },
+              {
+                "brief_id": "E01-006",
+                "value": 4.541178107261658
+              }
+            ]
+          },
+          "stripe_index": {
+            "mean": 1.225294247174658,
+            "p90": 1.4990479812764825,
+            "worst_two": [
+              {
+                "brief_id": "E01-009",
+                "value": 1.703016155509602
+              },
+              {
+                "brief_id": "E01-007",
+                "value": 1.476384850806136
+              }
+            ]
+          }
+        },
+        "k5_w5": {
+          "cap_6_delta_e00": {
+            "mean": 3.9247936447461447,
+            "p90": 4.565364642937978,
+            "worst_two": [
+              {
+                "brief_id": "E01-005",
+                "value": 4.74993356068929
+              },
+              {
+                "brief_id": "E01-006",
+                "value": 4.544856985410054
+              }
+            ]
+          },
+          "stripe_index": {
+            "mean": 1.2253737168174064,
+            "p90": 1.4990479812764825,
+            "worst_two": [
+              {
+                "brief_id": "E01-009",
+                "value": 1.703016155509602
+              },
+              {
+                "brief_id": "E01-007",
+                "value": 1.476384850806136
+              }
+            ]
+          }
+        }
+      }
+    },
+    "cap_edge_energy_0_3mm": {
+      "j0": {
+        "E01-001": {
+          "T_native": 0.00022232050832826644,
+          "T_non_native": 0.0007235995920685431,
+          "Btm_native": 0.00022312284272629768,
+          "Btm_non_native": 0.00036954547006947297
+        },
+        "E01-002": {
+          "T_native": 0.00038361610495485365,
+          "T_non_native": 0.0005826399671301866,
+          "Btm_native": 0.0005894648493267596,
+          "Btm_non_native": 0.0004131556391560783
+        },
+        "E01-003": {
+          "T_native": 1.206226534122834e-05,
+          "T_non_native": 0.00014502942819187106,
+          "Btm_native": 0.0029008009005337954,
+          "Btm_non_native": 0.0023098650466029844
+        },
+        "E01-004": {
+          "T_native": 0.0004940230865031481,
+          "T_non_native": 0.0007647562888450921,
+          "Btm_native": 0.0026494835037738085,
+          "Btm_non_native": 0.0015267747221514583
+        },
+        "E01-005": {
+          "T_native": 0.0007616882212460041,
+          "T_non_native": 0.0009166133434822162,
+          "Btm_native": 0.0013837385922670364,
+          "Btm_non_native": 0.0007509098504669964
+        },
+        "E01-006": {
+          "T_native": 3.185828245477751e-05,
+          "T_non_native": 0.0003543954953784123,
+          "Btm_native": 0.0012547712540253997,
+          "Btm_non_native": 0.0011042937209519248
+        },
+        "E01-007": {
+          "T_native": 0.0002686541120056063,
+          "T_non_native": 0.0006101583664227898,
+          "Btm_native": 0.001325275399722159,
+          "Btm_non_native": 0.0009290836363409957
+        },
+        "E01-008": {
+          "T_native": 0.003409436671063304,
+          "T_non_native": 0.004141158424317837,
+          "Btm_native": 0.003925716504454613,
+          "Btm_non_native": 0.002967243936533729
+        },
+        "E01-009": {
+          "T_native": 0.00019144518591929227,
+          "T_non_native": 0.0001779879767127568,
+          "Btm_native": 0.0007314560352824628,
+          "Btm_non_native": 0.0006615468106853465
+        },
+        "E01-010": {
+          "T_native": 0.001709774718619883,
+          "T_non_native": 0.002132121240720153,
+          "Btm_native": 0.002371401758864522,
+          "Btm_non_native": 0.001576065590294699
+        }
+      },
+      "k2": {
+        "E01-001": {
+          "T_native": 0.00034775701351463795,
+          "T_non_native": 0.0010908925711798172,
+          "Btm_native": 0.00029434196767397225,
+          "Btm_non_native": 0.0003995689330622554
+        },
+        "E01-002": {
+          "T_native": 0.0004150579625274986,
+          "T_non_native": 0.000700593440948675,
+          "Btm_native": 0.0006746311555616558,
+          "Btm_non_native": 0.00040672908653505147
+        },
+        "E01-003": {
+          "T_native": 0.00013857825251761824,
+          "T_non_native": 0.00033742325225224096,
+          "Btm_native": 0.002650588983669877,
+          "Btm_non_native": 0.0021846580784767866
+        },
+        "E01-004": {
+          "T_native": 0.0005155508406460285,
+          "T_non_native": 0.0009268952223161856,
+          "Btm_native": 0.002875518286600709,
+          "Btm_non_native": 0.00170797905108581
+        },
+        "E01-005": {
+          "T_native": 0.0007789241499267519,
+          "T_non_native": 0.0011070361942984164,
+          "Btm_native": 0.0015789489261806011,
+          "Btm_non_native": 0.0007350648520514369
+        },
+        "E01-006": {
+          "T_native": 0.00010026624659076333,
+          "T_non_native": 0.00044776843666719895,
+          "Btm_native": 0.001136601553298533,
+          "Btm_non_native": 0.0009312651430567106
+        },
+        "E01-007": {
+          "T_native": 0.00037411242374219,
+          "T_non_native": 0.0007512030521562943,
+          "Btm_native": 0.0015512186801061034,
+          "Btm_non_native": 0.0011678894904131691
+        },
+        "E01-008": {
+          "T_native": 0.003460140200331807,
+          "T_non_native": 0.00393431494012475,
+          "Btm_native": 0.003888607956469059,
+          "Btm_non_native": 0.0031563430869330964
+        },
+        "E01-009": {
+          "T_native": 0.00030434943619184196,
+          "T_non_native": 0.0003502653077399979,
+          "Btm_native": 0.0008884491981007159,
+          "Btm_non_native": 0.0008836414199322462
+        },
+        "E01-010": {
+          "T_native": 0.0020457955542951822,
+          "T_non_native": 0.0021856382178763547,
+          "Btm_native": 0.002339897444471717,
+          "Btm_non_native": 0.0018069639724368851
+        }
+      },
+      "k5_w3": {
+        "E01-001": {
+          "T_native": 0.00034992050495930016,
+          "T_non_native": 0.0010964318838280935,
+          "Btm_native": 0.0002953984367195517,
+          "Btm_non_native": 0.00039805293393631774
+        },
+        "E01-002": {
+          "T_native": 0.00042523385491222143,
+          "T_non_native": 0.0006715715329240387,
+          "Btm_native": 0.0006737920339219272,
+          "Btm_non_native": 0.00040813794475980103
+        },
+        "E01-003": {
+          "T_native": 0.00013718185073230416,
+          "T_non_native": 0.0003359667340797993,
+          "Btm_native": 0.0026796760503202677,
+          "Btm_non_native": 0.00219363944294552
+        },
+        "E01-004": {
+          "T_native": 0.0005163899040780962,
+          "T_non_native": 0.0009320115981002649,
+          "Btm_native": 0.0029026989359408617,
+          "Btm_non_native": 0.0017135953918720286
+        },
+        "E01-005": {
+          "T_native": 0.0007279450655914843,
+          "T_non_native": 0.0011048581606398027,
+          "Btm_native": 0.0016026034718379378,
+          "Btm_non_native": 0.0007218178943730891
+        },
+        "E01-006": {
+          "T_native": 0.00010021112393587828,
+          "T_non_native": 0.0004461445447911198,
+          "Btm_native": 0.0011445648269727826,
+          "Btm_non_native": 0.0009407615289092064
+        },
+        "E01-007": {
+          "T_native": 0.00037149875424802303,
+          "T_non_native": 0.0007348457487144818,
+          "Btm_native": 0.0015513058751821518,
+          "Btm_non_native": 0.0011730299253637593
+        },
+        "E01-008": {
+          "T_native": 0.003442412940785289,
+          "T_non_native": 0.0039037594106048346,
+          "Btm_native": 0.003951376769691706,
+          "Btm_non_native": 0.003146416818102201
+        },
+        "E01-009": {
+          "T_native": 0.0003168587863910943,
+          "T_non_native": 0.0003485476045170799,
+          "Btm_native": 0.0008880404639057815,
+          "Btm_non_native": 0.000884400971699506
+        },
+        "E01-010": {
+          "T_native": 0.0020239863079041243,
+          "T_non_native": 0.0021394556776310005,
+          "Btm_native": 0.002370297908782959,
+          "Btm_non_native": 0.001786577282473445
+        }
+      },
+      "k5_w5": {
+        "E01-001": {
+          "T_native": 0.0003512633265927434,
+          "T_non_native": 0.0010967157625903685,
+          "Btm_native": 0.0002953387738671154,
+          "Btm_non_native": 0.00039882404962554574
+        },
+        "E01-002": {
+          "T_native": 0.00043152528814971447,
+          "T_non_native": 0.0006772151634019489,
+          "Btm_native": 0.0006790407933294773,
+          "Btm_non_native": 0.0004090805014129728
+        },
+        "E01-003": {
+          "T_native": 0.00013837002916261554,
+          "T_non_native": 0.00033325791931323084,
+          "Btm_native": 0.002672577975317836,
+          "Btm_non_native": 0.00218456758496662
+        },
+        "E01-004": {
+          "T_native": 0.0005216875579208136,
+          "T_non_native": 0.0009339058694119254,
+          "Btm_native": 0.0028942041099071503,
+          "Btm_non_native": 0.0017128096660599113
+        },
+        "E01-005": {
+          "T_native": 0.0007244341541081667,
+          "T_non_native": 0.0010927260154858232,
+          "Btm_native": 0.0016351031372323632,
+          "Btm_non_native": 0.0007184206624515355
+        },
+        "E01-006": {
+          "T_native": 9.822982974583283e-05,
+          "T_non_native": 0.00043537701518895727,
+          "Btm_native": 0.0011784672969952226,
+          "Btm_non_native": 0.0009587788566326102
+        },
+        "E01-007": {
+          "T_native": 0.00038349826354533434,
+          "T_non_native": 0.0007271729312681904,
+          "Btm_native": 0.0015574319986626506,
+          "Btm_non_native": 0.001164687875037392
+        },
+        "E01-008": {
+          "T_native": 0.003449662821367383,
+          "T_non_native": 0.0039032618515193462,
+          "Btm_native": 0.003935025539249182,
+          "Btm_non_native": 0.0031654772659142814
+        },
+        "E01-009": {
+          "T_native": 0.0003243674582336098,
+          "T_non_native": 0.00034470105310902,
+          "Btm_native": 0.0008983004954643548,
+          "Btm_non_native": 0.0008851095917634666
+        },
+        "E01-010": {
+          "T_native": 0.002024153247475624,
+          "T_non_native": 0.00212450228476276,
+          "Btm_native": 0.0024305786937475204,
+          "Btm_non_native": 0.0017898955460016925
+        }
+      }
+    }
+  },
+  "1234": {
+    "stripes": {
+      "seed": 1234,
+      "n": 10,
+      "methods": {
+        "j0": {
+          "mean_whole_stripe_index": 1.3025627084118672,
+          "mean_ring_only_box_floor": 1.2797767234291657,
+          "mean_cap_only_box_floor": 1.0904557264264787,
+          "mean_ring_excess_at_max": 0.2463397411874383,
+          "mean_cap_excess_at_max": 0.0562229672244289,
+          "mean_decrease_if_cap_ratios_are_one": 0.02278598498270159,
+          "mean_decrease_if_ring_ratios_are_one": 0.21210698198538858,
+          "controlling_folds": {
+            "F-L": 1,
+            "F-R": 5,
+            "B-Btm": 3,
+            "B-R": 1
+          },
+          "controlling_fold_larger_excess": {
+            "ring": 8,
+            "cap": 2
+          },
+          "cases": {
+            "E01-001": {
+              "whole_stripe_index": 1.4204408246354288,
+              "controlling_fold": "F-L",
+              "ring_excess_at_max": 0.42044082463542876,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.4204408246354288,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-002": {
+              "whole_stripe_index": 1.3335238787620005,
+              "controlling_fold": "F-R",
+              "ring_excess_at_max": 0.3335238787620005,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.3335238787620005,
+              "cap_only_box_floor": 1.17906930513344
+            },
+            "E01-003": {
+              "whole_stripe_index": 1.2447773299055702,
+              "controlling_fold": "F-R",
+              "ring_excess_at_max": 0.24477732990557022,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.2447773299055702,
+              "cap_only_box_floor": 1.0687452705432547
+            },
+            "E01-004": {
+              "whole_stripe_index": 1.25071694255035,
+              "controlling_fold": "B-Btm",
+              "ring_excess_at_max": 0.0,
+              "cap_excess_at_max": 0.25071694255034993,
+              "larger_excess": "cap",
+              "ring_only_box_floor": 1.1637782114933575,
+              "cap_only_box_floor": 1.25071694255035
+            },
+            "E01-005": {
+              "whole_stripe_index": 1.4982119827990674,
+              "controlling_fold": "F-R",
+              "ring_excess_at_max": 0.4982119827990673,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.4982119827990674,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-006": {
+              "whole_stripe_index": 1.1575561954025466,
+              "controlling_fold": "F-R",
+              "ring_excess_at_max": 0.15755619540254673,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.1575561954025466,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-007": {
+              "whole_stripe_index": 1.333121592066773,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.33312159206677294,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.333121592066773,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-008": {
+              "whole_stripe_index": 1.1342007203851683,
+              "controlling_fold": "F-R",
+              "ring_excess_at_max": 0.13420072038516817,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.1342007203851683,
+              "cap_only_box_floor": 1.0945130163438026
+            },
+            "E01-009": {
+              "whole_stripe_index": 1.2378715501932194,
+              "controlling_fold": "B-Btm",
+              "ring_excess_at_max": 0.0,
+              "cap_excess_at_max": 0.23787155019321937,
+              "larger_excess": "cap",
+              "ring_only_box_floor": 1.1705916109239158,
+              "cap_only_box_floor": 1.2378715501932194
+            },
+            "E01-010": {
+              "whole_stripe_index": 1.415206067418548,
+              "controlling_fold": "B-Btm",
+              "ring_excess_at_max": 0.34156488791782824,
+              "cap_excess_at_max": 0.07364117950071969,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.3415648879178281,
+              "cap_only_box_floor": 1.0736411795007197
+            }
+          }
+        },
+        "k2": {
+          "mean_whole_stripe_index": 1.2797767234291657,
+          "mean_ring_only_box_floor": 1.2797767234291657,
+          "mean_cap_only_box_floor": 1.001183398077482,
+          "mean_ring_excess_at_max": 0.2797767234291656,
+          "mean_cap_excess_at_max": 0.0,
+          "mean_decrease_if_cap_ratios_are_one": 0.0,
+          "mean_decrease_if_ring_ratios_are_one": 0.2785933253516836,
+          "controlling_folds": {
+            "F-L": 2,
+            "F-R": 5,
+            "B-R": 2,
+            "B-Btm": 1
+          },
+          "controlling_fold_larger_excess": {
+            "ring": 10
+          },
+          "cases": {
+            "E01-001": {
+              "whole_stripe_index": 1.4204408246354288,
+              "controlling_fold": "F-L",
+              "ring_excess_at_max": 0.42044082463542876,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.4204408246354288,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-002": {
+              "whole_stripe_index": 1.3335238787620005,
+              "controlling_fold": "F-R",
+              "ring_excess_at_max": 0.3335238787620005,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.3335238787620005,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-003": {
+              "whole_stripe_index": 1.2447773299055702,
+              "controlling_fold": "F-R",
+              "ring_excess_at_max": 0.24477732990557022,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.2447773299055702,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-004": {
+              "whole_stripe_index": 1.1637782114933575,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.16377821149335747,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.1637782114933575,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-005": {
+              "whole_stripe_index": 1.4982119827990674,
+              "controlling_fold": "F-R",
+              "ring_excess_at_max": 0.4982119827990673,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.4982119827990674,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-006": {
+              "whole_stripe_index": 1.1575561954025466,
+              "controlling_fold": "F-R",
+              "ring_excess_at_max": 0.15755619540254673,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.1575561954025466,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-007": {
+              "whole_stripe_index": 1.333121592066773,
+              "controlling_fold": "B-R",
+              "ring_excess_at_max": 0.33312159206677294,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.333121592066773,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-008": {
+              "whole_stripe_index": 1.1342007203851683,
+              "controlling_fold": "F-R",
+              "ring_excess_at_max": 0.13420072038516817,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.1342007203851683,
+              "cap_only_box_floor": 1.0118339807748202
+            },
+            "E01-009": {
+              "whole_stripe_index": 1.1705916109239158,
+              "controlling_fold": "F-L",
+              "ring_excess_at_max": 0.17059161092391584,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.1705916109239158,
+              "cap_only_box_floor": 1.0
+            },
+            "E01-010": {
+              "whole_stripe_index": 1.3415648879178281,
+              "controlling_fold": "B-Btm",
+              "ring_excess_at_max": 0.34156488791782824,
+              "cap_excess_at_max": 0.0,
+              "larger_excess": "ring",
+              "ring_only_box_floor": 1.3415648879178281,
+              "cap_only_box_floor": 1.0
+            }
+          }
+        }
+      },
+      "definition": "Per-fold stripe index is 1 + ring excess + cap excess. Each box takes the maximum across five folds. The ring-only and cap-only floors independently set the other side's ratio to one and then recompute the maximum."
+    },
+    "worst_cases": {
+      "seed": 1234,
+      "n": 10,
+      "variant": "preflight",
+      "p90_definition": "Hyndman–Fan type 7 (linear; at n=10, x[8] + 0.1 × (x[9]−x[8]) in zero-based ascending order)",
+      "methods": {
+        "j0": {
+          "cap_6_delta_e00": {
+            "mean": 5.144699422518412,
+            "p90": 7.499334685007731,
+            "worst_two": [
+              {
+                "brief_id": "E01-002",
+                "value": 8.119391600290934
+              },
+              {
+                "brief_id": "E01-009",
+                "value": 7.430439472198486
+              }
+            ]
+          },
+          "stripe_index": {
+            "mean": 1.3025627084118672,
+            "p90": 1.4282179404517925,
+            "worst_two": [
+              {
+                "brief_id": "E01-005",
+                "value": 1.4982119827990674
+              },
+              {
+                "brief_id": "E01-001",
+                "value": 1.4204408246354288
+              }
+            ]
+          }
+        },
+        "k2": {
+          "cap_6_delta_e00": {
+            "mean": 5.100230516990026,
+            "p90": 7.725349370638529,
+            "worst_two": [
+              {
+                "brief_id": "E01-002",
+                "value": 8.139740864435831
+              },
+              {
+                "brief_id": "E01-009",
+                "value": 7.679305871327718
+              }
+            ]
+          },
+          "stripe_index": {
+            "mean": 1.2797767234291657,
+            "p90": 1.4282179404517925,
+            "worst_two": [
+              {
+                "brief_id": "E01-005",
+                "value": 1.4982119827990674
+              },
+              {
+                "brief_id": "E01-001",
+                "value": 1.4204408246354288
+              }
+            ]
+          }
+        }
+      }
+    },
+    "cap_edge_energy_0_3mm": {
+      "j0": {
+        "E01-001": {
+          "T_native": 7.565327905467711e-06,
+          "T_non_native": 6.5825821669326e-05,
+          "Btm_native": 7.680162525502965e-06,
+          "Btm_non_native": 2.486800182547692e-05
+        },
+        "E01-002": {
+          "T_native": 0.0013272183714434505,
+          "T_non_native": 0.002386089627786229,
+          "Btm_native": 0.001446519629098475,
+          "Btm_non_native": 0.0014439468698886533
+        },
+        "E01-003": {
+          "T_native": 4.8106663598446175e-05,
+          "T_non_native": 1.763104955898598e-05,
+          "Btm_native": 1.916672226798255e-05,
+          "Btm_non_native": 1.8510872299278464e-05
+        },
+        "E01-004": {
+          "T_native": 0.0012114937417209148,
+          "T_non_native": 0.0015673300949856639,
+          "Btm_native": 0.0012965756468474865,
+          "Btm_non_native": 0.0014686382880123954
+        },
+        "E01-005": {
+          "T_native": 0.0007463784422725439,
+          "T_non_native": 0.0013146035683651764,
+          "Btm_native": 0.0008091717027127743,
+          "Btm_non_native": 0.001231479924172163
+        },
+        "E01-006": {
+          "T_native": 0.00022613303735852242,
+          "T_non_native": 0.0011621388063455622,
+          "Btm_native": 0.001214868389070034,
+          "Btm_non_native": 0.0012333646688299875
+        },
+        "E01-007": {
+          "T_native": 2.1219968402874656e-05,
+          "T_non_native": 1.6855611950935174e-05,
+          "Btm_native": 1.180350318463752e-05,
+          "Btm_non_native": 3.800219565164298e-05
+        },
+        "E01-008": {
+          "T_native": 0.0028992972802370787,
+          "T_non_native": 0.0029959422439181558,
+          "Btm_native": 0.0018050833605229855,
+          "Btm_non_native": 0.002016133706395825
+        },
+        "E01-009": {
+          "T_native": 0.00028374651446938515,
+          "T_non_native": 0.0005202106015834337,
+          "Btm_native": 0.0007645545993000269,
+          "Btm_non_native": 0.0012404366668003302
+        },
+        "E01-010": {
+          "T_native": 0.001433593686670065,
+          "T_non_native": 0.0024174472394709787,
+          "Btm_native": 0.0016248965403065085,
+          "Btm_non_native": 0.0018442275856311123
+        }
+      },
+      "k2": {
+        "E01-001": {
+          "T_native": 8.1777807281469e-06,
+          "T_non_native": 1.1998186892014928e-05,
+          "Btm_native": 7.700066817051265e-06,
+          "Btm_non_native": 3.3997966966126114e-05
+        },
+        "E01-002": {
+          "T_native": 0.0016816984862089157,
+          "T_non_native": 0.0024056409796079,
+          "Btm_native": 0.0012632276630029082,
+          "Btm_non_native": 0.0014986995956860483
+        },
+        "E01-003": {
+          "T_native": 6.349455361487344e-05,
+          "T_non_native": 1.8859826620124902e-05,
+          "Btm_native": 0.00011069325410062447,
+          "Btm_non_native": 8.547696052119136e-05
+        },
+        "E01-004": {
+          "T_native": 0.0012212177971377969,
+          "T_non_native": 0.0018621028478567798,
+          "Btm_native": 0.0014578531263396144,
+          "Btm_non_native": 0.0014918990976487596
+        },
+        "E01-005": {
+          "T_native": 0.0009168179822154343,
+          "T_non_native": 0.0014035065347949665,
+          "Btm_native": 0.0007534920587204397,
+          "Btm_non_native": 0.0012964382670664538
+        },
+        "E01-006": {
+          "T_native": 0.0004796948342118412,
+          "T_non_native": 0.0012604495471653838,
+          "Btm_native": 0.0010616310173645616,
+          "Btm_non_native": 0.0011293318045015137
+        },
+        "E01-007": {
+          "T_native": 3.01357595162699e-05,
+          "T_non_native": 3.187275797245093e-05,
+          "Btm_native": 3.231302980566397e-05,
+          "Btm_non_native": 4.6812113093134634e-05
+        },
+        "E01-008": {
+          "T_native": 0.0030464220326393843,
+          "T_non_native": 0.0029999459511600435,
+          "Btm_native": 0.0020547115709632635,
+          "Btm_non_native": 0.0021281903997684517
+        },
+        "E01-009": {
+          "T_native": 0.0005022560362704098,
+          "T_non_native": 0.0005522278079297394,
+          "Btm_native": 0.0009019155986607075,
+          "Btm_non_native": 0.0013974938386430342
+        },
+        "E01-010": {
+          "T_native": 0.0017294008284807205,
+          "T_non_native": 0.002285375182206432,
+          "Btm_native": 0.0015845649177208543,
+          "Btm_non_native": 0.0018805412886043389
+        }
+      }
+    }
+  }
+}
