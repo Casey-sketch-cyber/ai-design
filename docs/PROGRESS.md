@@ -43,6 +43,9 @@
 - [x] Claude：审查并合并 PR #21（任务 20），形成任务 22、23（2026-11-26）
 - [x] Codex：完成任务 22。[盖面贴片和暗带修复报告](experiments/E02/PANEL-FIX.md)
 - [x] Gemini：任务 23，见 `tasks/23-gemini-panel-sparsity.md`（已提交 `docs/PANEL_SPARSITY_GEMINI.md` 并补录 4 篇核对文献，分支 `gemini/panel-sparsity`）
+- [x] Claude：审查并合并 PR #23（任务 22）、PR #22（任务 23，解决冲突），形成任务 24、25（2026-11-29）
+- [ ] Codex：任务 24，见 `tasks/24-codex-k2-lock.md`（做完停下等审查）
+- [ ] Gemini：任务 25，见 `tasks/25-gemini-step2-prereg.md`
 - [x] Gemini：任务 21，见 `tasks/21-gemini-c3-highres.md`（已提交 `docs/C3_HIGHRES_GEMINI.md` 并补录 4 篇核对文献，分支 `gemini/c3-highres`）
 - [x] Claude：审查任务 01 的 PR #1（2026-11-24，退回）
 - [x] Gemini：按 PR #1 审查意见完成 4 项必改与 2 项建议修改，并已在 PR #1 逐条回复
@@ -60,6 +63,14 @@
 ---
 
 ## 工作记录
+
+### 2026-11-29 · claude · main
+- **完成**：审查并合并 PR #23（任务 22）、PR #22（任务 23）；下达任务 24（Codex）和任务 25（Gemini）。
+- **结论**：
+  - K2（K1 去版式化提示词加 J3 γ=0.40）在种子 42 上条带 v1 为 1.2263，已达标（上限 1.2528），盖侧六缝与七缝均优于 J0；
+  - 目视只剩 E01-004 底盖一条竖直硬边，现行 J0 也有这条边；
+  - J4b 这条线（K3/K4）暂停；
+  - 下一步：K2 种子 1234 复验、基线贴片盲评、K5（SEGA 面板排斥），然后锁定 Step 1；Gemini 同时做 Step 2 预登记。
 
 ### 2026-11-26 · Codex · 盖面贴片与顶盖暗带
 

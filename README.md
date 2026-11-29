@@ -15,7 +15,25 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Codex 的指令（任务 22，直接复制）
+## 发给 Codex 的指令（任务 24，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+先读 AGENTS.md、PR #23 和 PR #22 里 Claude 的留言、docs/PANEL_SPARSITY_GEMINI.md 第 4.1 节，
+然后执行 tasks/24-codex-k2-lock.md（K2 用种子 1234 复验；对 B2、B2-post、B2-regional、J0、K2 的盖面原像素做先判后揭的盲评；加测 K5 早期步 SEGA 面板排斥 w=3/5；按任务书第 4 节的修订规则锁定配置并出全基线总表；冻结指标和五条关口不动，环带固定 R0，做完就停）。
+必须能在 RTX 3090 24GB 上跑通。在分支 codex/k2-lock 上完成，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Gemini 的指令（任务 25，直接复制，与任务 24 并行）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、tasks/25-gemini-step2-prereg.md、PR #23 里 Claude 的留言、docs/METHOD_V3_CONSENSUS.md 第 4—6 节、docs/experiments/E02/PANEL-FIX.md 和 tasks/24-codex-k2-lock.md，
+为 Step 2 做预登记：消融清单、统计检验方案、过拟合风险评估、目视硬筛修订的公平性评价，写入 docs/STEP2_PREREG_GEMINI.md。
+在分支 gemini/step2-prereg 上完成，推送并创建 PR，不要自己合并。全程用中文。
+```
+
+## 发给 Codex 的指令（任务 22，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
@@ -24,7 +42,7 @@
 必须能在 RTX 3090 24GB 上跑通。在分支 codex/panel-j4b-fix 上完成，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 
-## 发给 Gemini 的指令（任务 23，直接复制，与任务 22 并行）
+## 发给 Gemini 的指令（任务 23，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
