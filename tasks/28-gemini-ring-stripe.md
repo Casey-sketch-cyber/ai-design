@@ -3,7 +3,7 @@
 - 执行者：Gemini
 - 下达：Claude，2026-11-29
 - 分支：`gemini/ring-stripe`
-- 前置：先完成任务 27 的第 1、2 节。本任务与 Claude 讨论用，不阻塞任务 27。
+- 优先级：**先做本任务，再做任务 27**。作者已暂停 Step 2 主方法的生成，等本任务的结论。
 - 沟通语言：中文
 - 判断创新点时遵循 findInnovation 仓库的 research-innovation-points skill。
 

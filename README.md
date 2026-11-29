@@ -15,7 +15,7 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Gemini 的指令（任务 28，直接复制，做完任务 27 第 1、2 节之后）
+## 发给 Gemini 的指令（任务 28，直接复制，优先于任务 27）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
@@ -28,7 +28,7 @@
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
 先读 AGENTS.md、PR #25 和 PR #24 里 Claude 的留言、docs/STEP2_PREREG_GEMINI.md 全文和 docs/DECISIONS.md 最新三条，
-然后执行 tasks/26-codex-step2.md（主方法冻结为 K2；先提交预登记再生成任何留出集图像；在 E01-011 至 E01-050、种子 42/1234/2026 上跑 Full、全部基线和 A1—A11 消融；按盒为单位做 Wilcoxon、置换检验和分家族 Holm 校正；盖面盲评只导出、跑 Qwen2.5-VL 并统计，你自己不打标签；结果好坏都不回调参数，做完就停）。
+然后只执行 tasks/26-codex-step2.md 开头“本轮只做第 0 阶段”那一节（预登记统计脚本、盲评导出脚本、基线在 E01-011 至 E01-050 × 3 种子上的核对与补齐；Full 和 A1—A11 先不生成，等 Claude 确认主方法；其余各节为后续参考：先提交预登记再生成任何留出集图像；在 E01-011 至 E01-050、种子 42/1234/2026 上跑 Full、全部基线和 A1—A11 消融；按盒为单位做 Wilcoxon、置换检验和分家族 Holm 校正；盖面盲评只导出、跑 Qwen2.5-VL 并统计，你自己不打标签；结果好坏都不回调参数）。第 0 阶段做完就推送、创建 PR 并停下。
 耗时和显存以 RTX 3090 为准，可用 5090 加速批量生成。在分支 codex/step2 上完成，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 

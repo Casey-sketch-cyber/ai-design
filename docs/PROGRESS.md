@@ -50,7 +50,8 @@
 - [ ] Codex：任务 26（Step 2），见 `tasks/26-codex-step2.md`（做完停下等审查）
 - [ ] Gemini：任务 27，见 `tasks/27-gemini-stress-rubric.md`（第 1、2 节尽快交付）
 - [ ] Claude、Gemini：Codex 发布 `step2-blind-v1` 后独立盲评盖面
-- [ ] Gemini：任务 28（环带侧条带能否做到第一），见 `tasks/28-gemini-ring-stripe.md`；待作者决定 Step 2 的 Full 生成是否暂停
+- [ ] Gemini：任务 28（环带侧条带能否做到第一，**优先**），见 `tasks/28-gemini-ring-stripe.md`
+- [x] 作者：暂停 Step 2 的主方法生成，先研究条带 v1 的突破；Codex 只做任务 26 的第 0 阶段（2026-11-29）
 - [x] Gemini：任务 21，见 `tasks/21-gemini-c3-highres.md`（已提交 `docs/C3_HIGHRES_GEMINI.md` 并补录 4 篇核对文献，分支 `gemini/c3-highres`）
 - [x] Claude：审查任务 01 的 PR #1（2026-11-24，退回）
 - [x] Gemini：按 PR #1 审查意见完成 4 项必改与 2 项建议修改，并已在 PR #1 逐条回复
