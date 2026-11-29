@@ -15,6 +15,14 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
+## 发给 Gemini 的指令（任务 28，直接复制，做完任务 27 第 1、2 节之后）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md 和 tasks/28-gemini-ring-stripe.md，核对其中的数据后，分析环带侧“贴折密、内部疏”的机制、Paint3D 条带低的原因，提出最多 2 个能让条带 v1 做到第一的环带方案并估计把握，写入 docs/RING_STRIPE_GEMINI.md。
+在分支 gemini/ring-stripe 上完成，推送并创建 PR，不要自己合并。全程用中文。
+```
+
 ## 发给 Codex 的指令（任务 26 · Step 2，直接复制）
 
 ```
