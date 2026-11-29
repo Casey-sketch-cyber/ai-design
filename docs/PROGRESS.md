@@ -69,13 +69,23 @@
 
 ## 已知问题
 
-- `literature/papers.csv` 中共有 159 篇文献，其中 154 篇已核对官方摘要（`verified=yes, summary_source=abstract`，含任务 06 新增 22 篇、任务 09 新增 4 篇、任务 16 新增 3 篇、任务 19 新增 4 篇、任务 21 新增 4 篇、任务 23 新增 4 篇与任务 25 新增 11 篇）；5 篇标为 `verified=no`（2 篇未定位独立 DOI 的种子文献 + 3 篇 Elsevier 付费墙阻挡摘要的文献），均已单独标注且未作为核心论证依据。
+- `literature/papers.csv` 中共有 164 篇文献，其中 159 篇已核对官方摘要（`verified=yes, summary_source=abstract`，含任务 06 新增 22 篇、任务 09 新增 4 篇、任务 16 新增 3 篇、任务 19 新增 4 篇、任务 21 新增 4 篇、任务 23 新增 4 篇、任务 25 新增 11 篇与任务 31 新增 5 篇）；5 篇标为 `verified=no`（2 篇未定位独立 DOI 的种子文献 + 3 篇 Elsevier 付费墙阻挡摘要的文献），均已单独标注且未作为核心论证依据。
 - 公开数据集的国内网络拉取速度与 PKU PosterLayout 协议审批周期需在实验启动第一周实测。
 - `docs/JOURNALS.md` 中的 JIF 与中科院 2025 分区来自公开汇总数据，正式投稿前须在 Clarivate MJL 官网与本单位图书馆目录复核。
 
 ---
 
 ## 工作记录
+
+### 2026-11-29 · gemini · `gemini/cap-seam-lpips`（任务 31：盖侧非原生缝 LPIPS 劣势的机制分析与方案）
+- **做了什么**：
+  - 逐盒核查 `results-joint-cap.csv`、`results-panel-fix.csv`、`results-ring-k1.csv`、`matched-baseline-decision.json`、`k2-lock-cap-edge-energy.csv`、`k2-lock-curves/`，并结合原像素（`k2-lock-examples/seed-1234/`、`ring-m2m3-examples/seed-1234/`、`matched-baseline-examples/`）与代码（`v3_joint_cap_guidance.py`、`v3_joint_cap_prompts.py`、`v3_panel_fix_engine.py`、`metrics/__init__.py`），撰写 [docs/CAP_SEAM_LPIPS_GEMINI.md](CAP_SEAM_LPIPS_GEMINI.md)：
+    - 定位主因：种子 1234 上 `J0 → K2` 的盖侧 LPIPS 退步（`+0.0151`）**94.0% 集中于 6 个冻结环带 `0–5 mm` 为空白纸边的盖面**（`E01-001 / 003 / 007`，`r = +0.682`，`K2` 对其条带零收益却把 `3–10 mm` 能量放大 `3.8–41.6×`），源于 `K1/J1` 反留白强满铺词 + `_FAR_SCENE` 清空 9/10 简报主体词为泛化回退词 + `J3` 从 `3.0 mm` 起以四边 `9–12 mm` 混池目标侵入 `5.0 mm` LPIPS 窗；其次是各向同性 `J3` 在有纹理盖面上的系统小税（`+0.0013`–`+0.0025`）以及 `2×` 盖面重绘的笔触尺度/`L/R` 90° 旋转结构差。
+    - 提出两个零额外 UNet 步数、严格 `≤ 60 s/盒` 的互补方案：**S1**（边带自适应提示门控 + 修复 `_FAR_SCENE` 词级过滤 + 四边独立 `min(0–6, 9–12 mm)` 目标与 `4.5–8.5 mm` 平滑起坡 + 定向结构张量 `x̂_0` 上托，`+0.15 s`）与 **S2**（S1 + 画布内 `up_blocks.1/2` 最近边带自注意力 K/V 偏置，`+1.5–2.0 s`），并量化否决超时的 MultiDiffusion 旋转视图。
+    - 给出给 Codex 的两阶段一次性最小验证与防过拟合协议（阶段 0 补齐种子 1234 4 个中间点因果拆解 + 阶段 1 严格 `≤ 2` 候选双种子一次性验收与硬止损线）。
+  - 核对 OpenAlex/arXiv 官方摘要与正式 DOI，补录 5 篇文献（`Ding et al. TPAMI 2020`、`Ding et al. ACM MM 2021`、`Kim et al. ECCV 2024`、`Zheng et al. 2025 LanPaint`、`Jacob & Unser TPAMI 2004`）至 `literature/papers.csv` 与 `literature/search-log.md`（Q48）。
+- **没做完什么**：等待 Claude 在 PR 中逐条讨论并拍板给 Codex 的执行任务。
+- **遇到的坑**：`Portilla & Simoncelli (2000)` 与 `Weickert (1999)` 在 OpenAlex/Crossref 无开放摘要，按规则未入库、改用已核对官方摘要的 5 篇文献支撑。
 
 ### 2026-11-29 · claude · main（深夜 2）
 - **发现**：J0（未加 J1/K1/J3）在种子 1234 上的七缝 LPIPS 为 0.3540，优于 B2-regional-M 的 0.3638；K2 为 0.3670。在种子 42 上调出来的 K1、J3 改进，让种子 1234 的盖侧 LPIPS 变差了 0.015。条带与盖侧 LPIPS 之间可能存在权衡，原因可能是 J3 各向同性上托补进的纹理结构与相邻侧面不一致。
