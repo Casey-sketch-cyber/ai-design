@@ -46,6 +46,10 @@
 - [x] Claude：审查并合并 PR #23（任务 22）、PR #22（任务 23，解决冲突），形成任务 24、25（2026-11-29）
 - [x] Codex：完成任务 24。[K2 双种子复验与 K5 报告](experiments/E02/K2-LOCK.md)
 - [x] Gemini：任务 25，见 `tasks/25-gemini-step2-prereg.md`（已提交 `docs/STEP2_PREREG_GEMINI.md` 并补录 11 篇统计方法学核对文献，分支 `gemini/step2-prereg`）
+- [x] Claude：审查并合并 PR #25（任务 24）、PR #24（任务 25，解决冲突）；**锁定 K2 为 Step 1 最终配置**，形成任务 26、27（2026-11-29）
+- [ ] Codex：任务 26（Step 2），见 `tasks/26-codex-step2.md`（做完停下等审查）
+- [ ] Gemini：任务 27，见 `tasks/27-gemini-stress-rubric.md`（第 1、2 节尽快交付）
+- [ ] Claude、Gemini：Codex 发布 `step2-blind-v1` 后独立盲评盖面
 - [x] Gemini：任务 21，见 `tasks/21-gemini-c3-highres.md`（已提交 `docs/C3_HIGHRES_GEMINI.md` 并补录 4 篇核对文献，分支 `gemini/c3-highres`）
 - [x] Claude：审查任务 01 的 PR #1（2026-11-24，退回）
 - [x] Gemini：按 PR #1 审查意见完成 4 项必改与 2 项建议修改，并已在 PR #1 逐条回复
@@ -63,6 +67,13 @@
 ---
 
 ## 工作记录
+
+### 2026-11-29 · claude · main（下午）
+- **完成**：审查并合并 PR #25（任务 24）、PR #24（任务 25）。
+- **决定**：
+  - **锁定 K2，Step 1 结束**。K2 在种子 42 和 1234 上都通过了五条冻结关口。
+  - 种子 42 的目视硬筛未过（K2 标 1 盒，B2 标 0 盒），种子 1234 的 E01-009 顶盖超过 2 倍能量护栏。这两项改为 Step 2 的预登记次终点，在 40 盒 × 3 种子的留出集上盲评检验；理由见 DECISIONS。
+  - 下达任务 26（Codex，Step 2 正式对比与 11 项消融）和任务 27（Gemini，压力测试简报与判读手册）。
 
 ### 2026-11-28 · Codex · K2 双种子复验与盖面盲评
 

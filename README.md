@@ -15,7 +15,25 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Codex 的指令（任务 24，直接复制）
+## 发给 Codex 的指令（任务 26 · Step 2，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+先读 AGENTS.md、PR #25 和 PR #24 里 Claude 的留言、docs/STEP2_PREREG_GEMINI.md 全文和 docs/DECISIONS.md 最新三条，
+然后执行 tasks/26-codex-step2.md（主方法冻结为 K2；先提交预登记再生成任何留出集图像；在 E01-011 至 E01-050、种子 42/1234/2026 上跑 Full、全部基线和 A1—A11 消融；按盒为单位做 Wilcoxon、置换检验和分家族 Holm 校正；盖面盲评只导出、跑 Qwen2.5-VL 并统计，你自己不打标签；结果好坏都不回调参数，做完就停）。
+耗时和显存以 RTX 3090 为准，可用 5090 加速批量生成。在分支 codex/step2 上完成，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Gemini 的指令（任务 27，直接复制，与任务 26 并行，尽快交付）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、tasks/27-gemini-stress-rubric.md、PR #24 里 Claude 的留言和 tasks/26-codex-step2.md，
+完成第 1、2 节：写 10 条全新压力测试简报 data/briefs/S2_stress_briefs.jsonl，写盖面判读手册 docs/VISUAL_RUBRIC.md（含锚定示例和给 Qwen2.5-VL 的提示词）。第 3 节的盲评等我另行通知。
+在分支 gemini/stress-rubric 上完成，推送并创建 PR，不要自己合并。全程用中文。
+```
+
+## 发给 Codex 的指令（任务 24，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
@@ -24,7 +42,7 @@
 必须能在 RTX 3090 24GB 上跑通。在分支 codex/k2-lock 上完成，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 
-## 发给 Gemini 的指令（任务 25，直接复制，与任务 24 并行）
+## 发给 Gemini 的指令（任务 25，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
