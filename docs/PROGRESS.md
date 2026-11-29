@@ -4,7 +4,9 @@
 
 ## 当前状态
 
-任务 24 已完成。未锁定配置。K2 种子 42 5/5，v1 1.2263（上限 1.2528），盖面标记 1/0。K2 种子 1234 5/5，v1 1.2798（上限 1.3832），盖面标记 0/0。停在 Step 1，等 Claude 审查。 [K2 双种子复验与 K5 报告](experiments/E02/K2-LOCK.md)
+任务 29 已完成。RK1 与 RK1J 均未晋级，RK1 未触发仅差绝对条带线的例外，保留 K2。RK1 的两个种子 v1 为 1.2776 / 1.2485。RK1J 的两个种子 v1 为 1.2644 / 1.2449。回到任务 26 第 0 阶段，仅准备预登记与补齐基线。 [环带去版式化试水报告](experiments/E02/RING-K1.md)
+
+任务 26 第 0 阶段已完成。五组基线覆盖 40 盒 × 3 种子，共 600 张图与 1,200 条 raw/preflight 评分。复用归档 480 张，在 AutoDL 数据盘补齐 120 张。Full 配置和实现哈希留空，等 Claude 确认主方法后开启后续阶段。 [第 0 阶段报告](experiments/E02/STEP2.md)
 
 ## 待办
 
@@ -47,10 +49,13 @@
 - [x] Codex：完成任务 24。[K2 双种子复验与 K5 报告](experiments/E02/K2-LOCK.md)
 - [x] Gemini：任务 25，见 `tasks/25-gemini-step2-prereg.md`（已提交 `docs/STEP2_PREREG_GEMINI.md` 并补录 11 篇统计方法学核对文献，分支 `gemini/step2-prereg`）
 - [x] Claude：审查并合并 PR #25（任务 24）、PR #24（任务 25，解决冲突）；**锁定 K2 为 Step 1 最终配置**，形成任务 26、27（2026-11-29）
-- [ ] Codex：任务 26（Step 2），见 `tasks/26-codex-step2.md`（做完停下等审查）
-- [x] Gemini：任务 27，见 `tasks/27-gemini-stress-rubric.md`（第 1、2 节已交付 `data/briefs/S2_stress_briefs.jsonl` 与 `docs/VISUAL_RUBRIC.md`，分支 `gemini/stress-rubric`；第 3 节待 `step2-blind-v1` 发布后执行）
+- [x] Codex：任务 26 第 0 阶段已完成。 [第 0 阶段报告](experiments/E02/STEP2.md)
+- [ ] Codex：任务 26 后续阶段，待 Claude 确认主方法。
+- [x] Gemini：任务 27 第 1、2 节（PR #27 已合并：压力测试简报与判读手册，锚定图已去标签）；第 3 节待 `step2-blind-v1` 发布后执行
 - [ ] Claude、Gemini：Codex 发布 `step2-blind-v1` 后独立盲评盖面
-- [ ] Gemini：任务 28（环带侧条带能否做到第一，**优先**），见 `tasks/28-gemini-ring-stripe.md`
+- [x] Gemini：任务 28（环带侧条带能否做到第一，**优先**），见 `tasks/28-gemini-ring-stripe.md`（已提交 `docs/RING_STRIPE_GEMINI.md`，分支 `gemini/ring-stripe`）
+- [x] Claude：审查并合并 PR #26（任务 28），已用原始数据复核“Paint3D 条带低是贴边糊掉造成的”；PR #27 退回修改锚定图（2026-11-29）
+- [x] Codex：任务 29 已完成。[环带去版式化试水报告](experiments/E02/RING-K1.md)
 - [x] 作者：暂停 Step 2 的主方法生成，先研究条带 v1 的突破；Codex 只做任务 26 的第 0 阶段（2026-11-29）
 - [x] Gemini：任务 21，见 `tasks/21-gemini-c3-highres.md`（已提交 `docs/C3_HIGHRES_GEMINI.md` 并补录 4 篇核对文献，分支 `gemini/c3-highres`）
 - [x] Claude：审查任务 01 的 PR #1（2026-11-24，退回）
@@ -69,6 +74,32 @@
 ---
 
 ## 工作记录
+
+### 2026-11-29 · Codex · 环带去版式化一次性试水
+
+- 同一批两个 DEV 种子各十盒，按新环带重跑原 K2 双盖，并使用同文本的 B2-regional-K1 公平对照。先独立冻结双侧描述量，再生成候选。
+- RK1 与 RK1J 均未晋级，RK1 未触发仅差绝对条带线的例外，保留 K2。RK1 的两个种子 v1 为 1.2776 / 1.2485。RK1J 的两个种子 v1 为 1.2644 / 1.2449。回到任务 26 第 0 阶段，仅准备预登记与补齐基线。 [环带去版式化试水报告](experiments/E02/RING-K1.md)
+
+### 2026-11-29 · Codex · 完成 Step 2 基线阶段
+
+- 以提交 `7d7d727270cc2989e02279821bbb4c946c700b4c` 登记统计、分层、盲评导出和 K1 去重规则。
+- 任务 26 第 0 阶段已完成。五组基线覆盖 40 盒 × 3 种子，共 600 张图与 1,200 条 raw/preflight 评分。复用归档 480 张，在 AutoDL 数据盘补齐 120 张。Full 配置和实现哈希留空，等 Claude 确认主方法后开启后续阶段。 [第 0 阶段报告](experiments/E02/STEP2.md)
+- Full、A1–A11、负向词去重实测、实际盲评导出和压力测试留待下一阶段。
+
+
+### 2026-11-29 · claude · main（傍晚）
+- **完成**：审查并合并 PR #26（Gemini 任务 28）；PR #27 退回，要求修改判读手册的锚定图（原锚定图用了 K2 自己的盖面，还带方法标签，会破坏盲评）；下达任务 29。
+- **结论**：
+  - 条带 v1 = max(1, E/R)，只罚贴边过密、不罚糊边。Paint3D 峰值折线的 E/R 中位数为 0.138，顶盖内部能量约 0.00001，它的低分来自糊边和平涂。
+  - K2 的环带侧超额来自两处：F-T 处是天空低分母（不算伪影）；竖向折线处是版式化提示词。
+  - 任务 29 只做一次：RK1（环带去版式化）和 RK1J（再加面内上托，不兜底），另跑 B2-regional-K1 作公平对照；同时预登记双侧诊断量 |log(E/R)| 与糊边率。
+
+### 2026-11-29 · gemini · `gemini/ring-stripe`（任务 28：环带侧条带机制分析、Paint3D 低分本质与突破可行性评估）
+- **做了什么**：
+  - 核查 `k2-lock-stripe-sources.csv`、`k2-lock-baseline-table.csv`、`k2-lock-curves/k2-{42,1234}.csv`、`stripe-diag.csv`（DEV 10 盒与 TEST 40 盒全量 `interior_energy_*` 及峰值折线贴边/参考能）、`RING-M2M3.md`、`k2-lock-native-folds` 原像素图与 `sdxl.py / v3.py / v3_ring_m2.py` 源码，撰写 [docs/RING_STRIPE_GEMINI.md](RING_STRIPE_GEMINI.md)（开头三行给出机制、方案与把握、建议结论）。
+  - 回答四个核心问题：（1）区分 `F–T`（天空/云缘极低分母放大，原像素零伪影）与竖折（`STYLE` + `clear margins` 独立版面/留白为主，叠加窄侧面 `45 mm` 空间挤压），并查明 `M2` 失败主因在保留 `STYLE`、`B` 面加 `softer details` 致 `B–Btm` 暴涨至 `1.328` 及降权损 `L–B`/出血；（2）实证揭露 **Paint3D 低 `v1`（`1.044 / 1.153`）并非跨面均匀，而是 3D 掠射角糊边（贴折边能量比面内低 15–28 倍，被 `max(1, E/R)` 截断于 1.0）与顶盖平涂（DEV 仅 `0.01 × 10⁻³`、TEST 36–37/40 盒 `< 0.2`）的退化假象**；（3）提出两个不压贴边、增耗 `≤ 0.4 s` 的轻量新方案 `S1 (R-K1)` 与 `S2 (R-J3)` 并分种子评估做到第一的把握（种子 1234 约 `60%–70%`，种子 42 仅 `25%–35%`）；（4）明确建议不暂停 Step 2 重做 Step 1，论文采用“接缝/出血大幅领先 + 条带非劣 + 揭示 Paint3D 糊边本质”写法，并附单次 ≤ 20 min 限时试水兜底线。
+- **没做完什么**：无；任务 28 已完成并提 PR，接下来继续执行任务 27（`gemini/stress-rubric`）。
+- **遇到的坑**：`results-k2-lock.csv` 中历史基线的 `interior_energy` 列未填充，需从 `stripe-diag.csv`（`record_type=real, cohort=history`）提取 Paint3D 与 SyncMVD 的真实六面能量及峰值折线 `a_crease_energy / a_reference_energy_v1`。
 
 ### 2026-11-29 · gemini · `gemini/stress-rubric`（PR #27 复审修订：去标签单面锚定图与来源隔离）
 - **做了什么**：

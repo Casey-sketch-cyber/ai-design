@@ -1,0 +1,97 @@
+{
+  "registration": {
+    "protocol": "e02-v3-ring-k1",
+    "seeds": [
+      42,
+      1234
+    ],
+    "briefs": [
+      "E01-001",
+      "E01-002",
+      "E01-003",
+      "E01-004",
+      "E01-005",
+      "E01-006",
+      "E01-007",
+      "E01-008",
+      "E01-009",
+      "E01-010"
+    ],
+    "ring_size_px": [
+      1280,
+      1024
+    ],
+    "recipes": [
+      "rk1",
+      "rk1j"
+    ],
+    "style": "flat orthographic print artwork, evenly lit, edge-to-edge illustration",
+    "negative_additions": "frame, border, panel, inset picture, card, label, collage, patchwork, split layout, rectangle",
+    "guidance": {
+      "gamma": 0.2,
+      "first_step": 6,
+      "last_step": 22,
+      "stride": 2,
+      "protected_mm": 3.0,
+      "center_mm": 12.0
+    },
+    "promotion": {
+      "stripe_v1": {
+        "42": 1.1,
+        "1234": 1.14
+      },
+      "non_native_7_sdr": {
+        "direction": "lower",
+        "margin": 0.0
+      },
+      "non_native_7_lpips": {
+        "direction": "lower",
+        "margin": 0.02
+      },
+      "bleed_fill_pct": {
+        "direction": "higher",
+        "margin": 3.0
+      },
+      "bleed_fill_v2_pct": {
+        "direction": "higher",
+        "margin": 3.0
+      },
+      "wrap_lb_delta_e00": {
+        "direction": "lower",
+        "margin": 1.0
+      },
+      "clip_score": {
+        "direction": "higher",
+        "margin": 0.02
+      },
+      "image_reward": {
+        "direction": "higher",
+        "margin": 0.1
+      }
+    }
+  },
+  "diagnostic_commit": "7b43b1616d6373b8c1a12e78701c89be33b82fdc",
+  "diagnostic_sha256": "34efc19d6ff265df7cc29c4a8a02e6b5077b8cb5af3318cbec3394e1e41c5f10",
+  "k2_params": {
+    "prompt_mode": "plain",
+    "cap_scale": 2,
+    "inpaint": true,
+    "repaint": false,
+    "tight": true,
+    "strength": 0.85,
+    "aligned_attention": false,
+    "uniform_texture": true,
+    "texture_sigma_px_at_scale_1": 14.0,
+    "clean_prompt": true,
+    "cap_backend": "inpaint",
+    "guidance_gamma": 0.4,
+    "panel_prompt": true,
+    "geometry_repair": null
+  },
+  "task24_inputs_sha256": "991d95e05216226d719916d6b1bd3eb83ff31e510efc56d5d4ed6a3b3add1dd6",
+  "task24_gate_sha256": "76c68dbd435664d87dd67c8614532db2b9f0958f01109017c56191c54221e337",
+  "k2_curves": {
+    "42": "6f14a01632f1116db7e3279dce93d9f4526240d68d15c154cdd2c3efd21985e4",
+    "1234": "495cb285c69a440a625999c7048c8a704275a320440f7737c8ac29ab584c3f38"
+  }
+}

@@ -1,0 +1,23 @@
+protocol: e02-v3-ring-k1
+seeds: [42, 1234]
+briefs: [E01-001, E01-002, E01-003, E01-004, E01-005, E01-006, E01-007, E01-008, E01-009, E01-010]
+ring_size_px: [1280, 1024]
+recipes: [rk1, rk1j]
+style: "flat orthographic print artwork, evenly lit, edge-to-edge illustration"
+negative_additions: "frame, border, panel, inset picture, card, label, collage, patchwork, split layout, rectangle"
+guidance:
+  gamma: 0.20
+  first_step: 6
+  last_step: 22
+  stride: 2
+  protected_mm: 3.0
+  center_mm: 12.0
+promotion:
+  stripe_v1: {42: 1.10, 1234: 1.14}
+  non_native_7_sdr: {direction: lower, margin: 0.0}
+  non_native_7_lpips: {direction: lower, margin: 0.02}
+  bleed_fill_pct: {direction: higher, margin: 3.0}
+  bleed_fill_v2_pct: {direction: higher, margin: 3.0}
+  wrap_lb_delta_e00: {direction: lower, margin: 1.0}
+  clip_score: {direction: higher, margin: 0.02}
+  image_reward: {direction: higher, margin: 0.10}

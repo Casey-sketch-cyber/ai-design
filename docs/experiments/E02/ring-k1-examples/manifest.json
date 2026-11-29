@@ -1,0 +1,379 @@
+{
+  "geometry_sha256": "d09c45f26f91b6374e40d708fc0748e7194eb41293ed7274c29fb74b4dd0b616",
+  "columns": [
+    "k2",
+    "rk1",
+    "rk1j"
+  ],
+  "edge_context_mm": 30,
+  "seeds": {
+    "42": {
+      "E01-001": {
+        "file": "seed-42/E01-001-ring.png",
+        "sha256": "7d95d967c2665b842d8b5bc446d49db7fad80b6b3f2350909393b0c077cda385",
+        "raw_sha256": {
+          "k2": "dbb84a6c8e0ae0336f825d242562d4ecb9ae89df93227601dd42c748b938079b",
+          "rk1": "b301ef31b7517ad5e858bbedec134c0ece34c4968153412ee64e267802da29e3",
+          "rk1j": "4585266f9204e231a3b5723b92f13d848a623f1a7554ba4b23ee1eb843067f67"
+        },
+        "native_atlas_rects": {
+          "left": [
+            310,
+            384,
+            502,
+            1408
+          ],
+          "right": [
+            566,
+            384,
+            758,
+            1408
+          ]
+        },
+        "native_windows": {
+          "left": {
+            "k2": [
+              14,
+              83,
+              206,
+              1107
+            ],
+            "rk1": [
+              220,
+              83,
+              412,
+              1107
+            ],
+            "rk1j": [
+              426,
+              83,
+              618,
+              1107
+            ]
+          },
+          "right": {
+            "k2": [
+              14,
+              1144,
+              206,
+              2168
+            ],
+            "rk1": [
+              220,
+              1144,
+              412,
+              2168
+            ],
+            "rk1j": [
+              426,
+              1144,
+              618,
+              2168
+            ]
+          }
+        }
+      },
+      "E01-005": {
+        "file": "seed-42/E01-005-ring.png",
+        "sha256": "33e5f0cfa1cd2e53768a8a641141afb10e89bf436809d42f3b673a474fc4c230",
+        "raw_sha256": {
+          "k2": "984631580d2a22ef80c5fa41e2783708cabf841e3aa91d80cb41ad5fca925594",
+          "rk1": "ecd506e041f18cb8f2ea63b2cebc9c34adabe88e3eb593c1a836aaa53bb53789",
+          "rk1j": "e56cedf7b2e2ab2ab4973ad2d34bbca36559f817081d436b75c657bf4cff8349"
+        },
+        "native_atlas_rects": {
+          "right": [
+            566,
+            384,
+            758,
+            1408
+          ]
+        },
+        "native_windows": {
+          "right": {
+            "k2": [
+              14,
+              83,
+              206,
+              1107
+            ],
+            "rk1": [
+              220,
+              83,
+              412,
+              1107
+            ],
+            "rk1j": [
+              426,
+              83,
+              618,
+              1107
+            ]
+          }
+        }
+      },
+      "E01-007": {
+        "file": "seed-42/E01-007-ring.png",
+        "sha256": "b962d589c491505f4b82d43ffaa5f3bc07ac414ec7abac5b1db822b9b5816c14",
+        "raw_sha256": {
+          "k2": "df2cd3f58af56924bc86f24096278c6db561412767b52b288e785a70948ba7bd",
+          "rk1": "9a1568c3c5df54d94d6e866e81aa6e2ba966a8c5a1d06dd0560f87d16a207708",
+          "rk1j": "1d8418cdba52e57c7cb982e467c4f0bd19f8c86a2c10449c2cc6ad184c6ac647"
+        },
+        "native_atlas_rects": {
+          "top": [
+            310,
+            384,
+            758,
+            576
+          ]
+        },
+        "native_windows": {
+          "top": {
+            "k2": [
+              14,
+              83,
+              462,
+              275
+            ],
+            "rk1": [
+              476,
+              83,
+              924,
+              275
+            ],
+            "rk1j": [
+              938,
+              83,
+              1386,
+              275
+            ]
+          }
+        }
+      },
+      "E01-009": {
+        "file": "seed-42/E01-009-ring.png",
+        "sha256": "66e5016d193a6f994878cf57226ccc58e9160d29f6b7ddac75547d96272d41da",
+        "raw_sha256": {
+          "k2": "f45aeed210c8e6ed212f244eeffc45f529a43d1441f7fe454356ab58ad3e6fd2",
+          "rk1": "3e9d7b628924d1580228e28e769593db7578f64b9328ab6c679c3420d27d1353",
+          "rk1j": "aa9412a2ce9b22953ff569784c63e4ae58c98a61a6cd7af4d244f1155ac14ffe"
+        },
+        "native_atlas_rects": {
+          "top": [
+            310,
+            384,
+            758,
+            576
+          ]
+        },
+        "native_windows": {
+          "top": {
+            "k2": [
+              14,
+              83,
+              462,
+              275
+            ],
+            "rk1": [
+              476,
+              83,
+              924,
+              275
+            ],
+            "rk1j": [
+              938,
+              83,
+              1386,
+              275
+            ]
+          }
+        }
+      }
+    },
+    "1234": {
+      "E01-001": {
+        "file": "seed-1234/E01-001-ring.png",
+        "sha256": "859680dec5edb73e7053ea782f95deb3122632450016ef2a3ecd16cfcd6de1dc",
+        "raw_sha256": {
+          "k2": "1c9d39989d0ffd9ca6d2af76736d32c9fedb0505844fbb34c321b44fd2012ee5",
+          "rk1": "b9be28b662a91db99237165e5c11e5c6451272a8eea1484721ad080e9b4783f8",
+          "rk1j": "0181407a02063b8f8089ae2db5850297fcea4c38d54717df678ff607377c2b1a"
+        },
+        "native_atlas_rects": {
+          "left": [
+            310,
+            384,
+            502,
+            1408
+          ],
+          "right": [
+            566,
+            384,
+            758,
+            1408
+          ]
+        },
+        "native_windows": {
+          "left": {
+            "k2": [
+              14,
+              83,
+              206,
+              1107
+            ],
+            "rk1": [
+              220,
+              83,
+              412,
+              1107
+            ],
+            "rk1j": [
+              426,
+              83,
+              618,
+              1107
+            ]
+          },
+          "right": {
+            "k2": [
+              14,
+              1144,
+              206,
+              2168
+            ],
+            "rk1": [
+              220,
+              1144,
+              412,
+              2168
+            ],
+            "rk1j": [
+              426,
+              1144,
+              618,
+              2168
+            ]
+          }
+        }
+      },
+      "E01-005": {
+        "file": "seed-1234/E01-005-ring.png",
+        "sha256": "99b1b4d39dc52bf8ec334b306161b890a0ac30435d908e0aa4f7e4bd8531981c",
+        "raw_sha256": {
+          "k2": "765c1577016ec49ac0545e0d83a2247a1693e8a2cb74113bb5796d054d881df7",
+          "rk1": "50eea3e1e30fdabf68f9820240e7108581650f4b3569a8fa6fb5e016515544a5",
+          "rk1j": "9f1faf6a24cc086646981a663045c2b228fbe01d88ace8735a4342dcf3b89069"
+        },
+        "native_atlas_rects": {
+          "right": [
+            566,
+            384,
+            758,
+            1408
+          ]
+        },
+        "native_windows": {
+          "right": {
+            "k2": [
+              14,
+              83,
+              206,
+              1107
+            ],
+            "rk1": [
+              220,
+              83,
+              412,
+              1107
+            ],
+            "rk1j": [
+              426,
+              83,
+              618,
+              1107
+            ]
+          }
+        }
+      },
+      "E01-007": {
+        "file": "seed-1234/E01-007-ring.png",
+        "sha256": "fe512cb03fa3b54b45c43afc5bf53f34f735717d69eec29e0a7cb2594be2b881",
+        "raw_sha256": {
+          "k2": "8905bcc55ff3a856cfd8c1b2173a0fa1fb056deafbfc60dbb375137411817a0c",
+          "rk1": "cb8520ec1512d1e3baa26d04cb6621b4f37bd0bd9a6cd517b3d37900e2bc4391",
+          "rk1j": "9ba7d3b4f7da6913b16b7c215b6be9c19c26127ec2d9bb46fe81cdeb4c836cef"
+        },
+        "native_atlas_rects": {
+          "top": [
+            310,
+            384,
+            758,
+            576
+          ]
+        },
+        "native_windows": {
+          "top": {
+            "k2": [
+              14,
+              83,
+              462,
+              275
+            ],
+            "rk1": [
+              476,
+              83,
+              924,
+              275
+            ],
+            "rk1j": [
+              938,
+              83,
+              1386,
+              275
+            ]
+          }
+        }
+      },
+      "E01-009": {
+        "file": "seed-1234/E01-009-ring.png",
+        "sha256": "88de7e0ea4346429c28f1d8864c4f456f5d9e84e9dd4c673e74153e5890b1714",
+        "raw_sha256": {
+          "k2": "69811891e39fb1953be5dd113fe26f001c3d6d1f72aa6f84122babbee2151665",
+          "rk1": "9898aab5b6d213a3e50303fe901b242ddf9d131987a0351e44e373c9d2760b86",
+          "rk1j": "9bb01c93f49d80d8b4e84a5ba0e530e4a0815781b838e9a31dcf8732c9454858"
+        },
+        "native_atlas_rects": {
+          "top": [
+            310,
+            384,
+            758,
+            576
+          ]
+        },
+        "native_windows": {
+          "top": {
+            "k2": [
+              14,
+              83,
+              462,
+              275
+            ],
+            "rk1": [
+              476,
+              83,
+              924,
+              275
+            ],
+            "rk1j": [
+              938,
+              83,
+              1386,
+              275
+            ]
+          }
+        }
+      }
+    }
+  }
+}
