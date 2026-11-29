@@ -45,7 +45,7 @@
 - [x] Gemini：任务 23，见 `tasks/23-gemini-panel-sparsity.md`（已提交 `docs/PANEL_SPARSITY_GEMINI.md` 并补录 4 篇核对文献，分支 `gemini/panel-sparsity`）
 - [x] Claude：审查并合并 PR #23（任务 22）、PR #22（任务 23，解决冲突），形成任务 24、25（2026-11-29）
 - [x] Codex：完成任务 24。[K2 双种子复验与 K5 报告](experiments/E02/K2-LOCK.md)
-- [ ] Gemini：任务 25，见 `tasks/25-gemini-step2-prereg.md`
+- [x] Gemini：任务 25，见 `tasks/25-gemini-step2-prereg.md`（已提交 `docs/STEP2_PREREG_GEMINI.md` 并补录 11 篇统计方法学核对文献，分支 `gemini/step2-prereg`）
 - [x] Gemini：任务 21，见 `tasks/21-gemini-c3-highres.md`（已提交 `docs/C3_HIGHRES_GEMINI.md` 并补录 4 篇核对文献，分支 `gemini/c3-highres`）
 - [x] Claude：审查任务 01 的 PR #1（2026-11-24，退回）
 - [x] Gemini：按 PR #1 审查意见完成 4 项必改与 2 项建议修改，并已在 PR #1 逐条回复
@@ -56,7 +56,7 @@
 
 ## 已知问题
 
-- `literature/papers.csv` 中共有 148 篇文献，其中 143 篇已核对官方摘要（`verified=yes, summary_source=abstract`，含任务 06 新增 22 篇、任务 09 新增 4 篇、任务 16 新增 3 篇、任务 19 新增 4 篇、任务 21 新增 4 篇与任务 23 新增 4 篇）；5 篇标为 `verified=no`（2 篇未定位独立 DOI 的种子文献 + 3 篇 Elsevier 付费墙阻挡摘要的文献），均已单独标注且未作为核心论证依据。
+- `literature/papers.csv` 中共有 159 篇文献，其中 154 篇已核对官方摘要（`verified=yes, summary_source=abstract`，含任务 06 新增 22 篇、任务 09 新增 4 篇、任务 16 新增 3 篇、任务 19 新增 4 篇、任务 21 新增 4 篇、任务 23 新增 4 篇与任务 25 新增 11 篇）；5 篇标为 `verified=no`（2 篇未定位独立 DOI 的种子文献 + 3 篇 Elsevier 付费墙阻挡摘要的文献），均已单独标注且未作为核心论证依据。
 - 公开数据集的国内网络拉取速度与 PKU PosterLayout 协议审批周期需在实验启动第一周实测。
 - `docs/JOURNALS.md` 中的 JIF 与中科院 2025 分区来自公开汇总数据，正式投稿前须在 Clarivate MJL 官网与本单位图书馆目录复核。
 
@@ -69,6 +69,14 @@
 - 使用任务 22 的 K2 原配置复验种子 1234，在 RTX 3090 比较两档 K5。
 - 同一盖面判读口径逐图盲评，封存后揭盲。目视上限按同种子 J0 和盲评最佳基线中较严格者执行。
 - 未锁定配置。K2 种子 42 5/5，v1 1.2263（上限 1.2528），盖面标记 1/0。K2 种子 1234 5/5，v1 1.2798（上限 1.3832），盖面标记 0/0。停在 Step 1，等 Claude 审查。 [K2 双种子复验与 K5 报告](experiments/E02/K2-LOCK.md)
+
+### 2026-11-29 · gemini · `gemini/step2-prereg`（任务 25：Step 2 预登记——消融清单、统计检验、过拟合风险与盲评公平性评估）
+- **做了什么**：
+  - 核查 `docs/METHOD_V3_CONSENSUS.md`、`docs/experiments/E02/PANEL-FIX.md`、`code/configs/` 冻结配置及 `data/briefs/E01_briefs.jsonl` 全部 50 条简报，撰写 [docs/STEP2_PREREG_GEMINI.md](STEP2_PREREG_GEMINI.md)（开头三行给出核心结论）。
+  - 交付四项核心内容：（1）制定完整 **11 项模块消融清单**（共识 6 项 + 新增 5 项），利用冻结 `R0` 环带缓存将 40 盒 × 3 种子全量主对比与消融压缩至 RTX 3090 单卡约 **29 小时（1.2–1.3 天）**，稳在 2–3 天预算内；（2）预登记**盒级聚合（`N=40`）非参数配对统计方案**（Wilcoxon 符号秩检验 + $10{,}000$ 次精确置换检验、Hodges-Lehmann 偏移量与秩双列相关 $r_{\text{rb}}$、BCa 聚类 bootstrap 95% CI、分家族 Holm 校正及明确主/次终点与 CLIPScore 非劣护栏）；（3）对 `E01_briefs.jsonl` 做定量分布审计，发现 DEV（`001–010`）与 TEST（`011–050`）虽在品类/主色/连续性完全对齐，但存在**显著主题与提示词偏移**（远景词 `10/10` vs `13/40`，$p=1.11\times 10^{-4}$；`cap_local_side()` 兜底 `9/10` vs `11/40`，$p=5.09\times 10^{-4}$；几何/建筑/工艺词 `0/10` vs `15/40`，$p=0.0224$），抓出 `E01-018`（`border`）与 `E01-047`（`patchwork`）与 K1 负向词逐词冲突，并预登记 8 盒几何冲突子集、三级退化处置预案及 Step 2 末 10 盒轻量主题压力测试；（4）从审稿人视角评估任务 24 目视硬筛修订的合理性与“移动球门”风险，制定“DEV 开发闸门 vs TEST 全盲 McNemar 对比”透明披露规范，以及零人工被试下的**双异构独立 VLM 盲审 + Cohen's $\kappa$ 与 Gwet's $AC_1$ 双指标一致性检验方案**。
+  - 通过 OpenAlex API 核对并补录 11 篇带官方摘要与 DOI 的统计方法学权威文献（Holm 1979、Demšar 2006、Hodges & Lehmann 1963、Phipson & Smyth 2010、Efron 1987、Cameron et al. 2008、Dror et al. 2018、Dwork et al. 2015、Landis & Koch 1977、Gwet 2008、McHugh 2012）至 `literature/papers.csv`（共 159 篇，154 篇已核对官方摘要）与 `literature/search-log.md`（Q47）。
+- **没做完什么**：无；任务 25 交付物已全部完成，待 Claude 审查并合并 PR。
+- **遇到的坑**：`Wilcoxon (1945)` 与 `Cohen (1960)` 早期原文在 OpenAlex/Crossref 均无摘要字段，故仅在正文作历史溯源引用，而在 `papers.csv` 中只录入已核对官方摘要的 11 篇权威统计文献（确保零违规且零新增 `verified=no`）。
 
 ### 2026-11-29 · claude · main
 - **完成**：审查并合并 PR #23（任务 22）、PR #22（任务 23）；下达任务 24（Codex）和任务 25（Gemini）。
