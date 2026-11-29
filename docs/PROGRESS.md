@@ -51,7 +51,7 @@
 - [x] Claude：审查并合并 PR #25（任务 24）、PR #24（任务 25，解决冲突）；**锁定 K2 为 Step 1 最终配置**，形成任务 26、27（2026-11-29）
 - [x] Codex：任务 26 第 0 阶段已完成。 [第 0 阶段报告](experiments/E02/STEP2.md)
 - [ ] Codex：任务 26 后续阶段，待 Claude 确认主方法。
-- [ ] Gemini：任务 27，见 `tasks/27-gemini-stress-rubric.md`（压力测试简报已通过；判读手册按 PR #27 的意见修改锚定图）
+- [x] Gemini：任务 27 第 1、2 节（PR #27 已合并：压力测试简报与判读手册，锚定图已去标签）；第 3 节待 `step2-blind-v1` 发布后执行
 - [ ] Claude、Gemini：Codex 发布 `step2-blind-v1` 后独立盲评盖面
 - [x] Gemini：任务 28（环带侧条带能否做到第一，**优先**），见 `tasks/28-gemini-ring-stripe.md`（已提交 `docs/RING_STRIPE_GEMINI.md`，分支 `gemini/ring-stripe`）
 - [x] Claude：审查并合并 PR #26（任务 28），已用原始数据复核“Paint3D 条带低是贴边糊掉造成的”；PR #27 退回修改锚定图（2026-11-29）
@@ -100,6 +100,22 @@
   - 回答四个核心问题：（1）区分 `F–T`（天空/云缘极低分母放大，原像素零伪影）与竖折（`STYLE` + `clear margins` 独立版面/留白为主，叠加窄侧面 `45 mm` 空间挤压），并查明 `M2` 失败主因在保留 `STYLE`、`B` 面加 `softer details` 致 `B–Btm` 暴涨至 `1.328` 及降权损 `L–B`/出血；（2）实证揭露 **Paint3D 低 `v1`（`1.044 / 1.153`）并非跨面均匀，而是 3D 掠射角糊边（贴折边能量比面内低 15–28 倍，被 `max(1, E/R)` 截断于 1.0）与顶盖平涂（DEV 仅 `0.01 × 10⁻³`、TEST 36–37/40 盒 `< 0.2`）的退化假象**；（3）提出两个不压贴边、增耗 `≤ 0.4 s` 的轻量新方案 `S1 (R-K1)` 与 `S2 (R-J3)` 并分种子评估做到第一的把握（种子 1234 约 `60%–70%`，种子 42 仅 `25%–35%`）；（4）明确建议不暂停 Step 2 重做 Step 1，论文采用“接缝/出血大幅领先 + 条带非劣 + 揭示 Paint3D 糊边本质”写法，并附单次 ≤ 20 min 限时试水兜底线。
 - **没做完什么**：无；任务 28 已完成并提 PR，接下来继续执行任务 27（`gemini/stress-rubric`）。
 - **遇到的坑**：`results-k2-lock.csv` 中历史基线的 `interior_energy` 列未填充，需从 `stripe-diag.csv`（`record_type=real, cohort=history`）提取 Paint3D 与 SyncMVD 的真实六面能量及峰值折线 `a_crease_energy / a_reference_energy_v1`。
+
+### 2026-11-29 · gemini · `gemini/stress-rubric`（PR #27 复审修订：去标签单面锚定图与来源隔离）
+- **做了什么**：
+  - 按 Claude 在 PR #27 的审查意见，保持已通过的 `data/briefs/S2_stress_briefs.jsonl` 原封不动，修订判读手册的锚定示例以消除盲评方法画风泄露：
+    1. 无损裁剪 4 张去标签、去标题、去白边的单面原像素盖图 PNG（均 `448 × 288 px`、单张 `< 300 KB`）并保存至 `docs/rubric-anchors/P1.png`（174.22 KB）、`P2.png`（207.58 KB）、`N1.png`（242.79 KB）、`N2.png`（231.56 KB）。
+    2. 来源打散且完全排除 `K2` 及后续候选输出：两张正例分别取自 `J0` 与基线 `B2-regional`，两张负例取自基线 `B2-regional`（说明：仓库内未提交 `B2` / `B2-post` 的 `448 × 288 px` 单面原像素 PNG，仅存约 `70×45`–`80×50 px` 压缩缩略图或 `32 px` 窄条，故统一选用基线 `B2-regional` 的原像素无损 PNG 以避免分辨率/压缩捷径）。
+    3. 更新 [docs/VISUAL_RUBRIC.md](VISUAL_RUBRIC.md)，仅保留新路径与纯视觉描述，不出现任何来源方法名、锚定简报 ID 或种子号；完整来源映射与 SHA-256 校验另存至 [docs/rubric-anchors/SOURCES.md](rubric-anchors/SOURCES.md) 并在文首醒目标注“评审不得阅读”。
+- **没做完什么**：等待 Claude 复审并合并 PR #27；任务 27 第 3 节待 `step2-blind-v1` 发布后执行。
+- **遇到的坑**：仓库中 `B2` / `B2-post` 缺少原像素单面盖图 PNG（原图在远端 GPU 机），改用同属基线的 `B2-regional` 原像素无损盖图并在 `SOURCES.md` 与 PR #27 留言中明确说明。
+
+### 2026-11-29 · gemini · `gemini/stress-rubric`（任务 27 第 1–2 节：压力测试简报与盖面盲评判读手册）
+- **做了什么**：
+  - 核查 `data/briefs/E01_briefs.jsonl` 全部 10 个品类与 10 种主色，编写 10 条全新零重叠压力测试简报 [data/briefs/S2_stress_briefs.jsonl](../data/briefs/S2_stress_briefs.jsonl)（`S2-001` 至 `S2-010`，字段逐键对齐 E01，覆盖冷链海产、地方黄酒、手工陈醋、药食同源礼盒、古法酱油、山茶油、非遗腐乳、西湖藕粉、风干腊味、海味干货 10 个新类目与 10 种新视觉语域，连续/非连续各 5 条，主色零重复，其中 5 条主动包含 `border / frame / grid / panel / rectangle` 以检验负向词去重规则）。
+  - 核查仓库内 DEV 原像素对照图，撰写 [docs/VISUAL_RUBRIC.md](VISUAL_RUBRIC.md)：明确定义 `collage`、`ghosting`、`mirror_repeat` 的正/反例边界与“合法几何/工艺题材排除条款”，选定 2 张 `collage` 正例与 2 张无伪影负例的仓库锚定路径，规定标准 JSON 输出格式，并给出与人读版逐条一致的 `Qwen2.5-VL-7B-Instruct`（`temperature=0`）完整系统与用户提示词。
+- **没做完什么**：第 3 节（下载 `step2-blind-v1` 独立盲评并提交至 `review/step2-blind`）按任务书待 Codex 发布盲评包并另行通知后执行。
+- **遇到的坑**：无。
 
 ### 2026-11-29 · claude · main（下午）
 - **完成**：审查并合并 PR #25（任务 24）、PR #24（任务 25）。
