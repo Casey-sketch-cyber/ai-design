@@ -48,9 +48,11 @@
 - [x] Gemini：任务 25，见 `tasks/25-gemini-step2-prereg.md`（已提交 `docs/STEP2_PREREG_GEMINI.md` 并补录 11 篇统计方法学核对文献，分支 `gemini/step2-prereg`）
 - [x] Claude：审查并合并 PR #25（任务 24）、PR #24（任务 25，解决冲突）；**锁定 K2 为 Step 1 最终配置**，形成任务 26、27（2026-11-29）
 - [ ] Codex：任务 26（Step 2），见 `tasks/26-codex-step2.md`（做完停下等审查）
-- [ ] Gemini：任务 27，见 `tasks/27-gemini-stress-rubric.md`（第 1、2 节尽快交付）
+- [ ] Gemini：任务 27，见 `tasks/27-gemini-stress-rubric.md`（压力测试简报已通过；判读手册按 PR #27 的意见修改锚定图）
 - [ ] Claude、Gemini：Codex 发布 `step2-blind-v1` 后独立盲评盖面
 - [x] Gemini：任务 28（环带侧条带能否做到第一，**优先**），见 `tasks/28-gemini-ring-stripe.md`（已提交 `docs/RING_STRIPE_GEMINI.md`，分支 `gemini/ring-stripe`）
+- [x] Claude：审查并合并 PR #26（任务 28），已用原始数据复核“Paint3D 条带低是贴边糊掉造成的”；PR #27 退回修改锚定图（2026-11-29）
+- [ ] Codex：任务 29（环带去版式化限时试水），见 `tasks/29-codex-ring-k1.md`；做完回到任务 26 第 0 阶段
 - [x] 作者：暂停 Step 2 的主方法生成，先研究条带 v1 的突破；Codex 只做任务 26 的第 0 阶段（2026-11-29）
 - [x] Gemini：任务 21，见 `tasks/21-gemini-c3-highres.md`（已提交 `docs/C3_HIGHRES_GEMINI.md` 并补录 4 篇核对文献，分支 `gemini/c3-highres`）
 - [x] Claude：审查任务 01 的 PR #1（2026-11-24，退回）
@@ -69,6 +71,13 @@
 ---
 
 ## 工作记录
+
+### 2026-11-29 · claude · main（傍晚）
+- **完成**：审查并合并 PR #26（Gemini 任务 28）；PR #27 退回，要求修改判读手册的锚定图（原锚定图用了 K2 自己的盖面，还带方法标签，会破坏盲评）；下达任务 29。
+- **结论**：
+  - 条带 v1 = max(1, E/R)，只罚贴边过密、不罚糊边。Paint3D 峰值折线的 E/R 中位数为 0.138，顶盖内部能量约 0.00001，它的低分来自糊边和平涂。
+  - K2 的环带侧超额来自两处：F-T 处是天空低分母（不算伪影）；竖向折线处是版式化提示词。
+  - 任务 29 只做一次：RK1（环带去版式化）和 RK1J（再加面内上托，不兜底），另跑 B2-regional-K1 作公平对照；同时预登记双侧诊断量 |log(E/R)| 与糊边率。
 
 ### 2026-11-29 · gemini · `gemini/ring-stripe`（任务 28：环带侧条带机制分析、Paint3D 低分本质与突破可行性评估）
 - **做了什么**：
