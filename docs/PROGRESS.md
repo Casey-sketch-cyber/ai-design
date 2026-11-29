@@ -6,6 +6,8 @@
 
 任务 29 已完成。RK1 与 RK1J 均未晋级，RK1 未触发仅差绝对条带线的例外，保留 K2。RK1 的两个种子 v1 为 1.2776 / 1.2485。RK1J 的两个种子 v1 为 1.2644 / 1.2449。回到任务 26 第 0 阶段，仅准备预登记与补齐基线。 [环带去版式化试水报告](experiments/E02/RING-K1.md)
 
+任务 26 第 0 阶段已完成。五组基线覆盖 40 盒 × 3 种子，共 600 张图与 1,200 条 raw/preflight 评分。复用归档 480 张，在 AutoDL 数据盘补齐 120 张。Full 配置和实现哈希留空，等 Claude 确认主方法后开启后续阶段。 [第 0 阶段报告](experiments/E02/STEP2.md)
+
 ## 待办
 
 - [x] Codex：任务 02，见 `tasks/02-codex-dielinediff-s0-s1.md`（S0 + S1，做完停下等审查）
@@ -47,7 +49,8 @@
 - [x] Codex：完成任务 24。[K2 双种子复验与 K5 报告](experiments/E02/K2-LOCK.md)
 - [x] Gemini：任务 25，见 `tasks/25-gemini-step2-prereg.md`（已提交 `docs/STEP2_PREREG_GEMINI.md` 并补录 11 篇统计方法学核对文献，分支 `gemini/step2-prereg`）
 - [x] Claude：审查并合并 PR #25（任务 24）、PR #24（任务 25，解决冲突）；**锁定 K2 为 Step 1 最终配置**，形成任务 26、27（2026-11-29）
-- [ ] Codex：任务 26（Step 2），见 `tasks/26-codex-step2.md`（做完停下等审查）
+- [x] Codex：任务 26 第 0 阶段已完成。 [第 0 阶段报告](experiments/E02/STEP2.md)
+- [ ] Codex：任务 26 后续阶段，待 Claude 确认主方法。
 - [ ] Gemini：任务 27，见 `tasks/27-gemini-stress-rubric.md`（压力测试简报已通过；判读手册按 PR #27 的意见修改锚定图）
 - [ ] Claude、Gemini：Codex 发布 `step2-blind-v1` 后独立盲评盖面
 - [x] Gemini：任务 28（环带侧条带能否做到第一，**优先**），见 `tasks/28-gemini-ring-stripe.md`（已提交 `docs/RING_STRIPE_GEMINI.md`，分支 `gemini/ring-stripe`）
@@ -76,6 +79,12 @@
 
 - 同一批两个 DEV 种子各十盒，按新环带重跑原 K2 双盖，并使用同文本的 B2-regional-K1 公平对照。先独立冻结双侧描述量，再生成候选。
 - RK1 与 RK1J 均未晋级，RK1 未触发仅差绝对条带线的例外，保留 K2。RK1 的两个种子 v1 为 1.2776 / 1.2485。RK1J 的两个种子 v1 为 1.2644 / 1.2449。回到任务 26 第 0 阶段，仅准备预登记与补齐基线。 [环带去版式化试水报告](experiments/E02/RING-K1.md)
+
+### 2026-11-29 · Codex · 完成 Step 2 基线阶段
+
+- 以提交 `7d7d727270cc2989e02279821bbb4c946c700b4c` 登记统计、分层、盲评导出和 K1 去重规则。
+- 任务 26 第 0 阶段已完成。五组基线覆盖 40 盒 × 3 种子，共 600 张图与 1,200 条 raw/preflight 评分。复用归档 480 张，在 AutoDL 数据盘补齐 120 张。Full 配置和实现哈希留空，等 Claude 确认主方法后开启后续阶段。 [第 0 阶段报告](experiments/E02/STEP2.md)
+- Full、A1–A11、负向词去重实测、实际盲评导出和压力测试留待下一阶段。
 
 
 ### 2026-11-29 · claude · main（傍晚）

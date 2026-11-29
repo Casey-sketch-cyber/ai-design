@@ -1,0 +1,204 @@
+{
+  "phase": 0,
+  "run_id": "dffe369ea345",
+  "status": "complete",
+  "full": {
+    "config_sha256": null,
+    "implementation_commit": null
+  },
+  "preregistration": {
+    "commit": "7d7d727270cc2989e02279821bbb4c946c700b4c",
+    "files": {
+      "code/configs/E02_step2_phase0.yaml": "e027d121d3094f5af972a9a92999165d24c1ffc6134bd130293d71a9a63fa2ee",
+      "code/configs/E02_step2_sets.json": "7decc345a61c5199d74eed3a69ecf47d37212141d1081b0cc500e41355ad8454",
+      "code/dielinediff/analysis/step2_stats.py": "098897e23c8ba27045a93500bfad7357408bdada9f2ca7c55f3d965c78baafec",
+      "code/dielinediff/e02_step2_blind.py": "a88e910f729dc8dbed2908c406557f4725d89e70100153801638f38f524e5ec1",
+      "code/dielinediff/methods/v3_step2_prompt.py": "a947e391063c4c0dd87b81bf0f4fe10365404e520a4c25641c66cd28029f5b3b"
+    },
+    "committed_at": "2026-11-29T19:19:22+08:00"
+  },
+  "generation_start": {
+    "preregistration_commit": "7d7d727270cc2989e02279821bbb4c946c700b4c",
+    "inputs_sha256": "044676b8dab4a6678203f87f0602a1facd563eddfef33de8ef7ed80584caefd8",
+    "audit_before_sha256": "3f35bbce88a69d53644761aa3c9eb29378285189552c254109e238e5d4cbc144",
+    "first_slot": "b2_regional/E01-011-42",
+    "started_at": "2026-11-29T11:20:26.330839+00:00"
+  },
+  "metrics_commit": "33fe37229119c47f7aafdb0b5ee5f3116a2a57d1",
+  "counts": {
+    "baseline_slots": 600,
+    "raw_preflight_rows": 1200,
+    "initial": {
+      "reuse_archive": 480,
+      "reuse_phase0": 0,
+      "missing": 120,
+      "conflict": 0
+    },
+    "final": {
+      "reuse_archive": 480,
+      "reuse_phase0": 120,
+      "missing": 0,
+      "conflict": 0
+    },
+    "m2_undefined": {}
+  },
+  "input_sha256": {
+    "inputs.json": "044676b8dab4a6678203f87f0602a1facd563eddfef33de8ef7ed80584caefd8",
+    "phase0-summary.json": "deefb0b7acea0200b55d44bd63659fd5994b1668d16832763a5108680bf43092",
+    "baseline-audit-before.json": "3f35bbce88a69d53644761aa3c9eb29378285189552c254109e238e5d4cbc144",
+    "baseline-audit-final.json": "fd0f59df1c3d52a67621c6d58db7469140d4448a98688b92e10baa2d774cf748",
+    "baseline-provenance.json": "aca703d45ce5d48bf0ca5d086f412cf0d536912884e17d8fc9762c3dd0c73bd9",
+    "baseline-files.json": "02ee64d86f6defbe69956e99e8ea80a878df08207850a88a3f4daf2a4a271a49",
+    "baseline-sources.json": "e37b85cbadd775a8e8d37443df3294aedff9519a8862afa5dd0e89072098c49a",
+    "results-step2-phase0.csv": "a27aef3f7ef06ee13f26f5c9b0262652cdab2babeda99561d86411503f04ee91",
+    "phase0-generation-start.json": "db82be0f151b499dc148297853d6ddc9d075626e8e43a742110b6f607ef6ee52"
+  },
+  "coverage": {
+    "b2": {
+      "42": {
+        "initial_missing": 0,
+        "initial_conflict": 0,
+        "archive": 40,
+        "already_local": 0,
+        "new": 0,
+        "final_missing": 0,
+        "final_conflict": 0
+      },
+      "1234": {
+        "initial_missing": 0,
+        "initial_conflict": 0,
+        "archive": 40,
+        "already_local": 0,
+        "new": 0,
+        "final_missing": 0,
+        "final_conflict": 0
+      },
+      "2026": {
+        "initial_missing": 0,
+        "initial_conflict": 0,
+        "archive": 40,
+        "already_local": 0,
+        "new": 0,
+        "final_missing": 0,
+        "final_conflict": 0
+      }
+    },
+    "b2_post": {
+      "42": {
+        "initial_missing": 0,
+        "initial_conflict": 0,
+        "archive": 40,
+        "already_local": 0,
+        "new": 0,
+        "final_missing": 0,
+        "final_conflict": 0
+      },
+      "1234": {
+        "initial_missing": 0,
+        "initial_conflict": 0,
+        "archive": 40,
+        "already_local": 0,
+        "new": 0,
+        "final_missing": 0,
+        "final_conflict": 0
+      },
+      "2026": {
+        "initial_missing": 0,
+        "initial_conflict": 0,
+        "archive": 40,
+        "already_local": 0,
+        "new": 0,
+        "final_missing": 0,
+        "final_conflict": 0
+      }
+    },
+    "b2_regional": {
+      "42": {
+        "initial_missing": 40,
+        "initial_conflict": 0,
+        "archive": 0,
+        "already_local": 0,
+        "new": 40,
+        "final_missing": 0,
+        "final_conflict": 0
+      },
+      "1234": {
+        "initial_missing": 40,
+        "initial_conflict": 0,
+        "archive": 0,
+        "already_local": 0,
+        "new": 40,
+        "final_missing": 0,
+        "final_conflict": 0
+      },
+      "2026": {
+        "initial_missing": 40,
+        "initial_conflict": 0,
+        "archive": 0,
+        "already_local": 0,
+        "new": 40,
+        "final_missing": 0,
+        "final_conflict": 0
+      }
+    },
+    "b3": {
+      "42": {
+        "initial_missing": 0,
+        "initial_conflict": 0,
+        "archive": 40,
+        "already_local": 0,
+        "new": 0,
+        "final_missing": 0,
+        "final_conflict": 0
+      },
+      "1234": {
+        "initial_missing": 0,
+        "initial_conflict": 0,
+        "archive": 40,
+        "already_local": 0,
+        "new": 0,
+        "final_missing": 0,
+        "final_conflict": 0
+      },
+      "2026": {
+        "initial_missing": 0,
+        "initial_conflict": 0,
+        "archive": 40,
+        "already_local": 0,
+        "new": 0,
+        "final_missing": 0,
+        "final_conflict": 0
+      }
+    },
+    "b4": {
+      "42": {
+        "initial_missing": 0,
+        "initial_conflict": 0,
+        "archive": 40,
+        "already_local": 0,
+        "new": 0,
+        "final_missing": 0,
+        "final_conflict": 0
+      },
+      "1234": {
+        "initial_missing": 0,
+        "initial_conflict": 0,
+        "archive": 40,
+        "already_local": 0,
+        "new": 0,
+        "final_missing": 0,
+        "final_conflict": 0
+      },
+      "2026": {
+        "initial_missing": 0,
+        "initial_conflict": 0,
+        "archive": 40,
+        "already_local": 0,
+        "new": 0,
+        "final_missing": 0,
+        "final_conflict": 0
+      }
+    }
+  },
+  "report_sha256": "2010fd7704b2dff524ad545007a7f1405b13ff114397d461a1d5abf75290b094"
+}

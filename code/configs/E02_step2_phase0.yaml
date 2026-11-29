@@ -1,0 +1,9 @@
+protocol: e02-step2-phase0
+stage: 0
+test_first: E01-011
+test_last: E01-050
+seeds: [42, 1234, 2026]
+baselines: [b2, b2_post, b2_regional, b3, b4]
+full:
+  config_sha256: null
+  implementation_commit: null
