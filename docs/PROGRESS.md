@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-任务 29 已完成。RK1 与 RK1J 均未晋级，RK1 未触发仅差绝对条带线的例外，保留 K2。RK1 的两个种子 v1 为 1.2776 / 1.2485。RK1J 的两个种子 v1 为 1.2644 / 1.2449。回到任务 26 第 0 阶段，仅准备预登记与补齐基线。 [环带去版式化试水报告](experiments/E02/RING-K1.md)
+任务 30 的 DEV 复核已完成，种子 42 5/5，种子 1234 4/5。走 B。种子 1234 未过七缝，等 Claude 决定 Step 2 的主方法与后续实验。 [提示词匹配基线 DEV 报告](experiments/E02/MATCHED-BASELINE.md)
 
 任务 26 第 0 阶段已完成。五组基线覆盖 40 盒 × 3 种子，共 600 张图与 1,200 条 raw/preflight 评分。复用归档 480 张，在 AutoDL 数据盘补齐 120 张。Full 配置和实现哈希留空，等 Claude 确认主方法后开启后续阶段。 [第 0 阶段报告](experiments/E02/STEP2.md)
 
@@ -51,7 +51,8 @@
 - [x] Claude：审查并合并 PR #25（任务 24）、PR #24（任务 25，解决冲突）；**锁定 K2 为 Step 1 最终配置**，形成任务 26、27（2026-11-29）
 - [x] Codex：任务 26 第 0 阶段已完成。 [第 0 阶段报告](experiments/E02/STEP2.md)
 - [x] Claude：审查并合并 PR #28（任务 29，未晋级，K2 保持锁定）、PR #29（第 0 阶段）、PR #27（判读手册复审通过）（2026-11-29 晚）
-- [ ] Codex：任务 30（补提示词匹配基线 B2-regional-M 并复核五关；走 A 时直接继续任务 26 后续阶段），见 `tasks/30-codex-matched-baseline.md`
+- [x] Codex：任务 30 DEV 复核已完成。 [提示词匹配基线 DEV 报告](experiments/E02/MATCHED-BASELINE.md)
+- [ ] Claude：根据任务 30 的逐盒复核决定后续 Step 2。
 - [x] Gemini：任务 27 第 1、2 节（PR #27 已合并：压力测试简报与判读手册，锚定图已去标签）；第 3 节待 `step2-blind-v1` 发布后执行
 - [ ] Claude、Gemini：Codex 发布 `step2-blind-v1` 后独立盲评盖面
 - [x] Gemini：任务 28（环带侧条带能否做到第一，**优先**），见 `tasks/28-gemini-ring-stripe.md`（已提交 `docs/RING_STRIPE_GEMINI.md`，分支 `gemini/ring-stripe`）
@@ -75,6 +76,12 @@
 ---
 
 ## 工作记录
+
+### 2026-11-29 · Codex · 提示词匹配基线 DEV 复核
+
+- RTX 3090 跑完十盒、两个种子的 B2-regional-M，对照复用 Task 24 的 K2 归档。120 个面的正负文本 SHA-256 均与冻结 K2 一致。
+- 任务 30 的 DEV 复核已完成，种子 42 5/5，种子 1234 4/5。走 B。种子 1234 未过七缝，等 Claude 决定 Step 2 的主方法与后续实验。 [提示词匹配基线 DEV 报告](experiments/E02/MATCHED-BASELINE.md)
+
 
 ### 2026-11-29 · claude · main（晚）
 - **完成**：审查并合并 PR #28（任务 29）、PR #29（任务 26 第 0 阶段）、PR #27（任务 27 复审）；下达任务 30。
