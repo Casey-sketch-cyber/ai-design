@@ -15,7 +15,16 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Codex 的指令（任务 30，直接复制）
+## 发给 Gemini 的指令（任务 31，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、tasks/31-gemini-cap-seam-lpips.md、PR #30 里 Claude 的留言和 docs/experiments/E02/MATCHED-BASELINE.md，核对任务书里的数据后，
+分析种子 1234 上 K2 盖侧非原生缝 LPIPS 输给提示词匹配基线的机制，提出 1—2 个方案（条带保持达标、每盒 ≤ 60 s、不压低贴边），并给 Codex 设计一次性的最小验证实验，写入 docs/CAP_SEAM_LPIPS_GEMINI.md。
+在分支 gemini/cap-seam-lpips 上完成，推送并创建 PR，不要自己合并。Claude 会在 PR 里和你讨论，请留意回复。全程用中文。
+```
+
+## 发给 Codex 的指令（任务 30，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
