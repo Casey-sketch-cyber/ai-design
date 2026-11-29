@@ -1,0 +1,500 @@
+{
+  "seed": 1234,
+  "variant": "preflight",
+  "strata": {
+    "blank_margin": {
+      "n_caps": 6,
+      "n_boxes": 3,
+      "briefs": [
+        "E01-001",
+        "E01-003",
+        "E01-007"
+      ],
+      "methods": {
+        "j0": {
+          "top_seam_lpips": 0.2773727672174573,
+          "bottom_seam_lpips": 0.29648569878190756,
+          "cap_6_lpips": 0.2906424440443516,
+          "stripe_index": 1.332779915535924
+        },
+        "k2": {
+          "top_seam_lpips": 0.32233523049702245,
+          "bottom_seam_lpips": 0.348823182284832,
+          "cap_6_lpips": 0.3353168320738607,
+          "stripe_index": 1.332779915535924
+        },
+        "j1": {
+          "top_seam_lpips": 0.30257263748596114,
+          "bottom_seam_lpips": 0.35479742210979265,
+          "cap_6_lpips": 0.33268156709770363,
+          "stripe_index": 1.332779915535924
+        },
+        "j3_g020": {
+          "top_seam_lpips": 0.30642159686734277,
+          "bottom_seam_lpips": 0.3574225598325332,
+          "cap_6_lpips": 0.3356552730417914,
+          "stripe_index": 1.332779915535924
+        },
+        "k1_noj3": {
+          "top_seam_lpips": 0.3096734448336065,
+          "bottom_seam_lpips": 0.3411827180534601,
+          "cap_6_lpips": 0.3279905382336842,
+          "stripe_index": 1.332779915535924
+        },
+        "k1_g030": {
+          "top_seam_lpips": 0.3213307618473967,
+          "bottom_seam_lpips": 0.3476967935760816,
+          "cap_6_lpips": 0.3351872995909717,
+          "stripe_index": 1.332779915535924
+        }
+      }
+    },
+    "other": {
+      "n_caps": 14,
+      "n_boxes": 7,
+      "briefs": [
+        "E01-002",
+        "E01-004",
+        "E01-005",
+        "E01-006",
+        "E01-008",
+        "E01-009",
+        "E01-010"
+      ],
+      "methods": {
+        "j0": {
+          "top_seam_lpips": 0.42748324253729414,
+          "bottom_seam_lpips": 0.39677862929446356,
+          "cap_6_lpips": 0.41435751744679045,
+          "stripe_index": 1.2896124767872714
+        },
+        "k2": {
+          "top_seam_lpips": 0.42415230934109005,
+          "bottom_seam_lpips": 0.4027662468808038,
+          "cap_6_lpips": 0.41677894194920856,
+          "stripe_index": 1.2570610696691262
+        },
+        "j1": {
+          "top_seam_lpips": 0.42907350403921946,
+          "bottom_seam_lpips": 0.40029735224587576,
+          "cap_6_lpips": 0.4172684167112623,
+          "stripe_index": 1.26808514646664
+        },
+        "j3_g020": {
+          "top_seam_lpips": 0.42824727083955494,
+          "bottom_seam_lpips": 0.39932122826576233,
+          "cap_6_lpips": 0.4165340747152056,
+          "stripe_index": 1.2570610696691262
+        },
+        "k1_noj3": {
+          "top_seam_lpips": 0.4254579043814114,
+          "bottom_seam_lpips": 0.4053532044802393,
+          "cap_6_lpips": 0.41931136165346417,
+          "stripe_index": 1.2824793653782616
+        },
+        "k1_g030": {
+          "top_seam_lpips": 0.42457575670310427,
+          "bottom_seam_lpips": 0.40261396978582653,
+          "cap_6_lpips": 0.4173009012426649,
+          "stripe_index": 1.2570610696691262
+        }
+      }
+    }
+  },
+  "per_box": {
+    "E01-001": {
+      "j0": {
+        "top_seam_lpips": 0.10685890074819326,
+        "bottom_seam_lpips": 0.09820662159472704,
+        "cap_6_lpips": 0.1254556936522325,
+        "stripe_index": 1.4204408246354288
+      },
+      "k2": {
+        "top_seam_lpips": 0.11462499108165503,
+        "bottom_seam_lpips": 0.19415414333343506,
+        "cap_6_lpips": 0.16177929006516933,
+        "stripe_index": 1.4204408246354288
+      },
+      "j1": {
+        "top_seam_lpips": 0.09635432343930006,
+        "bottom_seam_lpips": 0.18422449147328734,
+        "cap_6_lpips": 0.16339501179754734,
+        "stripe_index": 1.4204408246354288
+      },
+      "j3_g020": {
+        "top_seam_lpips": 0.1031500669196248,
+        "bottom_seam_lpips": 0.18463626317679882,
+        "cap_6_lpips": 0.16565079800784588,
+        "stripe_index": 1.4204408246354288
+      },
+      "k1_noj3": {
+        "top_seam_lpips": 0.09513914259150624,
+        "bottom_seam_lpips": 0.18129570595920086,
+        "cap_6_lpips": 0.15769650445630154,
+        "stripe_index": 1.4204408246354288
+      },
+      "k1_g030": {
+        "top_seam_lpips": 0.11234347801655531,
+        "bottom_seam_lpips": 0.19235233217477798,
+        "cap_6_lpips": 0.1617226805537939,
+        "stripe_index": 1.4204408246354288
+      }
+    },
+    "E01-002": {
+      "j0": {
+        "top_seam_lpips": 0.4289575144648552,
+        "bottom_seam_lpips": 0.436186246573925,
+        "cap_6_lpips": 0.43588662644227344,
+        "stripe_index": 1.3335238787620005
+      },
+      "k2": {
+        "top_seam_lpips": 0.4151119813323021,
+        "bottom_seam_lpips": 0.43807022273540497,
+        "cap_6_lpips": 0.4295100023349126,
+        "stripe_index": 1.3335238787620005
+      },
+      "j1": {
+        "top_seam_lpips": 0.42719506472349167,
+        "bottom_seam_lpips": 0.44496776908636093,
+        "cap_6_lpips": 0.43818456927935284,
+        "stripe_index": 1.3335238787620005
+      },
+      "j3_g020": {
+        "top_seam_lpips": 0.42377545684576035,
+        "bottom_seam_lpips": 0.44484227150678635,
+        "cap_6_lpips": 0.4369394779205322,
+        "stripe_index": 1.3335238787620005
+      },
+      "k1_noj3": {
+        "top_seam_lpips": 0.41586678475141525,
+        "bottom_seam_lpips": 0.4386301413178444,
+        "cap_6_lpips": 0.4312271773815155,
+        "stripe_index": 1.3335238787620005
+      },
+      "k1_g030": {
+        "top_seam_lpips": 0.41403159499168396,
+        "bottom_seam_lpips": 0.43821951001882553,
+        "cap_6_lpips": 0.42937466005484265,
+        "stripe_index": 1.3335238787620005
+      }
+    },
+    "E01-003": {
+      "j0": {
+        "top_seam_lpips": 0.37643587216734886,
+        "bottom_seam_lpips": 0.4511244148015976,
+        "cap_6_lpips": 0.40268708517154056,
+        "stripe_index": 1.2447773299055702
+      },
+      "k2": {
+        "top_seam_lpips": 0.39823973923921585,
+        "bottom_seam_lpips": 0.503237210214138,
+        "cap_6_lpips": 0.43872372806072235,
+        "stripe_index": 1.2447773299055702
+      },
+      "j1": {
+        "top_seam_lpips": 0.38065121695399284,
+        "bottom_seam_lpips": 0.5147262066602707,
+        "cap_6_lpips": 0.4345581109325091,
+        "stripe_index": 1.2447773299055702
+      },
+      "j3_g020": {
+        "top_seam_lpips": 0.382023349404335,
+        "bottom_seam_lpips": 0.5167695730924606,
+        "cap_6_lpips": 0.4364682734012604,
+        "stripe_index": 1.2447773299055702
+      },
+      "k1_noj3": {
+        "top_seam_lpips": 0.3956220746040344,
+        "bottom_seam_lpips": 0.49312178790569305,
+        "cap_6_lpips": 0.4319058159987132,
+        "stripe_index": 1.2447773299055702
+      },
+      "k1_g030": {
+        "top_seam_lpips": 0.39780306071043015,
+        "bottom_seam_lpips": 0.5006411150097847,
+        "cap_6_lpips": 0.43744298815727234,
+        "stripe_index": 1.2447773299055702
+      }
+    },
+    "E01-004": {
+      "j0": {
+        "top_seam_lpips": 0.39609454572200775,
+        "bottom_seam_lpips": 0.36253634095191956,
+        "cap_6_lpips": 0.38955749571323395,
+        "stripe_index": 1.25071694255035
+      },
+      "k2": {
+        "top_seam_lpips": 0.3900102823972702,
+        "bottom_seam_lpips": 0.36896151304244995,
+        "cap_6_lpips": 0.39109801252683,
+        "stripe_index": 1.1637782114933575
+      },
+      "j1": {
+        "top_seam_lpips": 0.3914773538708687,
+        "bottom_seam_lpips": 0.3669273480772972,
+        "cap_6_lpips": 0.39079422255357105,
+        "stripe_index": 1.1775804081377934
+      },
+      "j3_g020": {
+        "top_seam_lpips": 0.39040056616067886,
+        "bottom_seam_lpips": 0.36800313740968704,
+        "cap_6_lpips": 0.3909575194120407,
+        "stripe_index": 1.1637782114933575
+      },
+      "k1_noj3": {
+        "top_seam_lpips": 0.3914332166314125,
+        "bottom_seam_lpips": 0.37010468542575836,
+        "cap_6_lpips": 0.39184534053007763,
+        "stripe_index": 1.1828229344139798
+      },
+      "k1_g030": {
+        "top_seam_lpips": 0.39035701006650925,
+        "bottom_seam_lpips": 0.3691003769636154,
+        "cap_6_lpips": 0.3916342407464981,
+        "stripe_index": 1.1637782114933575
+      }
+    },
+    "E01-005": {
+      "j0": {
+        "top_seam_lpips": 0.33618786931037903,
+        "bottom_seam_lpips": 0.29098209738731384,
+        "cap_6_lpips": 0.3108958999315898,
+        "stripe_index": 1.4982119827990674
+      },
+      "k2": {
+        "top_seam_lpips": 0.34026292711496353,
+        "bottom_seam_lpips": 0.29757746309041977,
+        "cap_6_lpips": 0.31741567452748615,
+        "stripe_index": 1.4982119827990674
+      },
+      "j1": {
+        "top_seam_lpips": 0.339138999581337,
+        "bottom_seam_lpips": 0.2964084818959236,
+        "cap_6_lpips": 0.3124081989129384,
+        "stripe_index": 1.4982119827990674
+      },
+      "j3_g020": {
+        "top_seam_lpips": 0.34052299708127975,
+        "bottom_seam_lpips": 0.2932162433862686,
+        "cap_6_lpips": 0.31161681811014813,
+        "stripe_index": 1.4982119827990674
+      },
+      "k1_noj3": {
+        "top_seam_lpips": 0.3462916910648346,
+        "bottom_seam_lpips": 0.3046002462506294,
+        "cap_6_lpips": 0.32337326804796857,
+        "stripe_index": 1.4982119827990674
+      },
+      "k1_g030": {
+        "top_seam_lpips": 0.34116964042186737,
+        "bottom_seam_lpips": 0.29893462359905243,
+        "cap_6_lpips": 0.3185034195582072,
+        "stripe_index": 1.4982119827990674
+      }
+    },
+    "E01-006": {
+      "j0": {
+        "top_seam_lpips": 0.4255509227514267,
+        "bottom_seam_lpips": 0.4540838226675987,
+        "cap_6_lpips": 0.4348037888606389,
+        "stripe_index": 1.1575561954025466
+      },
+      "k2": {
+        "top_seam_lpips": 0.41935161501169205,
+        "bottom_seam_lpips": 0.4792267009615898,
+        "cap_6_lpips": 0.45040886600812274,
+        "stripe_index": 1.1575561954025466
+      },
+      "j1": {
+        "top_seam_lpips": 0.41393305361270905,
+        "bottom_seam_lpips": 0.44967860728502274,
+        "cap_6_lpips": 0.43576354285081226,
+        "stripe_index": 1.1575561954025466
+      },
+      "j3_g020": {
+        "top_seam_lpips": 0.41130200028419495,
+        "bottom_seam_lpips": 0.4491804242134094,
+        "cap_6_lpips": 0.434735635916392,
+        "stripe_index": 1.1575561954025466
+      },
+      "k1_noj3": {
+        "top_seam_lpips": 0.4176202118396759,
+        "bottom_seam_lpips": 0.48203787207603455,
+        "cap_6_lpips": 0.4523419241110484,
+        "stripe_index": 1.1575561954025466
+      },
+      "k1_g030": {
+        "top_seam_lpips": 0.41957487165927887,
+        "bottom_seam_lpips": 0.47831277549266815,
+        "cap_6_lpips": 0.4508490413427353,
+        "stripe_index": 1.1575561954025466
+      }
+    },
+    "E01-007": {
+      "j0": {
+        "top_seam_lpips": 0.34882352873682976,
+        "bottom_seam_lpips": 0.34012605994939804,
+        "cap_6_lpips": 0.34378455330928165,
+        "stripe_index": 1.333121592066773
+      },
+      "k2": {
+        "top_seam_lpips": 0.45414096117019653,
+        "bottom_seam_lpips": 0.3490781933069229,
+        "cap_6_lpips": 0.40544747809569043,
+        "stripe_index": 1.333121592066773
+      },
+      "j1": {
+        "top_seam_lpips": 0.43071237206459045,
+        "bottom_seam_lpips": 0.36544156819581985,
+        "cap_6_lpips": 0.4000915785630544,
+        "stripe_index": 1.333121592066773
+      },
+      "j3_g020": {
+        "top_seam_lpips": 0.43409137427806854,
+        "bottom_seam_lpips": 0.37086184322834015,
+        "cap_6_lpips": 0.4048467477162679,
+        "stripe_index": 1.333121592066773
+      },
+      "k1_noj3": {
+        "top_seam_lpips": 0.4382591173052788,
+        "bottom_seam_lpips": 0.34913066029548645,
+        "cap_6_lpips": 0.3943692942460378,
+        "stripe_index": 1.333121592066773
+      },
+      "k1_g030": {
+        "top_seam_lpips": 0.4538457468152046,
+        "bottom_seam_lpips": 0.3500969335436821,
+        "cap_6_lpips": 0.40639623006184894,
+        "stripe_index": 1.333121592066773
+      }
+    },
+    "E01-008": {
+      "j0": {
+        "top_seam_lpips": 0.44432927668094635,
+        "bottom_seam_lpips": 0.4313596412539482,
+        "cap_6_lpips": 0.4417574057976405,
+        "stripe_index": 1.1342007203851683
+      },
+      "k2": {
+        "top_seam_lpips": 0.44046665728092194,
+        "bottom_seam_lpips": 0.43789809942245483,
+        "cap_6_lpips": 0.442787766456604,
+        "stripe_index": 1.1342007203851683
+      },
+      "j1": {
+        "top_seam_lpips": 0.4442836567759514,
+        "bottom_seam_lpips": 0.4399377480149269,
+        "cap_6_lpips": 0.44564097623030346,
+        "stripe_index": 1.1342007203851683
+      },
+      "j3_g020": {
+        "top_seam_lpips": 0.4430258497595787,
+        "bottom_seam_lpips": 0.43946483731269836,
+        "cap_6_lpips": 0.4447574069102605,
+        "stripe_index": 1.1342007203851683
+      },
+      "k1_noj3": {
+        "top_seam_lpips": 0.4415617659687996,
+        "bottom_seam_lpips": 0.4383504092693329,
+        "cap_6_lpips": 0.4446440438429515,
+        "stripe_index": 1.1342007203851683
+      },
+      "k1_g030": {
+        "top_seam_lpips": 0.4412436857819557,
+        "bottom_seam_lpips": 0.43682661652565,
+        "cap_6_lpips": 0.4436321059862773,
+        "stripe_index": 1.1342007203851683
+      }
+    },
+    "E01-009": {
+      "j0": {
+        "top_seam_lpips": 0.4965762570500374,
+        "bottom_seam_lpips": 0.36640502512454987,
+        "cap_6_lpips": 0.436244194706281,
+        "stripe_index": 1.2378715501932194
+      },
+      "k2": {
+        "top_seam_lpips": 0.4991235211491585,
+        "bottom_seam_lpips": 0.36799997091293335,
+        "cap_6_lpips": 0.4418758153915405,
+        "stripe_index": 1.1705916109239158
+      },
+      "j1": {
+        "top_seam_lpips": 0.49782460182905197,
+        "bottom_seam_lpips": 0.3693518713116646,
+        "cap_6_lpips": 0.43979524075984955,
+        "stripe_index": 1.1705916109239158
+      },
+      "j3_g020": {
+        "top_seam_lpips": 0.49802185595035553,
+        "bottom_seam_lpips": 0.3683830574154854,
+        "cap_6_lpips": 0.43976374963919324,
+        "stripe_index": 1.1705916109239158
+      },
+      "k1_noj3": {
+        "top_seam_lpips": 0.4987984150648117,
+        "bottom_seam_lpips": 0.3709969148039818,
+        "cap_6_lpips": 0.4439428895711899,
+        "stripe_index": 1.2964398414844922
+      },
+      "k1_g030": {
+        "top_seam_lpips": 0.4997982457280159,
+        "bottom_seam_lpips": 0.3668467849493027,
+        "cap_6_lpips": 0.4416660318771998,
+        "stripe_index": 1.1705916109239158
+      }
+    },
+    "E01-010": {
+      "j0": {
+        "top_seam_lpips": 0.4646863117814064,
+        "bottom_seam_lpips": 0.43589723110198975,
+        "cap_6_lpips": 0.45135721067587536,
+        "stripe_index": 1.415206067418548
+      },
+      "k2": {
+        "top_seam_lpips": 0.4647391811013222,
+        "bottom_seam_lpips": 0.42962975800037384,
+        "cap_6_lpips": 0.44435645639896393,
+        "stripe_index": 1.3415648879178281
+      },
+      "j1": {
+        "top_seam_lpips": 0.4896617978811264,
+        "bottom_seam_lpips": 0.4348096400499344,
+        "cap_6_lpips": 0.4582921663920085,
+        "stripe_index": 1.4049312288559874
+      },
+      "j3_g020": {
+        "top_seam_lpips": 0.4906821697950363,
+        "bottom_seam_lpips": 0.43215862661600113,
+        "cap_6_lpips": 0.45696791509787243,
+        "stripe_index": 1.3415648879178281
+      },
+      "k1_noj3": {
+        "top_seam_lpips": 0.46663324534893036,
+        "bottom_seam_lpips": 0.43275216221809387,
+        "cap_6_lpips": 0.44780488808949787,
+        "stripe_index": 1.3746000044005762
+      },
+      "k1_g030": {
+        "top_seam_lpips": 0.465855248272419,
+        "bottom_seam_lpips": 0.4300571009516716,
+        "cap_6_lpips": 0.44544680913289386,
+        "stripe_index": 1.3415648879178281
+      }
+    }
+  },
+  "fields": [
+    "top_seam_lpips",
+    "bottom_seam_lpips",
+    "cap_6_lpips",
+    "stripe_index"
+  ],
+  "methods": [
+    "j0",
+    "k2",
+    "j1",
+    "j3_g020",
+    "k1_noj3",
+    "k1_g030"
+  ]
+}

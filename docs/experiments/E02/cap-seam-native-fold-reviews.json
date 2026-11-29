@@ -1,0 +1,186 @@
+{
+  "s1": {
+    "42": {
+      "fingerprint": "da4598b07c095b700fa61496a620659c947b67033d4fbca6fd6b3c315ba9af8b",
+      "samples": {
+        "E01-001": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线左半段贴着一条笔直暗带，横穿深色林地纹理。"
+        },
+        "E01-002": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线左段到中部有一条直的灰棕暗带，横切橙色与灰蓝色笔触。"
+        },
+        "E01-003": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线左段至中段有笔直的深绿暗带，横过斜向草叶。"
+        },
+        "E01-004": {
+          "visible_artifact": false,
+          "notes": "灰枝与茎秆在背面与底面折线两侧有细节软化，五条折线中心未见清楚的贴边条带。"
+        },
+        "E01-005": {
+          "visible_artifact": true,
+          "notes": "正面与顶面的折线中段在浅木纹处形成一条横向密纹边，细木纹从这条直边起突然变密。"
+        },
+        "E01-006": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线左端与中段贴着深蓝绿色暗带，横切橙果和叶片。"
+        },
+        "E01-007": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线左段到中段贴着笔直的灰褐暗带，横过成束的棕色茎秆。"
+        },
+        "E01-008": {
+          "visible_artifact": false,
+          "notes": "蓝叶、红果与细枝在五处折线中心未形成清楚贴边的亮边或暗带。"
+        },
+        "E01-009": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线有笔直的深绿暗带，横穿粉花与深绿叶片。"
+        },
+        "E01-010": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线中段出现一道窄浅亮边，笔直掠过橙色叶片与相邻灰叶。"
+        }
+      }
+    },
+    "1234": {
+      "fingerprint": "4c0fca6ca0258938acc81f93a16c537b5efda8c60f600e66d90cf636fcd63ecb",
+      "samples": {
+        "E01-001": {
+          "visible_artifact": false,
+          "notes": "侧面折线附近的灰底与图案交界随包装轮廓起伏，顶面与底面折线中心也未见明显条带。"
+        },
+        "E01-002": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线左段有一条横穿平坦蓝绿色区域的笔直暗带。"
+        },
+        "E01-003": {
+          "visible_artifact": false,
+          "notes": "背面与底面裁图中的深褐横边位于折线标记上方，折线中心的浅色底未见明显条带。"
+        },
+        "E01-004": {
+          "visible_artifact": false,
+          "notes": "花瓣和茎叶轮廓横过各裁图中心，五条折线上未见清楚贴边的亮边或暗带。"
+        },
+        "E01-005": {
+          "visible_artifact": false,
+          "notes": "背面与底面的左段木纹跨折线后略变柔和，五条折线中心未见明显积线或条带。"
+        },
+        "E01-006": {
+          "visible_artifact": false,
+          "notes": "背面与底面裁图中的深绿叶缘从折线标记上方错开，五条折线中心未见明显异常条带。"
+        },
+        "E01-007": {
+          "visible_artifact": false,
+          "notes": "背面与底面裁图中最明显的深色木纹横边位于折线标记上方，五条折线中心未见明显条带。"
+        },
+        "E01-008": {
+          "visible_artifact": false,
+          "notes": "浅青底上的枝叶与红果轮廓跨过折线，五处折线中心未见沿折线延伸的明显条带。"
+        },
+        "E01-009": {
+          "visible_artifact": true,
+          "notes": "正面与顶面的折线右段贴着一条水平细暗边，沿浅橙色区向右端延伸。"
+        },
+        "E01-010": {
+          "visible_artifact": false,
+          "notes": "果实轮廓和灰褐笔触以弧线或斜向跨过折线，五处折线中心未形成明显贴边条带。"
+        }
+      }
+    }
+  },
+  "s2": {
+    "42": {
+      "fingerprint": "2354d03e9b0cdabffbe594a98d0ef251a13d5d22879c53e0ccb7fb16060cde7c",
+      "samples": {
+        "E01-001": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线左半段贴着一条笔直暗带，横穿深色林地纹理。"
+        },
+        "E01-002": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线左段到中部有一条直的灰棕暗带，横切橙色与灰蓝色笔触。"
+        },
+        "E01-003": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线左段至中段有笔直的深绿暗带，横过斜向草叶。"
+        },
+        "E01-004": {
+          "visible_artifact": false,
+          "notes": "灰枝与茎秆在背面与底面折线两侧有细节软化，五条折线中心未见清楚的贴边条带。"
+        },
+        "E01-005": {
+          "visible_artifact": true,
+          "notes": "正面与顶面的折线中段在浅木纹处形成一条横向密纹边，细木纹从这条直边起突然变密。"
+        },
+        "E01-006": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线左端与中段贴着深蓝绿色暗带，横切橙果和叶片。"
+        },
+        "E01-007": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线左段到中段贴着笔直的灰褐暗带，横过成束的棕色茎秆。"
+        },
+        "E01-008": {
+          "visible_artifact": false,
+          "notes": "蓝叶、红果与细枝在五处折线中心未形成清楚贴边的亮边或暗带。"
+        },
+        "E01-009": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线有笔直的深绿暗带，横穿粉花与深绿叶片。"
+        },
+        "E01-010": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线中段出现一道窄浅亮边，笔直掠过橙色叶片与相邻灰叶。"
+        }
+      }
+    },
+    "1234": {
+      "fingerprint": "139e76ea33a243d966871ab5a13bed8ef280361729d80acf93683be003910037",
+      "samples": {
+        "E01-001": {
+          "visible_artifact": false,
+          "notes": "侧面折线附近的灰底与图案交界随包装轮廓起伏，顶面与底面折线中心也未见明显条带。"
+        },
+        "E01-002": {
+          "visible_artifact": true,
+          "notes": "背面与底面的折线左段有一条横穿平坦蓝绿色区域的笔直暗带。"
+        },
+        "E01-003": {
+          "visible_artifact": false,
+          "notes": "背面与底面裁图中的深褐横边位于折线标记上方，折线中心的浅色底未见明显条带。"
+        },
+        "E01-004": {
+          "visible_artifact": false,
+          "notes": "花瓣和茎叶轮廓横过各裁图中心，五条折线上未见清楚贴边的亮边或暗带。"
+        },
+        "E01-005": {
+          "visible_artifact": false,
+          "notes": "背面与底面的左段木纹跨折线后略变柔和，五条折线中心未见明显积线或条带。"
+        },
+        "E01-006": {
+          "visible_artifact": false,
+          "notes": "背面与底面裁图中的深绿叶缘从折线标记上方错开，五条折线中心未见明显异常条带。"
+        },
+        "E01-007": {
+          "visible_artifact": false,
+          "notes": "背面与底面裁图中最明显的深色木纹横边位于折线标记上方，五条折线中心未见明显条带。"
+        },
+        "E01-008": {
+          "visible_artifact": false,
+          "notes": "浅青底上的枝叶与红果轮廓跨过折线，五处折线中心未见沿折线延伸的明显条带。"
+        },
+        "E01-009": {
+          "visible_artifact": true,
+          "notes": "正面与顶面的折线右段贴着一条水平细暗边，沿浅橙色区向右端延伸。"
+        },
+        "E01-010": {
+          "visible_artifact": false,
+          "notes": "果实轮廓和灰褐笔触以弧线或斜向跨过折线，五处折线中心未形成明显贴边条带。"
+        }
+      }
+    }
+  }
+}

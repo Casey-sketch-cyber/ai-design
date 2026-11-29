@@ -1,6 +1,7 @@
 """Task 32 DEV-only diagnostic ladder and one registered S1/S2 comparison."""
 
 import argparse
+import csv
 from copy import copy
 from dataclasses import replace
 import os
@@ -67,6 +68,11 @@ class Experiment(K2Experiment):
                 raise ValueError(f"Task 24 archive {name} changed")
         self.reference = {seed: read_json(DOCS / f"k2-lock-curves/k2-{seed}.json") for seed in SEEDS}
         self.matched_proof = read_json(DOCS / "matched-baseline-prompts.json")
+        with (DOCS / "matched-baseline-dual/boxes.csv").open(encoding="utf-8", newline="") as stream:
+            scores = [row for row in csv.DictReader(stream) if row["method"] == MATCHED]
+        self.matched_scores = {(int(row["seed"]), row["brief_id"]): row["score_sha256"] for row in scores}
+        if len(scores) != 20 or set(self.matched_scores) != {(seed, brief) for seed in SEEDS for brief in DEV}:
+            raise ValueError("Reviewed Task 30 score evidence must cover exactly twenty DEV cases")
         self.matched_run = (self.root / "outputs/e02/matched-baseline/runs"
                             / self.matched_proof["input_registration_sha256"][:12])
         manifest = {
@@ -110,6 +116,7 @@ class Experiment(K2Experiment):
         receipt = self.matched_proof["pairs"][f"{seed}/{brief['id']}"]
         if (file_hash(atlas.path) != receipt["matched_raw_sha256"]
                 or file_hash(atlas.metadata) != receipt["matched_run_sha256"]
+                or file_hash(job.score) != self.matched_scores[seed, brief["id"]]
                 or read_json(job.score)["input"] != score_input(job)):
             raise ValueError(f"Task 30 matched baseline changed for {atlas.identifier}")
         return job
@@ -187,10 +194,12 @@ def _freeze_implementation():
 
 
 def candidates(exp, device):
+    from .e02_cap_seam_eval import stage0
+    from .e02_k2_lock_workflow import fold_request
     from .methods.v3_cap_seam_engine import CapSeamEngine
 
-    exp.diagnostic_cohort()
     commit = _freeze_implementation()
+    write_json(exp.output / "stage0-diagnosis.json", stage0(exp.diagnostic_cohort()))
     marker = exp.output / "candidate-registration.json"
     frozen = {"commit": commit, "config_sha256": file_hash(CONFIG), "recipes": list(CANDIDATES)}
     if marker.is_file() and read_json(marker) != frozen:
@@ -206,6 +215,9 @@ def candidates(exp, device):
         recipe = {**exp.k2, "cap_seam": method}
         for seed in SEEDS:
             _variant(exp, method, recipe, device, seed=seed, engine_factory=engine, files=PROMOTION_FILES)
+            group = grouped([*original_baselines(exp, seed), *exp.samples(methods=(method,), seed=seed)])
+            request = fold_request(exp, group, method, seed)
+            print(f"Task 32 native-fold request: {request}", flush=True)
 
 
 def main():
