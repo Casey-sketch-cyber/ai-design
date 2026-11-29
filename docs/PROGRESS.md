@@ -4,6 +4,8 @@
 
 ## 当前状态
 
+任务 29 已完成。RK1 与 RK1J 均未晋级，RK1 未触发仅差绝对条带线的例外，保留 K2。RK1 的两个种子 v1 为 1.2776 / 1.2485。RK1J 的两个种子 v1 为 1.2644 / 1.2449。回到任务 26 第 0 阶段，仅准备预登记与补齐基线。 [环带去版式化试水报告](experiments/E02/RING-K1.md)
+
 任务 26 第 0 阶段已完成。五组基线覆盖 40 盒 × 3 种子，共 600 张图与 1,200 条 raw/preflight 评分。复用归档 480 张，在 AutoDL 数据盘补齐 120 张。Full 配置和实现哈希留空，等 Claude 确认主方法后开启后续阶段。 [第 0 阶段报告](experiments/E02/STEP2.md)
 
 ## 待办
@@ -53,7 +55,7 @@
 - [ ] Claude、Gemini：Codex 发布 `step2-blind-v1` 后独立盲评盖面
 - [x] Gemini：任务 28（环带侧条带能否做到第一，**优先**），见 `tasks/28-gemini-ring-stripe.md`（已提交 `docs/RING_STRIPE_GEMINI.md`，分支 `gemini/ring-stripe`）
 - [x] Claude：审查并合并 PR #26（任务 28），已用原始数据复核“Paint3D 条带低是贴边糊掉造成的”；PR #27 退回修改锚定图（2026-11-29）
-- [ ] Codex：任务 29（环带去版式化限时试水），见 `tasks/29-codex-ring-k1.md`；做完回到任务 26 第 0 阶段
+- [x] Codex：任务 29 已完成。[环带去版式化试水报告](experiments/E02/RING-K1.md)
 - [x] 作者：暂停 Step 2 的主方法生成，先研究条带 v1 的突破；Codex 只做任务 26 的第 0 阶段（2026-11-29）
 - [x] Gemini：任务 21，见 `tasks/21-gemini-c3-highres.md`（已提交 `docs/C3_HIGHRES_GEMINI.md` 并补录 4 篇核对文献，分支 `gemini/c3-highres`）
 - [x] Claude：审查任务 01 的 PR #1（2026-11-24，退回）
@@ -72,6 +74,11 @@
 ---
 
 ## 工作记录
+
+### 2026-11-29 · Codex · 环带去版式化一次性试水
+
+- 同一批两个 DEV 种子各十盒，按新环带重跑原 K2 双盖，并使用同文本的 B2-regional-K1 公平对照。先独立冻结双侧描述量，再生成候选。
+- RK1 与 RK1J 均未晋级，RK1 未触发仅差绝对条带线的例外，保留 K2。RK1 的两个种子 v1 为 1.2776 / 1.2485。RK1J 的两个种子 v1 为 1.2644 / 1.2449。回到任务 26 第 0 阶段，仅准备预登记与补齐基线。 [环带去版式化试水报告](experiments/E02/RING-K1.md)
 
 ### 2026-11-29 · Codex · 完成 Step 2 基线阶段
 

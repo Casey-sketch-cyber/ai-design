@@ -1,0 +1,1030 @@
+{
+  "method": "b2_regional_k1",
+  "generation_entry": "DieLineDiffV3.generate(method=b2_regional)",
+  "comparison_inputs": {
+    "task07": "7bef0a64c01d60981d9ab88524eedffec76a5cbf1d60059a8bfd82b20b32ba7e",
+    "task15": "d5f8978424ec268fd317780ade22dd7d3d5f71c791bb33710dfbf132474605b3"
+  },
+  "settings": {
+    "steps": 30,
+    "guidance": 5.0,
+    "regional_weight": 1.0,
+    "cap_band": 16,
+    "share_attention": false,
+    "projection_strength": 0.2,
+    "projection_tail": 0.3,
+    "projection_interval": 3,
+    "controlnet_scale": 0.65
+  },
+  "geometry": {
+    "bleed_owner.png": "d722b166dc94e5e4822f6a174de910ee0d06de5c6759129b9a7b5a085809afe6",
+    "region_map.png": "4e28b4559880d8715f178733707e2ec795f60b587a916b6429162533fcf2b220",
+    "topology.json": "d09c45f26f91b6374e40d708fc0748e7194eb41293ed7274c29fb74b4dd0b616"
+  },
+  "lut_sha256": "4f641d7417f866ba6e20badc60af6f9824aad9215edd67680babceed73896e20",
+  "models": {
+    "sdxl": {
+      "repository": "stabilityai/stable-diffusion-xl-base-1.0",
+      "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+      "weights": {
+        "unet/diffusion_pytorch_model.fp16.safetensors": "83e012a805b84c7ca28e5646747c90a243c65c8ba4f070e2d7ddc9d74661e139",
+        "text_encoder/model.fp16.safetensors": "660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd",
+        "text_encoder_2/model.fp16.safetensors": "ec310df2af79c318e24d20511b601a591ca8cd4f1fce1d8dff822a356bcdb1f4"
+      }
+    },
+    "vae": {
+      "repository": "madebyollin/sdxl-vae-fp16-fix",
+      "revision": "207b116dae70ace3637169f1ddd2434b91b3a8cd",
+      "weights": {
+        "diffusion_pytorch_model.safetensors": "1b909373b28f2137098b0fd9dbc6f97f8410854f31f84ddc9fa04b077b0ace2c"
+      }
+    },
+    "controlnet": {
+      "repository": "diffusers/controlnet-canny-sdxl-1.0",
+      "revision": "eb115a19a10d14909256db740ed109532ab1483c",
+      "weights": {
+        "diffusion_pytorch_model.fp16.safetensors": "b2e7d3921058a442cc80430d1ec8847f42599c705e2451c95e77cf4dcf8d6c25"
+      }
+    }
+  },
+  "generation_source": {
+    "commit": "b18ed8e775bf072fbcd3b32b9f381abdfbdb9728",
+    "ring_block_ast_sha256": "185fa28a74927e816ad38d585e4bbbd4fdb5a8ff3c61377e7e8aaf2dd2d5bbf1",
+    "unchanged_source_files": {
+      "v3_geometry.py": "a5d96d3614c376ffc429bc7844005adebeedeb427199fb678e124dbcd01f7801",
+      "v3_circular.py": "9ef30a3676024943228fc0f107228c5cbf471421094a40d286f161094b473ef6",
+      "v3_attention.py": "9fd3663c96e6b3fbfa66706a3aaa8f98c4a355443141f31e57650613b8f45ffa",
+      "ours_tf.py": "7f8cd89b0af065667fc93625d46bd28d7f605bdc22a975b4bf9c54f3c62a7969",
+      "sdxl.py": "e86d47a54703d5467d842331ce73ec64d0393631463308be48e5b0739c92b7bf",
+      "b2_controlnet.py": "25d7630521deb3b8eeba0fd09a84256279a344276e2db6fad30c28b9ea7c5808"
+    }
+  },
+  "paired_sources": {
+    "E01-001-42": {
+      "raw_sha256": "9024cf4a61f051a05bb3094e838eb0dac85c921b44a9353e5668ade618af2840",
+      "run_sha256": "647109fc2aab3eb20ad0b2a70011d533b988d013ecb73060e5073ff6a171b543",
+      "score_sha256": "b241b748b01972baeaa6b67cc0878bcd6d370254f0c967dcbffd32ca14e13672",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-002-42": {
+      "raw_sha256": "11e82d335e2f7728fd9e557aa3055a36e16c7948ebd3de0c6fb8ad2479c7166d",
+      "run_sha256": "6acac8f8b9b969da562fe20d76f3e62d233586ceb1dd6498eb012214f7e121eb",
+      "score_sha256": "de730668753d2e4aa56df4f85df4e4c3f56e8253e8b34ba4fee9053086167838",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-003-42": {
+      "raw_sha256": "ee204e998acd358995a875c41a8faba3cef05b1d74026c8f900a9e760e741180",
+      "run_sha256": "52acce1aa9aafa50528c1a5915c9b6cd5a505b514de6b62843b17da3913e8c5d",
+      "score_sha256": "e15fa958e4c3b152701d7310052cb535e8657b5172e53fd8b6ce515e7bf0b858",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-004-42": {
+      "raw_sha256": "29182111d76cf61dcfcc19c503b0399d7d7bfff350a9eb4d23efb2a8a61b37d5",
+      "run_sha256": "79f18e64bd2cb3ae2f0b152370f6d7b81fe00cb0d97269ea2e0008e7d547b1a0",
+      "score_sha256": "ea1e373a0ff600c7c240d9b4cc21c7cfcb6dfc7d4e9cecf338cf7c819f8a0124",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-005-42": {
+      "raw_sha256": "71371b3c0072aae118f855f3ae1749ad79fdfdfc1e658afdef39a2ec1f497f77",
+      "run_sha256": "e23b64a307cdb70f5cd5dbbc9e6bb60860b884e52891e8ceaa15cb3e197c2f99",
+      "score_sha256": "de18650ad18b5b4d303dd15ffa398bcae31b6990ad3f9ff23de681a370982151",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-006-42": {
+      "raw_sha256": "1b49b7e6458cac9ecb95563fd9c9e00a2a0b156b0895de05399ae6b0c6344c5c",
+      "run_sha256": "e3a983b5fafb9ee6a9e436593a93c047b2697d14605452f6bcb8e1df30884656",
+      "score_sha256": "63a880c5c550c0b5d5a46f8ad4f1aa67a6fbfc11cf7221fdbd9a50782771814b",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-007-42": {
+      "raw_sha256": "fce190b6fe55bc4fe7c56bbe6a71a76868fd0ab231492ed7d691fd9cb66420b4",
+      "run_sha256": "98f9fe5c94e5544403bc41061705af07c87418148313d7628696eeadf7f0a4b9",
+      "score_sha256": "290c498b7713097e34d3c05996a4d973b6ee99d6bac30ee35c7f62423602f9b1",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-008-42": {
+      "raw_sha256": "e8334cc7532c9ab2b1823bf4dac5794c188e7bc1844ac3c45556f42a2af83301",
+      "run_sha256": "787a79c8389d79e9313a52901b8dac119a41fc242f677cc119c3e9543347ba9a",
+      "score_sha256": "65df556cb57f21e701db0ac1a22b3ed6e66b42d93be0d4d58979470dd39ae198",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-009-42": {
+      "raw_sha256": "f21d6c4bac497dc481f8a973f6cc583a87e726eb7f040c533281379445c4df0e",
+      "run_sha256": "0d0bba560d905ed4c0cf9b20e12ac61d4dc6e113013600565b2d60c615956d33",
+      "score_sha256": "4eec8ead4edc37ca7d86df44df5ac41f8291dd8db102038cc337ff39948ee543",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-010-42": {
+      "raw_sha256": "9cde974170f266c988d1ddc5d0cdb07f8f094593f45b46963647189d6f40c1da",
+      "run_sha256": "7d6bcb5c81e8448dd5d77695bb40e1c5e2323f911b9920e910908f2cd706cfa3",
+      "score_sha256": "4d720786c034c80fd572a16e0d815146a304f529afb9342f0fe2e52209c75a99",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-001-1234": {
+      "raw_sha256": "33fc3df65295c36b670cc256f977e95d103a1ce2fcf02eacbea38b3cf629e293",
+      "run_sha256": "ad542a280f5a07a97350f0898a185c8c7baeba6301668a693035bd0265eb0f56",
+      "score_sha256": "10f3e81ddd0a7bae8010639632c42677698d91f38a314112bcf03782793f48b2",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-002-1234": {
+      "raw_sha256": "13d6f5011aa3e4c36338a2b19877185085106882f1cc5c9ca8faf762c98e99ff",
+      "run_sha256": "abb1c574641f78648279d3a15acf687da76c2846018d67c1910355fa2ce649f5",
+      "score_sha256": "07142fe93a975531eb9c0ba0cd80b515709b3e199f8340cf5b5e58a1d7c143dd",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-003-1234": {
+      "raw_sha256": "eb1e511589c0798900e9eaf9dd55a91a4c08026ed9dd61b79c0f96f1eea6424b",
+      "run_sha256": "42237b5ad66390492aab95819290526e4530148699262ebe0fc87fb8d087b3c5",
+      "score_sha256": "740dc0f00bfce229457d2d9461e1f9e1ced08e24607b0d976e5c431c61cd7cb5",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-004-1234": {
+      "raw_sha256": "0141b2e3e47b0d2a3951649f5046f86ce3577fc41e7ffb58a6cec1530cbede68",
+      "run_sha256": "17d8fcf1a9566c1e2c11efb6aca9d98281b9776212b8f2c9025309bc91f06230",
+      "score_sha256": "8eb13941cf849626730792b0a8687472c6c6f5bf164254547740995f6f354a72",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-005-1234": {
+      "raw_sha256": "0de80f277eb5deb3d849875972cc3ee0f546c5018664a849ab0fb14f64c7c3bb",
+      "run_sha256": "1266814110e87f33e8ca7345efa05a63f5e9d78bf286b64fd9113dd2d62645c8",
+      "score_sha256": "015dfb1d31fa2253dbbc63f36149aefba81278b871db759803a736f07fe95fcd",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-006-1234": {
+      "raw_sha256": "0d3282243ddafe7ebcbfc06e42c1ad99e7543a7f0ea6a649f20297e6da0129b5",
+      "run_sha256": "a3ab7abf89d7dbbe0a6f1cae7734747d715a221cf3a03288d789fc4bee0b9928",
+      "score_sha256": "9a486ef69663bbaf0d3b0693689dc81041b475d6ad4766c19d7d47fb3e73aff0",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-007-1234": {
+      "raw_sha256": "68584dfff4b93d4512cdccb13128ac7cab4d6f4d1fc34c9b26ca292c4369fe0c",
+      "run_sha256": "ae8fc48d4c1a81e1f8d6ff23f00c6a2d33a391a5ab863d8e7bf9d82a8df7a270",
+      "score_sha256": "38b18d21a4b19fee96748b9da96141f96c02bf73162fcecd35de921940be138a",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-008-1234": {
+      "raw_sha256": "a81321bd3bc4c74a0e79aca27d6f1730125345cf15ccee7272aadeaf7bf2fbae",
+      "run_sha256": "5dc1a6cfaaf6290f3050783e4cef24325ef1cb23c0cea2474e6faaf7837a7f91",
+      "score_sha256": "349ddf169f6374eb46da6f5d9ce276634e368f7a4429d9ec1a2de02eebd7f039",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-009-1234": {
+      "raw_sha256": "643a474cfdc76fb154e6b382b140b63a28e0ff0860b5d0dd227f71417f36e212",
+      "run_sha256": "f5e995f98a7bd74847698991ae75d5e13845649dbefc1b75dddabde7680efb72",
+      "score_sha256": "f2f6728017b53ef389decb156e1598dd248766c7acdd6934238a3a581d07078d",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    },
+    "E01-010-1234": {
+      "raw_sha256": "3bf687226cba186a7aea38dd8dd0e102837572d5cf955cc0d55f0b916167c194",
+      "run_sha256": "664b132491b79e62b983dd2afc10f6f5c096c23858bd6be485638830e1dfe649",
+      "score_sha256": "7f91376b7d50411108bd631680276305c71e4856e575906f7dae97d621a5fed6",
+      "sampling": {
+        "steps": 30,
+        "regional_weight": 1.0,
+        "projection_strength": 0.2,
+        "projection_tail": 0.3,
+        "projection_interval": 3,
+        "method": "b2_regional",
+        "share_attention": false,
+        "atlas_size_px": [
+          1592,
+          1792
+        ],
+        "flat_size_px": [
+          1600,
+          1792
+        ]
+      }
+    }
+  },
+  "prompts": {
+    "E01-001": {
+      "positive": {
+        "global": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, #527555",
+        "F": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, prominent illustration of tender green tea leaves, misty mountain ink painting, clear space for product name, color accent #527555",
+        "B": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, continue a single panoramic composition of misty mountain ink painting around the package, calm continuous background, color accent #527555",
+        "L": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, continue a single panoramic composition of misty mountain ink painting around the package, color accent #527555",
+        "R": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, continue a single panoramic composition of misty mountain ink painting around the package, color accent #527555",
+        "T": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, small upright emblem derived from tender green tea leaves, accents from misty mountain ink painting, color accent #527555",
+        "Btm": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, small upright emblem derived from tender green tea leaves, accents from misty mountain ink painting, simple ornamental treatment, color accent #527555"
+      },
+      "negative": "photo of a box, perspective, cast shadow, highlights, watermark, grid, mockup, frame, border, panel, inset picture, card, label, collage, patchwork, split layout, rectangle",
+      "deduplicated": [],
+      "encoded_regions": [
+        "global",
+        "F",
+        "B",
+        "L",
+        "T",
+        "Btm"
+      ],
+      "plan_sha256": "04300232e7b9589baa68b30ea967380eb48e324a1ba148dc75f517e2e520bff5",
+      "tokens": {
+        "tokenizer_1": {
+          "capacity": 77,
+          "counts": {
+            "global": 30,
+            "F": 51,
+            "B": 50,
+            "L": 46,
+            "T": 49,
+            "Btm": 53,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "c798c79b52457f49d5e4663fcc5bf040d705091c3833b08eeeb2aa552ec3bd62"
+        },
+        "tokenizer_2": {
+          "capacity": 77,
+          "counts": {
+            "global": 30,
+            "F": 51,
+            "B": 50,
+            "L": 46,
+            "T": 49,
+            "Btm": 53,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "c798c79b52457f49d5e4663fcc5bf040d705091c3833b08eeeb2aa552ec3bd62"
+        }
+      }
+    },
+    "E01-002": {
+      "positive": {
+        "global": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, #b68a42",
+        "F": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, prominent illustration of golden millet heads, layered mountain terraces, clear space for product name, color accent #b68a42",
+        "B": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, restrained patterns based on layered mountain terraces, sparse product motifs, calm continuous background, color accent #b68a42",
+        "L": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, restrained patterns based on layered mountain terraces, sparse product motifs, color accent #b68a42",
+        "R": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, restrained patterns based on layered mountain terraces, sparse product motifs, color accent #b68a42",
+        "T": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, small upright emblem derived from golden millet heads, accents from layered mountain terraces, color accent #b68a42",
+        "Btm": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, small upright emblem derived from golden millet heads, accents from layered mountain terraces, simple ornamental treatment, color accent #b68a42"
+      },
+      "negative": "photo of a box, perspective, cast shadow, highlights, watermark, grid, mockup, frame, border, panel, inset picture, card, label, collage, patchwork, split layout, rectangle",
+      "deduplicated": [],
+      "encoded_regions": [
+        "global",
+        "F",
+        "B",
+        "L",
+        "T",
+        "Btm"
+      ],
+      "plan_sha256": "81fa788d23f049b64597ad8a29c482c86bb745cd95e0271eb0186b1a72f300ee",
+      "tokens": {
+        "tokenizer_1": {
+          "capacity": 77,
+          "counts": {
+            "global": 25,
+            "F": 45,
+            "B": 46,
+            "L": 42,
+            "T": 43,
+            "Btm": 47,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "3e10ec817dd14c13cecbca0ee60039b8dae02d48f46055472b6d427e5b059da3"
+        },
+        "tokenizer_2": {
+          "capacity": 77,
+          "counts": {
+            "global": 25,
+            "F": 45,
+            "B": 46,
+            "L": 42,
+            "T": 43,
+            "Btm": 47,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "3e10ec817dd14c13cecbca0ee60039b8dae02d48f46055472b6d427e5b059da3"
+        }
+      }
+    },
+    "E01-003": {
+      "positive": {
+        "global": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, #688555",
+        "F": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, prominent illustration of white rice and green rice stalks, river delta paddy ridges, clear space for product name, color accent #688555",
+        "B": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, continue a single panoramic composition of river delta paddy ridges around the package, calm continuous background, color accent #688555",
+        "L": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, continue a single panoramic composition of river delta paddy ridges around the package, color accent #688555",
+        "R": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, continue a single panoramic composition of river delta paddy ridges around the package, color accent #688555",
+        "T": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, small upright emblem derived from white rice and green rice stalks, accents from river delta paddy ridges, color accent #688555",
+        "Btm": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, small upright emblem derived from white rice and green rice stalks, accents from river delta paddy ridges, simple ornamental treatment, color accent #688555"
+      },
+      "negative": "photo of a box, perspective, cast shadow, highlights, watermark, grid, mockup, frame, border, panel, inset picture, card, label, collage, patchwork, split layout, rectangle",
+      "deduplicated": [],
+      "encoded_regions": [
+        "global",
+        "F",
+        "B",
+        "L",
+        "T",
+        "Btm"
+      ],
+      "plan_sha256": "1a95b20362cb40ad372e89b107584a60cd095ff9cc1186789471610e07ed73df",
+      "tokens": {
+        "tokenizer_1": {
+          "capacity": 77,
+          "counts": {
+            "global": 30,
+            "F": 54,
+            "B": 51,
+            "L": 47,
+            "T": 52,
+            "Btm": 56,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "2944a4c3fe5a89021cbd69e4488b3ad26c14879ccc6456027eac431b1c4ae6a5"
+        },
+        "tokenizer_2": {
+          "capacity": 77,
+          "counts": {
+            "global": 30,
+            "F": 54,
+            "B": 51,
+            "L": 47,
+            "T": 52,
+            "Btm": 56,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "2944a4c3fe5a89021cbd69e4488b3ad26c14879ccc6456027eac431b1c4ae6a5"
+        }
+      }
+    },
+    "E01-004": {
+      "positive": {
+        "global": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, #b28d55",
+        "F": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, prominent illustration of wildflower honey and blossoms, wildflower hillsides, clear space for product name, color accent #b28d55",
+        "B": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, restrained patterns based on wildflower hillsides, sparse product motifs, calm continuous background, color accent #b28d55",
+        "L": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, restrained patterns based on wildflower hillsides, sparse product motifs, color accent #b28d55",
+        "R": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, restrained patterns based on wildflower hillsides, sparse product motifs, color accent #b28d55",
+        "T": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, small upright emblem derived from wildflower honey and blossoms, accents from wildflower hillsides, color accent #b28d55",
+        "Btm": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, small upright emblem derived from wildflower honey and blossoms, accents from wildflower hillsides, simple ornamental treatment, color accent #b28d55"
+      },
+      "negative": "photo of a box, perspective, cast shadow, highlights, watermark, grid, mockup, frame, border, panel, inset picture, card, label, collage, patchwork, split layout, rectangle",
+      "deduplicated": [],
+      "encoded_regions": [
+        "global",
+        "F",
+        "B",
+        "L",
+        "T",
+        "Btm"
+      ],
+      "plan_sha256": "70a6fd8c9d99d5e0d16e99cbe11a30e9d55178ef5060c34a3117f02f7ef502a4",
+      "tokens": {
+        "tokenizer_1": {
+          "capacity": 77,
+          "counts": {
+            "global": 25,
+            "F": 45,
+            "B": 46,
+            "L": 42,
+            "T": 43,
+            "Btm": 47,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "283109aefc653c472bb3cd21f2d9d992a91a78222f1cc638a69d639fbc2bef32"
+        },
+        "tokenizer_2": {
+          "capacity": 77,
+          "counts": {
+            "global": 25,
+            "F": 45,
+            "B": 46,
+            "L": 42,
+            "T": 43,
+            "Btm": 47,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "283109aefc653c472bb3cd21f2d9d992a91a78222f1cc638a69d639fbc2bef32"
+        }
+      }
+    },
+    "E01-005": {
+      "positive": {
+        "global": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, #7c694c",
+        "F": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, prominent illustration of woodland shiitake mushrooms, etched woodland and log rings, clear space for product name, color accent #7c694c",
+        "B": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, continue a single panoramic composition of etched woodland and log rings around the package, calm continuous background, color accent #7c694c",
+        "L": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, continue a single panoramic composition of etched woodland and log rings around the package, color accent #7c694c",
+        "R": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, continue a single panoramic composition of etched woodland and log rings around the package, color accent #7c694c",
+        "T": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, small upright emblem derived from woodland shiitake mushrooms, accents from etched woodland and log rings, color accent #7c694c",
+        "Btm": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, small upright emblem derived from woodland shiitake mushrooms, accents from etched woodland and log rings, simple ornamental treatment, color accent #7c694c"
+      },
+      "negative": "photo of a box, perspective, cast shadow, highlights, watermark, grid, mockup, frame, border, panel, inset picture, card, label, collage, patchwork, split layout, rectangle",
+      "deduplicated": [],
+      "encoded_regions": [
+        "global",
+        "F",
+        "B",
+        "L",
+        "T",
+        "Btm"
+      ],
+      "plan_sha256": "7393e68513df743b76d75a0118043c8a65dca6a170de620ddc3fdbd1ef921b20",
+      "tokens": {
+        "tokenizer_1": {
+          "capacity": 77,
+          "counts": {
+            "global": 30,
+            "F": 53,
+            "B": 51,
+            "L": 47,
+            "T": 51,
+            "Btm": 55,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "0545dd470b680309e8594934e507b28b72014cbfbbafecb237e448120f67d36c"
+        },
+        "tokenizer_2": {
+          "capacity": 77,
+          "counts": {
+            "global": 30,
+            "F": 53,
+            "B": 51,
+            "L": 47,
+            "T": 51,
+            "Btm": 55,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "0545dd470b680309e8594934e507b28b72014cbfbbafecb237e448120f67d36c"
+        }
+      }
+    },
+    "E01-006": {
+      "positive": {
+        "global": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, #b27154",
+        "F": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, prominent illustration of sliced and sun-dried orchard fruit, orchard rows on rolling hills, clear space for product name, color accent #b27154",
+        "B": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, restrained patterns based on orchard rows on rolling hills, sparse product motifs, calm continuous background, color accent #b27154",
+        "L": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, restrained patterns based on orchard rows on rolling hills, sparse product motifs, color accent #b27154",
+        "R": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, restrained patterns based on orchard rows on rolling hills, sparse product motifs, color accent #b27154",
+        "T": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, small upright emblem derived from sliced and sun-dried orchard fruit, accents from orchard rows on rolling hills, color accent #b27154",
+        "Btm": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, small upright emblem derived from sliced and sun-dried orchard fruit, accents from orchard rows on rolling hills, simple ornamental treatment, color accent #b27154"
+      },
+      "negative": "photo of a box, perspective, cast shadow, highlights, watermark, grid, mockup, frame, border, panel, inset picture, card, label, collage, patchwork, split layout, rectangle",
+      "deduplicated": [],
+      "encoded_regions": [
+        "global",
+        "F",
+        "B",
+        "L",
+        "T",
+        "Btm"
+      ],
+      "plan_sha256": "6fdc34e9dc41aee5de272b677df03c872c186e47237cc419b43af1d699ff4217",
+      "tokens": {
+        "tokenizer_1": {
+          "capacity": 77,
+          "counts": {
+            "global": 25,
+            "F": 50,
+            "B": 48,
+            "L": 44,
+            "T": 48,
+            "Btm": 52,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "bde3526076d067eb1a4620786ae27f9edaf256b1ee063cb9579e2c5bff0d44da"
+        },
+        "tokenizer_2": {
+          "capacity": 77,
+          "counts": {
+            "global": 25,
+            "F": 50,
+            "B": 48,
+            "L": 44,
+            "T": 48,
+            "Btm": 52,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "bde3526076d067eb1a4620786ae27f9edaf256b1ee063cb9579e2c5bff0d44da"
+        }
+      }
+    },
+    "E01-007": {
+      "positive": {
+        "global": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, #a47b57",
+        "F": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, prominent illustration of whole grains and beans, printed hills of mixed grain, clear space for product name, color accent #a47b57",
+        "B": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, continue a single panoramic composition of printed hills of mixed grain around the package, calm continuous background, color accent #a47b57",
+        "L": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, continue a single panoramic composition of printed hills of mixed grain around the package, color accent #a47b57",
+        "R": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, continue a single panoramic composition of printed hills of mixed grain around the package, color accent #a47b57",
+        "T": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, small upright emblem derived from whole grains and beans, accents from printed hills of mixed grain, color accent #a47b57",
+        "Btm": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, small upright emblem derived from whole grains and beans, accents from printed hills of mixed grain, simple ornamental treatment, color accent #a47b57"
+      },
+      "negative": "photo of a box, perspective, cast shadow, highlights, watermark, grid, mockup, frame, border, panel, inset picture, card, label, collage, patchwork, split layout, rectangle",
+      "deduplicated": [],
+      "encoded_regions": [
+        "global",
+        "F",
+        "B",
+        "L",
+        "T",
+        "Btm"
+      ],
+      "plan_sha256": "e2390db8eb274846aaa7e18ffd0c5cab003c304e8521b5e6da2d6bbb769d306e",
+      "tokens": {
+        "tokenizer_1": {
+          "capacity": 77,
+          "counts": {
+            "global": 30,
+            "F": 52,
+            "B": 51,
+            "L": 47,
+            "T": 50,
+            "Btm": 54,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "4d5ed93ddb1de82acb14250e79bbcf647888d04d70276be26be90f23f0591f37"
+        },
+        "tokenizer_2": {
+          "capacity": 77,
+          "counts": {
+            "global": 30,
+            "F": 52,
+            "B": 51,
+            "L": 47,
+            "T": 50,
+            "Btm": 54,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "4d5ed93ddb1de82acb14250e79bbcf647888d04d70276be26be90f23f0591f37"
+        }
+      }
+    },
+    "E01-008": {
+      "positive": {
+        "global": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, #a66558",
+        "F": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, prominent illustration of red Sichuan peppercorn clusters, mountain pepperbush branches, clear space for product name, color accent #a66558",
+        "B": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, restrained patterns based on mountain pepperbush branches, sparse product motifs, calm continuous background, color accent #a66558",
+        "L": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, restrained patterns based on mountain pepperbush branches, sparse product motifs, color accent #a66558",
+        "R": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, restrained patterns based on mountain pepperbush branches, sparse product motifs, color accent #a66558",
+        "T": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, small upright emblem derived from red Sichuan peppercorn clusters, accents from mountain pepperbush branches, color accent #a66558",
+        "Btm": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, small upright emblem derived from red Sichuan peppercorn clusters, accents from mountain pepperbush branches, simple ornamental treatment, color accent #a66558"
+      },
+      "negative": "photo of a box, perspective, cast shadow, highlights, watermark, grid, mockup, frame, border, panel, inset picture, card, label, collage, patchwork, split layout, rectangle",
+      "deduplicated": [],
+      "encoded_regions": [
+        "global",
+        "F",
+        "B",
+        "L",
+        "T",
+        "Btm"
+      ],
+      "plan_sha256": "b0c099ef166c13bf4673954e6cd5b7618496645937bf9253e9b2ad3adab1c9d7",
+      "tokens": {
+        "tokenizer_1": {
+          "capacity": 77,
+          "counts": {
+            "global": 25,
+            "F": 47,
+            "B": 47,
+            "L": 43,
+            "T": 45,
+            "Btm": 49,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "b49e4da2c4e3c04d83407e7f857b5eec9140ea7120b74eba1c660af683f3ae92"
+        },
+        "tokenizer_2": {
+          "capacity": 77,
+          "counts": {
+            "global": 25,
+            "F": 47,
+            "B": 47,
+            "L": 43,
+            "T": 45,
+            "Btm": 49,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "b49e4da2c4e3c04d83407e7f857b5eec9140ea7120b74eba1c660af683f3ae92"
+        }
+      }
+    },
+    "E01-009": {
+      "positive": {
+        "global": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, #807d68",
+        "F": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, prominent illustration of buckwheat blossoms and triangular grain, mist over upland flower fields, clear space for product name, color accent #807d68",
+        "B": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, continue a single panoramic composition of mist over upland flower fields around the package, calm continuous background, color accent #807d68",
+        "L": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, continue a single panoramic composition of mist over upland flower fields around the package, color accent #807d68",
+        "R": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, continue a single panoramic composition of mist over upland flower fields around the package, color accent #807d68",
+        "T": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, small upright emblem derived from buckwheat blossoms and triangular grain, accents from mist over upland flower fields, color accent #807d68",
+        "Btm": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, wraparound artwork, small upright emblem derived from buckwheat blossoms and triangular grain, accents from mist over upland flower fields, simple ornamental treatment, color accent #807d68"
+      },
+      "negative": "photo of a box, perspective, cast shadow, highlights, watermark, grid, mockup, frame, border, panel, inset picture, card, label, collage, patchwork, split layout, rectangle",
+      "deduplicated": [],
+      "encoded_regions": [
+        "global",
+        "F",
+        "B",
+        "L",
+        "T",
+        "Btm"
+      ],
+      "plan_sha256": "8854b3a65751f34feeb400ff9f5fe5c5a14bc04bb14788af60af51f06d1ece37",
+      "tokens": {
+        "tokenizer_1": {
+          "capacity": 77,
+          "counts": {
+            "global": 30,
+            "F": 56,
+            "B": 52,
+            "L": 48,
+            "T": 54,
+            "Btm": 58,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "8b5321571b0110db44556571ad52cc1a5ca288146c26d9e9b235175d78a9c1c8"
+        },
+        "tokenizer_2": {
+          "capacity": 77,
+          "counts": {
+            "global": 30,
+            "F": 56,
+            "B": 52,
+            "L": 48,
+            "T": 54,
+            "Btm": 58,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "8b5321571b0110db44556571ad52cc1a5ca288146c26d9e9b235175d78a9c1c8"
+        }
+      }
+    },
+    "E01-010": {
+      "positive": {
+        "global": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, #8e6f52",
+        "F": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, prominent illustration of fresh chestnuts and burrs, autumn chestnut grove, clear space for product name, color accent #8e6f52",
+        "B": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, restrained patterns based on autumn chestnut grove, sparse product motifs, calm continuous background, color accent #8e6f52",
+        "L": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, restrained patterns based on autumn chestnut grove, sparse product motifs, color accent #8e6f52",
+        "R": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, restrained patterns based on autumn chestnut grove, sparse product motifs, color accent #8e6f52",
+        "T": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, small upright emblem derived from fresh chestnuts and burrs, accents from autumn chestnut grove, color accent #8e6f52",
+        "Btm": "flat orthographic print artwork, evenly lit, edge-to-edge illustration, small upright emblem derived from fresh chestnuts and burrs, accents from autumn chestnut grove, simple ornamental treatment, color accent #8e6f52"
+      },
+      "negative": "photo of a box, perspective, cast shadow, highlights, watermark, grid, mockup, frame, border, panel, inset picture, card, label, collage, patchwork, split layout, rectangle",
+      "deduplicated": [],
+      "encoded_regions": [
+        "global",
+        "F",
+        "B",
+        "L",
+        "T",
+        "Btm"
+      ],
+      "plan_sha256": "b7f5d8a91ccf1db0b2819229b77d5cadca18821d8861b0b75e85282b93f0a08c",
+      "tokens": {
+        "tokenizer_1": {
+          "capacity": 77,
+          "counts": {
+            "global": 25,
+            "F": 47,
+            "B": 46,
+            "L": 42,
+            "T": 45,
+            "Btm": 49,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "356d1e347fd380ee2c3d1c395962033962d8f53e4be40bd34fc53a6471a4889a"
+        },
+        "tokenizer_2": {
+          "capacity": 77,
+          "counts": {
+            "global": 25,
+            "F": 47,
+            "B": 46,
+            "L": 42,
+            "T": 45,
+            "Btm": 49,
+            "negative": 45
+          },
+          "over_capacity": [],
+          "input_ids_sha256": "356d1e347fd380ee2c3d1c395962033962d8f53e4be40bd34fc53a6471a4889a"
+        }
+      }
+    }
+  },
+  "implementation": {
+    "e02_ring_k1_baseline.py": "6c4e26470f864a68d94e4ba6d0925fa42d37c0bd12e2f979c2f3c6fc4e3acc90",
+    "v3_ring_k1_prompts.py": "9c655e36c8c9ca73fc8a1c78af233b934daa78ff90eee2a5bd6443b1d587c0f9"
+  }
+}
