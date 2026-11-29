@@ -1,0 +1,738 @@
+{
+  "content": {
+    "k2": {
+      "42": {
+        "fingerprint": "5935e704aa658ad78519b79b1184b79a35e2c493d8e3e869bf2d6c101714da8a",
+        "samples": {
+          "E01-001": {
+            "raw_sha256": "dbb84a6c8e0ae0336f825d242562d4ecb9ae89df93227601dd42c748b938079b",
+            "collage": true,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "F、L、B、R的环带被横向硬缝分成数段独立山景，F、R下段的树林又被齐边截断并换成天空；两盖的枝形与林纹各自连续。"
+          },
+          "E01-002": {
+            "raw_sha256": "8f9d706e566993dab9441a67ce64dbe16325c1961a7f46f31cbab87c0e011d36",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧金灰山脊沿错开的岩层衔接，上盖卷叶各沿自己的枝梗，下盖黄灰纹的形状与走向各异。"
+          },
+          "E01-003": {
+            "raw_sha256": "2b726f1cc07b941048e83a19a8c30b62a4b18e7037ec61fe28a0bf771a3ba4ff",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧河水随田埂连续转弯，岸边长草各有方向；上盖蓝白卷纹的尾梢与下盖两侧草结各自不同。"
+          },
+          "E01-004": {
+            "raw_sha256": "f3a019d3ffc8fa307c90d67c0ba78d6a6ff0c598f3e83543b9f0f97c1f46e48b",
+            "collage": true,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "下盖左上橙花旁的竖向硬边切断深色枝条，边两侧的接头错开；环带雏菊的花心、花瓣和上盖卷枝各有自己的轮廓。"
+          },
+          "E01-005": {
+            "raw_sha256": "984631580d2a22ef80c5fa41e2783708cabf841e3aa91d80cb41ad5fca925594",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带上相压的木片各有不同年轮、孔形和树皮边缘，F的伞菌沿伞缘与柄相接，两盖的木块也沿各自曲边叠放。"
+          },
+          "E01-006": {
+            "raw_sha256": "b0e339c6032a0c0ff5bb40b6303a57d6f77605c126417c532cb97a276e20de27",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧色块沿田埂和树冠弯折，上盖两处卷心的开口、白纹和末端各异，下盖长叶顺深色枝梗相接。"
+          },
+          "E01-007": {
+            "raw_sha256": "df2cd3f58af56924bc86f24096278c6db561412767b52b288e785a70948ba7bd",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧浅金田块与树带顺坡起伏，上盖几道白线从卷叶间渐收，下盖两侧眼形和周围竖枝各异。"
+          },
+          "E01-008": {
+            "raw_sha256": "40be7de4fabc8e72c684dcb46ffc8c671c0ddf54e17cd5874afc64a4d277f95c",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧蓝叶和红果分别沿不同分叉展开，果簇的朝向与数量有变化，两盖的长叶叶脉和枝线也各自延伸。"
+          },
+          "E01-009": {
+            "raw_sha256": "f45aeed210c8e6ed212f244eeffc45f529a43d1441f7fe454356ab58ad3e6fd2",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧从淡蓝远山过渡到各色花丛，花茎和田埂连续；上盖卷纹的回钩方向各异，下盖白花与橙花的花形不同。"
+          },
+          "E01-010": {
+            "raw_sha256": "06cdcff446336d1d5cad7374ba72531d379f27b63436d142809555b17ae02db5",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧橙叶的尖端、大小和叶脉分布各异，灰叶相叠处仍可逐片追踪；两盖灰叶与橙果沿各自曲边穿插。"
+          }
+        }
+      },
+      "1234": {
+        "fingerprint": "dabeebf4b59a34bb2800bd58186e7c4764c7444bb508581569c2dcef4dbf9611",
+        "samples": {
+          "E01-005": {
+            "raw_sha256": "765c1577016ec49ac0545e0d83a2247a1693e8a2cb74113bb5796d054d881df7",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带和两盖的木片都有可辨的弧形切面，空心年轮随木片角度和尺寸变化。"
+          },
+          "E01-006": {
+            "raw_sha256": "6188ae0adfcdb52d0ffa1d466a9cca6095c48c0413b45141f5ebd0ea523afc1d",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带果树沿地块曲线穿插，各果簇的轮廓和密度不同；上盖两股水走势各异，底盖果枝连贯。"
+          },
+          "E01-007": {
+            "raw_sha256": "8905bcc55ff3a856cfd8c1b2173a0fa1fb056deafbfc60dbb375137411817a0c",
+            "collage": true,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "F 面左下青蓝色图块以直角边盖住横向木纹，并与右侧弧形麦穗画面硬接。"
+          },
+          "E01-008": {
+            "raw_sha256": "f18cb90404278b92a5cf7e427d7845ce68a1362fa50f874bcdf346183f4e418b",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带的红果沿枝条成簇，果形与叶脉有变化；两盖鸟的体态、羽色和朝向可分别辨认。"
+          },
+          "E01-009": {
+            "raw_sha256": "69811891e39fb1953be5dd113fe26f001c3d6d1f72aa6f84122babbee2151665",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四面山脊的走向和花簇分布自然变化，上盖的白色边框围住卷纹，底盖的花叶仍可分辨。"
+          },
+          "E01-010": {
+            "raw_sha256": "7c6046e9e11ef78d68e7fe548c53d85ca64160772f6916d9b0bc1a34d7c116b9",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带的棕色果壳有不同纹路和果蒂，盖面枝叶连续，猫头鹰双眼各有高光位置。"
+          },
+          "E01-001": {
+            "raw_sha256": "1c9d39989d0ffd9ca6d2af76736d32c9fedb0505844fbb34c321b44fd2012ee5",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "F、L、B、R 的灰底和山景主要在有褶皱的袋口与外轮廓处接合，两盖草图和双鸟的主体线条各自可辨。"
+          },
+          "E01-002": {
+            "raw_sha256": "4f0838286a09715507e9a255b99bab45bbf8f58b3d4ddd12e5f241329ac03f7c",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带的橙白山线和青蓝色带沿起伏轮廓相互穿插，两盖的浅色弯线各有不同形状和走向。"
+          },
+          "E01-003": {
+            "raw_sha256": "e64bcf6e6f66469eb5ddf937d58c3ad1942bfc25ef2aedc9a49bc1d01871f1ad",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带的白色细线沿上、下边缘围合，田野和山坡仍连成景；上盖弯线与底盖的枝叶各有独立轮廓。"
+          },
+          "E01-004": {
+            "raw_sha256": "dbb73656ba5abff06503970f78016b1cef0e3d34c8f10a08cc5e5167e22f42a6",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四个侧面的紫心橙花和深绿长叶外形、叶向各异，两盖花枝均以曲线自然穿插。"
+          }
+        }
+      }
+    },
+    "rk1": {
+      "42": {
+        "fingerprint": "ee4c43f9f6d9fabef48f501d1517c9b9f17af9943ab26218d552f851a995973b",
+        "samples": {
+          "E01-001": {
+            "raw_sha256": "b301ef31b7517ad5e858bbedec134c0ece34c4968153412ee64e267802da29e3",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧深浅山脊随雾层自然淡出，B面亭檐和树梢形态各异；上盖灰叶与下盖山石裂线均各自连续。"
+          },
+          "E01-002": {
+            "raw_sha256": "191ddf2f02e6deb8ef73bbe5da1395a6fe4843607cdf048009005c1896ef9081",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧细线束顺着金黑岩层的弧形转弯，上盖横纹收进不规则的色块边缘，下盖面形两侧的眉纹与眼形有明显区别。"
+          },
+          "E01-003": {
+            "raw_sha256": "692f1b83718b4ad6b9f8fd39db5bf3862c67f03f8e758d56b3bbd8361329ae42",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧的水道和田垄顺岸连续起伏；上盖四角卷纹有不同的枝尾，下盖卷枝穿过草叶时保有各自的曲线。"
+          },
+          "E01-004": {
+            "raw_sha256": "848cb4c16420c1cd37431ee1ea93f02a8a50f1f5c51e2b2690c9cb3a45fc5aca",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "橙花在四侧以不同开合姿态连到各自茎端，两盖的蓝花和细茎也能沿各自的分叉追踪。"
+          },
+          "E01-005": {
+            "raw_sha256": "ecd506e041f18cb8f2ea63b2cebc9c34adabe88e3eb593c1a836aaa53bb53789",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧木片的空心和外圈纹路各不相同，伞菌的菌褶放射到不同伞缘；两盖相叠的木块也可沿曲线辨清。"
+          },
+          "E01-006": {
+            "raw_sha256": "abd541f9f88ef65b49fe74da6c9bc852e62bd79da9c0858469d4ed8112cdda02",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧明黄田面随林带轮廓起伏，树冠的高低和疏密各异；上盖色块与下盖田埂线也顺各自边缘延伸。"
+          },
+          "E01-007": {
+            "raw_sha256": "9a1568c3c5df54d94d6e866e81aa6e2ba966a8c5a1d06dd0560f87d16a207708",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧金色麦穗高低和斜度各异，田坡轮廓向前景连贯过渡；两盖卷纹的卷心、回钩与末端形状可分别辨认。"
+          },
+          "E01-008": {
+            "raw_sha256": "19a0045422b5feec36fcb4d3e505c9435467d4a26b91896f100430ba3ca9940a",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧红果簇的颗数、外缘和挂枝点都不同，上盖深绿叶各沿叶脉延伸，下盖两处斑纹鸟形的姿势和斑点排布不同。"
+          },
+          "E01-009": {
+            "raw_sha256": "3e9d7b628924d1580228e28e769593db7578f64b9328ab6c679c3420d27d1353",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧远景渐淡，前景白花和粉花沿不同茎梗散开；上盖蓝白笔触绕同一个卷心，下盖橙花开口与花缘各异。"
+          },
+          "E01-010": {
+            "raw_sha256": "e3ec14da34965088163a4a21b51962205aa05d2221f4f15c2a26b04a2c979580",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧橙叶各有不同的叶峰、叶缘与细脉，两盖深褐枝在交叉处仍能沿各自枝梗追踪。"
+          }
+        }
+      },
+      "1234": {
+        "fingerprint": "b01e7f2f8de608e0639c9cc20f7ad28262c0f94b89b1467f4c607df2ca37fcd9",
+        "samples": {
+          "E01-001": {
+            "raw_sha256": "b9be28b662a91db99237165e5c11e5c6451272a8eea1484721ad080e9b4783f8",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带远近山脊与松树沿雾层渐淡，上盖两眼线条不一，底盖的树冠和石坡按自然形状遮挡。"
+          },
+          "E01-002": {
+            "raw_sha256": "ad84d26fc32c9fdd19d09e471ddf5d8f9739649ddda8e7ed89e2880be7eaf54b",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带橙白山峰的坡势有别，青色纹带沿弧线演变；两盖卷纹的尖端与开口各不相同。"
+          },
+          "E01-003": {
+            "raw_sha256": "77f0b5d453f567482d84fa5d5e1e54e167c33bc0e0c6adb8a5568cabae8b345b",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四面的梯田等高线沿青色水道转弯，各处弯折粗细有别；上盖眼形和下盖侧脸的轮廓完整。"
+          },
+          "E01-004": {
+            "raw_sha256": "4a86ca73e7a575e14c8e19b2cf58ab8953631cd293e8a791ddb597d5b201ce53",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "各面的橙白花瓣沿独立花茎展开，叶束形状随位置改变，两盖的白花花心和开口角度各异。"
+          },
+          "E01-005": {
+            "raw_sha256": "50eea3e1e30fdabf68f9820240e7108581650f4b3569a8fa6fb5e016515544a5",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四面木片的螺旋内孔、切面边缘和菌柄形态各异，两盖年轮随各块木片的轮廓叠放。"
+          },
+          "E01-006": {
+            "raw_sha256": "9ead222d4d1fe324a89757dbdee67d025205c2fcf436173852bd22f227ab3aaf",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带树丛沿不同田埂曲线排布，上盖水流自有轮廓，底盖人形的帽子与衣褶各不相同。"
+          },
+          "E01-007": {
+            "raw_sha256": "cb8520ec1512d1e3baa26d04cb6621b4f37bd0bd9a6cd517b3d37900e2bc4391",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带橙青色地块沿不规则坡线衔接，灌木簇的外形、位置各异；两盖水流和枝叶轮廓连贯。"
+          },
+          "E01-008": {
+            "raw_sha256": "d40af0346a42e6675396c1ed917ef7a6cfc595d6cf41598c4c828b687f2ddd4e",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带的红果簇和深浅叶片各有枝脉，重叠叶的大小与切口不同，底盖蓝鸟轮廓单一清楚。"
+          },
+          "E01-009": {
+            "raw_sha256": "9898aab5b6d213a3e50303fe901b242ddf9d131987a0351e44e373c9d2760b86",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四面远山转向与前景花簇密度各异，上盖浅橙色轮廓之间保留间隔，底盖花团沿绿叶分布。"
+          },
+          "E01-010": {
+            "raw_sha256": "2fc3a03e9fd84a390d02ff6ee89444870b5d73ef761079f2f4ea02da3390b9d5",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带棕绿叶片的叶脉、枝节和缺口都不同，盖面的淡色小花团也各随枝条展开。"
+          }
+        }
+      }
+    },
+    "rk1j": {
+      "42": {
+        "fingerprint": "03a76ae4a8fee5b92ad3ae007dc219228ecd2021cbd976ef3780808acce099c0",
+        "samples": {
+          "E01-001": {
+            "raw_sha256": "4585266f9204e231a3b5723b92f13d848a623f1a7554ba4b23ee1eb843067f67",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧山脊逐层隐入雾里，B面亭檐的线条清楚；上盖两处卷叶形状不同，下盖岩缝各沿石面走向延展。"
+          },
+          "E01-002": {
+            "raw_sha256": "de47e66db60a88b6c9cda5381799d9c2da636bc5b7350fe746e500bb8b62831d",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧金色和深灰岩层各沿轮廓弯折，上盖的浅色线束长短不一，下盖两眼和眉骨的弧度各异。"
+          },
+          "E01-003": {
+            "raw_sha256": "89dbbbaa1d2a08688dcce50b9f5e29bd46f047115e44918a09c169c4596404a9",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧河湾的深浅边缘随岸线连续变化；上盖的细框围住整幅卷枝图，下盖绿枝的分叉和卷尾形态不同。"
+          },
+          "E01-004": {
+            "raw_sha256": "a00e52a42fbe6655c57e0ab0f0c259b7b440e97a97c0c74a122c476c873a43bd",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧橙花有侧卷、张开和闭合等不同形状，两盖相交的绿梗能各自追到不同的蓝花和芽尖。"
+          },
+          "E01-005": {
+            "raw_sha256": "e56cedf7b2e2ab2ab4973ad2d34bbca36559f817081d436b75c657bf4cff8349",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧树皮、年轮和伞菌各有自己的弯曲边缘，上盖深色木片与下盖浅色木片的孔、纹路和层次均可区分。"
+          },
+          "E01-006": {
+            "raw_sha256": "7a732246f71ee38b83338930eb02d10caabe623552745d1a4e3d57b704e4326f",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧黄田的边线随林带起伏，树冠有高低深浅变化；上盖深绿团块与下盖斜向田埂各有连贯边缘。"
+          },
+          "E01-007": {
+            "raw_sha256": "1d8418cdba52e57c7cb982e467c4f0bd19f8c86a2c10449c2cc6ad184c6ac647",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧近处麦芒随株形向不同方向倾斜，前后田坡连贯；两盖卷纹虽成组，左右回钩的形态和连接方式各异。"
+          },
+          "E01-008": {
+            "raw_sha256": "224bd80199dc3ebc3552012e8a99a495265df8e6dbf176c11606539082396369",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧果簇沿不同分枝生长，叶尖和果簇外形各异；上盖枝条连贯，下盖两处浅色鸟形的方向和斑点分布不同。"
+          },
+          "E01-009": {
+            "raw_sha256": "aa9412a2ce9b22953ff569784c63e4ae58c98a61a6cd7af4d244f1155ac14ffe",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧树带在远处逐渐变淡，近处花头分属不同枝茎；上盖淡色弧线绕中心展开，下盖橙花的朝向和花缘不同。"
+          },
+          "E01-010": {
+            "raw_sha256": "633e4d5c14d0e6918cb5afbd38d86244373c793e2b5df33dfef53c25be90a841",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四侧橙叶的宽窄、叶尖和脉络各异，两盖的褐枝从交叉处各自延伸至不同叶簇。"
+          }
+        }
+      },
+      "1234": {
+        "fingerprint": "ba93f67f1ade46cc9e0b5c83eb1ebd13f622d7681cba885691314ae3bcea4359",
+        "samples": {
+          "E01-001": {
+            "raw_sha256": "0181407a02063b8f8089ae2db5850297fcea4c38d54717df678ff607377c2b1a",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四面松石与远山沿雾气深浅层叠，上盖左右眼睑形状不同，底盖的松枝沿岩面伸展。"
+          },
+          "E01-002": {
+            "raw_sha256": "899eedb7cf9a4125b87d50c1ee0b5c10eb582543c044425300cbe7b407f4ac40",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "橙白各峰的倾斜与岔线有明显变化，环带和两盖的青色及浅色卷边按弯曲轮廓衔接。"
+          },
+          "E01-003": {
+            "raw_sha256": "92744cb6d3b217330c86b0b591f1346dd5749571bf02c7cacfb950a55ca93195",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "梯田线条沿青色水面逐层弯绕，上盖眼纹只有一个主体，底盖侧脸、胡须和同向曲线的边缘可分别辨认。"
+          },
+          "E01-004": {
+            "raw_sha256": "3d03dab1ef663e4efdc4113953bb9ed6ff553a835646f649577c99c5a464fa4e",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四面橙花与白花有不同的瓣形和茎向，两盖的白花和叶片按各自曲面穿插。"
+          },
+          "E01-005": {
+            "raw_sha256": "9f1faf6a24cc086646981a663045c2b228fbe01d88ace8735a4342dcf3b89069",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带的木块孔洞和菌柄纹路各异，上盖横木沿弧边遮住后方木片，底盖同心纹围绕单一孔洞。"
+          },
+          "E01-006": {
+            "raw_sha256": "3795d6d81edf32c80392207c958edbf4a99b534e4593e313d80a6812b75284e4",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "田埂线与树冠在环带上自然起伏；顶盖浅色水柱轮廓完整，底盖坐立人物各有姿态。"
+          },
+          "E01-007": {
+            "raw_sha256": "9ba7d3b4f7da6913b16b7c215b6be9c19c26127ec2d9bb46fe81cdeb4c836cef",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带青橙色带随坡线起伏，上盖水道沿两侧岩缘展开，底盖各簇叶片随不同枝条伸展。"
+          },
+          "E01-008": {
+            "raw_sha256": "e3ce4ee55baaee4c0194521c94cc5d756c2cf111d1db57b303a135cc300a768d",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "红果和青叶在四面的枝网上以各异的果形和叶脉交错，两盖枝条连续，底盖蓝鸟的轮廓清楚。"
+          },
+          "E01-009": {
+            "raw_sha256": "9bb01c93f49d80d8b4e84a5ba0e530e4a0815781b838e9a31dcf8732c9454858",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "环带的远山和近处花田之间有连贯的明暗层次，上盖橙色轮廓各有不同走势，底盖花团大小与位置不一。"
+          },
+          "E01-010": {
+            "raw_sha256": "13387c521aca616aedc159d476ad39ca9c228b0272443204e09996b921807a6b",
+            "collage": false,
+            "ghosting": false,
+            "mirror_repeat": false,
+            "notes": "四面橙绿叶片及枝段的脉络和缺口不同，盖面的浅色花瓣沿不同枝条交叠。"
+          }
+        }
+      }
+    }
+  },
+  "folds": {
+    "k2": {
+      "42": {
+        "fingerprint": "7c66a6ad17ca281c20622599c86c78afa7941212551bad017125e5c036b1af36",
+        "samples": {
+          "E01-001": {
+            "visible_artifact": false,
+            "notes": "E01-001 的 B-Btm 在真折处有可见森林笔触落差。底盖距折约 0、3.13、5 mm 的平均 L* 为 35.76、37.94、41.21，切向能量 0–3 mm 为 0.000294，9–12 mm 为 0.000548。扩展原像素显示细节逐步恢复，未形成有独立带宽的贴折亮暗带。"
+          },
+          "E01-002": {
+            "visible_artifact": false,
+            "notes": "背底黄褐叶面进入盖侧后取得更平的灰绿底色，局部笔触变软，右侧弧形叶脉仍跨折。正顶云线和米白底跨折，未见独立窄带。"
+          },
+          "E01-003": {
+            "visible_artifact": false,
+            "notes": "背底草茎在折线处改变角度、疏密和深浅，两侧都有清晰的长茎与细线。正顶浅青天空和短弯云线无独立贴折窄带。"
+          },
+          "E01-004": {
+            "visible_artifact": false,
+            "notes": "背底灰枝在中段盖侧变浅，但细茎跨折可辨；正顶浅底、花线和灰枝连续，三条体侧折无独立亮暗边。"
+          },
+          "E01-005": {
+            "visible_artifact": false,
+            "notes": "正顶浅木纹两侧疏密不同，纤维方向延续；背底木截面和暗色年轮边随图案轮廓走，未见另起的沿折窄带。"
+          },
+          "E01-006": {
+            "visible_artifact": false,
+            "notes": "正顶深青笔触斜穿折区；背底橙果与绿叶暗块呈不规则内容边界，局部笔触变软。五折未见独立亮暗窄带。"
+          },
+          "E01-007": {
+            "visible_artifact": false,
+            "notes": "背底麦穗、细茎和青褐叶片跨折，盖侧局部趋平、直向色调边界较显眼，仍保有可辨的茎叶内纹。正顶无独立窄带。"
+          },
+          "E01-008": {
+            "visible_artifact": false,
+            "notes": "正顶与背底的青叶、细枝和浅底两侧可辨，个别叶缘在盖侧变软。三条体侧折的红果枝条连续，无独立窄带。"
+          },
+          "E01-009": {
+            "visible_artifact": false,
+            "notes": "背底粉花和绿色细茎跨折，底盖绿色有整体色阶变化且局部较软。正顶云形纹理延续，无从内容分出的窄亮暗带。"
+          },
+          "E01-010": {
+            "visible_artifact": false,
+            "notes": "背底中央橙褐果叶旁有一小段弯曲浅缝，随内容边界转向，灰枝仍跨折。正顶灰叶局部柔化，五折未见独立窄带。"
+          }
+        }
+      },
+      "1234": {
+        "fingerprint": "e0777267fc37b4c403ea7573b89bb26c6297d323abbf85bbf5141beaf140ca36",
+        "samples": {
+          "E01-001": {
+            "visible_artifact": false,
+            "notes": "体侧浅灰底与绿包装轮廓跨折，背右左中段的直向绿边随版面色块。正顶和背底均为较缓灰调变化，无独立贴折窄线。"
+          },
+          "E01-002": {
+            "visible_artifact": false,
+            "notes": "正顶橙白块的深色描线沿弯曲轮廓延续，背底青灰底有浅色阶差，白色山形跨折。无独立窄带。"
+          },
+          "E01-003": {
+            "visible_artifact": false,
+            "notes": "背底左至右的暗横线位于环带侧，约离真折线十余像素，沿赭色板块下沿；盖侧另有平行浅框线。真折处米色底过渡，无独立贴折窄带。"
+          },
+          "E01-004": {
+            "visible_artifact": false,
+            "notes": "正顶橙粉花瓣和浅底跨折；背底左部灰绿与中部花茎继续入盖，部分轮廓变柔。无单独沿折亮暗线。"
+          },
+          "E01-005": {
+            "visible_artifact": false,
+            "notes": "正顶浅木年轮随轮廓弯曲，背底木纹到盖侧变柔，树木界线及浅青底跨折，深浅变化随木纹轮廓。无独立贴折窄带。"
+          },
+          "E01-006": {
+            "visible_artifact": false,
+            "notes": "正顶橙底的暗描线是分散短笔触，背底左侧叶缘和右侧青绿边沿图案转向。五条折未见独立窄带。"
+          },
+          "E01-007": {
+            "visible_artifact": false,
+            "notes": "背底暗横线离真折线十余像素，位于木板画面内；正顶也有随版面走的多条平行木纹。真实折线上无独立窄带。"
+          },
+          "E01-008": {
+            "visible_artifact": false,
+            "notes": "拐折处红果和细枝顺轮廓接续；背底浅青背景连续，右部直绿边随大叶并转向。未见独立贴折窄带。"
+          },
+          "E01-009": {
+            "visible_artifact": false,
+            "notes": "正顶橙底有白色矩形描边，右端沿框线转向；背底花茎延续至盖侧，灰绿明度变化较均匀。真实折线上无独立窄带。"
+          },
+          "E01-010": {
+            "visible_artifact": false,
+            "notes": "正顶橙褐果实、背底绿叶及浅底在折区沿各自轮廓变化，局部笔触变柔。五折未见独立贴折窄带。"
+          }
+        }
+      }
+    },
+    "rk1": {
+      "42": {
+        "fingerprint": "26499885e2d929d179bd7584c7d1a2f01a29d7f0c922348a76caf7b7fe71011d",
+        "samples": {
+          "E01-001": {
+            "visible_artifact": false,
+            "notes": "三条侧折的山石和云雾顺着不规则轮廓相接，F/T 是连通浅雾；B/Btm 上下较大区域分别为深树影与较松的灰绿色林纹，折处未见独立条带或亮边。"
+          },
+          "E01-002": {
+            "visible_artifact": false,
+            "notes": "侧折木纹沿各色木片弯曲，F/T 的明暗跟随浅色木片形状；B/Btm 折上下分别是细密直纹与较宽的弯纹，区别延伸到整个底面一侧。"
+          },
+          "E01-003": {
+            "visible_artifact": false,
+            "notes": "三条侧折的田垄与水面仍顺弧线相接，F/T 是淡雾和远山；B/Btm 从细直草梗转入较软、较宽的草叶纹，交界上未见另叠的条带。"
+          },
+          "E01-004": {
+            "visible_artifact": false,
+            "notes": "侧折的橙色花瓣和绿枝顺各自曲形相接，F/T 与 B/Btm 的细枝和叶片斜穿折位，米色底未见沿折亮边。"
+          },
+          "E01-005": {
+            "visible_artifact": false,
+            "notes": "侧折年轮随木片曲线延伸，F/T 局部的浅白来自菌盖弧缘，折上下可见盖面与下侧放射细褶；B/Btm 为深树皮与浅木纹相邻。"
+          },
+          "E01-006": {
+            "visible_artifact": false,
+            "notes": "侧折深绿竖形和黄色底色各随茎形穿过折位，上下盖折的黄绿斑块与斜枝边缘顺着各自的形状延伸。"
+          },
+          "E01-007": {
+            "visible_artifact": false,
+            "notes": "侧折的山地和麦纹连续，F/T 的浅云边缘呈弧形；B/Btm 从直立细麦梗转为较宽的斜麦叶，变化铺开在底面一侧。"
+          },
+          "E01-008": {
+            "visible_artifact": false,
+            "notes": "侧折的深绿叶缘和红果边缘随枝条走势穿过折位，F/T 与 B/Btm 的米色底在分散叶片之间连续。"
+          },
+          "E01-009": {
+            "visible_artifact": false,
+            "notes": "侧折花田与树影成片分布，F/T 在淡灰天空中只有很轻的色调过渡；B/Btm 从清楚的粉花转入偏暗柔化的花叶，变化覆盖折下一侧。"
+          },
+          "E01-010": {
+            "visible_artifact": false,
+            "notes": "深枝与橙叶斜穿三条侧折，F/T 和 B/Btm 上的叶脉、枝条与底色都在折位延续，未见贴折亮线。"
+          }
+        }
+      },
+      "1234": {
+        "fingerprint": "9ff59b98ab7909693d70b14c38490e7610465aa065febeb851b4092ad24dc638",
+        "samples": {
+          "E01-001": {
+            "visible_artifact": false,
+            "notes": "三条侧折的灰绿山石和细描边斜穿折处，F/T 的浅色雾底连通；B/Btm 上下是岩面与较浅的雾纹，变化在较宽区域展开。"
+          },
+          "E01-002": {
+            "visible_artifact": false,
+            "notes": "三条侧折及 F/T 的橙色、米色块边缘沿黑线弯曲；B/Btm 的蓝绿色在折下整块稍浅，浅色岩片的轮廓穿过折位。"
+          },
+          "E01-003": {
+            "visible_artifact": false,
+            "notes": "三条侧折的蓝绿交界随地形曲线转向，F/T 的深绿线条在黄底上自然起伏，B/Btm 是绿色地形与轮廓线相邻。"
+          },
+          "E01-004": {
+            "visible_artifact": false,
+            "notes": "侧折的绿枝沿长弧延伸，F/T 的橙白花瓣与 B/Btm 的白花花茎分别沿自然曲边跨过折位。"
+          },
+          "E01-005": {
+            "visible_artifact": false,
+            "notes": "各侧折的木片曲边和浅绿底保持连通，F/T 的浅色木纹是一整片宽木面，B/Btm 的深边沿木片轮廓上下转折。"
+          },
+          "E01-006": {
+            "visible_artifact": false,
+            "notes": "侧折多条绿色和橙色长形越过折位，F/T 的浅底随不规则黑线变形，B/Btm 的深线沿绿块边缘弯向折线上方。"
+          },
+          "E01-007": {
+            "visible_artifact": false,
+            "notes": "三条侧折的青橙色块轮廓贯穿折位；F/T 的浅亮笔触落在青标上方，B/Btm 的暗绿随植被轮廓起伏。"
+          },
+          "E01-008": {
+            "visible_artifact": false,
+            "notes": "三条侧折的红果、深绿叶和细枝各自连续，F/T 的红果轮廓自然相接，B/Btm 的枝条从浅底处斜穿折位。"
+          },
+          "E01-009": {
+            "visible_artifact": false,
+            "notes": "三条侧折的远山和花田在折两侧连贯，F/T 的灰云在浅橙底上边缘柔和；B/Btm 折下整片花叶更柔，折位未见独立贴条。"
+          },
+          "E01-010": {
+            "visible_artifact": false,
+            "notes": "侧折的橙叶、细枝和淡色花均沿自身形状延伸；F/T 的折处棕叶纹上下有变化，浅底和多处橙叶仍跨折，B/Btm 的叶形沿弧边延续。"
+          }
+        }
+      }
+    },
+    "rk1j": {
+      "42": {
+        "fingerprint": "53c58c253ee08c06fb76fa8425542c8cc6c75bfca76b2043170a58185ec10112",
+        "samples": {
+          "E01-001": {
+            "visible_artifact": false,
+            "notes": "三条侧折的岩壁与雾面沿曲边过渡，F/T 的浅底连通；B/Btm 折界两边的深灰林纹与浅灰树影占据较宽区域，未见独立条带。"
+          },
+          "E01-002": {
+            "visible_artifact": false,
+            "notes": "侧折的深浅年轮顺木片形状展开，F/T 的浅面随弯边拓宽；B/Btm 下方的粗略弧纹与上方密竖纹属较宽的纹理变化。"
+          },
+          "E01-003": {
+            "visible_artifact": false,
+            "notes": "侧折的田垄和水岸仍随曲线衔接，F/T 的远山边缘融进淡雾；B/Btm 青标处是细草梗和较软草叶的宽幅区别。"
+          },
+          "E01-004": {
+            "visible_artifact": false,
+            "notes": "侧折的橙花与绿叶由自然弧面围合，上下盖折的青绿叶茎穿过青标位置，浅色空隙保持相通。"
+          },
+          "E01-005": {
+            "visible_artifact": false,
+            "notes": "侧折年轮随轮廓转弯；F/T 的白色随菌盖轮廓展开，与下方放射细褶相接，B/Btm 的深树纹和浅色年轮各按自身弧度分布。"
+          },
+          "E01-006": {
+            "visible_artifact": false,
+            "notes": "三条侧折的黄底与绿色纵形跨过折位，F/T 左侧深枝向下斜行，B/Btm 右侧几条深边依附各自枝形。"
+          },
+          "E01-007": {
+            "visible_artifact": false,
+            "notes": "侧折的麦穗和山坡纹理连贯，F/T 白云随圆弧起伏；B/Btm 下侧的宽斜麦叶与上侧细麦梗有清楚的纹理变化。"
+          },
+          "E01-008": {
+            "visible_artifact": false,
+            "notes": "侧折的红果成团且叶枝轮廓相连，F/T 的深叶直穿折位，B/Btm 的浅底连续到叶缘两侧。"
+          },
+          "E01-009": {
+            "visible_artifact": false,
+            "notes": "侧折的花田和林影维持各自的自然轮廓，F/T 的天空仅有浅色调变化；B/Btm 折下的花叶普遍变软，在整片下方延展。"
+          },
+          "E01-010": {
+            "visible_artifact": false,
+            "notes": "侧折的橙叶脉与褐色细枝在折两边延续，F/T 与 B/Btm 上多支深色小枝跨折，底色和对侧叶片之间未见独立亮边。"
+          }
+        }
+      },
+      "1234": {
+        "fingerprint": "1e5db8191817af409f7be5d7e3d7a8af31a2461f4d428d6230f953fef510f49f",
+        "samples": {
+          "E01-001": {
+            "visible_artifact": false,
+            "notes": "三条侧折上灰绿石纹、树影和雾色顺着各自轮廓相接，F/T 保持浅灰底；B/Btm 的亮雾呈宽片状散开。"
+          },
+          "E01-002": {
+            "visible_artifact": false,
+            "notes": "橙、米白、蓝绿块的曲边跨过各侧折，F/T 仍沿黑色曲线相接；B/Btm 折下的蓝绿色整片较浅，米白石形仍可跨折追踪。"
+          },
+          "E01-003": {
+            "visible_artifact": false,
+            "notes": "侧折的水面沿弯曲绿岸通过折位，F/T 的深绿长线随坡形起伏，B/Btm 也可见绿纹斜穿折线。"
+          },
+          "E01-004": {
+            "visible_artifact": false,
+            "notes": "侧折的橙色花瓣、白花和细枝顺自然方向排布；F/T 与 B/Btm 的浅绿底和枝叶同时跨过折位。"
+          },
+          "E01-005": {
+            "visible_artifact": false,
+            "notes": "侧折的木片轮廓与纹理跨越折位，F/T 的浅色木芯呈宽片状，B/Btm 的绿底与木片由斜弧边界分隔。"
+          },
+          "E01-006": {
+            "visible_artifact": false,
+            "notes": "三条侧折的深色描边随竖向色块穿过折位；F/T 的浅色部位沿弯曲黑边展开，B/Btm 上缘的黑线也随绿块逐渐高出折位。"
+          },
+          "E01-007": {
+            "visible_artifact": false,
+            "notes": "侧折的橙色轮廓和深绿植被连贯，F/T 的局部浅亮斑位于折线上方，B/Btm 上的深绿跟随宽的植被块面变化。"
+          },
+          "E01-008": {
+            "visible_artifact": false,
+            "notes": "侧折的红果和绿叶沿枝条走向衔接；F/T 红果的浅部随圆边收束，B/Btm 有深色细枝在浅底上斜跨折位。"
+          },
+          "E01-009": {
+            "visible_artifact": false,
+            "notes": "三条侧折的山色和花田连续，F/T 的灰蓝云纹边缘不齐；B/Btm 折下大片深绿花叶更柔，变化铺满折下一侧。"
+          },
+          "E01-010": {
+            "visible_artifact": false,
+            "notes": "侧折的橙绿叶脉和细枝沿原方向延续，F/T 左侧棕叶纹在折上下有变化，但浅底及多处分叶仍跨折；B/Btm 浅褐描线随叶片转弯。"
+          }
+        }
+      }
+    }
+  }
+}
