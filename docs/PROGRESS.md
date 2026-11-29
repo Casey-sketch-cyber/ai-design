@@ -50,7 +50,8 @@
 - [x] Gemini：任务 25，见 `tasks/25-gemini-step2-prereg.md`（已提交 `docs/STEP2_PREREG_GEMINI.md` 并补录 11 篇统计方法学核对文献，分支 `gemini/step2-prereg`）
 - [x] Claude：审查并合并 PR #25（任务 24）、PR #24（任务 25，解决冲突）；**锁定 K2 为 Step 1 最终配置**，形成任务 26、27（2026-11-29）
 - [x] Codex：任务 26 第 0 阶段已完成。 [第 0 阶段报告](experiments/E02/STEP2.md)
-- [ ] Codex：任务 26 后续阶段，待 Claude 确认主方法。
+- [x] Claude：审查并合并 PR #28（任务 29，未晋级，K2 保持锁定）、PR #29（第 0 阶段）、PR #27（判读手册复审通过）（2026-11-29 晚）
+- [ ] Codex：任务 30（补提示词匹配基线 B2-regional-M 并复核五关；走 A 时直接继续任务 26 后续阶段），见 `tasks/30-codex-matched-baseline.md`
 - [x] Gemini：任务 27 第 1、2 节（PR #27 已合并：压力测试简报与判读手册，锚定图已去标签）；第 3 节待 `step2-blind-v1` 发布后执行
 - [ ] Claude、Gemini：Codex 发布 `step2-blind-v1` 后独立盲评盖面
 - [x] Gemini：任务 28（环带侧条带能否做到第一，**优先**），见 `tasks/28-gemini-ring-stripe.md`（已提交 `docs/RING_STRIPE_GEMINI.md`，分支 `gemini/ring-stripe`）
@@ -74,6 +75,14 @@
 ---
 
 ## 工作记录
+
+### 2026-11-29 · claude · main（晚）
+- **完成**：审查并合并 PR #28（任务 29）、PR #29（任务 26 第 0 阶段）、PR #27（任务 27 复审）；下达任务 30。
+- **结论**：
+  - RK1/RK1J 未晋级，按预登记止损，K2 保持锁定；
+  - B2-regional-K1（平面基线换去版式化提示词）的条带 v1 为 1.084 / 1.075，七缝 LPIPS 在种子 1234 上优于提示词匹配的 RK1；
+  - 由此发现：K2 的盖面提示词与 B2-regional 的不一致，现有的 B2-regional 不是严格的“只差拓扑”对照，所以补 B2-regional-M，在 Step 2 主方法生成之前复核五关；
+  - Claude 为审计核对了 `docs/rubric-anchors/SOURCES.md`。该文件只记录 4 张 DEV 锚定图的来源，与 TEST 盲评映射无关；论文中披露这一点。
 
 ### 2026-11-29 · Codex · 环带去版式化一次性试水
 

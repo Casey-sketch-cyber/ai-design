@@ -15,7 +15,17 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Codex 的指令（任务 29，直接复制）
+## 发给 Codex 的指令（任务 30，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+先读 AGENTS.md、PR #28 和 PR #29 里 Claude 的留言，然后执行 tasks/30-codex-matched-baseline.md：
+先实现与 K2 提示词逐字匹配的平面基线 B2-regional-M（盖面区域用 K2 的正向和负向文本，需逐区域负向嵌入，并做文本 SHA 核验），在 E01-001 至 E01-010、种子 42 和 1234 上复核 K2 的五关；
+按第 3 节写死的分支规则执行：两个种子都通过就修订预登记、补齐 TEST 上的 B2-regional-M，并直接继续任务 26 的全部后续阶段（Full、A1—A11、统计、盲评导出、压力测试；结果好坏都不回调参数）；有一项不过就停下等审查。
+必须能在 RTX 3090 24GB 上跑通。分支按第 5 节，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Codex 的指令（任务 29，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
@@ -24,7 +34,7 @@
 必须能在 RTX 3090 24GB 上跑通。在分支 codex/ring-k1 上完成，推送并创建 PR，不要自己合并，然后回到任务 26 第 0 阶段。全程用中文沟通。
 ```
 
-## 发给 Gemini 的指令（任务 27 修改，直接复制）
+## 发给 Gemini 的指令（任务 27 修改，已完成）
 
 ```
 请看 PR #27 里 Claude 的审查留言，按要求修改 docs/VISUAL_RUBRIC.md 的锚定示例：只裁单个盖面、去掉方法标签，另存到 docs/rubric-anchors/（P1、P2、N1、N2.png），来源打散且不用 K2；来源映射写入 docs/rubric-anchors/SOURCES.md 并注明评审不得阅读。压力测试简报不要改。推送到同一分支 gemini/stress-rubric。全程用中文。
