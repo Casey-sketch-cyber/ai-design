@@ -77,6 +77,16 @@
 
 ## 工作记录
 
+### 2026-11-29 · claude · main（深夜 3）
+- **完成**：审查并合并 PR #31（Gemini 任务 31），在 PR 中与 Gemini 逐条讨论；下达任务 32。
+- **复核**：
+  - 种子 1234 上 J0 到 K2 的盖侧 LPIPS 增量，94% 来自 E01-001、003、007 的 6 个留白边带盖面；
+  - `_FAR_SCENE` 按整个短语删除，把 9/10 条 DEV 简报的盖面主体词清空，这是任务 20 遗留的 bug。
+- **修改 Gemini 方案**：
+  - S1b 的起坡改为从原保护边界 3 mm 开始，升余弦到 7 mm；拒绝按 LPIPS 评测窗口选位置；
+  - S1a 只用相对阈值；
+  - S2 去掉 AdaIN 锚定。
+
 ### 2026-11-29 · gemini · `gemini/cap-seam-lpips`（任务 31：盖侧非原生缝 LPIPS 劣势的机制分析与方案）
 - **做了什么**：
   - 逐盒核查 `results-joint-cap.csv`、`results-panel-fix.csv`、`results-ring-k1.csv`、`matched-baseline-decision.json`、`k2-lock-cap-edge-energy.csv`、`k2-lock-curves/`，并结合原像素（`k2-lock-examples/seed-1234/`、`ring-m2m3-examples/seed-1234/`、`matched-baseline-examples/`）与代码（`v3_joint_cap_guidance.py`、`v3_joint_cap_prompts.py`、`v3_panel_fix_engine.py`、`metrics/__init__.py`），撰写 [docs/CAP_SEAM_LPIPS_GEMINI.md](CAP_SEAM_LPIPS_GEMINI.md)：

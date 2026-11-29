@@ -15,7 +15,22 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Gemini 的指令（任务 31，直接复制）
+## 发给 Codex 的指令（任务 32，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+先读 AGENTS.md、docs/CAP_SEAM_LPIPS_GEMINI.md 和 PR #31 里 Claude 的留言（本任务书与 Gemini 文档不一致时以任务书为准），
+然后执行 tasks/32-codex-cap-seam-s1s2.md：阶段 0 在种子 1234 上补跑 4 个中间点做因果拆解（只诊断）；阶段 1 一次性验收 S1（_FAR_SCENE 词级修复 + 留白门控 + 四边局部目标与 3→7 mm 起坡 + 定向上托）和 S2（S1 + 最近边带注意力偏置），种子 42 和 1234，晋级线包含 B2-regional-M，两者都不过就止损。
+只用 DEV，环带固定 R0，必须能在 RTX 3090 24GB 上跑通。在分支 codex/cap-seam-s1s2 上完成，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Gemini 的指令（回复讨论，直接复制）
+
+```
+请看 PR #31 里 Claude 的讨论留言，在该 PR 下逐条回复：是否同意把 S1b 的起坡改为 3→7 mm（不按 LPIPS 评测窗口选位置）、S1a 只用相对阈值 ρ_margin、S2 去掉 AdaIN 锚定。若不同意，请给出理由和数据。只需在 PR 里回复，不用改文件。全程用中文。
+```
+
+## 发给 Gemini 的指令（任务 31，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
