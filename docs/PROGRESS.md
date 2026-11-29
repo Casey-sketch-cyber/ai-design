@@ -50,7 +50,7 @@
 - [ ] Codex：任务 26（Step 2），见 `tasks/26-codex-step2.md`（做完停下等审查）
 - [ ] Gemini：任务 27，见 `tasks/27-gemini-stress-rubric.md`（第 1、2 节尽快交付）
 - [ ] Claude、Gemini：Codex 发布 `step2-blind-v1` 后独立盲评盖面
-- [ ] Gemini：任务 28（环带侧条带能否做到第一，**优先**），见 `tasks/28-gemini-ring-stripe.md`
+- [x] Gemini：任务 28（环带侧条带能否做到第一，**优先**），见 `tasks/28-gemini-ring-stripe.md`（已提交 `docs/RING_STRIPE_GEMINI.md`，分支 `gemini/ring-stripe`）
 - [x] 作者：暂停 Step 2 的主方法生成，先研究条带 v1 的突破；Codex 只做任务 26 的第 0 阶段（2026-11-29）
 - [x] Gemini：任务 21，见 `tasks/21-gemini-c3-highres.md`（已提交 `docs/C3_HIGHRES_GEMINI.md` 并补录 4 篇核对文献，分支 `gemini/c3-highres`）
 - [x] Claude：审查任务 01 的 PR #1（2026-11-24，退回）
@@ -69,6 +69,13 @@
 ---
 
 ## 工作记录
+
+### 2026-11-29 · gemini · `gemini/ring-stripe`（任务 28：环带侧条带机制分析、Paint3D 低分本质与突破可行性评估）
+- **做了什么**：
+  - 核查 `k2-lock-stripe-sources.csv`、`k2-lock-baseline-table.csv`、`k2-lock-curves/k2-{42,1234}.csv`、`stripe-diag.csv`（DEV 10 盒与 TEST 40 盒全量 `interior_energy_*` 及峰值折线贴边/参考能）、`RING-M2M3.md`、`k2-lock-native-folds` 原像素图与 `sdxl.py / v3.py / v3_ring_m2.py` 源码，撰写 [docs/RING_STRIPE_GEMINI.md](RING_STRIPE_GEMINI.md)（开头三行给出机制、方案与把握、建议结论）。
+  - 回答四个核心问题：（1）区分 `F–T`（天空/云缘极低分母放大，原像素零伪影）与竖折（`STYLE` + `clear margins` 独立版面/留白为主，叠加窄侧面 `45 mm` 空间挤压），并查明 `M2` 失败主因在保留 `STYLE`、`B` 面加 `softer details` 致 `B–Btm` 暴涨至 `1.328` 及降权损 `L–B`/出血；（2）实证揭露 **Paint3D 低 `v1`（`1.044 / 1.153`）并非跨面均匀，而是 3D 掠射角糊边（贴折边能量比面内低 15–28 倍，被 `max(1, E/R)` 截断于 1.0）与顶盖平涂（DEV 仅 `0.01 × 10⁻³`、TEST 36–37/40 盒 `< 0.2`）的退化假象**；（3）提出两个不压贴边、增耗 `≤ 0.4 s` 的轻量新方案 `S1 (R-K1)` 与 `S2 (R-J3)` 并分种子评估做到第一的把握（种子 1234 约 `60%–70%`，种子 42 仅 `25%–35%`）；（4）明确建议不暂停 Step 2 重做 Step 1，论文采用“接缝/出血大幅领先 + 条带非劣 + 揭示 Paint3D 糊边本质”写法，并附单次 ≤ 20 min 限时试水兜底线。
+- **没做完什么**：无；任务 28 已完成并提 PR，接下来继续执行任务 27（`gemini/stress-rubric`）。
+- **遇到的坑**：`results-k2-lock.csv` 中历史基线的 `interior_energy` 列未填充，需从 `stripe-diag.csv`（`record_type=real, cohort=history`）提取 Paint3D 与 SyncMVD 的真实六面能量及峰值折线 `a_crease_energy / a_reference_energy_v1`。
 
 ### 2026-11-29 · claude · main（下午）
 - **完成**：审查并合并 PR #25（任务 24）、PR #24（任务 25）。
