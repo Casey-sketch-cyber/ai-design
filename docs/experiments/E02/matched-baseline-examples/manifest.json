@@ -1,0 +1,237 @@
+{
+  "geometry_sha256": "d09c45f26f91b6374e40d708fc0748e7194eb41293ed7274c29fb74b4dd0b616",
+  "columns": [
+    "b2_regional",
+    "b2_regional_m",
+    "k2"
+  ],
+  "native_scale": 1,
+  "native_atlas_rects": {
+    "F-T": [
+      444,
+      307,
+      623,
+      461
+    ],
+    "B-Btm": [
+      1180,
+      1331,
+      1359,
+      1485
+    ]
+  },
+  "examples": {
+    "42/E01-004": {
+      "file": "E01-004-seed-42.png",
+      "sha256": "0d8fc5e663cae36d1a07ada2c9d59eba3de8ab3fddc2f2116c3b1755980c758a",
+      "raw_sha256": {
+        "b2_regional": "29182111d76cf61dcfcc19c503b0399d7d7bfff350a9eb4d23efb2a8a61b37d5",
+        "b2_regional_m": "427cb2d1b72c0d382437ff6a49886d8298322934926f568f9cc2f0b927a41b51",
+        "k2": "f3a019d3ffc8fa307c90d67c0ba78d6a6ff0c598f3e83543b9f0f97c1f46e48b"
+      },
+      "board_windows": {
+        "b2_regional": {
+          "F-T": [
+            12,
+            78,
+            191,
+            232
+          ],
+          "B-Btm": [
+            12,
+            266,
+            191,
+            420
+          ]
+        },
+        "b2_regional_m": {
+          "F-T": [
+            203,
+            78,
+            382,
+            232
+          ],
+          "B-Btm": [
+            203,
+            266,
+            382,
+            420
+          ]
+        },
+        "k2": {
+          "F-T": [
+            394,
+            78,
+            573,
+            232
+          ],
+          "B-Btm": [
+            394,
+            266,
+            573,
+            420
+          ]
+        }
+      }
+    },
+    "42/E01-009": {
+      "file": "E01-009-seed-42.png",
+      "sha256": "3ad9420dc6a2efdd0541236b9547242aa5cea33563df77b7c5f695edc1472628",
+      "raw_sha256": {
+        "b2_regional": "f21d6c4bac497dc481f8a973f6cc583a87e726eb7f040c533281379445c4df0e",
+        "b2_regional_m": "a4e28bae63cda1ed09e5fc6b240fce7d20d73fcca7e21ef403167d9167e26d6c",
+        "k2": "f45aeed210c8e6ed212f244eeffc45f529a43d1441f7fe454356ab58ad3e6fd2"
+      },
+      "board_windows": {
+        "b2_regional": {
+          "F-T": [
+            12,
+            78,
+            191,
+            232
+          ],
+          "B-Btm": [
+            12,
+            266,
+            191,
+            420
+          ]
+        },
+        "b2_regional_m": {
+          "F-T": [
+            203,
+            78,
+            382,
+            232
+          ],
+          "B-Btm": [
+            203,
+            266,
+            382,
+            420
+          ]
+        },
+        "k2": {
+          "F-T": [
+            394,
+            78,
+            573,
+            232
+          ],
+          "B-Btm": [
+            394,
+            266,
+            573,
+            420
+          ]
+        }
+      }
+    },
+    "1234/E01-004": {
+      "file": "E01-004-seed-1234.png",
+      "sha256": "e6046967be73285bafc128e32ba68cd47c7398c013ea70475382fa3c27a3ac41",
+      "raw_sha256": {
+        "b2_regional": "0141b2e3e47b0d2a3951649f5046f86ce3577fc41e7ffb58a6cec1530cbede68",
+        "b2_regional_m": "91548ce1abcfd0afa699abbf04d924b093607f23b1ecf718b22d2211cedefa4c",
+        "k2": "dbb73656ba5abff06503970f78016b1cef0e3d34c8f10a08cc5e5167e22f42a6"
+      },
+      "board_windows": {
+        "b2_regional": {
+          "F-T": [
+            12,
+            78,
+            191,
+            232
+          ],
+          "B-Btm": [
+            12,
+            266,
+            191,
+            420
+          ]
+        },
+        "b2_regional_m": {
+          "F-T": [
+            203,
+            78,
+            382,
+            232
+          ],
+          "B-Btm": [
+            203,
+            266,
+            382,
+            420
+          ]
+        },
+        "k2": {
+          "F-T": [
+            394,
+            78,
+            573,
+            232
+          ],
+          "B-Btm": [
+            394,
+            266,
+            573,
+            420
+          ]
+        }
+      }
+    },
+    "1234/E01-009": {
+      "file": "E01-009-seed-1234.png",
+      "sha256": "34a8543c2836da944aee88335d0133f44883ab81bbc541f6e54918804ef03585",
+      "raw_sha256": {
+        "b2_regional": "643a474cfdc76fb154e6b382b140b63a28e0ff0860b5d0dd227f71417f36e212",
+        "b2_regional_m": "1e1ed1c3e4b62d9effecdb368eea6c343df91e288e366c40807ccb370ca37a2e",
+        "k2": "69811891e39fb1953be5dd113fe26f001c3d6d1f72aa6f84122babbee2151665"
+      },
+      "board_windows": {
+        "b2_regional": {
+          "F-T": [
+            12,
+            78,
+            191,
+            232
+          ],
+          "B-Btm": [
+            12,
+            266,
+            191,
+            420
+          ]
+        },
+        "b2_regional_m": {
+          "F-T": [
+            203,
+            78,
+            382,
+            232
+          ],
+          "B-Btm": [
+            203,
+            266,
+            382,
+            420
+          ]
+        },
+        "k2": {
+          "F-T": [
+            394,
+            78,
+            573,
+            232
+          ],
+          "B-Btm": [
+            394,
+            266,
+            573,
+            420
+          ]
+        }
+      }
+    }
+  }
+}
