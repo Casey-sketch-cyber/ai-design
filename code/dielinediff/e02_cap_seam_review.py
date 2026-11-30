@@ -1,4 +1,4 @@
-"""Export one anonymous original-pixel review batch for the Task 32 DEV caps."""
+"""Export one anonymous original-pixel review batch for each cap experiment."""
 
 from errno import EEXIST, ENOTEMPTY
 import hashlib
@@ -14,21 +14,23 @@ from .e02_k2_lock_blind import FACES, _hash, _json, _native_image, _read, _sourc
 
 
 METHODS = ("k2", "s1", "s2")
+ROUTE_CANDIDATES = ("s3a", "s3b")
 SEEDS = (42, 1234)
 BRIEFS = tuple(f"E01-{number:03d}" for number in range(1, 11))
 PROTOCOL = "e02-cap-seam-blind-v1"
+ROUTE_BLIND_PROTOCOL = "e02-cap-route-blind-v1"
 RUBRIC = Path("docs/VISUAL_RUBRIC.md")
 KEY_BYTES = 32
 
 
-def _dev_samples(experiment, groups_by_seed):
+def _dev_samples(experiment, groups_by_seed, methods=METHODS, *, task="Task 32"):
     """Check the full DEV roster before opening any source image."""
     if set(groups_by_seed) != set(SEEDS):
-        raise ValueError("Task 32 blind review requires both registered DEV seeds")
+        raise ValueError(f"{task} blind review requires both registered DEV seeds")
     geometry = Path(experiment.geometry).resolve()
     samples = []
     for seed in SEEDS:
-        for method in METHODS:
+        for method in methods:
             jobs = groups_by_seed[seed].get(method, ())
             selected = {}
             for job, _ in jobs:
@@ -36,10 +38,10 @@ def _dev_samples(experiment, groups_by_seed):
                 brief = atlas.brief["id"]
                 if (atlas.method != method or atlas.seed != seed or brief not in BRIEFS or brief in selected
                         or Path(atlas.geometry).resolve() != geometry):
-                    raise ValueError(f"Unregistered Task 32 blind review source: {method}/{seed}/{brief}")
+                    raise ValueError(f"Unregistered {task} blind review source: {method}/{seed}/{brief}")
                 selected[brief] = job
             if set(selected) != set(BRIEFS):
-                raise ValueError(f"Task 32 blind review needs ten DEV boxes for {method}/{seed}")
+                raise ValueError(f"{task} blind review needs ten DEV boxes for {method}/{seed}")
             samples.extend(selected[brief] for brief in BRIEFS)
     return samples
 
@@ -72,11 +74,11 @@ def _shuffle_key(private):
     return key
 
 
-def _anonymous_order(entries, key):
+def _anonymous_order(entries, key, *, protocol=PROTOCOL):
     """Use separate HMAC domains for opaque IDs and the single global permutation."""
     if len(key) != KEY_BYTES:
         raise ValueError("Blind review shuffle key must contain exactly 32 bytes")
-    namespace = PROTOCOL.encode("ascii")
+    namespace = protocol.encode("ascii")
     rows = []
     for entry in entries:
         fields = (entry["method"], entry["seed"], entry["brief_id"], entry["face"])
@@ -86,25 +88,25 @@ def _anonymous_order(entries, key):
         identifier = f"blind_{int.from_bytes(tag, 'big') % 10**16:016d}"
         rows.append((order, identifier, entry))
     if len({identifier for _, identifier, _ in rows}) != len(rows):
-        raise RuntimeError("Anonymous Task 32 identifier collision")
+        raise RuntimeError(f"Anonymous {protocol} identifier collision")
     return [(identifier, entry) for _, identifier, entry in sorted(rows)]
 
 
 def _request(manifest, order):
     return {
-        "protocol": PROTOCOL, "rubric_sha256": manifest["rubric_sha256"],
+        "protocol": manifest["protocol"], "rubric_sha256": manifest["rubric_sha256"],
         "manifest_sha256": stable_hash(manifest),
         "images": [{"id": identifier, "png_sha256": manifest["samples"][identifier]["png_sha256"],
                     "size_px": entry["native_size"]} for identifier, entry in order],
     }
 
 
-def _check_existing(public, private_file, base, order):
+def _check_existing(public, private_file, base, order, *, task):
     _private_mode(private_file, 0o600)
     manifest = _read(private_file)
     if ({key: value for key, value in manifest.items() if key != "samples"} != base
             or set(manifest["samples"]) != {identifier for identifier, _ in order}):
-        raise ValueError("Existing anonymous review does not match the current Task 32 registration")
+        raise ValueError(f"Existing anonymous review does not match the current {task} registration")
     allowed = {"request.json", *(f"{identifier}.png" for identifier, _ in order)}
     if (public.is_symlink() or not public.is_dir() or (public / "request.json").is_symlink()
             or {path.name for path in public.iterdir()} != allowed):
@@ -114,19 +116,25 @@ def _check_existing(public, private_file, base, order):
         png = public / f"{identifier}.png"
         if ({key: value for key, value in source.items() if key != "png_sha256"} != entry
                 or png.is_symlink() or not png.is_file() or _hash(png) != source["png_sha256"]):
-            raise ValueError("Source or anonymous crop changed after Task 32 review was prepared")
+            raise ValueError(f"Source or anonymous crop changed after {task} review was prepared")
     request = _request(manifest, order)
     if _read(public / "request.json") != request:
         raise ValueError("The anonymous review request changed after export")
     return request
 
 
-def export_blind(experiment, groups_by_seed, *, rubric=RUBRIC):
+def export_blind(experiment, groups_by_seed, *, rubric=RUBRIC, protocol=PROTOCOL):
     """Seal source bindings and return only the anonymous public directory and request."""
-    jobs = _dev_samples(experiment, groups_by_seed)
+    if protocol == ROUTE_BLIND_PROTOCOL:
+        methods, task = ("k2", *ROUTE_CANDIDATES), "Task 33"
+    elif protocol == PROTOCOL:
+        methods, task = METHODS, "Task 32"
+    else:
+        raise ValueError(f"Unregistered cap review protocol: {protocol}")
+    jobs = _dev_samples(experiment, groups_by_seed, methods, task=task)
     sources = _source_entries(jobs)
-    if len(sources) != len(METHODS) * len(SEEDS) * len(BRIEFS) * len(FACES):
-        raise ValueError("Task 32 blind review requires 120 cap images in one batch")
+    if len(sources) != len(methods) * len(SEEDS) * len(BRIEFS) * len(FACES):
+        raise ValueError(f"{task} blind review requires 120 cap images in one batch")
 
     folder = Path(experiment.output) / "blind-cap-review"
     folder.mkdir(parents=True, exist_ok=True)
@@ -141,11 +149,11 @@ def export_blind(experiment, groups_by_seed, *, rubric=RUBRIC):
         _private_mode(private_file, 0o600)
         _private_mode(private / "shuffle.key", 0o600)
     key = _shuffle_key(private)
-    order = _anonymous_order(sources, key)
-    base = {"protocol": PROTOCOL, "rubric_sha256": _hash(rubric),
+    order = _anonymous_order(sources, key, protocol=protocol)
+    base = {"protocol": protocol, "rubric_sha256": _hash(rubric),
             "shuffle_key_sha256": hashlib.sha256(key).hexdigest()}
     if existing:
-        return public, _check_existing(public, private_file, base, order)
+        return public, _check_existing(public, private_file, base, order, task=task)
 
     with TemporaryDirectory(prefix=".pending-blind-", dir=folder) as directory:
         staged = Path(directory) / "public"
@@ -154,7 +162,7 @@ def export_blind(experiment, groups_by_seed, *, rubric=RUBRIC):
         for identifier, entry in order:
             native = _native_image(entry["raw_path"], entry["native_rect"])
             if _hash(entry["raw_path"]) != entry["raw_sha256"] or list(native.size) != entry["native_size"]:
-                raise ValueError("A Task 32 source changed during the original-pixel blind crop")
+                raise ValueError(f"A {task} source changed during the original-pixel blind crop")
             path = staged / f"{identifier}.png"
             native.save(path, format="PNG", optimize=True)
             records[identifier] = {**entry, "png_sha256": _hash(path)}
@@ -168,5 +176,5 @@ def export_blind(experiment, groups_by_seed, *, rubric=RUBRIC):
         except OSError as error:
             if error.errno not in (EEXIST, ENOTEMPTY):
                 raise
-            request = _check_existing(public, private_file, base, order)
+            request = _check_existing(public, private_file, base, order, task=task)
     return public, request

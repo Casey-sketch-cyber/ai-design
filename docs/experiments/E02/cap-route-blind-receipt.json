@@ -1,0 +1,847 @@
+{
+  "reviewer": "Codex independent DEV cap reviewer",
+  "rubric_version": "step2-rubric-v1",
+  "manifest_sha256": "4fa82d4b377a46452b6e78b442a979b750a0daf8fbcce8c074f1be62234d8d57",
+  "records": [
+    {
+      "id": "blind_0176429592719903",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "木截面的年轮与缺口沿不同轮廓连续展开，间隙随树块自然变化。"
+    },
+    {
+      "id": "blind_6647244337314992",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "灰白卷叶和细长线饰在浅底上连贯交织，卷曲方向与轮廓各异。"
+    },
+    {
+      "id": "blind_0775690312637193",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "橙青色块沿有机曲线衔接，中央浅色轮廓的笔线连续。"
+    },
+    {
+      "id": "blind_7688773969042297",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "右侧鸟与左侧枝叶、红果沿各自轮廓错落分布，遮挡自然。"
+    },
+    {
+      "id": "blind_8644674140158771",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "数道水流分别沿岩壁下落，林地、岩石与水线在交界处自然衔接。"
+    },
+    {
+      "id": "blind_7437461957903864",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "黄绿色带沿不同方向卷曲交叠，深色勾边随色块连续转折。"
+    },
+    {
+      "id": "blind_5226431823291464",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "棕色叶片与果实沿分叉枝条疏密错落，浅色叶影保有独立形态。"
+    },
+    {
+      "id": "blind_1608111465962088",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "米色底纹连续铺开，笔触在相邻区域平顺过渡。"
+    },
+    {
+      "id": "blind_3143844504142781",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "褐色细枝斜向穿过浅底，各处叶片和圆果在大小、朝向上有变化。"
+    },
+    {
+      "id": "blind_0627021664419040",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "黄绿长叶和橙色形块沿起伏的边沿交叠，勾线在交界处连贯。"
+    },
+    {
+      "id": "blind_3609527986042709",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "各块木截面的年轮形状和疏密各异，沿外沿自然收束。"
+    },
+    {
+      "id": "blind_5861653553270764",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "左侧猫头鹰与斜向枝条各有清楚边沿，右侧叶果大小形态各异。"
+    },
+    {
+      "id": "blind_1381949710692263",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "蓝绿叶藤围绕浅底和橙果弯曲延伸，色块边沿随着枝叶走势变化。"
+    },
+    {
+      "id": "blind_9842972824159074",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "层叠木截面沿椭圆边沿自然遮挡，年轮与树皮随各自形状延展。"
+    },
+    {
+      "id": "blind_2291582479605066",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "中央浅色枝干在密集叶丛间分叉，棕橙纹样沿枝条边缘连续。"
+    },
+    {
+      "id": "blind_7119155100614593",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "白色花簇与右下橙花连续散布于绿叶间，大小和花瓣形状各异。"
+    },
+    {
+      "id": "blind_7170810516183729",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "灰色叶片沿棕枝向不同方向伸展，橙色叶形与细叶脉各自完整。"
+    },
+    {
+      "id": "blind_7425789758559664",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "灰色动物侧影由头背到四肢连续勾勒，局部浅色块与肢体转折相合。"
+    },
+    {
+      "id": "blind_7784641791551660",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "两处蓝灰涡纹的卷向和宽窄不同，水线沿弧形与左侧橙色区域相接。"
+    },
+    {
+      "id": "blind_1884462901687138",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "灰色叶形与中央竖向纹样沿褶皱连贯弯折，各个轮廓保有区别。"
+    },
+    {
+      "id": "blind_8663835632221989",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "灰色枝藤自中央向四周分叉，叶片沿枝生长且朝向不同。"
+    },
+    {
+      "id": "blind_0449858471651390",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "白色飞鸟各有不同的展翅姿态，青色水纹沿水平笔触柔和收尾。"
+    },
+    {
+      "id": "blind_6178229491111471",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "右侧白框与左侧卷纹边饰共用橙白配色，框线沿装饰构图收边。"
+    },
+    {
+      "id": "blind_6719818139563664",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "猫头鹰眼周和喙部轮廓清晰，周围棕枝与圆果依自然边沿交叠。"
+    },
+    {
+      "id": "blind_9620477434127382",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "浅棕底上的花瓣和籽形线迹疏密有变，深浅过渡随素描笔触展开。"
+    },
+    {
+      "id": "blind_0132432685522200",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "中心灰色主干连续分出细藤，浅灰叶片轮廓顺着各自枝条展开。"
+    },
+    {
+      "id": "blind_9104678378809948",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "上部深林阴影沿枝叶边缘过渡，下方绿色曲线与坡面自然相接。"
+    },
+    {
+      "id": "blind_9939933512587615",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "白色水线顺着岩缝下落，分叉和岩石遮挡随地形连续变化。"
+    },
+    {
+      "id": "blind_9842437355192357",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "中央木截面的孔洞与外圈年轮沿不规则圆弧延展，邻木各有独立纹理。"
+    },
+    {
+      "id": "blind_8816282828547150",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "左侧深青叶状色块与橙白形体沿不规则曲线相接，墨线延续自然。"
+    },
+    {
+      "id": "blind_7394900744263299",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "浅色花枝在周缘细边框内连续展开，边线与边距形成完整装饰构图。"
+    },
+    {
+      "id": "blind_9883161937049626",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "橙花、粉花与白花在绿色叶丛间自然穿插，各处花形和疏密不同。"
+    },
+    {
+      "id": "blind_3420324444732962",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "粉白小花和橙色大花沿不同方向的绿叶错落分布，叶丛连贯。"
+    },
+    {
+      "id": "blind_0813552494431335",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "米色底上的灰褐形体以连续弧线围合，白色高光沿形体边缘延伸。"
+    },
+    {
+      "id": "blind_6759681819494176",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "右侧浅色形体与左侧青橙笔触循着起伏的轮廓交接，局部勾线连续。"
+    },
+    {
+      "id": "blind_5964034772238510",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "中央灰色纹样向两侧延展，层叠叶形顺各自的褶线和边沿转折。"
+    },
+    {
+      "id": "blind_7129127130322949",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "卷叶形成朝向各异的曲线，横向细线沿装饰走势在端部逐渐收尖。"
+    },
+    {
+      "id": "blind_7107728995940192",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "三只深色小鸟在枝花间姿势各异，绿叶与红果各沿自身轮廓。"
+    },
+    {
+      "id": "blind_4636227011723016",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "橙粉花瓣和绿叶顺着斜向枝条交叠，浅色花瓣边缘沿花形自然转折。"
+    },
+    {
+      "id": "blind_7369493609475438",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "左侧和右下的鸟各有不同姿势，周围白花与红果沿枝条交错。"
+    },
+    {
+      "id": "blind_8709950982921350",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "灰色主干与右侧疏枝相连，深浅叶线依枝叶生长方向连续展开。"
+    },
+    {
+      "id": "blind_3770096400005825",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "蓝绿叶片依枝条朝不同方向伸展，两侧红果依自身边沿相接。"
+    },
+    {
+      "id": "blind_2945122307131778",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "木节空洞、年轮与树皮边沿顺着彼此交错的木块自然起伏。"
+    },
+    {
+      "id": "blind_8779517218241846",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "两侧灰鸟的头颈、翼羽和站姿各异，叠置羽缘顺着翼形展开。"
+    },
+    {
+      "id": "blind_1609320612895036",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "浅色木盘状截面上下相叠，细年轮纹理沿各自边缘连续延伸。"
+    },
+    {
+      "id": "blind_9779376400109807",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "青叶宽窄与倾斜方向各异，浅色枝干和红果沿自然轮廓衔接。"
+    },
+    {
+      "id": "blind_8404454994964361",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "木块孔结和粗细不同的年轮沿各自曲线展开，浅青空隙自然贯通。"
+    },
+    {
+      "id": "blind_1281353125409659",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "绿色叶丛中各组粉白花与橙花大小不一，花叶遮挡边缘连贯。"
+    },
+    {
+      "id": "blind_3346143195411333",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "绿叶与卷曲藤线围绕下方人物形体连续展开，边沿随叶形弯转。"
+    },
+    {
+      "id": "blind_1451702532313480",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "右侧鸟的羽缘与周围红果各自清楚，左侧绿叶沿枝脉错落展开。"
+    },
+    {
+      "id": "blind_7151150320176931",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "中部蓝叶的主脉向各个尖端延伸，红果以各自曲线接入枝条。"
+    },
+    {
+      "id": "blind_1340152076425936",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "弯曲年轮围绕形状不同的木结延展，木块接缝随自然边沿起伏。"
+    },
+    {
+      "id": "blind_1984780605460735",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "四周同色细框留出整齐边距，框内叶茎和橙白花从根部连贯伸展。"
+    },
+    {
+      "id": "blind_1999446754247508",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "浅木纹贯通底色，周缘细框规则收边，中央纤细叶线各自弯垂。"
+    },
+    {
+      "id": "blind_4754803708327111",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "橙叶、绿叶和褐色圆果在细枝间自然错落，淡色笔触沿各自叶形。"
+    },
+    {
+      "id": "blind_7830746461118545",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "浅灰底上的几个斜线尖顶宽度与角度不同，淡色线迹平缓收束。"
+    },
+    {
+      "id": "blind_0678323662845708",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "两处黄褐面部与上方灰绿曲纹以自然弧线相接，各自轮廓有变化。"
+    },
+    {
+      "id": "blind_5297239869656219",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "下方两处面部的眼鼻和边沿各异，上方灰绿折线顺着形体连续。"
+    },
+    {
+      "id": "blind_5151890157001956",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "青色叶片绕着交错细枝展开，左下浅鸟和红果的自然外缘保持完整。"
+    },
+    {
+      "id": "blind_5109556721101902",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "暗色树冠在上方形成参差阴影，向下过渡至连贯的黄绿坡纹。"
+    },
+    {
+      "id": "blind_9435863774472975",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "花瓣围绕各自花心展开，深绿枝叶与浅底间的空隙随枝条变化。"
+    },
+    {
+      "id": "blind_7271943305682432",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "左中木环的孔洞与年轮边沿连贯，右侧木纹沿另一方向自然收束。"
+    },
+    {
+      "id": "blind_8363110252437485",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "灰叶、褐叶与下方花瓣形状各异，细纹随叶脉与花瓣褶皱延伸。"
+    },
+    {
+      "id": "blind_6644314194853644",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "中上方水线沿各自岩缘转折，向下自然汇入浅色水面。"
+    },
+    {
+      "id": "blind_5554403737038784",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "各处灰叶脉与枝干相接，橙色叶片以独立朝向穿插其中。"
+    },
+    {
+      "id": "blind_8450309637480962",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "上部深枝绕过细灰枝网向右伸展，下方黄花沿自身花缘连续。"
+    },
+    {
+      "id": "blind_2006007230592069",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "蓝绿藤枝沿浅底弯曲，橙果与叶片大小不一且各有完整边沿。"
+    },
+    {
+      "id": "blind_5701777620145104",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "灰绿枝叶从中下部向两侧延展，四周细框沿周缘形成一致留边。"
+    },
+    {
+      "id": "blind_8762237909442490",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "中心弯藤连着多处分枝，大小各异的灰叶随着各自主脉伸展。"
+    },
+    {
+      "id": "blind_8851956994088423",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "中间浅灰树干分向左右，右侧卷须与疏叶依各自线条收束。"
+    },
+    {
+      "id": "blind_6092942054303172",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "粉色花朵各有不同花瓣姿态，黄花与绿叶间的遮挡沿自然边缘。"
+    },
+    {
+      "id": "blind_7946958061853851",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "灰叶叶脉从不同叶柄放射，橙色叶片穿插处保持曲线边沿。"
+    },
+    {
+      "id": "blind_1177901123953098",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "下方两朵花的卷瓣形态有别，上方灰枝和叶脉连续接合。"
+    },
+    {
+      "id": "blind_8452662386148716",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "两股青灰水纹各循弧线旋卷，左侧橙色石块随圆弧自然衔接。"
+    },
+    {
+      "id": "blind_2105921715134398",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "浅棕底上几处白色笔形各有独立走势，边缘沿笔形自然淡出。"
+    },
+    {
+      "id": "blind_7908717531961097",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "灰白叶饰围绕多处卷曲中心延伸，细长线条与叶纹自然交织。"
+    },
+    {
+      "id": "blind_4231294363662513",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "四处人物形体姿态各异，衣纹随肩臂和下摆转折并自然交叠。"
+    },
+    {
+      "id": "blind_5133151145689698",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "中间粉花与四周花叶疏密有别，各花瓣沿各自形态向外展开。"
+    },
+    {
+      "id": "blind_0461937726361363",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "细绿枝叶连贯穿过白花间隙，右下橙花的层叠花瓣保持自身边缘。"
+    },
+    {
+      "id": "blind_1344745952715797",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "鸟身与枝果依曲线相接，左侧层叠绿叶的大小、朝向和叶脉各异。"
+    },
+    {
+      "id": "blind_8963623678750857",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "白色卷纹围绕多个不同大小的曲线中心伸展，与蓝灰底色自然衔接。"
+    },
+    {
+      "id": "blind_7339416525336352",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "橙底上左侧花纹边饰和右侧白线框构成连续装饰，弧形主纹位于框内。"
+    },
+    {
+      "id": "blind_4184234931940417",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "橙花与粉花围绕不同花心和花梗展开，绿色叶丛沿枝条连续分布。"
+    },
+    {
+      "id": "blind_3532994472492856",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "浅灰底色过渡平缓，偏右零星淡线沿斜向逐渐减弱。"
+    },
+    {
+      "id": "blind_7209063851678217",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "浅蓝底上的白色曲线长短和卷向各异，尖端顺着自身弧度收束。"
+    },
+    {
+      "id": "blind_9070560946550662",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "周缘浅框以一致边距围合，绿色枝叶和橙色花苞各沿不同方向生长。"
+    },
+    {
+      "id": "blind_2510617034251835",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "青白形块沿弯曲边缘穿插，右侧细长轮廓顺着形体收窄。"
+    },
+    {
+      "id": "blind_0554477800445468",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "中央浅色形体向四周分叉，青色区域和深色细线随曲线连贯延伸。"
+    },
+    {
+      "id": "blind_9836421792516451",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "灰色卷藤绕过中部叶簇，再向两侧分叉，细叶轮廓各自清楚。"
+    },
+    {
+      "id": "blind_2333457207737253",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "横斜灰枝与细枝相接，蓝叶和黄花依据原有走势形成自然遮挡。"
+    },
+    {
+      "id": "blind_0612055311322100",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "中上部深枝斜伸后向右变细，周围灰叶与下方黄花各有完整边缘。"
+    },
+    {
+      "id": "blind_9898652441551873",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "米白与深青轮廓随形体相互穿插，右侧深色曲线逐渐偏转收束。"
+    },
+    {
+      "id": "blind_7173089836815003",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "多处灰色卷叶依自己的褶线展开，中央细阴影沿竖向轮廓延伸。"
+    },
+    {
+      "id": "blind_9448739565711646",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "左侧鸟眼与羽缘清晰，斜向枝条衔接右侧不同大小的棕叶与果实。"
+    },
+    {
+      "id": "blind_6103774219963626",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "米色底上的人物衣褶从躯干向下连贯，各人头部与姿势均有区别。"
+    },
+    {
+      "id": "blind_3101196777334679",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "细黑线和橙白边饰共同围合右侧主纹，左侧卷纹填入独立装饰带。"
+    },
+    {
+      "id": "blind_2251561431143531",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "橙色果实随着蓝绿枝藤散落，背景色沿蜿蜒轮廓平顺分开。"
+    },
+    {
+      "id": "blind_9549601245941270",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "画面中央分叉形体与细长叶枝顺势交接，左右叶丛有独立走向。"
+    },
+    {
+      "id": "blind_4755302084915495",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "黄绿人物轮廓嵌在弯曲草叶间，各道卷纹顺着不同方向延续。"
+    },
+    {
+      "id": "blind_1428081827387255",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "左下小鸟依枝而立，蓝叶与红果沿交错枝线连续分布。"
+    },
+    {
+      "id": "blind_0181563160952397",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "林间浓淡沿树影呈参差过渡，明黄植被顺坡面和深色曲线相接。"
+    },
+    {
+      "id": "blind_3017005231548857",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "中部两个水涡的弧宽和收尾不同，外侧水带曲线贯通。"
+    },
+    {
+      "id": "blind_5165673413043133",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "上下叶片与花瓣分别顺着各自叶脉和褶纹延展，遮挡自然。"
+    },
+    {
+      "id": "blind_9019241868030173",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "远处岸线与薄云呈柔和过渡，水面淡青笔触渐细并融入浅底。"
+    },
+    {
+      "id": "blind_8206320394222154",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "中左浅色年轮随孔结轮廓弯绕，右侧几块木纹的方向和密度各异。"
+    },
+    {
+      "id": "blind_1307718676008384",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "浅鸟、红果和青叶依各自轮廓交错，枝条在浅底上自然分叉。"
+    },
+    {
+      "id": "blind_3292463057811207",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "细叶簇和橙色面部都沿有机曲线展开，中央枝干轮廓连续。"
+    },
+    {
+      "id": "blind_2995104225299306",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "中央木片的树皮与年轮沿边缘连贯转折，四周木块形状各不相同。"
+    },
+    {
+      "id": "blind_3448546135836013",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "浅蓝底上卷纹大小和疏密不同，白色长弧沿边缘连续回绕。"
+    },
+    {
+      "id": "blind_2408324425143862",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "青蓝水带随不同宽度的弧线回旋，白纹与底色之间沿弧线转接。"
+    },
+    {
+      "id": "blind_9976380486027701",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "木块围绕不同形状的木节形成连贯纹路，边缘遮挡随曲面变化。"
+    },
+    {
+      "id": "blind_3787258544859590",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "青蓝色笔触相互接成不规则漩涡，白色卷边随各处转向延伸。"
+    },
+    {
+      "id": "blind_6151669341807571",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "白花、粉花和橙花的花瓣轮廓各异，叶色沿花间空隙连续分布。"
+    },
+    {
+      "id": "blind_1591927751555044",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "灰绿卷曲形体的内外轮廓随弧度转折，浅色描线沿各自边缘减淡。"
+    },
+    {
+      "id": "blind_7961812625356700",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "人物面部线条与盘绕绿叶自然交接，周围草叶形状和走向不一。"
+    },
+    {
+      "id": "blind_9523630047707314",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "左侧小鸟与右侧两只鸟的朝向和体态各异，花果沿枝脉自然展开。"
+    },
+    {
+      "id": "blind_3939194083250915",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "浅粉花在绿色枝叶之间各有独立花心，花瓣分布与朝向自然错落。"
+    },
+    {
+      "id": "blind_9051583807097713",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "黄绿形块沿深色曲线自然穿插，右侧橙色区域顺着不规则轮廓相接。"
+    },
+    {
+      "id": "blind_7473474264983728",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "上部灰绿形块沿曲线层叠，下方两处头部的眼鼻轮廓各自分明。"
+    },
+    {
+      "id": "blind_9645157106085568",
+      "collage": false,
+      "ghosting": false,
+      "mirror_repeat": false,
+      "reason": "深浅灰色鸟影的头颈、展翼和朝向各异，轮廓各自收束。"
+    }
+  ]
+}

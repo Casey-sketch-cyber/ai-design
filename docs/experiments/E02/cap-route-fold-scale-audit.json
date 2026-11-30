@@ -1,0 +1,149 @@
+{
+  "protocol": "e02-cap-route-fold-scale-audit-v1",
+  "original_review_sha256": "4ff94c3dbcf0cbec01686c43d805ff2ce6e4c60d84aa4edd82a167a1d7fe074a",
+  "n_exact_panels": 9,
+  "n_discordant_exact_panels": 8,
+  "exact_briefs": [
+    "E01-001",
+    "E01-002",
+    "E01-004",
+    "E01-005",
+    "E01-006",
+    "E01-007",
+    "E01-008",
+    "E01-009",
+    "E01-010"
+  ],
+  "discordant_briefs": [
+    "E01-001",
+    "E01-002",
+    "E01-004",
+    "E01-005",
+    "E01-006",
+    "E01-007",
+    "E01-009",
+    "E01-010"
+  ],
+  "calibration": "Use the archived K2 and Task 32 original-pixel examples for an independent review of all 40 panels. Mark a fold-specific, separately visible band or hard stitch. A cross-face shift in texture density or tone alone does not count.",
+  "confirmed_anchor_examples": {
+    "N1": {
+      "approved_review": "docs/experiments/E02/k2-lock-fold-review.json",
+      "method": "k2",
+      "seed": 42,
+      "brief_id": "E01-001",
+      "visible_artifact": false,
+      "native_png_sha256": "af53c21dfd9dfcb5776494ab01f34f2b1b146f01530d7d36bcf48e9a6ece6219",
+      "review_sha256": "dccd2dbb44fee2e460a69fdabd6db42cbe368fb67255dd6a55998cb0b3181575"
+    },
+    "N2": {
+      "approved_review": "docs/experiments/E02/k2-lock-fold-review.json",
+      "method": "k2",
+      "seed": 1234,
+      "brief_id": "E01-002",
+      "visible_artifact": false,
+      "native_png_sha256": "cb7af61fb842b2412ca72fd1f90dd1462c6054d5568fa396278882c25e714e91",
+      "review_sha256": "dccd2dbb44fee2e460a69fdabd6db42cbe368fb67255dd6a55998cb0b3181575"
+    },
+    "P1": {
+      "approved_review": "docs/experiments/E02/cap-seam-native-fold-reviews.json",
+      "method": "s1",
+      "seed": 42,
+      "brief_id": "E01-006",
+      "visible_artifact": true,
+      "native_png_sha256": "dcad127d179e468fb3d76fe06cde4c7d5547e1afbfff62a63aec77d7e53237d4",
+      "review_sha256": "4e038eb774d71a93981edc9266784815063bedfc89f6dbf808afb68ff624b839"
+    },
+    "P2": {
+      "approved_review": "docs/experiments/E02/cap-seam-native-fold-reviews.json",
+      "method": "s1",
+      "seed": 42,
+      "brief_id": "E01-009",
+      "visible_artifact": true,
+      "native_png_sha256": "aa2fc45e4a3180ccd77731c6ac9e14a92f6f7df0a4fcba98248cba9d77111c63",
+      "review_sha256": "4e038eb774d71a93981edc9266784815063bedfc89f6dbf808afb68ff624b839"
+    }
+  },
+  "verdict_source": "Independently reviewed all four frozen candidate folders after calibration.",
+  "formal_review_identity": {
+    "s3a/42": {
+      "review_sha256": "52072946d46e00da0758ee8f6ae7d85ae7f22aeb232184f3c9f158df6fc4361b",
+      "exact_k2_panels": [
+        "E01-001",
+        "E01-002",
+        "E01-004",
+        "E01-005",
+        "E01-006",
+        "E01-007",
+        "E01-008",
+        "E01-009",
+        "E01-010"
+      ],
+      "marked_panels": [
+        "E01-006",
+        "E01-009"
+      ],
+      "marked_exact_k2_panels": [
+        "E01-006",
+        "E01-009"
+      ]
+    },
+    "s3a/1234": {
+      "review_sha256": "cf9e69f3586f7a8546ec93d718669850bc7b20c9435f363ab49a621409da703c",
+      "exact_k2_panels": [
+        "E01-002",
+        "E01-004",
+        "E01-005",
+        "E01-006",
+        "E01-008",
+        "E01-009",
+        "E01-010"
+      ],
+      "marked_panels": [
+        "E01-009"
+      ],
+      "marked_exact_k2_panels": [
+        "E01-009"
+      ]
+    },
+    "s3b/42": {
+      "review_sha256": "297c28f5294dac4a714dca3bf596794a817a81595d8f0123856726ecc7311a14",
+      "exact_k2_panels": [
+        "E01-001",
+        "E01-002",
+        "E01-004",
+        "E01-005",
+        "E01-006",
+        "E01-007",
+        "E01-008",
+        "E01-009",
+        "E01-010"
+      ],
+      "marked_panels": [
+        "E01-006",
+        "E01-009"
+      ],
+      "marked_exact_k2_panels": [
+        "E01-006",
+        "E01-009"
+      ]
+    },
+    "s3b/1234": {
+      "review_sha256": "e0b49c64b4faa9087aa8a34273e638afcd50aeb4a87f0a073186b717e05b2033",
+      "exact_k2_panels": [
+        "E01-002",
+        "E01-004",
+        "E01-005",
+        "E01-006",
+        "E01-008",
+        "E01-009",
+        "E01-010"
+      ],
+      "marked_panels": [
+        "E01-009"
+      ],
+      "marked_exact_k2_panels": [
+        "E01-009"
+      ]
+    }
+  }
+}

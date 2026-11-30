@@ -1,0 +1,186 @@
+{
+  "s3a": {
+    "42": {
+      "fingerprint": "45bef13d1894b706e0e87be3b3857d3d03b88d4fd6dcfcc56ded15ad7183b77b",
+      "samples": {
+        "E01-001": {
+          "visible_artifact": false,
+          "notes": "B/Btm 的林纹在折处有明暗和清晰度变化，未见可单独辨认的窄折痕。"
+        },
+        "E01-002": {
+          "visible_artifact": false,
+          "notes": "B/Btm 暖灰植纹跨折变柔，沿刻度连线未见独立线带。"
+        },
+        "E01-003": {
+          "visible_artifact": false,
+          "notes": "B/Btm 的黄绿草叶斜穿折线，折处的局部变化沿叶片轮廓展开。"
+        },
+        "E01-004": {
+          "visible_artifact": false,
+          "notes": "B/Btm 的灰枝和花纹在折处疏密有变，未形成可单独辨认的沿折痕迹。"
+        },
+        "E01-005": {
+          "visible_artifact": false,
+          "notes": "F/T 白木纹在折处细密程度略变，木纹内部未见独立的沿折线带。"
+        },
+        "E01-006": {
+          "visible_artifact": true,
+          "notes": "B/Btm 中部黄橙纹样旁的深绿色纹样沿实际折线形成一段平直暗带。"
+        },
+        "E01-007": {
+          "visible_artifact": false,
+          "notes": "B/Btm 赭绿草纹在折处明暗有轻微变化，未见能脱离草纹辨认的窄带。"
+        },
+        "E01-008": {
+          "visible_artifact": false,
+          "notes": "B/Btm 青叶和灰枝跨折处有轮廓过渡，刻度连线上未见独立痕迹。"
+        },
+        "E01-009": {
+          "visible_artifact": true,
+          "notes": "B/Btm 中部至右侧绿叶下缘有一段与刻度对齐的平直暗带。"
+        },
+        "E01-010": {
+          "visible_artifact": false,
+          "notes": "B/Btm 中部橙果的浅边局限于果形附近，未见可从纹样中独立辨认的折痕。"
+        }
+      }
+    },
+    "1234": {
+      "fingerprint": "faa0a4820917139a25abb8e4d0ea6cf7bd82a127d50b1739b4c40f1435319374",
+      "samples": {
+        "E01-001": {
+          "visible_artifact": false,
+          "notes": "B/R 左半部绿块与灰底的界线延续为斜向轮廓，实际折线处未见独立窄带。"
+        },
+        "E01-002": {
+          "visible_artifact": false,
+          "notes": "B/Btm 青绿底色跨折略变，浅色纹样边缘未在折处形成额外线带。"
+        },
+        "E01-003": {
+          "visible_artifact": false,
+          "notes": "B/Btm 的棕色横线位于青色刻度连线上方，实际折线穿过浅米色区。"
+        },
+        "E01-004": {
+          "visible_artifact": false,
+          "notes": "F/T 花瓣与 B/Btm 枝叶边缘随花形转折，折线中心未显出独立窄带。"
+        },
+        "E01-005": {
+          "visible_artifact": false,
+          "notes": "B/Btm 木纹下缘在折处变柔，浅色木截面的弧线保持其纹样轮廓。"
+        },
+        "E01-006": {
+          "visible_artifact": false,
+          "notes": "B/Btm 中右部的深绿线位于实际折线上方，贴折位置仍可辨认为叶缘与浅底。"
+        },
+        "E01-007": {
+          "visible_artifact": false,
+          "notes": "B/Btm 木色面上醒目的深线在青色刻度连线上方，折线中心无独立窄带。"
+        },
+        "E01-008": {
+          "visible_artifact": false,
+          "notes": "B/Btm 中左部的枝叶斜穿浅色底面，未见沿折线延伸的局部硬拼。"
+        },
+        "E01-009": {
+          "visible_artifact": true,
+          "notes": "F/T 右侧橙白色区贴实际折线出现一段可单独辨认的平直细暗线。"
+        },
+        "E01-010": {
+          "visible_artifact": false,
+          "notes": "B/Btm 中部果壳与橙叶的色边随轮廓过折，浅色背景中未见沿折窄带。"
+        }
+      }
+    }
+  },
+  "s3b": {
+    "42": {
+      "fingerprint": "bbe4733c49092f63e9567ea0dc929ef9c0afc8f9e5bb5ea406edf4bffd6d912f",
+      "samples": {
+        "E01-001": {
+          "visible_artifact": false,
+          "notes": "B/Btm 的深林底纹过折后较柔，折线中心未显出独立于树纹的暗带。"
+        },
+        "E01-002": {
+          "visible_artifact": false,
+          "notes": "B/Btm 中段的赭色枝叶在折处纹理渐柔，未见沿刻度的独立窄线。"
+        },
+        "E01-003": {
+          "visible_artifact": false,
+          "notes": "B/Btm 中段的斜草叶跨过刻度线，F/T 浅蓝天空中心也未见独立线带。"
+        },
+        "E01-004": {
+          "visible_artifact": false,
+          "notes": "B/Btm 的细灰枝纹在折处浓淡有别，未出现可定位的沿折硬边。"
+        },
+        "E01-005": {
+          "visible_artifact": false,
+          "notes": "F/T 中右部浅色木纹在折处笔触长度有别，未见额外窄带横过木纹。"
+        },
+        "E01-006": {
+          "visible_artifact": true,
+          "notes": "B/Btm 黄橙团块右侧的深绿区在折线处有一段平直窄暗带。"
+        },
+        "E01-007": {
+          "visible_artifact": false,
+          "notes": "B/Btm 左段赭色茎叶过折时清晰度有变，未辨出独立于茎叶的窄痕。"
+        },
+        "E01-008": {
+          "visible_artifact": false,
+          "notes": "B/Btm 中部青叶与灰色枝条过折处可见图案轮廓，折线中心没有额外暗带。"
+        },
+        "E01-009": {
+          "visible_artifact": true,
+          "notes": "B/Btm 中右段深绿叶丛边沿与青色刻度齐平，露出一段可辨认的沿折暗带。"
+        },
+        "E01-010": {
+          "visible_artifact": false,
+          "notes": "B/Btm 中部橙果边缘的浅色细形贴着果纹转折，未在折线上形成独立横痕。"
+        }
+      }
+    },
+    "1234": {
+      "fingerprint": "0728e74c906ac28e0ca6b53672687d3d5851555697a140a814220707f89a8319",
+      "samples": {
+        "E01-001": {
+          "visible_artifact": false,
+          "notes": "B/R 左段的灰绿边界顺着图内物体外沿展开，折线中心未出现独立细带。"
+        },
+        "E01-002": {
+          "visible_artifact": false,
+          "notes": "B/Btm 青绿色底面过折处有明暗变化，浅纹样边沿仍随图形起伏。"
+        },
+        "E01-003": {
+          "visible_artifact": false,
+          "notes": "B/Btm 醒目的棕色横边高于青色刻度线，较浅的矩形边也位于折线下方。"
+        },
+        "E01-004": {
+          "visible_artifact": false,
+          "notes": "B/Btm 左侧的枝茎斜穿折线，F/T 云淡色底上的花边也顺着花瓣形状转折。"
+        },
+        "E01-005": {
+          "visible_artifact": false,
+          "notes": "B/Btm 中段的浅色木截面弯曲展开，折线中心未见横穿木料的独立痕迹。"
+        },
+        "E01-006": {
+          "visible_artifact": false,
+          "notes": "B/Btm 中右段粗深线在青色刻度上方，折线处只见浅底和不规则叶缘。"
+        },
+        "E01-007": {
+          "visible_artifact": false,
+          "notes": "F/T 与 B/Btm 的醒目直线各在刻度连线上方，折线中心的木纹未显出独立窄痕。"
+        },
+        "E01-008": {
+          "visible_artifact": false,
+          "notes": "B/Btm 中左部浅色间隙被斜枝分开，折线中心未形成单独横痕。"
+        },
+        "E01-009": {
+          "visible_artifact": true,
+          "notes": "F/T 右端橙白区域贴实际折线有一截能从周围色带中单独辨认的细暗线。"
+        },
+        "E01-010": {
+          "visible_artifact": false,
+          "notes": "B/Btm 中部橙褐果叶的浅边随图形转向，折线中心无独立横带。"
+        }
+      }
+    }
+  }
+}

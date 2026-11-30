@@ -1,4 +1,4 @@
-"""Task 32 DEV-only attribution, frozen gates, and one-shot selection."""
+"""DEV-only cap attribution, frozen gates, and one-shot selection."""
 
 from collections import Counter
 from decimal import Decimal
@@ -10,6 +10,7 @@ from .e01b import file_hash, stable_hash
 from .e02 import VARIANTS
 from .e02_capfix_eval import cap_six
 from .e02_capgeom_eval import _cohort, _value
+from .e02_cap_seam_review import PROTOCOL as BLIND_PROTOCOL, ROUTE_BLIND_PROTOCOL, ROUTE_CANDIDATES
 from .e02_matched_gate import BASELINES, BLEED_METRICS, COMPARATORS, FIELDS, SEAM_METRICS
 from .e02_ring_k1_diagnostic import BRIEFS, SEEDS, measure_box
 from .e02_uniform_ring_eval import gate_for_seed
@@ -24,7 +25,9 @@ CAP_FACES = ("T", "Btm")
 METHODS = (*CONTROLS, *CANDIDATES, *BASELINES)
 DIAGNOSTIC_METHODS = (*CONTROLS, "j1", "j3_g020", "k1_noj3", "k1_g030")
 BLIND_METHODS = ("k2", *CANDIDATES)
-BLIND_PROTOCOL = "e02-cap-seam-blind-v1"
+PROTOCOL = "e02-cap-seam-dev-v1"
+ROUTE_PROTOCOL = "e02-cap-route-dev-v1"
+ROUTE_DIAGNOSTIC_METHODS = ("k2", "k2_s10", "k2_s1b")
 RUBRIC = Path("docs/VISUAL_RUBRIC.md")
 RUBRIC_VERSION = "step2-rubric-v1"
 ARTIFACTS = ("collage", "ghosting", "mirror_repeat")
@@ -38,13 +41,21 @@ CAP_FOLDS = {"T": "F-T", "Btm": "B-Btm"}
 SCORE_FIELDS = (*FIELDS, "top_seam_lpips", "bottom_seam_lpips", "cap_6_lpips", "cap_6_delta_e00")
 
 
-def _index(groups, seed, methods):
+def _protocol_candidates(protocol):
+    if protocol == PROTOCOL:
+        return CANDIDATES, "Task 32"
+    if protocol == ROUTE_PROTOCOL:
+        return ROUTE_CANDIDATES, "Task 33"
+    raise ValueError(f"Unregistered cap evaluation protocol: {protocol}")
+
+
+def _index(groups, seed, methods, *, task="Task 32"):
     if set(groups) != set(methods):
-        raise ValueError(f"Unexpected Task 32 methods at seed {seed}")
+        raise ValueError(f"Unexpected {task} methods at seed {seed}")
     cohorts = {method: _cohort(groups[method], seed=seed) for method in methods}
     if any(job.atlas.method != method or set(scores) != set(VARIANTS)
            for method, cohort in cohorts.items() for job, scores in cohort.values()):
-        raise ValueError(f"Task 32 source method or metric variants differ at seed {seed}")
+        raise ValueError(f"{task} source method or metric variants differ at seed {seed}")
     return cohorts
 
 
@@ -95,7 +106,9 @@ def _cap_row(result):
 def cap_measures(indexed):
     """Reuse the frozen cap-side v1 extraction for the descriptive protections."""
     evaluators, output = {}, {}
-    for method in (*CONTROLS, *CANDIDATES):
+    for method in indexed:
+        if method in BASELINES:
+            continue
         output[method] = {}
         for brief, (job, scores) in indexed[method].items():
             atlas = job.atlas
@@ -105,7 +118,7 @@ def cap_measures(indexed):
             result = measure_box(evaluators[geometry], atlas.path)
             if any(not isclose(result["frozen_v1"], _value(scores[variant], "stripe_index"),
                                rel_tol=1e-12, abs_tol=1e-12) for variant in VARIANTS):
-                raise ValueError(f"Task 32 cap texture extraction differs from frozen v1 at {atlas.identifier}")
+                raise ValueError(f"Cap texture extraction differs from frozen v1 at {atlas.identifier}")
             output[method][brief] = _cap_row(result)
     return output
 
@@ -228,28 +241,28 @@ def _hex_sha256(value):
     return isinstance(value, str) and len(value) == 64 and not set(value) - set("0123456789abcdef")
 
 
-def _blind_review(indexed, manifest, receipt):
+def _blind_review(indexed, manifest, receipt, *, methods=BLIND_METHODS, protocol=BLIND_PROTOCOL, task="Task 32"):
     if manifest is None and receipt is None:
         return {"complete": False}
-    if not isinstance(manifest, dict) or manifest.get("protocol") != BLIND_PROTOCOL:
-        raise ValueError("Task 32 needs the private single-lot cap-review map")
+    if not isinstance(manifest, dict) or manifest.get("protocol") != protocol:
+        raise ValueError(f"{task} needs the private single-lot cap-review map")
     rubric_sha256 = file_hash(RUBRIC)
     samples = manifest.get("samples")
     expected = {(method, seed, brief, face): file_hash(indexed[seed][method][brief][0].atlas.path)
-                for seed in SEEDS for method in BLIND_METHODS for brief in BRIEFS for face in CAP_FACES}
+                for seed in SEEDS for method in methods for brief in BRIEFS for face in CAP_FACES}
     if manifest.get("rubric_sha256") != rubric_sha256 or not isinstance(samples, dict):
-        raise ValueError("Task 32 blind review uses the frozen visual rubric")
+        raise ValueError(f"{task} blind review uses the frozen visual rubric")
     mapped = {}
     for alias, row in samples.items():
         if (not isinstance(alias, str) or not alias.startswith("blind_") or not alias[6:].isdigit()
                 or not isinstance(row, dict) or not _hex_sha256(row.get("png_sha256"))):
-            raise ValueError("A Task 32 blind image needs an opaque id and exact crop hash")
+            raise ValueError(f"A {task} blind image needs an opaque id and exact crop hash")
         key = (row.get("method"), row.get("seed"), row.get("brief_id"), row.get("face"))
         if key not in expected or key in mapped or row.get("raw_sha256") != expected[key]:
-            raise ValueError("Task 32 blind map differs from a frozen DEV cap source")
+            raise ValueError(f"{task} blind map differs from a frozen DEV cap source")
         mapped[key] = alias
     if set(mapped) != set(expected):
-        raise ValueError("Task 32 blind lot must include all 120 individual caps")
+        raise ValueError(f"{task} blind lot must include all 120 individual caps")
     fingerprint = stable_hash(manifest)
     if receipt is None:
         return {"complete": False, "manifest_sha256": fingerprint, "rubric_sha256": rubric_sha256}
@@ -257,19 +270,19 @@ def _blind_review(indexed, manifest, receipt):
             or receipt.get("rubric_version") != RUBRIC_VERSION
             or not isinstance(receipt.get("reviewer"), str) or not receipt["reviewer"].strip()
             or not isinstance(receipt.get("records"), list)):
-        raise ValueError("Task 32 cap receipt must bind the complete frozen blind lot")
+        raise ValueError(f"{task} cap receipt must bind the complete frozen blind lot")
     records = {}
     for row in receipt["records"]:
         if (not isinstance(row, dict) or set(row) != {"id", "reason", *ARTIFACTS}
                 or not isinstance(row["id"], str) or row["id"] not in samples or row["id"] in records
                 or any(type(row[name]) is not bool for name in ARTIFACTS)
                 or not isinstance(row["reason"], str) or not row["reason"].strip()):
-            raise ValueError("Task 32 needs one valid rubric record per blind cap")
+            raise ValueError(f"{task} needs one valid rubric record per blind cap")
         records[row["id"]] = row
     if set(records) != set(samples):
-        raise ValueError("Task 32 blind review is missing a cap")
+        raise ValueError(f"{task} blind review is missing a cap")
     by_method = {}
-    for method in BLIND_METHODS:
+    for method in methods:
         kinds = Counter()
         flags = []
         for (name, seed, brief, face), alias in mapped.items():
@@ -302,33 +315,41 @@ def _visual(method, blind):
             "flagged_boxes": actual["flagged_boxes"], "flagged_caps": actual["flagged_caps"]}
 
 
-def _select(candidates, complete):
+def _select(candidates, complete, *, protocol=PROTOCOL):
     if not complete:
         return None, "awaiting_reviews"
-    eligible = [method for method in CANDIDATES if candidates[method]["eligible"]]
+    methods, _ = _protocol_candidates(protocol)
+    eligible = [method for method in methods if candidates[method]["eligible"]]
     if not eligible:
         return None, "no_candidate_passed"
     if len(eligible) == 1:
         return eligible[0], "only_candidate_passed"
+    if protocol == ROUTE_PROTOCOL:
+        return "s3a", "preferred_s3a_passed"
     first, second = (Decimal(str(candidates[method]["mean_lpips"])) for method in CANDIDATES)
     if abs(first - second) < Decimal(str(LPIPS_TIE)):
         return "s1", "lpips_difference_below_0.002"
     return min(eligible, key=lambda method: candidates[method]["mean_lpips"]), "lower_two_seed_mean_lpips"
 
 
-def evaluate(experiment, groups_by_seed, *, blind_manifest=None, blind_receipt=None, native_reviews=None):
+def evaluate(experiment, groups_by_seed, *, blind_manifest=None, blind_receipt=None, native_reviews=None,
+             protocol=PROTOCOL):
     """Evaluate both exact DEV cohorts before interpreting a single blinded cap lot."""
+    methods, task = _protocol_candidates(protocol)
+    route = protocol == ROUTE_PROTOCOL
     if set(groups_by_seed) != set(SEEDS):
-        raise ValueError("Task 32 uses only DEV seeds 42 and 1234")
+        raise ValueError(f"{task} uses only DEV seeds 42 and 1234")
     config = experiment.config["gate"]
     if config["seconds"] != 60 or config["peak_memory_mib"] != 20 * 1024 or config["clip_margin"] != 0.05:
-        raise ValueError("Task 32 requires the original CLIP and per-box hardware limits")
-    indexed = {seed: _index(groups_by_seed[seed], seed, METHODS) for seed in SEEDS}
-    blind = _blind_review(indexed, blind_manifest, blind_receipt)
-    candidates = {method: {"seeds": {}} for method in CANDIDATES}
+        raise ValueError(f"{task} requires the original CLIP and per-box hardware limits")
+    roster = (*CONTROLS, *methods, *BASELINES)
+    indexed = {seed: _index(groups_by_seed[seed], seed, roster, task=task) for seed in SEEDS}
+    blind = _blind_review(indexed, blind_manifest, blind_receipt, methods=("k2", *methods),
+                          protocol=ROUTE_BLIND_PROTOCOL if route else BLIND_PROTOCOL, task=task)
+    candidates = {method: {"seeds": {}} for method in methods}
     for seed in SEEDS:
         per_box, means = _scores(indexed[seed], cap_measures(indexed[seed]))
-        for method in CANDIDATES:
+        for method in methods:
             review = _fold_review(native_reviews, method, seed)
             gate, failures = _gate(experiment, groups_by_seed[seed], method, seed, review, means, per_box)
             protection = _protected(method, seed, means, per_box)
@@ -349,32 +370,38 @@ def evaluate(experiment, groups_by_seed, *, blind_manifest=None, blind_receipt=N
             row["passed"] and row["protected_passed"] for row in seeds
         )
     complete = all(row["complete"] for row in candidates.values())
-    selected, reason = _select(candidates, complete)
-    return {"protocol": "e02-cap-seam-dev-v1", "complete": complete, "selected": selected, "reason": reason,
+    selected, reason = _select(candidates, complete, protocol=protocol)
+    preference = {"preferred_if_both_pass": "s3a"} if route else {"lpips_tiebreak_s1_below": LPIPS_TIE}
+    return {"protocol": protocol, "complete": complete, "selected": selected, "reason": reason,
             "passed": selected is not None, "variant": "preflight", "candidates": candidates, "blind": blind,
             "baseline_methods": list(BASELINES), "primary_comparators": list(COMPARATORS),
             "thresholds": {"stripe_v1": {str(seed): value for seed, value in STRIPE_LIMITS.items()},
                            "cap_6_delta_e00": {str(seed): value for seed, value in CAP_DELTA_E_LIMITS.items()},
                            "bleed_tolerance_pp": BLEED_TOLERANCE_PP, "cap_near_energy_j0_fraction": ENERGY_FRACTION,
-                           "lpips_tiebreak_s1_below": LPIPS_TIE},
+                           **preference},
             "cap_texture_scope": {
                 "folds": list(CAP_FOLDS.values()), "sides": list(CAP_FACES), "near_mm": [0, 3],
                 "aggregation": "Equal valid cap sides within a box; equal valid boxes within a seed.",
             }}
 
 
-def seam_lpips(groups_by_seed, *, device="cpu"):
+def seam_lpips(groups_by_seed, *, device="cpu", protocol=PROTOCOL):
     """Recompute individual seams using the frozen LPIPS inputs and confirm all aggregates."""
+    methods, task = _protocol_candidates(protocol)
     if not groups_by_seed or set(groups_by_seed) - set(SEEDS):
-        raise ValueError("Per-seam Task 32 diagnostics require only the registered DEV seeds")
+        raise ValueError(f"Per-seam {task} diagnostics require only the registered DEV seeds")
     evaluators, rows = {}, []
-    valid_methods = set(METHODS) | set(DIAGNOSTIC_METHODS)
+    common = {*CONTROLS, *methods, *BASELINES}
+    diagnostics_at_seed = {42: ROUTE_DIAGNOSTIC_METHODS} if protocol == ROUTE_PROTOCOL else {
+        seed: DIAGNOSTIC_METHODS for seed in SEEDS
+    }
     width = round(LPIPS_MM * PIXELS_PER_MM)
     try:
         for seed, groups in groups_by_seed.items():
+            valid_methods = common.union(diagnostics_at_seed.get(seed, ()))
             if not groups or set(groups) - valid_methods:
-                raise ValueError(f"Unexpected Task 32 per-seam methods at seed {seed}")
-            for method, cohort in _index(groups, seed, tuple(groups)).items():
+                raise ValueError(f"Unexpected {task} per-seam methods at seed {seed}")
+            for method, cohort in _index(groups, seed, tuple(groups), task=task).items():
                 for brief, (job, scores) in cohort.items():
                     atlas = job.atlas
                     if atlas.geometry not in evaluators:
