@@ -15,7 +15,17 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Codex 的指令（任务 32，直接复制）
+## 发给 Codex 的指令（任务 33，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+先读 AGENTS.md、PR #32 里 Claude 的留言和 docs/experiments/E02/CAP-SEAM.md，然后执行 tasks/33-codex-cap-route-s3.md：
+按盖分流（ρ_margin < 0.15 的留白盖改提示词并关闭 J3，其余盖与 K2 完全相同），一次验收 S3a（_FAR_SCENE v2 修复）和 S3b（旧行为）两个变体，种子 42 和 1234，晋级线同任务 32（包含 B2-regional-M 和原生折线判读）；
+晋级就作为 K3 修订预登记，并直接继续任务 26 的全部 Step 2 后续阶段；不晋级就停下。结果好坏都不回调参数。
+必须能在 RTX 3090 24GB 上跑通。分支按任务书第 6 节，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Codex 的指令（任务 32，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
