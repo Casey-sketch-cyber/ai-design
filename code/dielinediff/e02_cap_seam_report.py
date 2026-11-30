@@ -42,13 +42,14 @@ FIELDS = {
 }
 
 
-def _phase_indexes(phase0_groups, groups):
-    if set(phase0_groups) == {1234}:
-        phase0_groups = phase0_groups[1234]
+def _phase_indexes(phase0_groups, groups, *, diagnostic_seed=1234,
+                   diagnostic_methods=DIAGNOSTIC_METHODS, methods=METHODS):
+    if set(phase0_groups) == {diagnostic_seed}:
+        phase0_groups = phase0_groups[diagnostic_seed]
     if set(groups) != set(SEEDS):
         raise ValueError("Task 32 report needs both registered DEV seeds")
-    indexes = {0: {1234: _index(phase0_groups, 1234, DIAGNOSTIC_METHODS)},
-               1: {seed: _index(groups[seed], seed, METHODS) for seed in SEEDS}}
+    indexes = {0: {diagnostic_seed: _index(phase0_groups, diagnostic_seed, diagnostic_methods)},
+               1: {seed: _index(groups[seed], seed, methods) for seed in SEEDS}}
     sources = {}
     for phase_groups in indexes.values():
         for seed, cohorts in phase_groups.items():
@@ -140,7 +141,7 @@ def _write_csv(path, indexes, sources, seams, prompt, decision):
     temporary.replace(path)
 
 
-def _board(path, headline, cohorts, seed, brief, rectangles, size, geometry_sha, sources):
+def _board(path, headline, cohorts, seed, brief, rectangles, size, geometry_sha, sources, *, labels=LABELS):
     gap, line = 12, 23
     width = max(rect[2] - rect[0] for rect in rectangles.values())
     height = gap + line * 2 + sum(rect[3] - rect[1] + line + gap for rect in rectangles.values())
@@ -158,7 +159,7 @@ def _board(path, headline, cohorts, seed, brief, rectangles, size, geometry_sha,
         atlas = _atlas_rgb(job.atlas.path, raw_sha256, size)
         hashes[method] = raw_sha256
         x, y = gap + col * (width + gap), gap + line * 2
-        draw.text((x, line + 4), LABELS[method], fill="black", font=font)
+        draw.text((x, line + 4), labels[method], fill="black", font=font)
         windows[method] = {}
         for face, rect in rectangles.items():
             draw.text((x, y), face, fill="black", font=font)
@@ -214,33 +215,33 @@ def _stage0_table(diag):
     return _table(("盖面组", "盖数", "方法", *(FIELDS[field] for field in fields)), rows)
 
 
-def _gate_tables(decision):
+def _gate_tables(decision, *, candidate_order=CANDIDATES, labels=LABELS):
     candidates = decision["candidates"]
     score_fields = ("non_native_7_sdr", "non_native_7_lpips", "bleed_fill_pct", "bleed_fill_v2_pct",
                     "stripe_index", "clip_score", "cap_6_lpips", "cap_6_delta_e00")
     means, gates, limits, protection, failures = [], [], [], [], []
     for seed in SEEDS:
-        scope = candidates["s1"]["seeds"][str(seed)]
+        scope = candidates[candidate_order[0]]["seeds"][str(seed)]
         for method, data in scope["means"].items():
             boxes = [case[method] for case in scope["per_box"].values()]
-            means.append((seed, LABELS[method], *(_number(data[field]) for field in score_fields),
+            means.append((seed, labels[method], *(_number(data[field]) for field in score_fields),
                           _number(data["elapsed_seconds"], 2),
                           _number(max(box["elapsed_seconds"] for box in boxes), 2),
                           _number(max(box["peak_memory_mib"] for box in boxes), 0)))
-        for method in CANDIDATES:
+        for method in candidate_order:
             row = candidates[method]["seeds"][str(seed)]
             checks = row["checks"]
-            gates.append((seed, LABELS[method], *(_verdict(checks[key]["passed"]) for key in CHECKS),
+            gates.append((seed, labels[method], *(_verdict(checks[key]["passed"]) for key in CHECKS),
                           _verdict(row["protected_passed"])))
-            limits.append((seed, LABELS[method], _number(checks["fold_stripe"]["threshold"]),
+            limits.append((seed, labels[method], _number(checks["fold_stripe"]["threshold"]),
                            _verdict(checks["fold_stripe"]["visual_passed"]), _number(checks["clip"]["minimum"])))
             for field, check in row["protection"].items():
-                protection.append((seed, LABELS[method], FIELDS[field], _number(check["value"], 6),
+                protection.append((seed, labels[method], FIELDS[field], _number(check["value"], 6),
                                    _number(check["limit"], 6), _verdict(check["passed"])))
             for item in row["failures"]:
                 field = FIELDS.get(item["metric"], item["metric"])
                 affected = [box["brief_id"] for box in item["adverse_boxes"]]
-                failures.append((seed, LABELS[method], field, LABELS.get(item.get("comparison"), item.get("comparison")) or "—",
+                failures.append((seed, labels[method], field, labels.get(item.get("comparison"), item.get("comparison")) or "—",
                                  _number(item.get("value"), 6), _number(item.get("limit"), 6), "、".join(affected) or "—"))
     return [
         ("候选与基线", _table(("种子", "方法", *(FIELDS[field] for field in score_fields),
@@ -253,15 +254,16 @@ def _gate_tables(decision):
     ]
 
 
-def _seam_tables(indexes, seams):
+def _seam_tables(indexes, seams, *, labels=LABELS, phase_names=None):
     names = sorted(next(iter(seams.values())))
     for phase, phase_groups in indexes.items():
         for seed, cohorts in phase_groups.items():
             methods = tuple(cohorts)
             rows = ((name, *(_number(fmean(seams[seed, method, brief][name] for brief in BRIEFS))
                               for method in methods)) for name in names)
-            yield f"阶段 {phase}、种子 {seed} 的逐缝 LPIPS", _table(
-                ("缝", *(LABELS[method] for method in methods)), rows,
+            phase_name = f"阶段 {phase}" if phase_names is None else phase_names[phase]
+            yield f"{phase_name}、种子 {seed} 的逐缝 LPIPS", _table(
+                ("缝", *(labels[method] for method in methods)), rows,
             )
 
 

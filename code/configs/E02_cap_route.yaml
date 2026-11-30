@@ -1,0 +1,20 @@
+protocol: e02-cap-route-dev-v1
+briefs: [E01-001, E01-002, E01-003, E01-004, E01-005, E01-006, E01-007, E01-008, E01-009, E01-010]
+seeds: [42, 1234]
+candidates: {s3a: wordwise_v2, s3b: k2_legacy}
+diagnostic:
+  seed: 42
+  recipes: {k2_s10: wordwise_v1_only, k2_s1b: edge_local_target_and_ramp_only}
+margin: {band_mm: 5.0, threshold: 0.15}
+blank_margin: {prompt: border_tone, guidance_gamma: 0.0}
+regular_margin:
+  prompt: k2
+  guidance_gamma: 0.40
+  reference_mm: [9.0, 12.0]
+  hard_protection_mm: 3.0
+selection_priority: [s3a, s3b]
+acceptance:
+  stripe: {42: 1.2528, 1234: 1.3832}
+  cap_delta_e: {42: 4.3, 1234: 5.4}
+  bleed_drop_pp: 1.0
+  near_energy_fraction: 0.90
