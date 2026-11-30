@@ -15,7 +15,16 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Codex 的指令（任务 33，直接复制）
+## 发给 Codex 的指令（任务 34 · Step 2，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+先读 AGENTS.md、PR #33 里 Claude 的留言、docs/DECISIONS.md 最新两条，以及 tasks/26-codex-step2.md 和 tasks/30-codex-matched-baseline.md 第 3 节，
+然后执行 tasks/34-codex-step2-k3.md：以 K3（=S3a，配置 8f752f9）为 Full，先做预登记修订提交（加入 B2-regional-M、消融 A12 与 A13、原生折线改为三方盲评），再在 E01-011 至 E01-050 × 种子 42/1234/2026 上完成 Full、全部基线、A1—A13、统计和压力测试；导出盖面与原生折线两个盲评包并发布 step2-blind-v1，你自己不打标签；结果好坏都不回调参数。
+耗时和显存以 RTX 3090 为准，可用 5090 加速批量生成。在分支 codex/step2-full 上完成，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Codex 的指令（任务 33，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
