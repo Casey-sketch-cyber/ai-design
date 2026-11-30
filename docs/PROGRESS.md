@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-任务 32 已完成阶段 0 诊断与 S1/S2 一次性 DEV 验收。S1 与 S2 均未晋级，按任务书止损。留出集与后续 Step 2 由 Claude 和作者审查决定。S1 两个种子五关通过数为 4/5 / 4/5，S2 两个种子五关通过数为 4/5 / 4/5。 [盖侧缝诊断与 S1/S2 DEV 报告](experiments/E02/CAP-SEAM.md)
+任务 33 完成逐盖分流的最后一次 DEV 验收。S3a、S3b 均未晋级，保留 K2。由 Claude 以 K2 启动 Step 2。 S3a 种子 42 五关 4/5，v1 1.2263，七缝 LPIPS 0.3339。种子 1234 五关 4/5，v1 1.2798，七缝 LPIPS 0.3510。 S3b 种子 42 五关 4/5，v1 1.2263，七缝 LPIPS 0.3343。种子 1234 五关 4/5，v1 1.2798，七缝 LPIPS 0.3614。 [S3 验收报告](experiments/E02/CAP-ROUTE.md)
 
 ## 待办
 
@@ -52,7 +52,9 @@
 - [x] Codex：任务 30 DEV 复核已完成。 [提示词匹配基线 DEV 报告](experiments/E02/MATCHED-BASELINE.md)
 - [x] Claude：根据任务 30 的逐盒复核下达任务 32。
 - [x] Codex：任务 32 DEV 验收已完成。 [盖侧缝诊断与 S1/S2 DEV 报告](experiments/E02/CAP-SEAM.md)
-- [ ] Claude：审查任务 32 并决定 Step 2 主方法。
+- [x] Claude：审查并合并 PR #32，下达任务 33。
+- [x] Codex：完成任务 33 DEV 验收。 [S3 验收报告](experiments/E02/CAP-ROUTE.md)
+- [ ] Claude：审查任务 33 的 PR。
 - [x] Gemini：任务 27 第 1、2 节（PR #27 已合并：压力测试简报与判读手册，锚定图已去标签）；第 3 节待 `step2-blind-v1` 发布后执行
 - [ ] Claude、Gemini：Codex 发布 `step2-blind-v1` 后独立盲评盖面
 - [x] Gemini：任务 28（环带侧条带能否做到第一，**优先**），见 `tasks/28-gemini-ring-stripe.md`（已提交 `docs/RING_STRIPE_GEMINI.md`，分支 `gemini/ring-stripe`）
@@ -76,6 +78,11 @@
 ---
 
 ## 工作记录
+
+### 2026-11-29 · Codex · codex/cap-route-s3
+- 完成 40 张一次性 DEV 验收图和 20 张单因素诊断图，候选冻结于 `8f752f9`。种子 42 条带 v1 为 K2 1.2263、K2 + S1-0 1.3531、K2 + S1b 1.4080。
+- 120 张盖面同批盲评和 40 盒原生折线判读已封存。66 个未触发门控的候选盖与 K2 像素一致。
+- S3a、S3b 均未晋级，保留 K2。由 Claude 以 K2 启动 Step 2。 [S3 验收报告](experiments/E02/CAP-ROUTE.md)
 
 ### 2026-11-30 · claude · main
 - **完成**：审查并合并 PR #32（任务 32）；下达任务 33。

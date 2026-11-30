@@ -31,6 +31,7 @@ RESULTS = "results-cap-route.csv"
 DIAGNOSIS = "cap-route-diagnosis.json"
 PROMPTS = "cap-route-prompt-proof.json"
 EXAMPLES = "cap-route-examples"
+FOLD_SCALE = "cap-route-fold-scale-audit.json"
 CANDIDATES = ("s3a", "s3b")
 DIAGNOSTICS = ("k2", "k2_s10", "k2_s1b")
 METHODS = ("j0", "k2", *CANDIDATES, *BASELINES)
@@ -84,6 +85,9 @@ def _prompt_proof(experiment, indexes):
         repaired[brief["id"]] = {"input": source, "k2": cap_local_side(source),
                                  "v1": cap_local_side_wordwise(source), "v2": cap_local_side_v2(source)}
     per_cap, decisions = {}, {}
+    root = Path(experiment.output)
+    source_proofs = {phase: read_json(root / f"{kind}-source-proof.json")
+                     for phase, kind in ((0, "diagnostic"), (1, "candidate"))}
     for phase, phase_groups in indexes.items():
         applicable = DIAGNOSTICS[1:] if phase == 0 else CANDIDATES
         for seed, cohorts in phase_groups.items():
@@ -106,7 +110,12 @@ def _prompt_proof(experiment, indexes):
                         if decisions.setdefault(route_key, (rho, triggered)) != (rho, triggered):
                             raise ValueError(f"Frozen R0 gate differs across methods for {route_key}")
                         sdedit = details["caps"][face]["sdedit"]
-                        per_cap[key] = {**row, "guidance": sdedit.get("guidance")}
+                        source = source_proofs[phase][f"{method}/{brief}-{seed}"]["caps"][face]
+                        if source["route"] != row:
+                            raise ValueError(f"Recorded route and source proof differ for {key}")
+                        per_cap[key] = {**row, "guidance": sdedit.get("guidance"),
+                                        "source_proof": {name: value for name, value in source.items()
+                                                         if name != "route"}}
     registration = read_json(Path(experiment.output) / "candidate-registration.json")
     return {"repair": repaired, "caps": per_cap, "candidate_registration": registration}
 
@@ -239,7 +248,7 @@ def _s3a_disadvantage(decision):
     return "S3a 未过项为" + "、".join(dict.fromkeys(gaps)) + "。"
 
 
-def _render(diagnosis, decision, prompt, examples, indexes, seams):
+def _render(diagnosis, decision, prompt, examples, indexes, seams, fold_scale=None):
     selected = decision["selected"]
     if selected is None:
         opening = "**S3a、S3b 均未晋级，保留 K2。** 本次为最后一次 DEV 验收，后续由 Claude 以 K2 启动 Step 2。"
@@ -254,6 +263,8 @@ def _render(diagnosis, decision, prompt, examples, indexes, seams):
                   for brief in BRIEFS for face in CAP_FACES)
         for seed in SEEDS
     }
+    regular = [row for row in prompt["caps"].values() if row["mode"] in CANDIDATES and not row["gate_applied"]]
+    identical = sum(row["source_proof"]["rgb_equal_k2"] for row in regular)
     diagnostic_means, diagnostic_boxes = _diagnosis_tables(diagnosis)
     frozen = prompt["candidate_registration"]["commit"]
     lines = ["# E02 · S3 按盖分流验收", "", opening, "",
@@ -264,6 +275,7 @@ def _render(diagnosis, decision, prompt, examples, indexes, seams):
              "删去三个反留白短语并关闭 J3。其余盖沿用 K2 的提示词和各向同性 J3，"
              "以四边 9–12 mm 混池作为目标，3 mm 内硬保护，γ 为 0.40。", "",
              f"种子 42 有 {triggered[42]}/20 个盖触发，种子 1234 有 {triggered[1234]}/20 个盖触发。",
+             f"两档共 {identical}/{len(regular)} 个未触发的盖与 K2 原像素一致。",
              "", _margin_table(prompt), "", f"[逐盖提示词、门控和采样证据]({PROMPTS})", "",
              "## 远景词修复 v2", "",
              "S3a 的留白盖使用词级修复 v2。在任务 32 词级删除之后，逐个短语反复剥除首尾的 "
@@ -282,6 +294,15 @@ def _render(diagnosis, decision, prompt, examples, indexes, seams):
     for title, body in _gate_tables(decision, candidate_order=CANDIDATES, labels=LABELS):
         lines.extend((f"## {title}", "", body, ""))
     lines += ["## 原生折线原像素判读", ""]
+    if fold_scale is not None:
+        identity = fold_scale["formal_review_identity"].values()
+        marked = sum(len(row["marked_panels"]) for row in identity)
+        marked_exact = sum(len(row["marked_exact_k2_panels"]) for row in identity)
+        lines += [f"首轮尺度核对中，{fold_scale['n_exact_panels']} 张板与已审查的 K2 逐字节一致，"
+                  f"其中 {fold_scale['n_discordant_exact_panels']} 张的标记不同。借助历史原像素正负锚图，"
+                  "另一位独立评审统一判读全部 40 张。正式关口以可独立辨认的贴折亮暗窄带或硬拼痕为准。"
+                  f"正式标记的 {marked} 张板中，有 {marked_exact} 张和历史 K2 板逐字节一致。"
+                  f" [判读尺度核对]({FOLD_SCALE})", ""]
     for table in _native_tables(decision):
         lines.extend((table, ""))
     blind = decision["blind"]
@@ -320,11 +341,19 @@ def package(experiment, decision, diagnostic_groups, groups, per_seam, *, docs=D
     _write_csv(root / RESULTS, indexes, sources, seams, prompt, diagnosis, decision)
     write_json(root / DIAGNOSIS, diagnosis)
     write_json(root / PROMPTS, prompt)
+    audit = root / "fold-custody/calibration.json"
+    if not audit.is_file() and docs is not None:
+        audit = Path(docs) / FOLD_SCALE
+    fold_scale = read_json(audit) if audit.is_file() else None
     temporary = root / f".{REPORT}.{os.getpid()}.tmp"
-    temporary.write_text(_render(diagnosis, decision, prompt, examples, indexes, seams), encoding="utf-8")
+    rendered = _render(diagnosis, decision, prompt, examples, indexes, seams, fold_scale=fold_scale)
+    temporary.write_text(rendered, encoding="utf-8")
     temporary.replace(root / REPORT)
     artifacts = (REPORT, RESULTS, DIAGNOSIS, PROMPTS, f"{EXAMPLES}/manifest.json",
                  *(f"{EXAMPLES}/{row['file']}" for row in examples.values()))
+    if fold_scale is not None:
+        write_json(root / FOLD_SCALE, fold_scale)
+        artifacts += (FOLD_SCALE,)
     if docs is not None:
         for name in artifacts:
             target = Path(docs) / name

@@ -1,0 +1,1164 @@
+{
+  "seed": 42,
+  "variant": "preflight",
+  "methods": [
+    "k2",
+    "k2_s10",
+    "k2_s1b"
+  ],
+  "means": {
+    "k2": {
+      "stripe_index": 1.226297913788216,
+      "back_bottom_stripe_index": 1.0575374577071506,
+      "non_native_7_lpips": 0.33485330737062863,
+      "cap_6_lpips": 0.3629282171527545,
+      "bottom_near_energy": 0.0017878804384963587,
+      "bottom_reference_energy": 0.0018443122680764645,
+      "bottom_mean_finite_ratio": 0.9632548155103754,
+      "bottom_n_finite_ratios": 10,
+      "bottom_pooled": {
+        "energy_ratio": 0.9694022370523178,
+        "energy_ratio_state": "finite",
+        "d": 0.031075647906599002,
+        "d_state": "finite",
+        "blurred": false
+      }
+    },
+    "k2_s10": {
+      "stripe_index": 1.3531136465878402,
+      "back_bottom_stripe_index": 1.1429095437483947,
+      "non_native_7_lpips": 0.3353269761162145,
+      "cap_6_lpips": 0.3634808306892713,
+      "bottom_near_energy": 0.001731416858092416,
+      "bottom_reference_energy": 0.001712736181798391,
+      "bottom_mean_finite_ratio": 1.1689689360005386,
+      "bottom_n_finite_ratios": 10,
+      "bottom_pooled": {
+        "energy_ratio": 1.0109069198704088,
+        "energy_ratio_state": "finite",
+        "d": 0.010847868411553385,
+        "d_state": "finite",
+        "blurred": false
+      }
+    },
+    "k2_s1b": {
+      "stripe_index": 1.4079918927274007,
+      "back_bottom_stripe_index": 1.3045333706109292,
+      "non_native_7_lpips": 0.3344408606844289,
+      "cap_6_lpips": 0.3624470293521881,
+      "bottom_near_energy": 0.0015921586076729,
+      "bottom_reference_energy": 0.0011126072145998477,
+      "bottom_mean_finite_ratio": 1.647159673566565,
+      "bottom_n_finite_ratios": 10,
+      "bottom_pooled": {
+        "energy_ratio": 1.4310158938215445,
+        "energy_ratio_state": "finite",
+        "d": 0.3583846073061663,
+        "d_state": "finite",
+        "blurred": false
+      }
+    }
+  },
+  "per_box": {
+    "E01-001": {
+      "k2": {
+        "stripe_index": 1.068993754740803,
+        "back_bottom_stripe_index": 1.0,
+        "non_native_7_lpips": 0.3068861152444567,
+        "cap_6_lpips": 0.3375593026479085,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0006492662942036986,
+            "reference_energy": 0.0017352179856970906,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.37416987350028436,
+            "energy_ratio_state": "finite",
+            "d": 0.9830453774684678,
+            "d_state": "finite",
+            "blurred": true
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.00029434196767397225,
+            "reference_energy": 0.0005481287953443825,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.5369941703008704,
+            "energy_ratio_state": "finite",
+            "d": 0.6217680405827215,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s10": {
+        "stripe_index": 1.068993754740803,
+        "back_bottom_stripe_index": 1.0,
+        "non_native_7_lpips": 0.3078448176383972,
+        "cap_6_lpips": 0.3386777887741725,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0006492662942036986,
+            "reference_energy": 0.0017352179856970906,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.37416987350028436,
+            "energy_ratio_state": "finite",
+            "d": 0.9830453774684678,
+            "d_state": "finite",
+            "blurred": true
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0002398979413555935,
+            "reference_energy": 0.00044606500887311995,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.537809369897989,
+            "energy_ratio_state": "finite",
+            "d": 0.6202511126550592,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s1b": {
+        "stripe_index": 1.068993754740803,
+        "back_bottom_stripe_index": 1.0,
+        "non_native_7_lpips": 0.30636139852660044,
+        "cap_6_lpips": 0.33694713314374286,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0006492662942036986,
+            "reference_energy": 0.0017352179856970906,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.37416987350028436,
+            "energy_ratio_state": "finite",
+            "d": 0.9830453774684678,
+            "d_state": "finite",
+            "blurred": true
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.00023908645380288363,
+            "reference_energy": 0.00033153011463582516,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.7211605921999339,
+            "energy_ratio_state": "finite",
+            "d": 0.3268934311315732,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      }
+    },
+    "E01-002": {
+      "k2": {
+        "stripe_index": 1.107792309069354,
+        "back_bottom_stripe_index": 1.107792309069354,
+        "non_native_7_lpips": 0.30730303483349936,
+        "cap_6_lpips": 0.33902233342329663,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0012190071865916252,
+            "reference_energy": 0.0012710272567346692,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.9590724196767534,
+            "energy_ratio_state": "finite",
+            "d": 0.04178869112427197,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0006746311555616558,
+            "reference_energy": 0.0005304381484165788,
+            "frozen_v1_side": 1.215584618138708,
+            "energy_ratio": 1.2718375508539692,
+            "energy_ratio_state": "finite",
+            "d": 0.2404627451693191,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s10": {
+        "stripe_index": 1.0969434046866113,
+        "back_bottom_stripe_index": 1.0611992495853229,
+        "non_native_7_lpips": 0.30747803832803455,
+        "cap_6_lpips": 0.33922650416692096,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0012190071865916252,
+            "reference_energy": 0.0012710272567346692,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.9590724196767534,
+            "energy_ratio_state": "finite",
+            "d": 0.04178869112427197,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.000684269645716995,
+            "reference_energy": 0.0005945559241808951,
+            "frozen_v1_side": 1.122398499170646,
+            "energy_ratio": 1.150891981540166,
+            "energy_ratio_state": "finite",
+            "d": 0.14053727784679904,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s1b": {
+        "stripe_index": 1.3866108254325293,
+        "back_bottom_stripe_index": 1.3866108254325293,
+        "non_native_7_lpips": 0.30693343920367105,
+        "cap_6_lpips": 0.33859113852183026,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0012190071865916252,
+            "reference_energy": 0.0012710272567346692,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.9590724196767534,
+            "energy_ratio_state": "finite",
+            "d": 0.04178869112427197,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0005912256892770529,
+            "reference_energy": 0.00027306535048410296,
+            "frozen_v1_side": 1.7732216508650587,
+            "energy_ratio": 2.1651435754441217,
+            "energy_ratio_state": "finite",
+            "d": 0.7724866758579703,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      }
+    },
+    "E01-003": {
+      "k2": {
+        "stripe_index": 1.21006000426002,
+        "back_bottom_stripe_index": 1.1176827038865254,
+        "non_native_7_lpips": 0.2795449516602925,
+        "cap_6_lpips": 0.31022147834300995,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.004265913274139166,
+            "reference_energy": 0.0043053473345935345,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.9908406784889304,
+            "energy_ratio_state": "finite",
+            "d": 0.009201526003689509,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0026505894493311644,
+            "reference_energy": 0.002119221491739154,
+            "frozen_v1_side": 1.2353654077730507,
+            "energy_ratio": 1.2507373390008139,
+            "energy_ratio_state": "finite",
+            "d": 0.2237332486092285,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s10": {
+        "stripe_index": 2.0633527297056387,
+        "back_bottom_stripe_index": 2.0633527297056387,
+        "non_native_7_lpips": 0.2702007464000157,
+        "cap_6_lpips": 0.29931990553935367,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.004265913274139166,
+            "reference_energy": 0.0043053473345935345,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.9908406784889304,
+            "energy_ratio_state": "finite",
+            "d": 0.009201526003689509,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.002384260995313525,
+            "reference_energy": 0.0006684055551886559,
+            "frozen_v1_side": 3.1267054594112773,
+            "energy_ratio": 3.56708734211608,
+            "energy_ratio_state": "finite",
+            "d": 1.2717493922323087,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s1b": {
+        "stripe_index": 1.9537973372555086,
+        "back_bottom_stripe_index": 1.9537973372555086,
+        "non_native_7_lpips": 0.276361671941621,
+        "cap_6_lpips": 0.3065076520045598,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.004265913274139166,
+            "reference_energy": 0.0043053473345935345,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.9908406784889304,
+            "energy_ratio_state": "finite",
+            "d": 0.009201526003689509,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0022178879007697105,
+            "reference_energy": 0.0006719853263348341,
+            "frozen_v1_side": 2.9075946745110173,
+            "energy_ratio": 3.300500492870272,
+            "energy_ratio_state": "finite",
+            "d": 1.1940741214786792,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      }
+    },
+    "E01-004": {
+      "k2": {
+        "stripe_index": 1.0577404344309853,
+        "back_bottom_stripe_index": 1.0577404344309853,
+        "non_native_7_lpips": 0.3184103412287576,
+        "cap_6_lpips": 0.33361896375815075,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0034039998427033424,
+            "reference_energy": 0.003853796049952507,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.8832848958743658,
+            "energy_ratio_state": "finite",
+            "d": 0.1241074850326731,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.002875518286600709,
+            "reference_energy": 0.0025634996127337217,
+            "frozen_v1_side": 1.1154808688619704,
+            "energy_ratio": 1.1217159044288874,
+            "energy_ratio_state": "finite",
+            "d": 0.11485957042996997,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s10": {
+        "stripe_index": 1.0496944919227131,
+        "back_bottom_stripe_index": 1.0392275622072789,
+        "non_native_7_lpips": 0.32071541036878315,
+        "cap_6_lpips": 0.33630821108818054,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0034039998427033424,
+            "reference_energy": 0.003853796049952507,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.8832848958743658,
+            "energy_ratio_state": "finite",
+            "d": 0.1241074850326731,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.002945506479591131,
+            "reference_energy": 0.0027211587876081467,
+            "frozen_v1_side": 1.078455124414558,
+            "energy_ratio": 1.082445645217265,
+            "energy_ratio_state": "finite",
+            "d": 0.07922296736340506,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s1b": {
+        "stripe_index": 1.3386731479833063,
+        "back_bottom_stripe_index": 1.3386731479833063,
+        "non_native_7_lpips": 0.3167571893760136,
+        "cap_6_lpips": 0.3316902865966161,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0034039998427033424,
+            "reference_energy": 0.003853796049952507,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.8832848958743658,
+            "energy_ratio_state": "finite",
+            "d": 0.1241074850326731,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.002451921347528696,
+            "reference_energy": 0.0014058939414098859,
+            "frozen_v1_side": 1.6773462959666126,
+            "energy_ratio": 1.7440300973698006,
+            "energy_ratio_state": "finite",
+            "d": 0.5561985830040461,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      }
+    },
+    "E01-005": {
+      "k2": {
+        "stripe_index": 1.0236824201099852,
+        "back_bottom_stripe_index": 1.0,
+        "non_native_7_lpips": 0.3164858732904707,
+        "cap_6_lpips": 0.33815808097521466,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0015769937308505177,
+            "reference_energy": 0.001906322198919952,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.8272440680510258,
+            "energy_ratio_state": "finite",
+            "d": 0.1896555028908926,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.001578949042595923,
+            "reference_energy": 0.0021622737403959036,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.7302262489238869,
+            "energy_ratio_state": "finite",
+            "d": 0.3144008628253703,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s10": {
+        "stripe_index": 1.0236824201099852,
+        "back_bottom_stripe_index": 1.0,
+        "non_native_7_lpips": 0.3197996871812003,
+        "cap_6_lpips": 0.34202419718106586,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0015769937308505177,
+            "reference_energy": 0.001906322198919952,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.8272440680510258,
+            "energy_ratio_state": "finite",
+            "d": 0.1896555028908926,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.001581499702297151,
+            "reference_energy": 0.0024456498213112354,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.6466582781050927,
+            "energy_ratio_state": "finite",
+            "d": 0.43593728767944384,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s1b": {
+        "stripe_index": 1.0236824201099852,
+        "back_bottom_stripe_index": 1.0,
+        "non_native_7_lpips": 0.31870993971824646,
+        "cap_6_lpips": 0.34075282514095306,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0015769937308505177,
+            "reference_energy": 0.001906322198919952,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.8272440680510258,
+            "energy_ratio_state": "finite",
+            "d": 0.1896555028908926,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0014844535617157817,
+            "reference_energy": 0.0015853046206757426,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.9363837980129189,
+            "energy_ratio_state": "finite",
+            "d": 0.06572984593613018,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      }
+    },
+    "E01-006": {
+      "k2": {
+        "stripe_index": 1.0519584081365472,
+        "back_bottom_stripe_index": 1.0,
+        "non_native_7_lpips": 0.34617135035140173,
+        "cap_6_lpips": 0.387544443209966,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0016450403491035104,
+            "reference_energy": 0.0022285948507487774,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.7381513730729474,
+            "energy_ratio_state": "finite",
+            "d": 0.30360636284940146,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0011366014368832111,
+            "reference_energy": 0.0012788758613169193,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.8887504028051625,
+            "energy_ratio_state": "finite",
+            "d": 0.1179388446381644,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s10": {
+        "stripe_index": 1.0519584081365472,
+        "back_bottom_stripe_index": 1.0,
+        "non_native_7_lpips": 0.35172482154199053,
+        "cap_6_lpips": 0.39402349293231964,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0016450403491035104,
+            "reference_energy": 0.0022285948507487774,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.7381513730729474,
+            "energy_ratio_state": "finite",
+            "d": 0.30360636284940146,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0009963451884686947,
+            "reference_energy": 0.0010411429684609175,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.9569724991194575,
+            "energy_ratio_state": "finite",
+            "d": 0.04398062449437656,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s1b": {
+        "stripe_index": 1.3151373683712466,
+        "back_bottom_stripe_index": 1.3151373683712466,
+        "non_native_7_lpips": 0.3455687388777733,
+        "cap_6_lpips": 0.38684139649073285,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0016450403491035104,
+            "reference_energy": 0.0022285948507487774,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.7381513730729474,
+            "energy_ratio_state": "finite",
+            "d": 0.30360636284940146,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.001116422819904983,
+            "reference_energy": 0.0006312970072031021,
+            "frozen_v1_side": 1.6302747367424932,
+            "energy_ratio": 1.7684589142140592,
+            "energy_ratio_state": "finite",
+            "d": 0.5701084973969577,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      }
+    },
+    "E01-007": {
+      "k2": {
+        "stripe_index": 1.476384850806136,
+        "back_bottom_stripe_index": 1.180334480690072,
+        "non_native_7_lpips": 0.2989219363246645,
+        "cap_6_lpips": 0.3353714048862457,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0023623669985681772,
+            "reference_energy": 0.0019604829140007496,
+            "frozen_v1_side": 1.1914744704372184,
+            "energy_ratio": 1.2049923933013547,
+            "energy_ratio_state": "finite",
+            "d": 0.18647325430970962,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0015512184472754598,
+            "reference_energy": 0.0013067120453342795,
+            "frozen_v1_side": 1.1691944909429253,
+            "energy_ratio": 1.1871157481207968,
+            "energy_ratio_state": "finite",
+            "d": 0.1715266240333282,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s10": {
+        "stripe_index": 1.476384850806136,
+        "back_bottom_stripe_index": 1.1641649083926588,
+        "non_native_7_lpips": 0.3052535951137543,
+        "cap_6_lpips": 0.34275834014018375,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0023623669985681772,
+            "reference_energy": 0.0019604829140007496,
+            "frozen_v1_side": 1.1914744704372184,
+            "energy_ratio": 1.2049923933013547,
+            "energy_ratio_state": "finite",
+            "d": 0.18647325430970962,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.001560074626468122,
+            "reference_energy": 0.0013556102057918906,
+            "frozen_v1_side": 1.1368553463480993,
+            "energy_ratio": 1.1508283279387026,
+            "energy_ratio_state": "finite",
+            "d": 0.14048196825838577,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s1b": {
+        "stripe_index": 1.5697999153652176,
+        "back_bottom_stripe_index": 1.5697999153652176,
+        "non_native_7_lpips": 0.29620397303785595,
+        "cap_6_lpips": 0.3322004477183024,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.0023623669985681772,
+            "reference_energy": 0.0019604829140007496,
+            "frozen_v1_side": 1.1914744704372184,
+            "energy_ratio": 1.2049923933013547,
+            "energy_ratio_state": "finite",
+            "d": 0.18647325430970962,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0012455277610570192,
+            "reference_energy": 0.0005719854380004108,
+            "frozen_v1_side": 1.948125360293217,
+            "energy_ratio": 2.1775515219604675,
+            "energy_ratio_state": "finite",
+            "d": 0.7782010905256662,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      }
+    },
+    "E01-008": {
+      "k2": {
+        "stripe_index": 1.281214812292829,
+        "back_bottom_stripe_index": 1.0,
+        "non_native_7_lpips": 0.4176319071224758,
+        "cap_6_lpips": 0.4389484425385793,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.004791771061718464,
+            "reference_energy": 0.004919484257698059,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.9740393119909372,
+            "energy_ratio_state": "finite",
+            "d": 0.026303614767101635,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.003888607956469059,
+            "reference_energy": 0.004137706011533737,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.9397980295433449,
+            "energy_ratio_state": "finite",
+            "d": 0.06209028899220481,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s10": {
+        "stripe_index": 1.281214812292829,
+        "back_bottom_stripe_index": 1.0,
+        "non_native_7_lpips": 0.4219927702631269,
+        "cap_6_lpips": 0.4440361162026723,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.004791771061718464,
+            "reference_energy": 0.004919484257698059,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.9740393119909372,
+            "energy_ratio_state": "finite",
+            "d": 0.026303614767101635,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.003810206428170204,
+            "reference_energy": 0.00446980120614171,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.8524330842577086,
+            "energy_ratio_state": "finite",
+            "d": 0.1596605664445887,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s1b": {
+        "stripe_index": 1.281214812292829,
+        "back_bottom_stripe_index": 1.0423219214885047,
+        "non_native_7_lpips": 0.4196015553815024,
+        "cap_6_lpips": 0.4412463655074437,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.004791771061718464,
+            "reference_energy": 0.004919484257698059,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.9740393119909372,
+            "energy_ratio_state": "finite",
+            "d": 0.026303614767101635,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0034870437812060118,
+            "reference_energy": 0.0032041193917393684,
+            "frozen_v1_side": 1.0846438429770093,
+            "energy_ratio": 1.0883002019825037,
+            "energy_ratio_state": "finite",
+            "d": 0.08461703131437037,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      }
+    },
+    "E01-009": {
+      "k2": {
+        "stripe_index": 1.703016155509602,
+        "back_bottom_stripe_index": 1.0,
+        "non_native_7_lpips": 0.35604816888059887,
+        "cap_6_lpips": 0.3953889062007268,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.001166659058071673,
+            "reference_energy": 0.0013195688370615244,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.8841214079211223,
+            "energy_ratio_state": "finite",
+            "d": 0.12316088649738166,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0008884491981007159,
+            "reference_energy": 0.0019093353766947985,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.4653185652688673,
+            "energy_ratio_state": "finite",
+            "d": 0.7650330213597654,
+            "d_state": "finite",
+            "blurred": true
+          }
+        }
+      },
+      "k2_s10": {
+        "stripe_index": 2.136775604951239,
+        "back_bottom_stripe_index": 1.0,
+        "non_native_7_lpips": 0.3443164165530886,
+        "cap_6_lpips": 0.38170186181863147,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.001166659058071673,
+            "reference_energy": 0.0013195688370615244,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.8841214079211223,
+            "energy_ratio_state": "finite",
+            "d": 0.12316088649738166,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0007710327045060694,
+            "reference_energy": 0.0014611007645726204,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.5277067285168389,
+            "energy_ratio_state": "finite",
+            "d": 0.6392145880040134,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s1b": {
+        "stripe_index": 1.703016155509602,
+        "back_bottom_stripe_index": 1.0,
+        "non_native_7_lpips": 0.3536623737641743,
+        "cap_6_lpips": 0.3926054785648982,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.001166659058071673,
+            "reference_energy": 0.0013195688370615244,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.8841214079211223,
+            "energy_ratio_state": "finite",
+            "d": 0.12316088649738166,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0007480657659471035,
+            "reference_energy": 0.0012696095509454608,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.5892093087910604,
+            "energy_ratio_state": "finite",
+            "d": 0.5289737954840792,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      }
+    },
+    "E01-010": {
+      "k2": {
+        "stripe_index": 1.2821359885258994,
+        "back_bottom_stripe_index": 1.1118246489945691,
+        "non_native_7_lpips": 0.4011293947696686,
+        "cap_6_lpips": 0.4134488155444463,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.003473690478131175,
+            "reference_energy": 0.004304923117160797,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.8069111534847013,
+            "energy_ratio_state": "finite",
+            "d": 0.21454171158756363,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.002339897444471717,
+            "reference_energy": 0.0018869315972551703,
+            "frozen_v1_side": 1.223649297989138,
+            "energy_ratio": 1.2400541958571547,
+            "energy_ratio_state": "finite",
+            "d": 0.2151550849982664,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s10": {
+        "stripe_index": 1.2821359885258994,
+        "back_bottom_stripe_index": 1.101150987593048,
+        "non_native_7_lpips": 0.40394345777375357,
+        "cap_6_lpips": 0.41673188904921216,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.003473690478131175,
+            "reference_energy": 0.004304923117160797,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.8069111534847013,
+            "energy_ratio_state": "finite",
+            "d": 0.21454171158756363,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0023410748690366745,
+            "reference_energy": 0.0019238715758547187,
+            "frozen_v1_side": 1.2023019751860962,
+            "energy_ratio": 1.2168561032960865,
+            "energy_ratio_state": "finite",
+            "d": 0.19627056814534427,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      },
+      "k2_s1b": {
+        "stripe_index": 1.4389931902129791,
+        "back_bottom_stripe_index": 1.4389931902129791,
+        "non_native_7_lpips": 0.40424832701683044,
+        "cap_6_lpips": 0.4170875698328018,
+        "native_sides": {
+          "B": {
+            "fold": "B-Btm",
+            "flank": "a",
+            "face": "B",
+            "edge": "bottom",
+            "near_energy": 0.003473690478131175,
+            "reference_energy": 0.004304923117160797,
+            "frozen_v1_side": 1.0,
+            "energy_ratio": 0.8069111534847013,
+            "energy_ratio_state": "finite",
+            "d": 0.21454171158756363,
+            "d_state": "finite",
+            "blurred": false
+          },
+          "Btm": {
+            "fold": "B-Btm",
+            "flank": "b",
+            "face": "Btm",
+            "edge": "top",
+            "near_energy": 0.0023399509955197573,
+            "reference_energy": 0.001181281404569745,
+            "frozen_v1_side": 1.8779863804259582,
+            "energy_ratio": 1.9808582328205118,
+            "energy_ratio_state": "finite",
+            "d": 0.6835302017131806,
+            "d_state": "finite",
+            "blurred": false
+          }
+        }
+      }
+    }
+  }
+}
