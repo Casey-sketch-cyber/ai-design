@@ -1,0 +1,35 @@
+protocol: e02-cap-seam-dev-v1
+briefs: [E01-001, E01-002, E01-003, E01-004, E01-005, E01-006, E01-007, E01-008, E01-009, E01-010]
+seeds: [42, 1234]
+diagnostic:
+  seed: 1234
+  white_margin_briefs: [E01-001, E01-003, E01-007]
+  recipes:
+    j1: {panel_prompt: false, guidance_gamma: 0.0}
+    j3_g020: {panel_prompt: false, guidance_gamma: 0.20}
+    k1_noj3: {panel_prompt: true, guidance_gamma: 0.0}
+    k1_g030: {panel_prompt: true, guidance_gamma: 0.30}
+candidates: [s1, s2]
+margin: {band_mm: 5.0, threshold: 0.15}
+direction:
+  near_mm: [0.0, 6.0]
+  far_mm: [9.0, 12.0]
+  distance_offset_mm: 3.0
+  ramp_mm: [3.0, 7.0]
+  gamma: 0.40
+  first_step: 6
+  last_step: 22
+  stride: 2
+attention:
+  first_step: 4
+  last_step: 20
+  blocks: [up_blocks.1, up_blocks.2]
+  extent_mm: 12.0
+  decay_mm: 8.0
+  beta: 0.40
+acceptance:
+  stripe: {42: 1.2528, 1234: 1.3832}
+  cap_delta_e: {42: 4.3, 1234: 5.4}
+  bleed_drop_pp: 1.0
+  near_energy_fraction: 0.90
+  lpips_tie: 0.002
