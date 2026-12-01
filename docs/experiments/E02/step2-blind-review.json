@@ -1,0 +1,41 @@
+{
+  "status": "pending_review",
+  "release_url": "https://github.com/Casey-sketch-cyber/ai-design/releases/tag/step2-blind-v1",
+  "packets": {
+    "caps": {
+      "archive": "step2-blind-caps.zip",
+      "archive_sha256": "d80f9634a3cd9e7d5e1084e238235b3ee72cd5b9cb6525d84c93dd93a482106e",
+      "manifest_sha256": "5b27b4e20fd5fff7733dd554b956453d0bad1d10e64a1face84a016f99d057c2",
+      "mapping_sha256": "5b27b4e20fd5fff7733dd554b956453d0bad1d10e64a1face84a016f99d057c2",
+      "n": 1520,
+      "request": "caps-request.json",
+      "request_sha256": "0cb892ce37f05f12a39a8ad73533fa355e98f95e0c0b31399cc451629594b42d",
+      "rubric_sha256": "615a5373b58ec497c18638de164c045722f63b1876704a562b7f3835c3cffd34"
+    },
+    "folds": {
+      "archive": "step2-blind-folds.zip",
+      "archive_sha256": "01ed81e8d0df6407c57e9984644a7ccb53e6d37f434e08cf05af5e388163f24b",
+      "manifest_sha256": "97a7f4fac17189295e0208450d7b9e192748a7b0d0597d430b4e9b2c1a529875",
+      "mapping_sha256": "97a7f4fac17189295e0208450d7b9e192748a7b0d0597d430b4e9b2c1a529875",
+      "n": 1520,
+      "request": "folds-request.json",
+      "request_sha256": "622f8b385493a6b4f7f7457ac6fa9276c1b063da7515e051e4a1301f91aeca2e",
+      "rubric_sha256": "7a72c21651b3d23b135ecdcb7c48562b187b17ccd82a8a80c4a222d412f386a0"
+    }
+  },
+  "missing_reviewers": [
+    "claude",
+    "gemini"
+  ],
+  "domains": {},
+  "missing_by_reviewer": {
+    "claude": [
+      "caps",
+      "folds"
+    ],
+    "gemini": [
+      "caps",
+      "folds"
+    ]
+  }
+}

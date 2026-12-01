@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-Claude 审查并合并 PR #33，正式将 S3a 晋级为 K3。任务 34 锁定 K3 为 Step 2 Full，已完成预登记修订、遗留基线核对和两路 tokenizer 的负向词去重预检。正式阶段按任务 34 执行，包括 A1–A13、压力集、盖面与原生折线三方盲评。 [K3 预登记修订](STEP2_PREREG_K3.md)
+任务 34 已完成 K3 留出集、A1–A13、压力测试和数值统计。主终点未成立，按情形 3 停止进入 S2。K3 条带 v1 均值 1.4550，非劣上限 1.3427。 Qwen 的两域各 1,520 条回执已封存，Claude、Gemini 回执待提交。 [Step 2 正式报告](experiments/E02/STEP2.md)
 
 ## 待办
 
@@ -56,9 +56,10 @@ Claude 审查并合并 PR #33，正式将 S3a 晋级为 K3。任务 34 锁定 K3
 - [x] Codex：完成任务 33 DEV 验收。 [S3 验收报告](experiments/E02/CAP-ROUTE.md)
 - [x] Claude：审查合并 PR #33，锁定 K3 并下达任务 34。
 - [x] Codex：完成任务 34 预登记修订。
-- [ ] Codex：完成任务 34 的留出集、消融、压力集和匿名包。
+- [x] Codex：完成任务 34 的正式生成、A1–A13、压力集、数值统计、匿名包和 Qwen 判读。
+- [ ] Codex：Claude 与 Gemini 双域回执齐备后，合并三方标签并完成盖面和折线统计。
 - [x] Gemini：任务 27 第 1、2 节（PR #27 已合并：压力测试简报与判读手册，锚定图已去标签）；第 3 节待 `step2-blind-v1` 发布后执行
-- [ ] Claude、Gemini：Codex 发布 `step2-blind-v1` 后独立盲评盖面
+- [ ] Claude、Gemini：分别独立判读已发布的盖面和折线匿名包，在 review/step2-blind 提交两域回执。
 - [x] Gemini：任务 28（环带侧条带能否做到第一，**优先**），见 `tasks/28-gemini-ring-stripe.md`（已提交 `docs/RING_STRIPE_GEMINI.md`，分支 `gemini/ring-stripe`）
 - [x] Claude：审查并合并 PR #26（任务 28），已用原始数据复核“Paint3D 条带低是贴边糊掉造成的”；PR #27 退回修改锚定图（2026-11-29）
 - [x] Codex：任务 29 已完成。[环带去版式化试水报告](experiments/E02/RING-K1.md)
@@ -80,6 +81,11 @@ Claude 审查并合并 PR #33，正式将 S3a 晋级为 K3。任务 34 锁定 K3
 ---
 
 ## 工作记录
+
+### 2026-12-01 · Codex · codex/step2-full 正式留出结果
+- RTX 3090 完成 Full、六组基线、十三项消融和四组压力测试的总计 2,470 张图、4,940 行双口径评分。600 张第 0 阶段基线经哈希核验后复用。
+- 三个主基线的七缝 SDR、LPIPS、M3 共九项均通过。K3 条带 v1 均值 1.4550，非劣上限 1.3427。 按预登记进入情形 3。 [Step 2 正式报告](experiments/E02/STEP2.md)
+- 发布盖面、折线两份各 1,520 张的匿名包。Qwen 两域回执已封存，格式修订和原始回复可审计。待 Claude、Gemini 的回执后揭盲。
 
 ### 2026-11-29 · Codex · codex/step2-full
 - 同步 Claude 对任务 33 的最终审查。Full 为 K3，主对照增加 B2-regional-M，消融增加 A12 与 A13。

@@ -229,6 +229,129 @@ def _tier_evidence(success):
     return items
 
 
+def _signed(value, decimals=4):
+    return f"+{_number(value, decimals)}" if value > 0 else _number(value, decimals)
+
+
+def _tier3_ablation_lines(stats):
+    rows = {(record["method"], record["metric"]): record
+            for record in stats["ablations"]["tests"] if record["status"] == "complete"}
+
+    def get(method, *fields):
+        return tuple(rows.get((method, field)) for field in fields)
+
+    def delta(record, decimals=4):
+        return _signed(record["mean_difference"], decimals)
+
+    def adjusted(record):
+        return _number(record["wilcoxon_p_holm"])
+
+    lines = []
+    stripe, color, lpips = get("a9", "stripe_index", "cap_6_delta_e00", "cap_6_lpips")
+    if all((stripe, color, lpips)):
+        lines.append(f"- **A9 去掉 K1 去版式提示词**。盖侧六缝 ΔE00 {delta(color)}（Holm p={adjusted(color)}），"
+                     f"盖侧六缝 LPIPS {delta(lpips)}（p={adjusted(lpips)}），"
+                     f"全盒条带 v1 {delta(stripe)}（p={adjusted(stripe)}）。")
+    stripe, top, bottom = get("a10", "stripe_index", "top_native_reference_energy_9_12",
+                              "bottom_native_reference_energy_9_12")
+    if all((stripe, top, bottom)):
+        supported = all(record["holm_supports_expected_direction"] for record in (stripe, top, bottom))
+        conclusion = "三个量的变化支持 J3 上托减轻条带。" if supported else ""
+        lines.append(f"- **A10 去掉 J3**。全盒条带 v1 {delta(stripe)}，均值差 BCa 95% CI "
+                     f"{_interval(stripe['bca_95']['mean'])}（Holm p={adjusted(stripe)}）。"
+                     f"顶、底盖 9–12 mm 参考带能量分别变化 {delta(top, 6)}、{delta(bottom, 6)}"
+                     f"（Holm p 分别为 {adjusted(top)}、{adjusted(bottom)}）。{conclusion}")
+    top, bottom, runtime = get("a11", "top_native_edge_energy_0_3", "bottom_native_edge_energy_0_3",
+                               "elapsed_seconds")
+    if all((top, bottom, runtime)):
+        lines.append(f"- **A11 加入 SEGA**。顶、底盖 0–3 mm 贴边能量变化分别为 "
+                     f"{delta(top)}、{delta(bottom)}（Holm p 分别为 {adjusted(top)}、{adjusted(bottom)}）。"
+                     f"单盒耗时 {delta(runtime)} 秒（Holm p={adjusted(runtime)}）。")
+    seven, six, stripe = get("a12", "non_native_7_lpips", "cap_6_lpips", "stripe_index")
+    if all((seven, six, stripe)):
+        lines.append(f"- **A12 去掉留白门控**。七缝及盖侧六缝 LPIPS 分别变化 {delta(seven)}、{delta(six)}"
+                     f"（Holm p 分别为 {adjusted(seven)}、{adjusted(six)}）。"
+                     f"全盒条带 v1 差为 {delta(stripe)}（Holm p={adjusted(stripe)}）。")
+    stripe, back, front = get("a13", "stripe_index", "back_bottom_stripe_index", "front_top_stripe_index")
+    if all((stripe, back, front)):
+        lines.append(f"- **A13 将词级 v2 用于未触发的盖**。全盒、B–Btm、F–T 的条带 v1 分别变化 "
+                     f"{delta(stripe)}、{delta(back)}、{delta(front)}"
+                     f"（Holm p 分别为 {adjusted(stripe)}、{adjusted(back)}、{adjusted(front)}）。")
+    return lines
+
+
+def _tier3_lines(stats, groups):
+    """Compare the registered failure to DEV and the held-out ablations without re-testing."""
+    success = stats["success"]
+    if success["tier"] != 3:
+        return []
+    outcomes = (success["primary_superiority"], success["legacy_corroboration"], success["clip_noninferiority"])
+    passed = [f"{sum(p is True for p in family.values())}/{len(family)}" for family in outcomes]
+    lines = ["## 情形 3 诊断", "",
+             f"七缝及 M3 优效比较 {passed[0]} 项通过，原口径验证 {passed[1]} 项通过，"
+             f"CLIPScore 护栏 {passed[2]} 项通过。", ""]
+    stripe = stats["stripe_guard"]
+    if stripe["passed"] is False:
+        interval = stripe["full_mean_bca_95"]
+        threshold, mean = stripe["threshold"], stripe["full_mean"]
+        best = stripe["best_baseline"]
+        paired = stripe["paired_gap_sensitivity"]
+        lines.extend((
+            f"条带 v1 非劣未过。Full 为 {_number(mean)}（BCa 95% CI {_interval(interval)}），"
+            f"最佳基线 {_method(best)} 为 {_number(stripe['baseline_means'][best])}，"
+            f"冻结的 {stripe['factor']:.1f} 倍门槛为 {_number(threshold)}。"
+            f"Full 均值超出 {_number(mean - threshold)}，区间上界超出 {_number(interval['high'] - threshold)}。"
+            f"盒级配对敏感性分析中，Full 减放大后的基线均值差为 {_signed(paired['mean'])}"
+            f"（BCa 95% CI {_interval(paired['bca_95'])}）。", "",
+        ))
+    table = []
+    seed_deltas, lpips_reversals = {}, []
+    for seed, refs in stats["strata"]["by_seed"].items():
+        matched = refs[k3.MATCHED_BASELINE]
+        test_v1, test_lpips = matched["stripe_index"], matched["non_native_7_lpips"]
+        dev = groups["dev", "full", "preflight", int(seed)]
+        dev_v1, dev_lpips = (_mean(dev, field) for field in ("stripe_index", "non_native_7_lpips"))
+        if dev_v1 is None or dev_lpips is None or test_v1["status"] != "complete" or test_lpips["status"] != "complete":
+            continue
+        seed_deltas[seed] = test_v1["mean_difference"]
+        if test_lpips["mean_difference"] > 0:
+            lpips_reversals.append(seed)
+        table.append((seed, _number(dev_v1), _number(test_v1["method_mean"]),
+                      _signed(test_v1["method_mean"] - dev_v1), _number(test_v1["reference_mean"]),
+                      _signed(test_v1["mean_difference"]), _number(dev_lpips),
+                      _number(test_lpips["method_mean"]), _number(test_lpips["reference_mean"])))
+    if table:
+        lines.extend(("下表按种子并列 DEV 的 10 盒和 TEST 的 40 盒，跨集合差值作描述。", "",
+                      _table(("种子", "DEV v1", "TEST v1", "TEST−DEV v1", "匹配基线 TEST v1",
+                              "TEST v1 配对差", "DEV 七缝 LPIPS", "TEST 七缝 LPIPS", "匹配基线 TEST 七缝 LPIPS"),
+                             table), ""))
+    if len(seed_deltas) == len(stats["seeds"]) and all(value > 0 for value in seed_deltas.values()):
+        largest = max(seed_deltas, key=seed_deltas.__getitem__)
+        lines.extend((f"三个 TEST 种子的条带 v1 均高于匹配基线。种子 {largest} 的差值最大。", ""))
+    if lpips_reversals:
+        seeds = "、".join(lpips_reversals)
+        lines.extend((f"种子 {seeds} 的七缝 LPIPS 高于匹配基线。主优效结论使用 40 个三种子盒均值。", ""))
+    ablations = _tier3_ablation_lines(stats)
+    if ablations:
+        lines.extend(("以下为消融减 Full 的 TEST 盒级均值差，p 值均来自登记家族的 Holm 校正。", "",
+                      *ablations, ""))
+    return lines
+
+
+def _qwen_format_lines(path):
+    public_summary = path.parent / "qwen-format-summary.json"
+    if not public_summary.is_file():
+        return []
+    value = json.loads(public_summary.read_bytes())
+    if (not isinstance(value, dict) or set(value) != set(_DOMAINS)
+            or any(not isinstance(row, dict) or set(row) != {"recovered", "unresolved"}
+                   or any(type(count) is not int or count < 0 for count in row.values()) for row in value.values())):
+        raise ValueError("Expected only public nonnegative Qwen recovery counts by domain")
+    counts = "，".join(f"{label}恢复 {value[domain]['recovered']} 条、未解析 {value[domain]['unresolved']} 条"
+                       for domain, label in _DOMAINS.items())
+    return [f"Qwen 回执格式审计记录了{counts}。 [回执格式修订](../../STEP2_QWEN_SERIALIZATION_ERRATUM.md)"]
+
+
 def _blind_lines(blind, *, with_packet_links=True):
     data = blind or {}
     status = data.get("status", "awaiting_reviews")
@@ -329,7 +452,7 @@ def write_report(path, stats, rows, *, provenance, blind=None, examples=()):
                   _yes(success["clip_noninferiority"][row["reference"]]))
                  for row in stats["clip_guard"]["tests"]
              )), "",
-             *_tier_evidence(success), "", "## 次终点与辅助基线", ""]
+             *_tier_evidence(success), "", *_tier3_lines(stats, groups), "## 次终点与辅助基线", ""]
     for name, title in (("preference", "审美与偏好代理"), ("mechanisms", "分缝和机制"), ("print", "印刷"),
                         ("resources", "运行开销")):
         lines.extend((f"### {title}", "", _contrasts(stats["secondary"][name]["tests"]), ""))
@@ -351,7 +474,7 @@ def write_report(path, stats, rows, *, provenance, blind=None, examples=()):
                   "## 主题压力测试", "",
                   "种子 7777 的压力测试仅报告描述统计。", "",
                   _means_table(groups, "stress", k3.STRESS_METHODS, (7777,)), "",
-                  "## 盖面与原生折线盲评", "", *_blind_lines(blind), "",
+                  "## 盖面与原生折线盲评", "", *_blind_lines(blind), "", *_qwen_format_lines(path), "",
                   "## RTX 3090 耗时与显存", "", _runtime_table(groups), ""))
     if examples and (blind or {}).get("status") == "complete":
         lines.extend(("## 原像素案例", ""))
