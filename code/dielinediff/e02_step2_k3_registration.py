@@ -1,6 +1,7 @@
 """Bind the Task 34 amendment, frozen K3, and immutable Phase 0 inputs."""
 
 from datetime import datetime, timezone
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -23,6 +24,7 @@ PROTOCOL = "e02-step2-k3-v1"
 DOCS = Path("docs/experiments/E02")
 AMENDMENT = Path("docs/STEP2_PREREG_K3.md")
 BLIND_CONFIG = Path("docs/STEP2_BLIND_FOLDS.md")
+QWEN_ERRATUM = Path("docs/STEP2_QWEN_SERIALIZATION_ERRATUM.md")
 HERE = Path("code/dielinediff")
 K3_COMMIT = "8f752f94d107a109872b5391d8dd34b76f704cf7"
 METRICS_COMMIT = "33fe37229119c47f7aafdb0b5ee5f3116a2a57d1"
@@ -75,13 +77,38 @@ def preregistration():
     revision = _git("log", "-1", "--diff-filter=A", "--format=%H", "--", AMENDMENT.as_posix()).strip()
     if not revision:
         raise ValueError("Commit the complete K3 amendment before Step 2 generation")
+    correction, repairable = _qwen_serialization_erratum(revision)
+    files = {}
     for path in REGISTERED_FILES:
-        if _git("show", f"{revision}:{path.as_posix()}", decode=False) != path.read_bytes():
-            raise ValueError(f"File differs from the K3 preregistration: {path}")
+        name = path.as_posix()
+        original = _git("show", f"{revision}:{name}", decode=False)
+        active = path.read_bytes()
+        if original != active:
+            if path not in repairable or _git("show", f"{correction}:{name}", decode=False) != active:
+                raise ValueError(f"File differs from the K3 preregistration: {path}")
+        files[name] = sha256(original).hexdigest()
     subprocess.run(["git", "merge-base", "--is-ancestor", K3_COMMIT, revision], check=True)
     subprocess.run(["git", "merge-base", "--is-ancestor", PHASE0_COMMIT, revision], check=True)
     return {"commit": revision, "committed_at": _git("show", "-s", "--format=%cI", revision).strip(),
-            "files": {path.as_posix(): file_hash(path) for path in REGISTERED_FILES}}
+            "files": files}
+
+
+def _qwen_serialization_erratum(preregistered):
+    """Permit the one audited receipt parser correction without altering the original commitment."""
+    if not QWEN_ERRATUM.is_file():
+        return None, set()
+    correction = _git("log", "-1", "--diff-filter=A", "--format=%H", "--", QWEN_ERRATUM.as_posix()).strip()
+    if not correction or correction == preregistered:
+        raise ValueError("The Qwen formatting erratum must be a separate committed correction")
+    subprocess.run(["git", "merge-base", "--is-ancestor", preregistered, correction], check=True)
+    changes = {Path(path) for path in _git("diff-tree", "--no-commit-id", "--name-only", "-r", correction).splitlines()}
+    repairable = {HERE / "e02_step2_k3_qwen.py", HERE / "e02_step2_k3_registration.py"}
+    allowed = {*repairable, QWEN_ERRATUM, Path("code/tests/test_e02_step2_k3_qwen.py")}
+    if not {*repairable, QWEN_ERRATUM} <= changes <= allowed:
+        raise ValueError("The Qwen serialization correction may only affect receipt parsing and its registration")
+    if _git("show", f"{correction}:{QWEN_ERRATUM.as_posix()}", decode=False) != QWEN_ERRATUM.read_bytes():
+        raise ValueError("The committed Qwen serialization erratum changed")
+    return correction, repairable
 
 
 class Experiment:
