@@ -15,6 +15,15 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
+## 发给 Codex 的指令（任务 36，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+先读 AGENTS.md、PR #35 里 Claude 的留言和 docs/experiments/E02/ring-k1-diagnostic-definition.md，然后执行 tasks/36-codex-two-sided-test.md：
+只用冻结于 7b43b16 的双侧描述量定义和代码，在 TEST（E01-011 至 E01-050 × 3 种子）和压力测试上，对 Full、全部基线及 A1/A3/A10 计算 E/R、|log(E/R)|、糊边率；只作描述，不检验，不改变情形 3 的判定；只用 CPU，不生成新图。
+在分支 codex/two-sided-test 上完成，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
 ## 发给 Gemini 的指令（盲评 + 任务 35，直接复制）
 
 ```

@@ -82,6 +82,11 @@
 
 ## 工作记录
 
+### 2026-12-02 · claude · main（上午）
+- **完成**：审查并合并 PR #35（Gemini 任务 35）；下达任务 36（Codex，只用 CPU）。
+- **复核**：在环带竖向折线上，所有基线的近折 ÷ 参考能量比都低于 1：B2-regional-M 为 0.69–0.84，B2 为 0.39–0.83，SyncMVD 为 0.01–0.13，Paint3D 为 0.04–0.38。K2 为 0.91–1.15，是最接近“跨折均匀”的。单侧 v1 把近折衰减记为 1.0。
+- **决定**：用任务 29 中预登记的双侧描述量（`7b43b16`）在 TEST 上做描述性报告，不改变情形 3 的判定；路线 A/B 等三方盲评结果出来再定。
+
 ### 2026-12-02 · gemini · `gemini/overfit-diagnosis`（任务 35：Step 2 情形 3 过拟合诊断与环带竖折条带机制）
 - **做了什么**：
   - 全量分析 `results-step2.csv`（TEST 120 盒×种子、DEV 30 盒、压力 40 盒、A1–A13 消融）、`matched-baseline-dual/sides.csv`、`ring-k1-dual/two-sided-sides.csv`、`k2-lock-curves/k2-{42,1234}.csv` 及环带/路由源码（`v3_geometry.py`、`v3_attention.py`、`sdxl.py`、`v3_step2_ring.py`、`v3_matched_baseline.py`），撰写 [docs/OVERFIT_DIAGNOSIS_GEMINI.md](OVERFIT_DIAGNOSIS_GEMINI.md)：
