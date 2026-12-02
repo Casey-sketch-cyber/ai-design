@@ -116,16 +116,23 @@
 - **审美与语义次终点族（独立 Holm 校正）**：`HPS v2`、`ImageReward`、`side_clip_score`（分别与 3 个主基线配对检验）；
 - **细粒度机制与印刷合规指标**：`cap_6_delta_e00`、`cap_6_lpips`、`wrap_lb_delta_e00`、`cross_seam_edge_cont`（M2）、`m4_repeat_score`（M4）、`raw` 口径 `OOG%` 与往返 `ΔE00`、胶口禁墨覆盖率 `glue_ink_pct`、`d2_white_halo_pct`、耗时与显存。
 
-### 3.7 预登记次终点 5：双域三方独立盲评协议（盖面贴片 + 原生折线窄带）
+### 3.7 预登记次终点 5：双域盲评协议（盖面贴片 + 原生折线窄带；Gemini 全量判读，Claude 抽检 10%）
 
-在零人工被试（评价方案 A）约束下，完整沿用 `tasks/34-codex-step2-k3.md` 第 3 节、`docs/VISUAL_RUBRIC.md` 与 `docs/STEP2_BLIND_FOLDS.md` 的双域三方盲评规范：
+在零人工被试（评价方案 A）约束下，完整沿用 `tasks/34-codex-step2-k3.md` 第 3 节、`docs/VISUAL_RUBRIC.md` 与 `docs/STEP2_BLIND_FOLDS.md` 的双域盲评规范，但评审安排按作者 2026-12-02 的决定修改如下（**不再使用 Qwen**）：
 
 - **纳入盲评的方法（锁定后不增删）**：主方法 **`Full (K4)`**、3 个主基线 **`B2-regional`、`B2-regional-M`、`B2-post`**，以及 2 项与视觉伪影直接相关的关键消融（建议为 **`A19 w/o UniFold`** 检验环带折线视觉净收益、**`A10 w/o Cap J3`** 或 **`A14 w/o Prompt/B-Subregion`**，于 Codex 填 `K4` 哈希时最终写定）；
 - **两个独立匿名包**（随机打乱、匿名 ID、映射表仅公开 SHA-256，发布为 Release `step2-v2-blind-v1`）：
   1. **盖面贴片包（`step2-v2-blind-caps.zip`）**：每盒顶盖 `T` 与底盖 `Btm` 原像素 PNG，严格按 `docs/VISUAL_RUBRIC.md` 及 4 张无标签锚定图（`docs/rubric-anchors/{P1,P2,N1,N2}.png`）判读 `collage / ghosting / mirror_repeat`；
   2. **原生折线窄带包（`step2-v2-blind-folds.zip`）**：严格按 `docs/STEP2_BLIND_FOLDS.md`（`step2-fold-rubric-v1`，折线水平居中、两侧各 15 mm、无刻度标签）判读 `visible_artifact`（可独立辨认的贴折亮暗窄带或硬拼痕，单纯纹理密度或色调渐变不计）。鉴于路线 B 同时改进水平与竖向环带折线，除 `F-T`、`B-Btm` 外，**将 `B-R` 竖折（旋转 90° 使折线水平居中）一并纳入原生折线盲评包**（若算力/评审体量允许，可在冻结时明确为全 3 种子或预先指定的代表性分层抽样，包生成后即封存不得改动）；
-- **三方独立判读与仲裁**：**Claude** 与 **Gemini** 彼此隔离、独立提交完整 JSON 回执至独立分支 `review/step2-v2-blind`，**Qwen2.5-VL-7B-Instruct**（贪心解码 `do_sample=False, temperature=0.0`）独立输出全量标签并担任 Claude/Gemini 分歧仲裁；
-- **统计与一致性指标**：盖面与折线分开报告——各方法伪影率及 **Wilson 95% CI**、两两配对 **McNemar 精确检验**，并列报告 **Cohen's $\kappa$**、原始一致率 $P_o$、**Gwet's $AC_1$**（防范低患病率 $\kappa$ 悖论；Gwet, 2008；Landis & Koch, 1977；McHugh, 2012），以及**保守并集口径**与**三方多数票仲裁口径**；另针对 `K4` 的 `B_center` 背面安静信息区，在补充材料给出典型原像素展示。
+- **评审安排（作者决定）**：
+  - **Gemini 全量判读**：所有匿名图像都由 Gemini 判读，作为**主标签**。结果以 JSON 回执提交到分支 `review/step2-v2-blind`。
+  - **Claude 抽检 10%**：揭盲前，由 Codex 用固定抽样种子（`20261202`）从匿名 ID 中做**分层随机抽样**，按“包（盖面/折线）× 匿名批次”分层，各层抽 10%。抽样脚本、种子和抽中的 ID 清单先提交，再发布图包。Claude 只判读这些 ID，判读时看不到 Gemini 的结果，也看不到映射表。
+  - Claude 与 Gemini 彼此隔离，判读完成后才能揭盲。
+  - **不使用 Qwen**（作者判断其视觉判读能力不足）。
+- **统计与一致性指标**：盖面与折线分开报告——各方法伪影率及 **Wilson 95% CI**、两两配对 **McNemar 精确检验**，并列报告 **Cohen's $\kappa$**、原始一致率 $P_o$、**Gwet's $AC_1$**（防范低患病率 $\kappa$ 悖论；Gwet, 2008；Landis & Koch, 1977；McHugh, 2012），以及两种口径：
+  - **主口径**：全部样本用 Gemini 标签；
+  - **抽检口径**：在 10% 重叠样本上，报告 Claude 与 Gemini 的一致率 P_o、Cohen's κ、Gwet's AC₁，以及按方法分列的两人标记率对比；同时报告“重叠样本上取并集”的保守标记率。
+  - 若重叠样本上 κ < 0.40 或 AC₁ < 0.60，在论文中把盲评结论降级为“仅供参考”，并如实披露评审一致性不足；另针对 `K4` 的 `B_center` 背面安静信息区，在补充材料给出典型原像素展示。
 
 ---
 
