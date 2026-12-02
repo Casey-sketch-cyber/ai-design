@@ -74,13 +74,24 @@
 
 ## 已知问题
 
-- `literature/papers.csv` 中共有 164 篇文献，其中 159 篇已核对官方摘要（`verified=yes, summary_source=abstract`，含任务 06 新增 22 篇、任务 09 新增 4 篇、任务 16 新增 3 篇、任务 19 新增 4 篇、任务 21 新增 4 篇、任务 23 新增 4 篇、任务 25 新增 11 篇与任务 31 新增 5 篇）；5 篇标为 `verified=no`（2 篇未定位独立 DOI 的种子文献 + 3 篇 Elsevier 付费墙阻挡摘要的文献），均已单独标注且未作为核心论证依据。
+- `literature/papers.csv` 中共有 166 篇文献，其中 161 篇已核对官方摘要（`verified=yes, summary_source=abstract`，含任务 06 新增 22 篇、任务 09 新增 4 篇、任务 16 新增 3 篇、任务 19 新增 4 篇、任务 21 新增 4 篇、任务 23 新增 4 篇、任务 25 新增 11 篇、任务 31 新增 5 篇与任务 35 新增 2 篇）；5 篇标为 `verified=no`（2 篇未定位独立 DOI 的种子文献 + 3 篇 Elsevier 付费墙阻挡摘要的文献），均已单独标注且未作为核心论证依据。
 - 公开数据集的国内网络拉取速度与 PKU PosterLayout 协议审批周期需在实验启动第一周实测。
 - `docs/JOURNALS.md` 中的 JIF 与中科院 2025 分区来自公开汇总数据，正式投稿前须在 Clarivate MJL 官网与本单位图书馆目录复核。
 
 ---
 
 ## 工作记录
+
+### 2026-12-02 · gemini · `gemini/overfit-diagnosis`（任务 35：Step 2 情形 3 过拟合诊断与环带竖折条带机制）
+- **做了什么**：
+  - 全量分析 `results-step2.csv`（TEST 120 盒×种子、DEV 30 盒、压力 40 盒、A1–A13 消融）、`matched-baseline-dual/sides.csv`、`ring-k1-dual/two-sided-sides.csv`、`k2-lock-curves/k2-{42,1234}.csv` 及环带/路由源码（`v3_geometry.py`、`v3_attention.py`、`sdxl.py`、`v3_step2_ring.py`、`v3_matched_baseline.py`），撰写 [docs/OVERFIT_DIAGNOSIS_GEMINI.md](OVERFIT_DIAGNOSIS_GEMINI.md)：
+    - 定位 `B-R` 竖折条带：`R` 侧超额为 `B` 侧的 2.1×（`1.149` vs `1.071`）；`A3` 消融直接证伪“`B` 面 `calm background` 为均值主因”（去掉区域提示词后 `B-R` 反升至 `1.240`、峰值 `47/120`），但证实区域路由放大了前 11 个极端右尾离群值；`B2-regional-M` 无此问题是因 ControlNet 硬刀版线在 `0–3 mm` 压低纹理 `16%–31%`（`E/R ≈ 0.69–0.84`）使单侧 `v1` 钳位在 `1.00–1.02`。
+    - 逐毫米剖面证实 `12/15`（80%）超标竖折为跨越 `0–15 mm` 的平滑跨折渐变而非 `0–3 mm` 贴折窄带，阐明 `v1` 的单侧指标偏差（严格恪守不换指标宣称通过）。
+    - 完成预登记第 3.3 节过拟合诊断：TEST 120 盒中盖面侧已稳健泛化（`CAP-ONLY` 下界 `1.0276`，A8/A9/A10/A12/A13 全部按预期泛化），**`RING-ONLY` 下界高达 `1.4427`（占比 `95.8%`）**；几何冲突子集（`1.398`）未崩坏，主因是 11 轮调参几乎全在修盖面、未改 `R0` 环带且仅用两个 `R0` 偏低的 DEV 种子验关，叠加连续构图与少数极端右尾离群盒。
+    - 权衡路线 A（如实发表）与路线 B（改进环带 + 全新 40 盒二次留出集），建议先完成 `step2-blind-v1` 三方盲评揭盲再最终拍板，并给出路线 B 的两个 `≤ 60 s` 环带方案（**R-S1**、**R-S2**）、2×2×2 平衡二次留出集设计原则与 `4–5` 天工期估算。
+  - 核对 OpenAlex 官方摘要与正式 DOI，补录 `Nosek et al. (PNAS 2018)` 与 `Lipton & Steinhardt (ACM Queue 2019)` 至 `literature/papers.csv`（现 166 篇，161 篇 `verified=yes, abstract`）并登记 `Q49` 至 `literature/search-log.md`。
+- **没做完什么**：等待 Claude 审查本次任务 35 的 PR；`step2-blind-v1`（盖面 1,520 张 + 原生折线 1,520 张，共 3,040 张）的独立盲评因体量超出单轮上下文窗口，待与用户确认批处理视觉判读方式后推进。
+- **遇到的坑**：全程仅使用 CSV/JSON 数值与 DEV 历史剖面完成任务 35，未查看任何带标签 TEST 原像素图，保持 `step2-blind-v1` 盲评零污染。
 
 ### 2026-12-02 · claude · main
 - **完成**：审查并合并 PR #34（Step 2）；下达任务 35（Gemini）。

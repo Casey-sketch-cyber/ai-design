@@ -2,14 +2,14 @@
 
 - 课题：**用人工智能（深度学习等）做包装设计（乡村农产品包装为应用场景，OPC/方案交付为可选框架）**
 - 检索执行者：Gemini
-- 检索日期：2026-11-24 至 2026-11-29（含初版 Q01–Q25、修订版 Q26–Q34、PR #1 返修 Q35–Q37、任务 06 方法深研 v3 专项检索 Q38–Q41、任务 09 盖面修复 C5 文献核对 Q42、任务 16 全关口超越基线方法文献核对 Q43、任务 19 盖面内部纹理补足方案文献核对 Q44、任务 21 高分辨率去重复文献核对 Q45、任务 23 盖面去贴片引导与多频融合文献核对 Q46、任务 25 Step 2 统计检验与盲评一致性文献核对 Q47，以及任务 31 盖侧 LPIPS 感知纹理结构、局部条件幻觉与定向滤波文献核对 Q48）
+- 检索日期：2026-11-24 至 2026-12-02（含初版 Q01–Q25、修订版 Q26–Q34、PR #1 返修 Q35–Q37、任务 06 方法深研 v3 专项检索 Q38–Q41、任务 09 盖面修复 C5 文献核对 Q42、任务 16 全关口超越基线方法文献核对 Q43、任务 19 盖面内部纹理补足方案文献核对 Q44、任务 21 高分辨率去重复文献核对 Q45、任务 23 盖面去贴片引导与多频融合文献核对 Q46、任务 25 Step 2 统计检验与盲评一致性文献核对 Q47、任务 31 盖侧 LPIPS 感知纹理结构与定向滤波文献核对 Q48，以及任务 35 预登记负结果与 ML 过拟合方法论文献核对 Q49）
 - 数据来源约束：仅使用免费开放学术来源（OpenAlex API、Crossref API、arXiv、GitHub/HuggingFace 数据集公开页、出版社公开页、公开网页检索含知网/万方免费摘要线索），未使用 Scopus 或 Web of Science 付费权限。
 
 > **核心结论前置**：转向**“用深度学习等 AI 方法做包装设计”**且**只用纯客观指标（A 套，不招募专家/消费者）**后，本课题**完全具备发表纯开放获取（OA）SCIE 期刊论文的可行性**，甚至比纯设计实践类论文更容易通过客观定量对比与消融实验满足 SCIE 工程/计算机综合刊的审稿门槛。核心方法贡献应锚定在**深度学习包装设计尚未解决好的关键技术难点**（尤其是“**参数化刀版拓扑感知的多面一致生成 + 视觉艺术字/矢量法定标签双轨解耦 + 可印刷性/合规性客观引导**”），配套自建可开源合成刀版—3D 配对基准与 Open Food Facts/RPC/AnyWord-3M 公开数据，首选 OA SCIE 靶刊为 ***Applied Sciences***、***Scientific Reports***、***PLOS ONE***、***IEEE Access***、***Electronics*** 与 ***Symmetry***。
 
 ---
 
-## 一、系统检索记录表（中英文，共 48 组）
+## 一、系统检索记录表（中英文，共 49 组）
 
 ### 第一阶段：初始四脉络与种子文献检索（Q01–Q25）
 
@@ -68,6 +68,7 @@
 | Q46 | 2026-11-26 | OpenAlex API + arXiv 官方摘要页 | 任务 23（盖面直边贴片去噪引导、零耗时频谱微调与 K3 混合初图无硬缝融合）：`FreeU` (CVPR 2024, `arXiv:2309.11497`)、`SEGA` (NeurIPS 2023, `arXiv:2301.12247`)、`Perturbed-Attention Guidance (PAG)` (ECCV 2024, `arXiv:2403.17377`)、`A multiresolution spline with application to image mosaics` (ACM TOG 1983)（并复核 `Poisson image editing`、`SDEdit`、`Prompt-to-Prompt`、`DPS` 已在库） | 4 | 4（全部 `verified=yes, abstract`） | 脉络一（v3 盖面去贴片与混合初图频带融合） | 全部核对 OpenAlex/arXiv 官方摘要与正式 DOI，支撑任务 23 中 K3 拉普拉斯金字塔频带融合建议及补救方法 N1（折线锚定上限裁剪 J3 + 早期隔步 SEGA/PAG）与 N2（空间门控 FreeU） |
 | Q47 | 2026-11-29 | OpenAlex API + Crossref API | 任务 25（Step 2 预登记统计方法学、聚类重抽样、自适应留出过拟合与评分者一致性）：`Holm` (SJS 1979)、`Demšar` (JMLR 2006)、`Hodges & Lehmann` (Ann. Math. Stat. 1963)、`Phipson & Smyth` (SAGMB 2010)、`Efron` (JASA 1987)、`Cameron, Gelbach & Miller` (REStat 2008)、`Dror et al.` (ACL 2018)、`Dwork et al.` (Science 2015)、`Landis & Koch` (Biometrics 1977)、`Gwet` (BJMSP 2008)、`McHugh` (Biochemia Medica 2012) | 11 | 11（全部 `verified=yes, abstract`） | 脉络四（统计显著性检验、过拟合控制与盲评一致性） | 全部核对 OpenAlex 官方摘要与正式 DOI（注：`Wilcoxon 1945` 与 `Cohen 1960` 在 OpenAlex/Crossref 无摘要，仅正文溯源不违规标 `abstract`），完整支撑 `docs/STEP2_PREREG_GEMINI.md` 统计与盲评预登记 |
 | Q48 | 2026-11-29 | OpenAlex API + Crossref API + arXiv API | 任务 31（盖侧 LPIPS 局部纹理结构相似性、条件扩散结构幻觉、免反传条件修复与二维方向选择滤波）：`DISTS` (Ding et al., IEEE TPAMI 2020)、`A-DISTS` (Ding et al., ACM MM 2021)、`Local Diffusion` (Kim et al., ECCV 2024 / `arXiv:2404.05980`)、`LanPaint` (Zheng et al., `arXiv:2502.03491`, 2025)、`Steerable Filters` (Jacob & Unser, IEEE TPAMI 2004)（并复核 `LPIPS`、`Cross-Image Attention`、`StyleAligned`、`MasaCtrl`、`DPS`、`MultiDiffusion`、`Dwork 2015` 已在库） | 5 | 5（全部 `verified=yes, abstract`） | 脉络一 & 四（盖侧跨缝结构连续性与局部条件对齐） | 全部核对 OpenAlex/arXiv 官方摘要与正式 DOI（注：`Portilla & Simoncelli 2000` 与 `Weickert 1999` 在 OpenAlex/Crossref 无摘要，不违规标 `abstract` 亦未入库），完整支撑 `docs/CAP_SEAM_LPIPS_GEMINI.md` 机制剖析与 S1/S2 方案设计 |
+| Q49 | 2026-12-02 | OpenAlex API | 任务 35（预登记区分事前预测与事后解释、负结果透明报告与 ML 过拟合反思）：`The preregistration revolution` (Nosek et al., PNAS 2018, `10.1073/pnas.1708274114`)、`Troubling Trends in Machine Learning Scholarship` (Lipton & Steinhardt, ACM Queue 2019, `10.1145/3317287.3328534`)（并复核 `Dwork 2015`、`DPS`、`Prompt-to-Prompt`、`DenseDiffusion` 已在库） | 2 | 2（全部 `verified=yes, abstract`） | 脉络四（预登记方法论与过拟合诊断） | 全部核对 OpenAlex 官方摘要与正式 DOI，支撑 `docs/OVERFIT_DIAGNOSIS_GEMINI.md` 情形 3 归因及路线 A/B 决策框架 |
 
 ---
 
