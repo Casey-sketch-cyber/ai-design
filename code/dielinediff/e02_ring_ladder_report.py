@@ -1,7 +1,12 @@
 """Render Task 41 development, phase-check and original-pixel results."""
 
+import argparse
 from collections import defaultdict
+import csv
+import hashlib
+import json
 import math
+import os
 from pathlib import Path
 from statistics import fmean
 
@@ -250,6 +255,58 @@ def _phase_table(cross, supplemental, selected):
             *(["未通过检查为 " + "、".join(failed) + "。"] if failed else [])]
 
 
+def _cap_table(rows, selected):
+    if not rows:
+        return ["盖面侧监测等待可用的归档来源。"]
+    cohort_names = {"test": "开发集", **SCOPE_NAMES}
+    output = []
+    for row in rows:
+        pending = row["missing"] > 0
+        ratio = "∞" if row["p50_state"] == "positive_infinity" else _format(row["p50"])
+        method = f"拟选 {_label(row['method'])}" if row["method"] == selected else _label(row["method"])
+        output.append((cohort_names[row["cohort"]], method, f"{row['fold']}({row['face']})",
+                       row["n"], "待齐" if pending else ratio,
+                       "待齐" if pending else _percent(row["blur_rate"])))
+    note = (
+        "E/R 中位数按盒×种子逐折侧汇总，与任务 36 的逐侧表口径一致。"
+        "糊边率为有定义观测中 E/R 严格小于 0.5 的比例。此表只作描述。"
+    )
+    return [note, _table(("批次", "方法", "盖面侧", "有效观测", "E/R 中位数", "糊边率"), output)]
+
+
+def _read_csv(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def _sha256(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def _source_paths(run, *, archive=None, two_sided=None):
+    inputs = json.loads((run / "inputs.json").read_bytes())
+    e02 = run.parents[2]
+    if archive is None:
+        matches = [path.parent for path in (e02 / "step2/k3/runs").glob("*/results-step2.csv")
+                   if _sha256(path) == inputs["step2_results_sha256"]]
+        if len(matches) != 1:
+            raise FileNotFoundError("A unique archived K3 results ledger must match the ladder input")
+        archive, = matches
+    if _sha256(archive / "results-step2.csv") != inputs["step2_results_sha256"]:
+        raise ValueError("Archived K3 results do not match the ladder input")
+    if two_sided is None:
+        candidates = (e02 / "two-sided-test/two-sided-test.csv",
+                      Path("docs/experiments/E02/two-sided-test.csv"))
+        two_sided = next((path for path in candidates if path.is_file()
+                          and _sha256(path) == inputs["two_sided_sha256"]), None)
+        if two_sided is None:
+            raise FileNotFoundError("No Task 36 side ledger matches the ladder input")
+    elif _sha256(two_sided) != inputs["two_sided_sha256"]:
+        raise ValueError("The Task 36 side ledger does not match the ladder input")
+    return archive, two_sided
+
+
 def _details(title, body):
     return f"<details>\n<summary>{title}</summary>\n\n{body}\n\n</details>"
 
@@ -280,9 +337,20 @@ def _visual_section(visual, selected, complete):
 
 
 def write_report(path, *, oracle, references, gates, selected, c1, c2, multiband_rows,
-                 cross=None, supplemental=None, visual=None, complete=False):
+                 cross=None, supplemental=None, visual=None, complete=False, cap_monitoring=None):
     """Write a Markdown snapshot from currently complete cohort summaries."""
     path = Path(path)
+    run = path.parent.resolve()
+    canonical = run.parent.name == "runs" and run.parent.parent.name == "ring-ladder"
+    if cap_monitoring is None and canonical and (run / "inputs.json").is_file():
+        from .e02_ring_ladder_cap_monitor import cap_monitor
+
+        try:
+            archive, two_sided = _source_paths(run)
+        except FileNotFoundError:
+            cap_monitoring = []
+        else:
+            cap_monitoring = cap_monitor(archive, two_sided, run / "ring-ladder-two-sided.csv", selected)
     methods = {**references, **gates}
     sections = [
         "# 任务 41 · 路线 B 环带递增阶梯",
@@ -310,12 +378,54 @@ def write_report(path, *, oracle, references, gates, selected, c1, c2, multiband
         "## 表 4 · 跨相位验真、DEV 与压力测试",
         "3030 的新增极端右尾按 v1 > 2.0 计。DEV 与压力测试只作描述。",
         *_phase_table(cross, supplemental, selected),
+        *(["## 表 5 · 盖面侧 E/R 与糊边率", *_cap_table(cap_monitoring, selected)]
+          if cap_monitoring is not None else []),
         "## 原像素对比板",
         *_visual_section(visual, selected, complete),
         "[逐盒结果](results-ring-ladder.csv) · [双侧能量](ring-ladder-two-sided.csv) · "
         "[换带结果](ring-ladder-multiband.csv) · [任务 36 双侧报告](TWO-SIDED-TEST.md)",
     ]
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".tmp")
+    temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
     temporary.write_text("\n\n".join(sections) + "\n", encoding="utf-8")
     temporary.replace(path)
+
+
+def refresh_report(run, output, *, archive=None, two_sided=None):
+    """Refresh a saved run's report without starting or resuming generation."""
+    from .e02_ring_ladder_cap_monitor import cap_monitor
+    from .e02_ring_ladder_stats import summarize_method
+
+    archive, two_sided = _source_paths(run, archive=archive, two_sided=two_sided)
+    decision = json.loads((run / "decision.json").read_bytes())
+    if decision["run_id"] != run.name:
+        raise ValueError("The decision belongs to another ladder run")
+    sides = _read_csv(two_sided)
+    results = _read_csv(archive / "results-step2.csv")
+    references = {method: summarize_method(results, sides, method)
+                  for method in ("full", "b2_regional_m", "b2_post")}
+    methods = {"full", "b2_regional_m", *decision["gates"]}
+    band_path = run / "ring-ladder-multiband.csv"
+    bands = [row for row in _read_csv(band_path) if row["method"] in methods] if band_path.is_file() else []
+    selected = decision["selected"]
+    monitoring = cap_monitor(archive, two_sided, run / "ring-ladder-two-sided.csv", selected)
+    write_report(
+        output, oracle=json.loads((run / "oracle.json").read_bytes()), references=references,
+        gates=decision["gates"], selected=selected, c1=decision["c1"], c2=decision["c2"],
+        multiband_rows=bands, cross=decision["cross_phase"], supplemental=decision["supplemental"],
+        visual=decision["visual"], complete=decision["development_complete"], cap_monitoring=monitoring,
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Render a saved Task 41 run on the CPU.")
+    parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--archive", type=Path)
+    parser.add_argument("--two-sided", type=Path)
+    args = parser.parse_args()
+    refresh_report(args.run.resolve(), args.output, archive=args.archive, two_sided=args.two_sided)
+
+
+if __name__ == "__main__":
+    main()
