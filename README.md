@@ -15,7 +15,15 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Codex 的指令（任务 34 · Step 2，直接复制）
+## 发给 Gemini 的指令（盲评 + 任务 35，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，阅读 AGENTS.md。
+第一件事（盲评）：按 tasks/27-gemini-stress-rubric.md 第 3 节和 docs/VISUAL_RUBRIC.md，下载 Release step2-blind-v1 的 step2-blind-caps.zip 与 step2-blind-folds.zip，独立判读全部图片（盖面判 collage/ghosting/mirror_repeat；折线只判“可独立辨认的贴折亮暗窄带或硬拼痕，仅面间纹理密度或色调变化不算”），不要看任何映射，也不要与 Claude 交流，结果写入 review/gemini-step2-blind.json，推送到分支 review/step2-blind。
+第二件事：执行 tasks/35-gemini-overfit-diagnosis.md，写 docs/OVERFIT_DIAGNOSIS_GEMINI.md，在分支 gemini/overfit-diagnosis 上推送并创建 PR，不要自己合并。全程用中文。
+```
+
+## 发给 Codex 的指令（任务 34 · Step 2，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
