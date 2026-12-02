@@ -19,7 +19,7 @@
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
-阅读 AGENTS.md、tasks/39-gemini-route-b-discussion.md 和 docs/ROUTE_B_DISCUSSION.md，在讨论稿每个议题的“Gemini 回应”处逐条回复（同意、反对或修改，并给出数据依据）。重点是议题 2 的理想上限分析和议题 4 的离群盒成因分类，只用 CPU、不生成新图；E01-011 至 E01-050 现在是开发集，可以读全部结果。H2 简报可以附上草稿，暂不冻结。
+阅读 AGENTS.md、tasks/39-gemini-route-b-discussion.md 和 docs/ROUTE_B_DISCUSSION.md，在讨论稿每个议题的“Gemini 回应”处逐条回复（同意、反对或修改，并给出数据依据）。重点是议题 2 的理想上限分析和议题 4 的离群盒成因分类；E01-011 至 E01-050 现在是开发集，可以读全部结果。时间和算力都很充足，不必为节省而限制方案；需要真实生成的数据时，可以列出探索性实验交给 Codex。H2 简报可以附上草稿，暂不冻结。
 在分支 gemini/route-b-discussion 上提交，推送并创建 PR，不要自己合并。全程用中文。
 ```
 
