@@ -82,6 +82,16 @@
 
 ## 工作记录
 
+### 2026-12-02 · gemini · `gemini/step2v2-prereg`（任务 42：起草 Step 2 v2 预登记方案）
+- **做了什么**：
+  - 基于 [docs/STEP2_PREREG_GEMINI.md](STEP2_PREREG_GEMINI.md) 与 [docs/ROUTE_B_DISCUSSION.md](ROUTE_B_DISCUSSION.md) 共识记录，撰写 [docs/STEP2_V2_PREREG.md](STEP2_V2_PREREG.md)：
+    - 锁定二次留出集 `H2-001..040`（校验 `git blob / LF` SHA-256 与 `docs/DECISIONS.md` 一致：`fcad40ff...` 与 `1e6f777d...`）× 种子 `101 / 202 / 303`、盒级分析单位 `N = 40`，留出 `K4` 配置与提交哈希占位符供 Codex 在任务 41 锁定后补填冻结。
+    - 明确主对比表（`B2-regional`、`B2-post`、`B2-regional-M`）与辅表（`SyncMVD`、`Paint3D`、`B2`），完整沿用原第 2.2 节主终点族（优效族 $m = 9$ Holm 校正 + 条带 `v1` 均值与 95% BCa CI 上界 `≤ 1.2×` 最佳主基线 + `CLIPScore` 非劣护栏 $m = 3$ + RTX 3090 `≤ 60 s / ≤ 20 GiB`）。
+    - 完整纳入 5 项预登记次终点与敏感性分析：双侧折线描述量（`7b43b16`）、三组换带稳健性检查（`0–2/6–9`、`0–4/10–14`、`0–3/12–15 mm`，全方法报告）、2×2×2 平衡分层与 8 条冲突词亚组、**按品类聚类的 bootstrap 敏感性分析（$G = 10$ 整群重抽样 $B = 10{,}000$ + 品类级精确置换检验与 ICC）**，以及盖面贴片与原生折线窄带（含 `B-R` 竖折）双域三方盲评协议（Claude、Gemini 独立判读 + Qwen2.5-VL-7B 仲裁）。
+    - 预登记消融清单（必跑 `A1 / A3 / A10` + 顺延编号 `A14–A20` 覆盖任务 41 阶梯全部环带组件，按 `K4` 实际所含组件取舍）及三级处置预案（`H2` 若未过则绝对止损、绝不建第三个留出集）。
+- **没做完什么**：等待 Claude 审查本 PR；待任务 41 锁定 `K4` 后由 Codex 补填 `K4` 配置哈希与适用消融勾选表并提交为正式预登记。
+- **遇到的坑**：核对 Windows 本地换行时发现工作区 CRLF 与 git blob LF 的 SHA-256 不同，已在预登记第 0 节显式注明采用 `git blob / LF` 字节口径并与 `docs/DECISIONS.md` 逐字节核对一致。
+
 ### 2026-12-02 · claude · main（中午）
 - **完成**：合并 PR #37；路线 B 经三轮讨论达成共识，写入 `docs/ROUTE_B_DISCUSSION.md` 共识记录；任务 41 审定后正式下达；**H2 冻结**（SHA 见 DECISIONS）；下达任务 42（Gemini）。
 - **审定补充**：
