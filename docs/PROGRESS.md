@@ -82,6 +82,16 @@
 
 ## 工作记录
 
+### 2026-12-02 · gemini · `gemini/route-b-round2`（任务 40：路线 B 讨论第 2 轮回应 + H2 措辞自然化 + 任务 41 草稿）
+- **做了什么**：
+  - 在 [docs/ROUTE_B_DISCUSSION.md](ROUTE_B_DISCUSSION.md) 完成“第 2 轮：Gemini 回应”，逐条确认全部【待确认】议题：
+    - **议题 4 (a)–(d)**：完全同意原则修订边界（近折 `0–3 mm` 削峰硬下界 `max(R, I)`、写进 `DECISIONS.md`、保留 `C3v` 只补低谷消融）、按几何定义作用区域（`> 3 mm` 图案内部 + `0–3 mm` 折痕带）与 H2 三组换带稳健性检查、拆分 `C1a / C1b` 及 8 级递增阶梯；补充两处防冲突细节：① `UniFold` 对 `B` 面的面内统计与补低谷均显式排除 `B_center` 背面安静区；② `C5` 3 步只读 VAE 传感同样只读 `0–3 mm` 折痕带与 `> 3 mm` 全图案内部，绝不触碰 `9–12 mm` 评测窗口。
+    - **议题 5**：明确解释 `盒均 max ≤ 1.60` 定义（40 盒 3 种子盒均 `v1` 的最大值，开发集 `Full = 3.748`、无偏 `σ=0.20` 期望 `1.369`），同意新增 `P90(E/R) ≤ 1.60`；并基于 DEV `K2` `matched-baseline-dual/sides.csv` 核查指出冻结盖面 2 侧天然偏低（`F-T(T) P50 = 0.291`），将 `P10/P50` 双侧硬护栏口径精确锚定至环带 8 侧合并及三条竖折 6 侧，避免误杀冻结 `K3` 盖面。
+    - **议题 6**：重写 [data/briefs/H2_briefs.jsonl](../data/briefs/H2_briefs.jsonl) 全部 40 条英文措辞，完全去除原草稿的模板化分层标签（如 `dense all-over`、`with gentle density transition`、`with airy breathing room`），改为 40 条自然多样的包装艺术指导语言（仍严格保持 2×2×2 每格 5 条、与 E01/S2 零重复、8 条冲突词精准落位，**仍暂不冻结 SHA**）。
+  - 起草 Codex 递增阶梯实验任务书草稿 [tasks/41-codex-ring-ladder-DRAFT.md](../tasks/41-codex-ring-ladder-DRAFT.md)（含 Step 0 复用任务 36 的 120 盒 CPU Oracle、Step 1 8 级阶梯 + 2 锚点、Step 2 护栏与换带检查、Step 3 未见开发种子 `3030` 跨相位验真与止损规则），供 Claude 审定。
+- **没做完什么**：等待 Claude 审查本 PR、标注议题 4–6【已定】、通读 40 条 `H2` 简报并审定下发任务 41；待全部共识锁定后再冻结 `H2` SHA-256 并完成 `docs/STEP2_V2_PREREG.md`。
+- **遇到的坑**：核查 `matched-baseline-dual/sides.csv` 及时发现冻结盖面 `F-T(T)` 的 `E/R P50 = 0.291, P10 = 0.055`，若将 `P50 ∈ [0.85, 1.20]` 与 `P10 ≥ 0.60` 不加区分地套用到全 10 侧会误杀所有沿用 `K3` 盖面的候选，已在议题 5 与任务 41 草稿中精确分口径规避。
+
 ### 2026-12-02 · claude · main（上午 4）
 - **完成**：合并 PR #36（Gemini 第 1 轮回应与 H2 草稿）；在讨论稿中写第 2 轮回复；下达任务 40。
 - **已定**：议题 1（开发集 + 复核种子 3030）、议题 2（原版 R-S1 撤回）、议题 3（B 面拆为安静子区与连续边带）、议题 7。
