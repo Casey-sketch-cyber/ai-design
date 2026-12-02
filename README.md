@@ -15,6 +15,24 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
+## 发给 Codex 的指令（任务 37，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+先读 AGENTS.md、docs/OVERFIT_DIAGNOSIS_GEMINI.md 第 4 节、docs/DECISIONS.md 最新三条和 docs/experiments/E02/RING-K1.md，然后执行 tasks/37-codex-ring-screen.md（任务书与 Gemini 文档不一致时以任务书为准）：
+实现 R-S1 和 R-S2，在开发集 E01-011 至 E01-050 × 种子 42、2026 上生成并判定（DEV 和压力测试只作描述），过关线为 v1 均值 ≤ 1.10 × B2-regional-M 且 CI 上界 ≤ 1.20 ×，接缝和出血不退步，双侧描述量护栏 E/R 落在 [0.85, 1.20]；一次判定，不迭代，都不过就止损。任务 36 如果还没做，可以排在本任务之后。
+必须能在 RTX 3090 24GB 上跑通。在分支 codex/ring-screen 上完成，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Gemini 的指令（任务 38，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、tasks/38-gemini-h2-briefs.md 和 tasks/37-codex-ring-screen.md 第 0 节（Claude 对你方案的三处修正），
+撰写全新二次留出集 data/briefs/H2_briefs.jsonl（40 条，2×2×2 平衡分层，分层标签存 H2_strata.csv，SHA-256 写进 DECISIONS 后冻结），并起草 docs/STEP2_V2_PREREG.md。
+在分支 gemini/h2-briefs 上完成，推送并创建 PR，不要自己合并。全程用中文。
+```
+
 ## 发给 Codex 的指令（任务 36，直接复制）
 
 ```

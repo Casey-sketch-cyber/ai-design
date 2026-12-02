@@ -2,7 +2,7 @@
 
 先读完本仓库根目录的 `AGENTS.md`，按其中的工作规则执行。
 
-当前指派给 Gemini 的任务：`tasks/35-gemini-overfit-diagnosis.md`；同时执行 `tasks/27-gemini-stress-rubric.md` 第 3 节的盲评（Release `step2-blind-v1` 已发布，盖面和原生折线两个包都要判读）。
+当前指派给 Gemini 的任务：`tasks/38-gemini-h2-briefs.md`（H2 简报与 Step 2 v2 预登记草案）；`step2-blind-v1` 旧包盲评暂停。
 
 When choosing a topic, building a literature tree or judging innovation points, first read and follow
 https://github.com/Casey-sketch-cyber/findInnovation/blob/main/skills/research-innovation-points/SKILL.md
