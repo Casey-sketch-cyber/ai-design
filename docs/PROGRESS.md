@@ -82,6 +82,14 @@
 
 ## 工作记录
 
+### 2026-12-02 · claude · main（下午）
+- **完成**：审查并合并 PR #39（任务 36）、PR #38（任务 42，已解决冲突）。
+- **结论**：
+  - TEST 上 Full 的双侧偏离与糊边率都是所有方法中最低的，证实基线的低 v1 来自近折衰减；
+  - 压力测试集上，K3 盖面侧 E/R 很低（T 0.20、Btm 0.06），已作为监测项加入任务 41 的报告（表 5）；
+  - Step 2 v2 预登记草案通过，等 K4 确定后由 Codex 补填哈希；
+  - 盲评包约 3600 张，Claude 的参与方式需要作者在 H2 出图前确定。
+
 ### 2026-12-02 · gemini · `gemini/step2v2-prereg`（任务 42：起草 Step 2 v2 预登记方案）
 - **做了什么**：
   - 基于 [docs/STEP2_PREREG_GEMINI.md](STEP2_PREREG_GEMINI.md) 与 [docs/ROUTE_B_DISCUSSION.md](ROUTE_B_DISCUSSION.md) 共识记录，撰写 [docs/STEP2_V2_PREREG.md](STEP2_V2_PREREG.md)：
