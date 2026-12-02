@@ -107,7 +107,7 @@ def _first_paragraph(selected, cross, visual, complete):
     if selected is None:
         if complete:
             return ("路线 B 开发阶梯未过关。没有拟选 K4，种子 3030 未启动。"
-                    "按止损规则交由 Claude 退回路线 A，并恢复旧包三方盲评。")
+                    "按止损规则交由 Claude 退回路线 A，并按现行评审安排恢复旧包盲评。")
         return "路线 B 正在进行开发评估。拟选 K4 尚未确定，种子 3030 尚未启动。"
     nominee = _label(selected)
     phase_pass = (cross or {}).get("passed")
