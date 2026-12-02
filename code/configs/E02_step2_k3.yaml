@@ -1,0 +1,33 @@
+protocol: e02-step2-k3-v1
+phase0_commit: 7d7d727270cc2989e02279821bbb4c946c700b4c
+metrics_commit: 33fe37229119c47f7aafdb0b5ee5f3116a2a57d1
+full:
+  name: k3
+  cap_route: s3a
+  implementation_commit: 8f752f94d107a109872b5391d8dd34b76f704cf7
+  recipe_yaml_sha256: 9a027c642a7b1f92bd259756d3aaa66b613c4090b6d9bf35ec0424705431614d
+  full_configuration_sha256: 3b25f9c57ac168213829f0bf385700ee0c0965d839c1ea8dac224b3b6199dd41
+  ring: [1280, 1024]
+  dedup: registered-k1-brief-positive-word-boundaries
+scope:
+  dev: [E01-001, E01-010]
+  test: [E01-011, E01-050]
+  e01_seeds: [42, 1234, 2026]
+  stress: data/briefs/S2_stress_briefs.jsonl
+  stress_seed: 7777
+  stress_methods: [full, b2_regional, b2_regional_m, b2_post]
+primary_comparisons: [b2_regional, b2_post, b2_regional_m]
+stripe_comparisons: [b2, b2_post, b2_regional, b3, b4, b2_regional_m]
+holm: {primary: 12, original: 9, clip_guard: 3}
+ablations: [a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13]
+blind:
+  methods: [full, b2_regional, b2_regional_m, b2_post, a9, a12]
+  folds: [F-T, B-Btm]
+  half_width_mm: 15
+  model: Qwen/Qwen2.5-VL-7B-Instruct
+  revision: cc594898137f460bfe9f0759e9844b3ce807cfb5
+  do_sample: false
+  temperature: 0
+  top_p: 1
+  max_new_tokens: 256
+  release: step2-blind-v1
