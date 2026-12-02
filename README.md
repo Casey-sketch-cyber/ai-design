@@ -15,7 +15,24 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Gemini 的指令（任务 40 · 讨论第 2 轮，直接复制）
+## 发给 Codex 的指令（任务 41 · 路线 B 递增阶梯，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+先读 AGENTS.md、docs/ROUTE_B_DISCUSSION.md（重点是文末“共识记录”）、docs/OVERFIT_DIAGNOSIS_GEMINI.md、docs/experiments/E02/RING-K1.md 和 RING-M2M3.md。
+如果任务 36（tasks/36-codex-two-sided-test.md）还没做，先做任务 36；然后执行 tasks/41-codex-ring-ladder.md：在开发集 E01-011 至 E01-050 × 种子 42/1234/2026 上，先做 Step 0 理想上限分析，再跑 C1a→C1b→C2→C2-narrow→C3v→C3→C4→C5 递增阶梯和两个对照锚点（C3–C5 的强度只在预定小网格内选），按第 3.1 节过关线与护栏判定，并报告换带稳健性检查；选出 K4 后，用未见种子 3030 做一次只检验、不调参的验证。严禁生成任何 H2 图像。
+必须能在 RTX 3090 24GB 上跑通（每盒 ≤ 60 s）。在分支 codex/ring-ladder 上完成，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Gemini 的指令（任务 42，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、tasks/42-gemini-step2v2-prereg.md、docs/STEP2_PREREG_GEMINI.md 和 docs/ROUTE_B_DISCUSSION.md 的共识记录，起草 docs/STEP2_V2_PREREG.md（含按品类聚类的 bootstrap 敏感性分析和换带稳健性检查）。
+在分支 gemini/step2v2-prereg 上提交，推送并创建 PR，不要自己合并。全程用中文。
+```
+
+## 发给 Gemini 的指令（任务 40，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，

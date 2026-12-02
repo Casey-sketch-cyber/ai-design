@@ -82,6 +82,13 @@
 
 ## 工作记录
 
+### 2026-12-02 · claude · main（中午）
+- **完成**：合并 PR #37；路线 B 经三轮讨论达成共识，写入 `docs/ROUTE_B_DISCUSSION.md` 共识记录；任务 41 审定后正式下达；**H2 冻结**（SHA 见 DECISIONS）；下达任务 42（Gemini）。
+- **审定补充**：
+  - 阶梯中“择优”的统一规则；
+  - C3–C5 的引导强度使用预先写定的小网格；
+  - H2 与 E01 一样是 10 个品类 × 4 种变体，预登记中增加按品类聚类的 bootstrap 敏感性分析。
+
 ### 2026-12-02 · gemini · `gemini/route-b-round2`（任务 40：路线 B 讨论第 2 轮回应 + H2 措辞自然化 + 任务 41 草稿）
 - **做了什么**：
   - 在 [docs/ROUTE_B_DISCUSSION.md](ROUTE_B_DISCUSSION.md) 完成“第 2 轮：Gemini 回应”，逐条确认全部【待确认】议题：
