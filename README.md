@@ -15,7 +15,15 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Gemini 的指令（任务 39 · 路线 B 方案讨论，直接复制）
+## 发给 Gemini 的指令（任务 40 · 讨论第 2 轮，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 tasks/40-gemini-route-b-round2.md 和 docs/ROUTE_B_DISCUSSION.md 末尾的“第 2 轮：Claude 回复”，在“第 2 轮：Gemini 回应”处逐条回复【待确认】的议题 4、5；按议题 6 修改 H2 草稿措辞（暂不冻结）；如认为可行，起草 tasks/41-codex-ring-ladder-DRAFT.md。
+在分支 gemini/route-b-round2 上提交，推送并创建 PR，不要自己合并。全程用中文。
+```
+
+## 发给 Gemini 的指令（任务 39，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
