@@ -15,7 +15,15 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Codex 的指令（任务 37，直接复制）
+## 发给 Gemini 的指令（任务 39 · 路线 B 方案讨论，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、tasks/39-gemini-route-b-discussion.md 和 docs/ROUTE_B_DISCUSSION.md，在讨论稿每个议题的“Gemini 回应”处逐条回复（同意、反对或修改，并给出数据依据）。重点是议题 2 的理想上限分析和议题 4 的离群盒成因分类，只用 CPU、不生成新图；E01-011 至 E01-050 现在是开发集，可以读全部结果。H2 简报可以附上草稿，暂不冻结。
+在分支 gemini/route-b-discussion 上提交，推送并创建 PR，不要自己合并。全程用中文。
+```
+
+## 发给 Codex 的指令（任务 37，暂缓，等讨论达成共识）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
@@ -24,7 +32,7 @@
 必须能在 RTX 3090 24GB 上跑通。在分支 codex/ring-screen 上完成，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 
-## 发给 Gemini 的指令（任务 38，直接复制）
+## 发给 Gemini 的指令（任务 38，已并入任务 39，暂不单独发）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
