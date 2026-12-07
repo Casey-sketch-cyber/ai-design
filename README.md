@@ -15,7 +15,16 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Codex 的指令（任务 41 · 路线 B 递增阶梯，直接复制）
+## 发给 Gemini 的指令（任务 43 · UniFold 修复讨论，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、tasks/43-gemini-unifold-fix.md、PR #40 里 Claude 的审查留言、docs/experiments/E02/RING-LADDER.md，以及 code/dielinediff/methods/v3_ring_unifold.py 和 v3_joint_cap_guidance.py，
+在 docs/UNIFOLD_FIX_DISCUSSION.md 的 4 个议题下逐条回应（重点是逐行核对代码，找出所有让 UniFold 失效的地方，并给出严格保证削峰红线的写法）。只读代码和已有数据，不生成新图。
+在分支 gemini/unifold-fix 上提交，推送并创建 PR，不要自己合并。全程用中文。
+```
+
+## 发给 Codex 的指令（任务 41，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
@@ -24,7 +33,7 @@
 必须能在 RTX 3090 24GB 上跑通（每盒 ≤ 60 s）。在分支 codex/ring-ladder 上完成，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 
-## 发给 Gemini 的指令（任务 42，直接复制）
+## 发给 Gemini 的指令（任务 42，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
