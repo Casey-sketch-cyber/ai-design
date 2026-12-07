@@ -15,7 +15,16 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Gemini 的指令（任务 44 · UniFold 修复第 2 轮，直接复制）
+## 发给 Codex 的指令（任务 45 · UniFold 修复与一次性判定，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、tasks/45-codex-unifold-v2.md、docs/UNIFOLD_FIX_DISCUSSION.md（全文，尤其是“最终伪代码”和“共识记录”）、PR #41 和 #42 里 Claude 的审查留言，
+按任务书实现 v3_ring_unifold_v2.py，先做 Step 0 实现有效性检验（7 项全部通过才进入下一步），再在开发集上对 9 个配置做一次性判定。过关线、护栏、强度网格都不许改，严禁触碰 H2。
+必须能在 RTX 3090 24GB 上跑通（每盒 ≤ 60 s）。在分支 codex/unifold-v2 上完成，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Gemini 的指令（任务 44，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
