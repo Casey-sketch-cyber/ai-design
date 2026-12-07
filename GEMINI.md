@@ -2,7 +2,7 @@
 
 先读完本仓库根目录的 `AGENTS.md`，按其中的工作规则执行。
 
-当前指派给 Gemini 的任务：`tasks/47-gemini-step2-blind-labels.md`（step2-blind-v1 全量盲评判读）。
+当前指派给 Gemini 的任务：暂无（任务 47 盲评判读已取消）。
 
 When choosing a topic, building a literature tree or judging innovation points, first read and follow
 https://github.com/Casey-sketch-cyber/findInnovation/blob/main/skills/research-innovation-points/SKILL.md

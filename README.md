@@ -15,23 +15,12 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Codex 的指令（任务 46 · 路线 A 交接，直接复制）
+## 发给 Codex 的指令（任务 46 · UniFold v2 损失分解诊断，直接复制）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
-阅读 AGENTS.md、tasks/46-codex-route-a-sample-and-diag.md，以及 PR #43 里 Claude 的审查留言。
-先做 A 部分：用数据盘上的匿名映射表，按任务书抽取 Claude 的 10% 盲评样本名单（种子 20261202），只提交匿名 ID，在分支 codex/blind-sample 上单独提 PR。
-再做 B 部分：UniFold v2 损失分解诊断（只作描述，不提名配置，不改门槛），在分支 codex/unifold-v2-diag 上提 PR。
-都不要自己合并。全程用中文沟通。
-```
-
-## 发给 Gemini 的指令（任务 47 · 全量盲评判读，直接复制）
-
-```
-请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
-阅读 AGENTS.md、tasks/47-gemini-step2-blind-labels.md、docs/VISUAL_RUBRIC.md、docs/rubric-anchors/、docs/STEP2_BLIND_FOLDS.md，
-用 gh release download step2-blind-v1 -R Casey-sketch-cyber/ai-design 下载两个盲评包，逐张看图，独立判读全部 3,040 张（盖面 1,520 张、原生折线 1,520 张），格式按 zip 内的请求文件。不要把图像提交到仓库，不要查看其他判读人的标签。
-在分支 gemini/step2-blind-labels 上提交，推送并创建 PR，不要自己合并。全程用中文。
+阅读 AGENTS.md、tasks/46-codex-route-a-sample-and-diag.md（盲评已取消，A 部分作废，只做 B 部分），以及 PR #43 里 Claude 的审查留言。
+做 B 部分：UniFold v2 损失分解诊断（只作描述，不提名配置，不改门槛），在分支 codex/unifold-v2-diag 上提 PR，不要自己合并。全程用中文沟通。
 ```
 
 ## 发给 Codex 的指令（任务 45，已完成）
