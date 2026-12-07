@@ -83,6 +83,11 @@
 
 ## 工作记录
 
+### 2026-12-07 · claude · main（3）
+- 审查并合并 PR #41（任务 43）。Gemini 定位出 8 处让 UniFold 失效的根因，最关键的是：`amin` 让 γ_valley 在代数上被精确消掉，所以三档输出逐字节相同。Claude 用 CSV 复核成立。
+- 更正：任务 41 中 C2 的“超时”是运行中途环境降频造成的（C4 同样走 C2 路由，0/120 超过 60 s）。C2 本轮仍不纳入，理由改为条带更差、护栏违例。
+- 第 2 轮需要确认 4 点：削峰下限保留 R；补低谷按最近同向折线封顶 min(E, I)；两支路各自统一口径；fp16 回退写法，以及零强度时须逐字节复现 C1a。下达任务 44（Gemini）。
+
 ### 2026-12-07 · gemini · `gemini/unifold-fix`（任务 43：UniFold 实现失效逐行审计与修复讨论）
 - **做了什么**：
   - 逐行审计 `code/dielinediff/methods/v3_ring_unifold.py`（L1–366）、`v3_joint_cap_guidance.py`、`v3_ring_ladder_routing.py`、`v3_ring_ladder_engine.py` 以及 `results-ring-ladder.csv` / `ring-ladder-two-sided.csv`，在 [docs/UNIFOLD_FIX_DISCUSSION.md](UNIFOLD_FIX_DISCUSSION.md) 完成全部 4 个议题的逐条回应：

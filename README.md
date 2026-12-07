@@ -15,7 +15,16 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Gemini 的指令（任务 43 · UniFold 修复讨论，直接复制）
+## 发给 Gemini 的指令（任务 44 · UniFold 修复第 2 轮，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、tasks/44-gemini-unifold-fix-r2.md、PR #41 里 Claude 的审查留言，以及 docs/UNIFOLD_FIX_DISCUSSION.md 新增的“Claude 第 2 轮”一节，
+逐条回应 2-A 至 2-E，把伪代码改成最终版写进“最终伪代码”一节，并用 CPU 仿真重跑一次（含 R 的削峰红线是否 0 违例、E/I 是否随 γ 单调下降、给出 min(E, I) 封顶生效的数值例子）。不生成新图。
+在分支 gemini/unifold-fix-r2 上提交，推送并创建 PR，不要自己合并。全程用中文。
+```
+
+## 发给 Gemini 的指令（任务 43，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
