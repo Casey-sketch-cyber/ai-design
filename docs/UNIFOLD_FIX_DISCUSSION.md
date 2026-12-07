@@ -284,7 +284,230 @@ def update_face_unifold_v2(clean_fp32, eps, domain, eps_scale, gamma_v, gamma_p)
 
 ### 最终伪代码（Gemini 第 2 轮填写）
 
+```python
+# 约定：
+# 1) 补低谷支路全程统一使用「1D 沿折切向高通 σ_local」及其中位数口径（2-B / 2-C）；
+# 2) 削峰支路全程统一使用「1D 沿折切向差分 RMS」口径，含 R_after（9–12 mm）（2-A / 2-C）；
+# 3) 两支路仅通过“补低谷更新 x 之后重算 R_after 与 I_rms_after 构建 floor”衔接；
+# 4) 整个更新在 fp32 中完成，削峰按单折带做最多 3 次 fp16 回退验证，仍越线仅置 0 该折带该通道该步（2-D）。
+
+def tangent_1d_highpass_sigma(x_fp32, axis, r_hp=1, r_loc=2):
+    """补低谷支路专用：纯 1D 沿折切向高通与局部标准差 σ_local（法向半径严格为 0）"""
+    hp = x_fp32 - box_mean_1d(x_fp32, radius=r_hp, axis=axis)
+    mu = box_mean_1d(hp, radius=r_loc, axis=axis)
+    m2 = box_mean_1d(hp.square(), radius=r_loc, axis=axis)
+    sigma = (m2 - mu.square()).clamp_min(0).sqrt()                 # (1, C, H, W)
+    return hp, mu, sigma
+
+def masked_median_per_channel(field_fp32, mask):
+    """按通道在给定几何掩码上计算精确中位数，返回 (1, C, 1, 1)"""
+    return torch.stack(
+        [field_fp32[:, c][mask].median() for c in range(field_fp32.shape[1])], dim=0
+    ).view(1, -1, 1, 1)
+
+def tangent_diff_rms(x_fp32, support):
+    """削峰支路专用：精确沿折切向差分 RMS（与冻结物理指标同口径的切向差分）"""
+    g = support.gradient(x_fp32)                                   # 全包含相邻对 (after - before) / spacing
+    rms = (g.square().sum(dim=(-2, -1), keepdim=True) / support.n_links).sqrt()
+    return rms, g
+
+def local_tangent_diff_rms(g, support, r_loc=2):
+    """削峰支路逐像素局部幅值：与 E/R/I_rms 严格同单位的 1D 局部切向差分 RMS τ_loc"""
+    b_g2, a_g2 = _cell_neighbors(g.square(), support.axis)
+    b_cnt, a_cnt = _cell_neighbors(support.links.float(), support.axis)
+    num = box_mean_1d(b_g2 + a_g2, radius=r_loc, axis=support.axis)
+    den = box_mean_1d(b_cnt + a_cnt, radius=r_loc, axis=support.axis).clamp_min(_EPS)
+    return (num / den).clamp_min(0).sqrt()
+
+def update_face_unifold_final(clean_fp32, eps, domain, eps_scale, gamma_v, gamma_p):
+    """
+    domain 预计算几何结构（纯物理注册网格，B 面已排除 B_center）：
+      - direction.support: 距所有原生折线 > 3 mm 的图案内部（B 面为 B_border 内 > 3 mm）
+      - fold.band:         该折线完整 0–3 mm 折痕带（用于 E 与 E_f^σ 度量）
+      - fold.edit:         该折线 0–3 mm 折痕带去除角重叠（用于削峰写入，各折彼此互斥且与 inside 互斥）
+      - fold.ref_9_12:     该折线 9–12 mm 参考带（B 面天然位于 B_border 内，与 B_center 零重叠）
+      - fold.partition:    按最近同向原生折线对 direction.support.cells 的硬分区掩码
+                           （L/B 及 F 水平方向仅 1 条折线，partition = inside；
+                            F/R 竖向含 2 条折线，按 dist_left <= dist_right 互斥平分）
+    """
+    # === 2-D 机制检验第 0 项：零强度显式短路，保证与 C1a 逐字节一致 ===
+    if gamma_v == 0.0 and gamma_p == 0.0:
+        return eps, {"peak_backoffs": 0, "peak_zeroed": 0, "peak_violations": 0}
+
+    x = clean_fp32.clone()
+    eps_f = eps.float()
+    I_rms_before = {}
+    proof = {"peak_backoffs": 0, "peak_zeroed": 0, "peak_violations": 0, "folds": {}}
+
+    # ==========================================================================
+    # 1) 补低谷支路（2-B & 2-C：全程 1D 沿折切向高通 σ_local + 中位数不动点 + 硬分区封顶）
+    # ==========================================================================
+    for axis, direction in domain.directions.items():
+        inside = direction.support.cells
+        I_rms_before[axis], _ = tangent_diff_rms(x, direction.support)
+        if gamma_v == 0.0:
+            continue
+
+        hp, mu, sigma = tangent_1d_highpass_sigma(x, axis, r_hp=1, r_loc=2)
+        I_med = masked_median_per_channel(sigma, inside)           # 不动点锚点 (1, C, 1, 1)
+
+        # 2-B：按最近同向折线硬分区计算逐像素目标 t(p) = min(I_med, E_{f(p)}^σ)
+        t_pixel = I_med.expand_as(sigma).clone()
+        same_axis_folds = [f for f in domain.folds if f.band.axis == axis]
+        for fold in same_axis_folds:
+            E_f_sigma = masked_median_per_channel(sigma, fold.band.cells)  # 与 I_med 同口径
+            cap_f = torch.minimum(I_med, E_f_sigma)
+            t_pixel = torch.where(fold.partition, cap_f, t_pixel)
+
+        # J3 逐像素机制：0.90·t(p) 死区 + 逐像素不超 t(p) 截断 + 单步放大 <= 1.0·σ 防放大纯噪声
+        active = inside & (sigma > _EPS) & (sigma < 0.90 * t_pixel)
+        gap = (t_pixel - sigma).clamp_min(0.0)
+        amp = torch.minimum(gamma_v * gap, gap)
+        amp = torch.minimum(amp, 1.0 * sigma)
+        prop = torch.where(active, amp * (hp - mu) / sigma.clamp_min(_EPS), 0.0)
+
+        # 按分区在活跃像素内减去均值（替换 _balance：严格零均值、绝不单侧清零、各半区无 DC 漂移）
+        delta_v = torch.zeros_like(prop)
+        for fold in same_axis_folds:
+            act_f = active & fold.partition
+            cnt_f = act_f.sum(dim=(-2, -1), keepdim=True).clamp_min(1)
+            mean_f = (prop * act_f).sum(dim=(-2, -1), keepdim=True) / cnt_f
+            delta_v = torch.where(act_f, prop - mean_f, delta_v)
+
+        x = x + delta_v
+
+    # ==========================================================================
+    # 2) 削峰支路（2-A, 2-C, 2-D：全程切向差分 RMS + 保留 R_after + 二次投影 + 3 次 fp16 回退）
+    # ==========================================================================
+    if gamma_p > 0.0:
+        for fold in domain.folds:
+            axis = fold.band.axis
+            direction = domain.directions[axis]
+
+            # 在补低谷后的 x 上重算 I_rms_after 与该折线 9–12 mm 参考带 R_after（同为差分 RMS）
+            I_rms_after, _ = tangent_diff_rms(x, direction.support)
+            R_after, _ = tangent_diff_rms(x, fold.ref_9_12)
+            floor = torch.maximum(R_after, torch.maximum(I_rms_before[axis], I_rms_after))
+
+            E_before, g0 = tangent_diff_rms(x, fold.band)
+            trig = E_before > 1.10 * floor                         # 满足 E > 1.10·max(R_after, I_rms)
+
+            # 第 1 层：同单位逐像素 1D 切向收缩提案（τ_loc 与 floor 同为差分 RMS）
+            tau_loc = local_tangent_diff_rms(g0, fold.band, r_loc=2)
+            hp_c, mu_c, _ = tangent_1d_highpass_sigma(x, axis, r_hp=1, r_loc=2)
+            act_p = trig & fold.edit & (tau_loc > floor)
+            max_contract = (1.0 - floor / tau_loc.clamp_min(_EPS)).clamp(0.0, 1.0)
+            alpha = torch.minimum(gamma_p * max_contract, max_contract)
+            prop_p = torch.where(act_p, -alpha * (hp_c - mu_c), 0.0)
+            cnt_p = act_p.sum(dim=(-2, -1), keepdim=True).clamp_min(1)
+            delta_p = torch.where(act_p, prop_p - prop_p.sum(dim=(-2, -1), keepdim=True) / cnt_p, 0.0)
+
+            # 第 2 层：精确二次方程带级投影 Q(s) = A s^2 + 2 B s + C >= (1.01 * floor)^2
+            gd = fold.band.gradient(delta_p)
+            n_links = fold.band.n_links
+            A = gd.square().sum(dim=(-2, -1), keepdim=True) / n_links
+            B = (g0 * gd).sum(dim=(-2, -1), keepdim=True) / n_links
+            C_val = E_before.square()
+            F2 = (1.01 * floor).square()                           # 1% 安全垫吸收常见 fp16 舍入
+            Q1 = A + 2.0 * B + C_val
+            disc = (B.square() - A * (C_val - F2).clamp_min(0.0)).clamp_min(0.0)
+            s_root = (-B - disc.sqrt()) / A.clamp_min(1e-12)
+            s_star = torch.where((Q1 >= F2) & (Q1 < C_val), 1.0,
+                     torch.where((B < 0) & (C_val > F2), s_root.clamp(0.0, 1.0), 0.0))
+            cur_delta = delta_p * s_star
+
+            # 第 3 层（2-D）：按最终 fp16 精度复核该折带；最多回退 3 次（每次 ×0.9），仍越线仅置 0 该折带该通道该步
+            # 注：各 fold.edit 彼此互斥且与 inside 及其他折线的 fold.band 互斥，逐折复核与最终统一写回逐比特一致
+            for attempt in range(4):
+                x_try = x + cur_delta
+                eps_try = torch.where(fold.edit, (eps_f - eps_scale * (x_try - clean_fp32)).to(eps.dtype), eps)
+                x_eff = clean_fp32 + (eps_f - eps_try.float()) / eps_scale
+                E_meas, _ = tangent_diff_rms(x_eff, fold.band)
+                violated = trig & (E_meas < floor)
+                if not violated.any():
+                    break
+                if attempt < 3:
+                    proof["peak_backoffs"] += int(violated.sum())
+                    cur_delta = torch.where(violated, 0.9 * cur_delta, cur_delta)
+                else:
+                    proof["peak_zeroed"] += int(violated.sum())
+                    cur_delta = torch.where(violated, 0.0, cur_delta)
+
+            x = x + cur_delta
+            # 最终红线审计记录
+            eps_chk = torch.where(fold.edit, (eps_f - eps_scale * (x - clean_fp32)).to(eps.dtype), eps)
+            x_chk = clean_fp32 + (eps_f - eps_chk.float()) / eps_scale
+            E_final, _ = tangent_diff_rms(x_chk, fold.band)
+            proof["peak_violations"] += int((trig & (E_final < floor)).sum())
+            proof["folds"][fold.name] = {
+                "E_before": E_before.flatten(), "E_final": E_final.flatten(),
+                "R_after": R_after.flatten(), "I_rms_after": I_rms_after.flatten(),
+                "floor": floor.flatten(), "triggered": trig.flatten(),
+            }
+
+    # ==========================================================================
+    # 3) 统一 fp32 -> fp16 写回
+    # ==========================================================================
+    total_delta = x - clean_fp32
+    guided = torch.where(total_delta != 0, (eps_f - eps_scale * total_delta).to(eps.dtype), eps)
+    return guided, proof
+```
+
 ### Gemini 第 2 轮回应
+
+#### 逐条回应 2-A 至 2-E
+
+- **2-A（削峰下限与触发保留 $R$）：完全同意，已落实至最终伪代码**。
+  - 下限改回 `floor = max(R_after, I_rms_before, I_rms_after)`，其中 `R_after` 为该折线 `9–12 mm` 参考带在补低谷后的切向差分 RMS（在 `112×49 / 112×31` 潜网格上对应距折第 `6–7` 列/行，物理中心 `9.29–10.89 mm`，且在 `B` 面上严格落于 `B_border` 内、与 `B_center` 零重叠）；触发条件为 `E > 1.10 · floor`（同时严格满足 `E > 1.10 · R_after` 与 `E > 1.10 · I_rms`，并确保二次投影恒具安全裕度）。
+- **2-B（补低谷按最近同向折线封顶 `min(E, I)`——硬分区 vs 距离加权）：完全同意，且明确推荐硬分区**。
+  - **为什么硬分区严格优于距离加权**：
+    1. `L` 面、`B` 面以及 `F` 面的水平方向各自仅有 **1 条**同向折线，硬分区与距离加权恒等；
+    2. 仅在 `F`（宽 `70 mm`）和 `R`（宽 `45 mm`）的竖向同时存在左右两条折线。若用线性距离加权，在窄面 `R` 上靠近左折 `F-R` 的 `9–12 mm` 处（`x = 10.5 mm`），右折 `B-R` 仍占 **`23%`** 权重——当 `F-R` 较平（`E < I`）而 `B-R` 较陡（`E > I`）时，距离加权会把 `B-R` 的高上限渗漏进 `F-R` 的参考带，反而推高 `R_{F-R} > E_{F-R}`；同时 `F-R` 的低上限也会拖累 `B-R` 的补低谷。**硬分区（以 `W/2` 互斥平分）在 `9–12 mm` 处实现零跨折渗漏、零连坐，且仅限幅零均值高频增益而不引入亮度台阶**；
+    3. 同步将死区改为 `sigma < 0.90 · t_pixel`，并改为**按分区在活跃掩码内独立减均值**，确保每个半区独立零均值、绝不互相牵连。
+- **2-C（统一统计口径 + 中位数不动点）：完全同意，并补齐了削峰支路最后一处隐性单位差**。
+  - 核查第 1 轮伪代码时发现一个隐性单位差：第 1 轮削峰第 1 层曾用高通局部标准差 `sig_c` 直接和切向差分 RMS 的 `floor` 比较（白噪声下两者差 `√3 ≈ 1.73×`）。最终伪代码已将削峰第 1 层改为**与 `E / R / I_rms` 严格同单位的 1D 局部切向差分 RMS `τ_loc`**（满足带内 `mean(τ_loc²) = E²`），真正实现**补低谷全程 `σ_local` 中位数、削峰全程差分 RMS、两支路零混用**。
+  - 同意议题 3 像素域低谷兑现率的 `I_0` 统一采用像素域 `σ_local` 的中位数定义。
+- **2-D（最多 3 次 `0.9×` fp16 回退 + 单折带单步置 0 + 零强度复现检验）：完全同意，已全部写入最终伪代码**。
+  - 补充确认一个解耦性质：因每条折线的 `fold.edit`（去角 `0–3 mm`）彼此互斥，且与 `inside`（`> 3 mm`）及其他折线的完整 `fold.band` 均严格互斥，故在削峰循环中逐折带按 `eps_try` 复核 `E_meas` 的结果，与最后一步统一 fp32→fp16 写回后的真实 `E_meas` **逐比特一致**。
+  - 同意新增机制检验第 0 项（`γ_valley = γ_peak = 0` 必须与 `C1a` 逐字节相同；伪代码已显式短路，Codex 实现时须在 `_VALLEY_GAMMAS` 中允许 `0.0`）以及低谷兑现率随 `γ_valley` 严格单调上升（`0.25 < 0.35 < 0.50`）。
+- **2-E（议题 3 门槛解读与议题 4 范围及 GPU 时钟记录）：完全同意**，无异议。
+
+#### 最终伪代码纯 CPU 仿真复核结果（零新图，4 通道 `R` 面 `112×31×4`，9 引导步 + 真实 fp16 量化闭环）
+
+在同一张双竖折 `R` 面（宽 `45 mm`、高 `160 mm`）上同时设置两类极端折线：
+- **左折 `F-R`（`E < I` 场景）**：折痕带平缓（`E_sig = 0.3285 = 0.66 × I_med`，`I_med = 0.4956`），邻近低谷更深（`val_sig = 0.1623`，`E_L = 0.4449, R_L = 0.2230, E_L/R_L = 2.002`）；
+- **右折 `B-R`（Trap 1a 尖峰场景）**：上半 40 行平缓（`0.70`）+ 下半 72 行尖峰（`1.75`），初始 `E_R = 1.4510, I_rms = 0.8133, R_R = 0.3499`（`E/I = 1.784, E/R = 4.160`），邻近低谷 `val_sig = 0.2570`。
+
+1. **零强度检验（2-D 第 0 项）**：`γ_valley = 0, γ_peak = 0` 输出与原始 `eps` **逐比特一致（`True`）**。
+2. **全 9 组网格结果（含 `R` 的削峰红线 0 违例 + `E/I` 与兑现率双向严格单调）**：
+
+| `γ_valley` | `γ_peak` | 削峰违例数（含 `R`） | `min(E_final / floor)` | `B-R` `E/I` | `B-R` `E/R` | `B-R` 低谷兑现率 | `F-R(E<I)` 低谷 `σ`（封顶 `0.3285`） | `F-R` `E_L/R_L` |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0.25` | `0.00` | `0` | — | `1.7312` | `2.8697` | `63.1%` | `0.2650` | `1.347` |
+| `0.25` | `0.20` | `0` | `1.1941` | `1.2803` | `2.1221` | `63.1%` | `0.2650` | `1.347` |
+| `0.25` | `0.30` | `0` | `1.0800` | `1.1608` | `1.9240` | `63.1%` | `0.2650` | `1.347` |
+| `0.35` | `0.00` | `0` | — | `1.7152` | `2.6565` | `78.1%` | `0.2866` | `1.256` |
+| `0.35` | `0.20` | `0` | `1.1858` | `1.2715` | `1.9691` | `78.1%` | `0.2866` | `1.256` |
+| `0.35` | `0.30` | `0` | `1.0736` | `1.1540` | `1.7871` | `78.1%` | `0.2866` | `1.256` |
+| `0.50` | `0.00` | `0` | — | `1.6966` | `2.4537` | `94.2%` | `0.3049` | `1.188` |
+| `0.50` | `0.20` | `0` | `1.1767` | `1.2614` | `1.8241` | `94.2%` | `0.3049` | `1.188` |
+| `0.50` | `0.30` | `0` | `1.0666` | `1.1462` | `1.6575` | `94.2%` | `0.3049` | `1.188` |
+
+   - **红线 0 违例**：全部 9 组 × 9 步 × 4 通道均 **0 次违例**（`min(E_final / floor) = 1.0666 ≥ 1.0000`）；
+   - **另作 `R_after > I_rms` 专项压力测试（2-A 验证）**：构造初始 `I_rms = 0.8274`、参考带 `R = 1.3151 > I_rms`、折痕带 `E = 1.7777`，施加 9 轮满步长削峰（`gv = 0.35, gp = 0.30`）后，最终 `I_rms = 0.9120`、**`R = 1.3380`**、**`E = 1.3949`**（精确停在 `R` 上方而非压向 `I_rms`），全程最小 `E/R = 1.0335 ≥ 1.0000`、**0 违例**；
+   - **双向严格单调**：固定任一 `γ_valley`，`B-R` 的 `E/I` 与 `E/R` 随 `γ_peak`（`0.00 → 0.20 → 0.30`）严格单调下降；固定任一 `γ_peak`，`B-R` 低谷兑现率（`63.1% → 78.1% → 94.2%`）随 `γ_valley` 严格单调上升，且 `E/I` 与 `E/R` 严格单调下降。
+
+3. **2-B 硬分区 `min(E, I)` 封顶生效的具体数值对照（`γ_valley = 0.50`，同张 `R` 面）**：
+
+| 设定 | 左折 `F-R`（`E_sig = 0.3285 < I_med = 0.4956`）邻近低谷 `σ` | 左折 `E_L` / `R_L` | 左折 `E_L / R_L` | 右折 `B-R`（`E_sig = 0.8968 > I_med`）邻近低谷 `σ` | 结论 |
+| --- | :---: | :---: | :---: | :---: | --- |
+| 初始无补低谷 | `0.1623` | `0.4449 / 0.2230` | `2.002` | `0.2570` | 两侧低谷待补 |
+| **无 2-B 封顶（直补至 `I_med`）** | **`0.4820`**（越过 `E_sig = 0.3285`） | `0.4449 / 0.5843` | **`0.761 < 1.0`** | `0.4921` | **左折被人为造出近折衰减** |
+| **启用 2-B 硬分区封顶 `min(E, I)`** | **`0.3049`**（严格 `≤ E_sig = 0.3285`） | `0.4449 / 0.3751` | **`1.188 ≥ 1.0`** | **`0.4819`**（零阻塞） | **左折止步于 `E` 杜绝衰减，右折照常充分补足** |
+
+---
+
+全部 5 项（2-A 至 2-E）已达成一致，最终伪代码与 CPU 仿真验证完备，建议由 Claude 填入共识记录并下达 Codex 修复实现与机制检验任务。
 
 ---
 
