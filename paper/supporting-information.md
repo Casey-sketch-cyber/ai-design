@@ -17,12 +17,21 @@ All generative and evaluation models are frozen and pinned by exact upstream com
 
 In the source repository, the final DieLineDiff configuration reported in this paper corresponds to method code `full` (`k3`) in `code/configs/E02_step2_k3.yaml` (full configuration SHA-256 `3b25f9c57ac168213829f0bf385700ee0c0965d839c1ea8dac224b3b6199dd41`).
 
-### 2. Stage 1 Cylindrical Ring and Stage 2 Sequential Cap Formulations
+### 2. Source Module Mapping and Stage 1–2 Formulations
+
+The main manuscript omits repository paths for readability; the exact module and brief file mappings in the released codebase are:
+
+- **RTE die-line geometry & folding topology:** `code/dielinediff/dieline/geometry.py` (`70 × 45 × 160 mm`, `0.45 mm` board, `3.0 mm` bleed, `12.0 mm` glue/tuck, `20.0 mm` dust flaps).
+- **Tight frozen-ring 2× cap canvas geometry:** `code/dielinediff/methods/v3_capgeom_geometry.py`.
+- **Prompt-matched planar regional baseline (`B2-regional-M`):** `code/dielinediff/methods/v3_matched_baseline.py`.
+- **Structured packaging brief files:** `data/briefs/E01_briefs.jsonl` (`E01-001..010` development, `E01-011..050` held-out test) and `data/briefs/S2_stress_briefs.jsonl` (`S2-001..010` out-of-domain stress).
+
+The five algorithmic modules of DieLineDiff are formulated as follows:
 
 1. **Horizontal Circular Padding (`code/dielinediff/methods/v3_circular.py`):** For every `nn.Conv2d` module with non-zero horizontal padding $(p_l, p_r)$ and vertical padding $(p_t, p_b)$, input features $X$ are circularly padded along width via $\text{pad}(X, (p_l, p_r, 0, 0), \text{mode}=\text{circular})$ followed by standard zero padding along height; `Downsample2D` layers with zero explicit padding wrap the rightmost column from column 0 before strided convolution. VAE tiling is disabled throughout Stage 1.
 2. **Harmonic + Multi-Scale High-Pass Texture Seeding (`code/dielinediff/methods/v3_ring_midscale_cap.py`):** Given the harmonic fill $H$ across the cap core and the four rotated frozen ring strips $S_e$ ($e \in \{\text{top}, \text{right}, \text{bottom}, \text{left}\}$), each strip's high-pass residual $R_e = S_e - G_\sigma(S_e)$ ($\sigma = 14 \times \text{scale}$ px, i.e., 28 px at 2×) is phase-extended inward and blended across the cap core by inverse-distance weights $w_e(d) = 1 / (d + d_0)$ with squared-norm normalization, coarse-leakage subtraction outside a phase-lock border, and a cosine spatial envelope $E(x, y)$. The resulting RGB prior $P = \text{clip}(H + E \odot R_{\text{blend}}, 0, 1)$ initializes 9-channel SDXL inpainting via SDEdit at strength 0.85.
-3. **Margin-Sparsity Gate and Word-Boundary Deduplication (`code/dielinediff/methods/v3_step2_caps.py`):** Margin texture density $\rho_{\text{margin}}$ is computed within 5.0 mm of each cap perimeter on the frozen ring. If $\rho_{\text{margin}} < 0.15$, the cap routes to a sparse-border continuation prompt and disables isotropic uplift ($\gamma = 0$). On regular caps, any negative-prompt layout-removal term colliding with positive brief keywords at word boundaries (triggered on `E01-018` for `"border"` and `E01-047` for `"patchwork"`) is automatically stripped.
-4. **Single-Sided Isotropic Latent Texture Uplift (`code/dielinediff/methods/v3_joint_cap_guidance.py`):** On cap denoising steps $t \in \{6, 8, \dots, 22\}$, the clean-latent estimate $\hat{x}_0 = (z_t - \sigma_t \epsilon_\theta) / \sqrt{\bar{\alpha}_t}$ is high-pass filtered with box radius 1.5 mm and evaluated for local standard deviation $\sigma_{\text{loc}}$ over radius 3.0 mm across editable cap interior cells strictly more than 3.0 mm from every cap edge. Comparing against target standard deviation $\tau$ from the 9–12 mm frozen ring band, cells with $\sigma_{\text{loc}} < \tau$ receive a zero-mean update $\Delta \hat{x}_0 = \gamma (\tau - \sigma_{\text{loc}}) (h - \bar{h}) / \max(\sigma_{\text{loc}}, 10^{-6})$ with $\gamma = 0.40$, mapped back via $\tilde{\epsilon} = \epsilon_\theta - (\sqrt{\bar{\alpha}_t} / \sigma_t) \Delta \hat{x}_0$.
+3. **Margin-Sparsity Gate and Word-Boundary Deduplication (`code/dielinediff/methods/v3_step2_caps.py`):** Margin texture density $\rho_{\text{margin}}$ is computed within 5.0 mm of each cap perimeter on the frozen ring. If $\rho_{\text{margin}} < 0.15$, the cap routes to a sparse-border continuation prompt and disables cap texture uplift ($\gamma = 0$). On regular caps, any negative-prompt layout-removal term colliding with positive brief keywords at word boundaries (triggered on `E01-018` for `"border"` and `E01-047` for `"patchwork"`) is automatically stripped.
+4. **Single-Sided Isotropic Latent Cap Texture Uplift (`code/dielinediff/methods/v3_joint_cap_guidance.py`):** On cap denoising steps $t \in \{6, 8, \dots, 22\}$, the clean-latent estimate $\hat{x}_0 = (z_t - \sigma_t \epsilon_\theta) / \sqrt{\bar{\alpha}_t}$ is high-pass filtered with box radius 1.5 mm and evaluated for local standard deviation $\sigma_{\text{loc}}$ over radius 3.0 mm across editable cap interior cells strictly more than 3.0 mm from every cap edge. Comparing against target standard deviation $\tau$ from the 9–12 mm frozen ring band, cells with $\sigma_{\text{loc}} < \tau$ receive a zero-mean update $\Delta \hat{x}_0 = \gamma (\tau - \sigma_{\text{loc}}) (h - \bar{h}) / \max(\sigma_{\text{loc}}, 10^{-6})$ with $\gamma = 0.40$, mapped back via $\tilde{\epsilon} = \epsilon_\theta - (\sqrt{\bar{\alpha}_t} / \sigma_t) \Delta \hat{x}_0$.
 5. **Late-Step 33³ CMYK LUT Projection (`code/dielinediff/color/__init__.py`):** A 33 × 33 × 33 RGB grid is transformed sRGB → CMYK (`ISOcoated_v2_eci.icc`) → sRGB via relative colorimetric intent with black-point compensation. During the final 30% of denoising steps (stride 3), decoded clean-latent RGB tensors are trilinearly projected onto this LUT and blended at strength 0.20 before re-encoding.
 
 ### 3. Physical Evaluation Metric Definitions (`4.0 px/mm` Grid)
@@ -32,7 +41,7 @@ In the source repository, the final DieLineDiff configuration reported in this p
 - **Cross-Seam Salient Edge Continuity (`M2`):** Within a 4.0 mm band smoothed at $\sigma = 0.25$ mm, compute Sobel luminance gradients on both sides of each seam (inverting inward normal sign on the opposing strip). At salient locations above the 75th percentile gradient magnitude (minimum 2.0 RGB units), compute $\text{clip}((\mathbf{g}_a \cdot \mathbf{g}_b) / \max(\|\mathbf{g}_a\|, \|\mathbf{g}_b\|)^2, 0, 1)$ (`code/dielinediff/metrics/e02_physical.py`).
 - **Dual-Criterion Bleed Fill (`M3`):** Percentage of 3.0 mm exterior bleed pixels passing both (a) color continuity ($\Delta E_{00} \le 9.0$ to nearest boundary pixel and not flagged as white halo, RGB ≥ 250) and (b) outward non-flat continuation (guarding against flat-background traps via normal-versus-tangent gradient checks defined in `code/configs/E02_metrics.yaml`).
 - **One-Sided Crease Strip Index (`v1`):** For each side of each native fold, compute along-fold first-difference squared energy $E$ in 0–3 mm and $R$ in 9–12 mm (`strip` normalized to $[0, 1]$). Side score is $s = 1 + \max(0, E - R) / (R + (3/255)^2)$; fold score averages both sides; box score is the maximum across the five native folds.
-- **Descriptive Two-Sided Crease Metrics (`d`, Blur Rate, O vs. B Aggregations):** On the exact same bands $E$ and $R$, each fold side yields $E/R$ and $|\log(E/R)|$. Box-level $d$ averages $|\log(E/R)|$ over all 10 native fold sides, and box-level blur rate measures the fraction of sides with $E/R < 0.5$ (averaged across three seeds per box). For grouped summaries (`Ring 8`, `Cap 2`, `All 10`), **Observation-level aggregation (O)** takes medians and quantiles directly over all box×seed×side rows ($n = 960, 240, 1200$), whereas **Box-averaged aggregation (B)** averages the three seeds per box-side first ($n = 320, 80, 400$) before computing medians and quantiles (`docs/experiments/E02/paper-evidence/README.md`).
+- **Descriptive Two-Sided Crease Metrics (`d`, Blur Rate, O vs. B Aggregations):** On the exact same bands $E$ and $R$, each fold side yields $E/R$ and $|\log(E/R)|$. Box-level $d$ averages $|\log(E/R)|$ over all 10 native fold sides, and box-level blur rate measures the fraction of sides with $E/R < 0.5$ (averaged across three seeds per box). For grouped summaries (`Ring 8`, `Cap 2`, `All 10`), **Observation-level aggregation (O)** takes medians and quantiles directly over all box×seed×side rows ($n = 960, 240, 1200$), whereas **Box-averaged aggregation (B)** averages the three seeds per box-side first ($n = 320, 80, 400$) before computing medians and quantiles (**S1 Data**).
 
 ### 4. AI Tool Usage Disclosure
 
@@ -42,7 +51,7 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 
 ## S1 Table. Complete Held-Out Test Summary Across All 20 Evaluated Methods ($N = 40$ Briefs, Three Seeds Averaged per Box)
 
-*Notes:* `pf` denotes unified deterministic `preflight` outputs; `Raw OOG %` and `Raw RT ΔE00` are measured before `preflight`. All values are computed directly from `docs/experiments/E02/results-step2.csv`.
+*Notes:* `pf` denotes unified deterministic `preflight` outputs; `Raw OOG %` and `Raw RT ΔE00` are measured before `preflight`. All values are computed directly from the archived box-level benchmark records in **S1 Data**.
 
 | Method | 7-seam SDR (pf) ↓ | 7-seam LPIPS (pf) ↓ | 12-seam SDR (pf) ↓ | 12-seam LPIPS (pf) ↓ | M3 Bleed % (pf) ↑ | Orig Bleed % (pf) ↑ | White Halo % (pf) ↓ | One-sided v1 (pf) ↓ | M2 Edge (pf) ↑ | M4 Repeat (pf) ↓ | CLIPScore (pf) ↑ | HPS v2 (pf) ↑ | ImageReward (pf) ↑ | Raw OOG % ↓ | Raw RT ΔE00 ↓ | Flap Edge % (pf) ↓ | Time (s) ↓ | Peak VRAM (MiB) ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -62,7 +71,7 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | A7 (3 mm cap halos) | 3.6264 | 0.3816 | 2.8062 | 0.3458 | 51.35 | 59.98 | 1.58 | 1.4556 | 0.1510 | 0.7980 | 0.6796 | 0.2345 | -1.6190 | 0.0157 | 0.0687 | 0.00 | 54.98 | 10520.3 |
 | A8 (harmonic only) | 2.3516 | 0.3998 | 2.1840 | 0.3622 | 52.08 | 60.52 | 1.57 | 1.8335 | 0.2921 | 0.7980 | 0.6714 | 0.2313 | -1.6783 | 0.0152 | 0.0661 | 0.00 | 50.45 | 10520.3 |
 | A9 (no de-bordered cap) | 1.8890 | 0.3672 | 1.7940 | 0.3385 | 51.87 | 60.47 | 1.57 | 1.4501 | 0.2994 | 0.7980 | 0.6840 | 0.2348 | -1.5892 | 0.0163 | 0.0682 | 0.00 | 54.56 | 10520.3 |
-| A10 (no J3 uplift) | 1.8637 | 0.3650 | 1.7880 | 0.3363 | 52.13 | 60.69 | 1.57 | 1.5017 | 0.3105 | 0.7980 | 0.6810 | 0.2341 | -1.6262 | 0.0152 | 0.0678 | 0.00 | 54.81 | 10520.3 |
+| A10 (no cap texture uplift) | 1.8637 | 0.3650 | 1.7880 | 0.3363 | 52.13 | 60.69 | 1.57 | 1.5017 | 0.3105 | 0.7980 | 0.6810 | 0.2341 | -1.6262 | 0.0152 | 0.0678 | 0.00 | 54.81 | 10520.3 |
 | A11 (+SEGA) | 1.8407 | 0.3646 | 1.7622 | 0.3361 | 52.01 | 60.60 | 1.57 | 1.4570 | 0.3101 | 0.7980 | 0.6811 | 0.2345 | -1.6146 | 0.0153 | 0.0680 | 0.00 | 56.62 | 10520.7 |
 | A12 (no sparsity gate) | 1.8360 | 0.3675 | 1.7573 | 0.3384 | 52.02 | 60.61 | 1.57 | 1.4550 | 0.3097 | 0.7980 | 0.6803 | 0.2344 | -1.6157 | 0.0165 | 0.0680 | 0.00 | 54.32 | 10520.3 |
 | A13 (word cleanup regular) | 1.8422 | 0.3646 | 1.7643 | 0.3360 | 52.03 | 60.64 | 1.57 | 1.4619 | 0.3112 | 0.7980 | 0.6833 | 0.2347 | -1.6206 | 0.0154 | 0.0680 | 0.00 | 55.00 | 10520.3 |
@@ -242,7 +251,7 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 
 ## S4 Table. Complete Two-Sided Crease Symmetry, Exploratory Paired Comparisons, Fold Dominance, Stress Medians, and Eight-Box Trade-Off Decomposition
 
-### S4A. Grouped Two-Sided Energy Ratios Under Observation-Level (O) and Box-Averaged (B) Aggregations (`paper-evidence/two-sided-summary.csv`)
+### S4A. Grouped Two-Sided Energy Ratios Under Observation-Level (O) and Box-Averaged (B) Aggregations (**S1 Data**)
 
 | Method | Group | O: N | O: Median E/R | O: P10 | O: P90 | O: Blur (%) | B: N | B: Median E/R | B: P10 | B: P90 | B: Box-Mean Blur (%) | B: Mean<0.5 Share (%) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -277,7 +286,7 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | A10 | Cap (2 sides) | 240 | 0.9214 | 0.2752 | 1.5749 | 19.17 | 80 | 0.9153 | 0.5742 | 1.3257 | 19.17 | 7.50 |
 | A10 | All (10 sides) | 1200 | 0.9872 | 0.5785 | 1.4938 | 7.25 | 400 | 1.0089 | 0.7853 | 1.3254 | 7.25 | 2.50 |
 
-### S4B. Exploratory Box-Level Paired Comparisons on $d$ and Near-Crease Blur Rate (`paper-evidence/two-sided-paired.csv`; *exploratory, not pre-specified*)
+### S4B. Exploratory Box-Level Paired Comparisons on $d$ and Near-Crease Blur Rate (**S1 Data**; *exploratory, not pre-specified*)
 
 | Metric | Reference | DieLineDiff Mean | Reference Mean | Mean Diff [BCa 95% CI] | HL Shift [BCa 95% CI] | Win/Tie/Loss | Unadjusted Wilcoxon $p$ |
 | --- | --- | ---: | ---: | --- | --- | --- | ---: |
@@ -300,7 +309,7 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | Mean d | A10 | 0.3618 | 0.3482 | 0.0136 [0.0066, 0.0209] | 0.0130 [0.0060, 0.0204] | 13/0/27 | 0.0006755 |
 | Blur Rate (%) | A10 | 9.25 | 7.25 | 2.00 [1.17, 3.17] | 1.67 [0.00, 3.33] | 1/22/17 | 0.0001068 |
 
-### S4C. Per-Fold `v1` Dominance Counts and `B–R` Quantiles (`paper-evidence/fold-dominance.csv`, 120 Box-Seeds)
+### S4C. Per-Fold `v1` Dominance Counts and `B–R` Quantiles (**S1 Data**, 120 Box-Seeds)
 
 | Method | Fold | Box-Seeds | Mean Box v1 | Mean Fold v1 | Sole-Max Count | Share (%) | B-Side E/R Med / P90 (O) | R-Side E/R Med / P90 (O) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
@@ -317,7 +326,7 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | B2-regional-M | B-Btm | 120 | 1.1189 | 1.0605 | 36 | 30.00 | — | — |
 | B2-regional-M | tied_max | 120 | 1.1189 | — | 14 | 11.67 | — | — |
 
-### S4D. Out-of-Domain Stress Test Per-Fold Median Energy Ratios (`S2-001` through `S2-010`, Seed 7777, Descriptive; `TWO-SIDED-TEST.md`)
+### S4D. Out-of-Domain Stress Test Per-Fold Median Energy Ratios (`S2-001` through `S2-010`, Seed 7777, Descriptive; **S1 Data**)
 
 | Method | F–T (F / T) | B–Btm (B / Btm) | F–L (F / L) | F–R (F / R) | B–R (B / R) |
 | --- | --- | --- | --- | --- | --- |
@@ -326,7 +335,7 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | B2-regional | 0.4052 / 0.9754 | 0.8644 / 0.6789 | 0.5950 / 0.6244 | 0.3999 / 0.5980 | 0.8487 / 0.4073 |
 | B2-regional-M | 0.4558 / 0.9939 | 0.9262 / 0.7256 | 0.5982 / 0.6815 | 0.4094 / 0.6068 | 0.7944 / 0.4476 |
 
-### S4E. Controlled Eight-Box Development-Set Band-Energy Decomposition (8 Briefs, Seed 42, 64 Side-Ring Fold Sides, Descriptive Only; `paper-evidence/route-b2-band-decomposition.csv`)
+### S4E. Controlled Eight-Box Development-Set Band-Energy Decomposition (8 Briefs, Seed 42, 64 Side-Ring Fold Sides, Descriptive Only; **S1 Data**)
 
 | Configuration | 8-Box v1 ↓ | Ring E/R Med [P10, P90] | Mean \|log(E/R)\| ↓ | ΔE RMS Mean / Med (%) | ΔR RMS Mean / Med (%) | ΔE Energy Mean / Med (%) | ΔR Energy Mean / Med (%) | M4 Mean | ΔM4 |
 | --- | ---: | --- | ---: | --- | --- | --- | --- | ---: | ---: |
@@ -341,20 +350,22 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | Guided schedule 8 (`L1_r75_vonly`) | 1.1666 | 0.8159 [0.5937, 1.1381] | 0.2863 | +5.44 / +5.45 | +18.05 / +14.80 | +11.25 / +11.20 | +40.58 / +31.80 | 0.8312 | +0.0218 |
 | Endpoint-only control (`L2_only_e50`) | 1.3423 | 0.8830 [0.6864, 1.2730] | 0.2403 | -1.16 / -0.85 | +4.27 / +3.30 | -2.27 / -1.70 | +8.85 / +6.71 | 0.8183 | +0.0089 |
 
-*Notes:* Configuration identifiers in parentheses match rows of `docs/experiments/E02/paper-evidence/route-b2-band-decomposition.csv` verbatim for audit traceability. All relative changes (`ΔE`, `ΔR`) are paired against `zero` per box and fold side before averaging/median aggregation across the 64 ring fold sides.
+*Notes:* Configuration identifiers in parentheses match rows of the archived development-set band-decomposition table in **S1 Data** verbatim for audit traceability. All relative changes (`ΔE`, `ΔR`) are paired against `zero` per box and fold side before averaging/median aggregation across the 64 ring fold sides.
+
+---
+
+## S1 Data. Minimal Underlying Dataset
+
+The public data repository accompanying this manuscript archives all minimal underlying data needed to reproduce every table, statistical test, and figure: (1) the 60 structured packaging briefs (10 development, 40 held-out test, and 10 out-of-domain stress briefs), (2) per-box `raw` and `preflight` metric CSV tables and paired Wilcoxon/permutation/BCa JSON statistical logs, (3) per-fold-side two-sided energy ratio tables (`O` and `B` summaries, exploratory paired intervals, fold-dominance counts, and eight-box development-set band-energy decomposition tables), (4) pinned die-line topology and model SHA-256 manifests, and (5) archived `raw` and `preflight` atlas PNG datasets.
 
 ---
 
 ## S1 Fig. Coordinate Registration Schematic
 
-[Figure by Codex / adapted from `docs/experiments/E02/v3-coordinate-registration.png` and `docs/experiments/E02/capgeom-coordinate-map.png`]
-
 **S1 Fig.** **Physical-to-latent coordinate registration for the 70 × 45 × 160 mm RTE carton.** Left: full flat die-line showing the six printable faces (`L`, `F`, `R`, `B`, `T`, `Btm`), 3.0 mm bleed boundary, and structural flaps. Center: 1280 × 1024 cylindrical side-ring latent layout with 10–12 mm open vertical bleed buffers. Right: 2× local cap canvas showing direct 16-latent frozen ring strip abutment (`0` halo cells) and native-resolution ring-to-cap bleed mapping.
 
 ---
 
-## S2 Fig. Additional Qualitative 1:1 Original-Pixel Comparison Boards
+## S2 Fig. Additional Qualitative Original-Pixel Comparison Boards
 
-[Figure by Codex, task 54]
-
-**S2 Fig.** **Supplementary 1:1 original-pixel comparisons across continuous wraparound, non-continuous, sparse-margin, and out-of-domain stress briefs (`S2-001` through `S2-010`).** Crops are presented at native 1:1 pixel resolution without rescaling or post-hoc sharpening, illustrating both seam/bleed continuity and high-contrast cap-side damping failure modes.
+**S2 Fig.** **Supplementary original-pixel comparisons across additional held-out test briefs (`E01-015`, `E01-016`, and sparse-margin `E01-047`, seed 42) and out-of-domain stress briefs (`S2-001` and `S2-002`, seed 7777).** Crops are displayed at matched physical scale using integer nearest-neighbor upscaling without interpolation where native grid resolutions differ, with exterior tick marks marking seam and fold positions without occluding pixels, illustrating both seam/bleed continuity and high-contrast cap-side damping failure modes.
