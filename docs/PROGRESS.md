@@ -4,6 +4,14 @@
 
 ## 当前状态
 
+任务 54 已完成 [论文图件](../paper/figures/README.md) 和 [公开归档清单](DATA_RELEASE_PLAN.md)。Fig 3–5、Fig 6、Fig 1 原像素素材和补充图见 `paper-figures-v1`。Fig 1、Fig 2 由 Claude 在 PowerPoint 绘制。目标期刊为 PLOS ONE。
+
+## 待办
+
+- [ ] Claude：审查任务 54 图件和归档清单，取用 Fig 1 素材。
+- [x] Claude：审查并合并任务 51、52（PR #49、#48）。
+- [x] 作者：确认目标期刊为 PLOS ONE。
+- [ ] 作者：确认标题、公开数据归档负责方、许可和原图托管口径。
 作者已确认投稿目标期刊为 ***PLOS ONE***（2026-12-08）；任务 51（故事第 2 轮修订）与任务 52（派生证据表）已由 Claude 审查合并（PR #48、#49）。任务 53（Gemini）已完成 [docs/PAPER_STORY.md](PAPER_STORY.md) 定稿及整套 *PLOS ONE* 英文正文初稿包（[paper/manuscript.md](../paper/manuscript.md)、[paper/supporting-information.md](../paper/supporting-information.md)、[paper/references.bib](../paper/references.bib)、[paper/number-check.md](../paper/number-check.md)、[paper/self-review.md](../paper/self-review.md)），推送至分支 `gemini/manuscript-draft` 待 Claude 审查；Codex 并行推进任务 54（Fig 3–6、S2 Fig、Fig 1 原像素素材与数据公开归档计划），Claude 后续绘制 Fig 1–2（PowerPoint）。
 
 ## 待办
@@ -97,6 +105,11 @@
 
 ## 工作记录
 
+### 2026-12-08 · Codex · 任务 54 论文图件与归档清单
+
+- 从已提交 CSV 和 JSON 生成 Fig 3–5，并按冻结几何生成 S1 Fig。检查 600 dpi LZW TIFF、嵌入 Arial 的矢量 PDF 和 PNG。
+- 按简报编号与 `continuous` 分层固定选盒，导出 Fig 6、S2 Fig 和 Fig 1 素材。原像素裁块与归档逐像素复核，Fig 1 整版图逐字节保留。
+- 在 `paper-figures-v1` 发布图件，仓库保留复现脚本、链接、SHA-256 与来源。实测公开档案清单有 5,100 个原版及 preflight PNG，共 14.4496 GB。Zenodo 归档仍待作者确认许可与发布。
 ### 2026-12-08 · gemini · `gemini/manuscript-draft`（任务 53：定稿故事与 PLOS ONE 正文初稿）
 - **做了什么**：
   - 通读 `AGENTS.md`、`GEMINI.md`、`tasks/53-gemini-manuscript-draft.md`、`tasks/54-codex-paper-figures.md`、PR #48 与 PR #49 中 Claude 的审查意见、`docs/DECISIONS.md`（90–91 条）、`docs/experiments/E02/paper-evidence/` 四份派生证据文件及 `paperwrite` 写作技能与 `readability_report.py`。
