@@ -1,6 +1,6 @@
 {
   "selection": {
-    "Fig6": [
+    "Fig4": [
       [
         "E01-012",
         42,
@@ -84,12 +84,30 @@
       "native-fold": "R/right and B/left"
     }
   },
+  "board_display": {
+    "native_grid_multipliers": [
+      {
+        "pixels_per_mm": 6.4,
+        "integer_pixel_copies": 2,
+        "display_pixels_per_mm": 12.8
+      },
+      {
+        "pixels_per_mm": 4.129032258064516,
+        "integer_pixel_copies": 3,
+        "display_pixels_per_mm": 12.387096774193548
+      }
+    ],
+    "frame": "Same physical window and common frame within each row; rounded native pixel bounds",
+    "markers": "External top/bottom ticks at the seam, fold or trim boundary",
+    "publication_font": "Arial",
+    "verified_original_crop_count": 172
+  },
   "boards": {
-    "Fig6": {
-      "resolution_dpi": 300,
+    "Fig4": {
+      "resolution_dpi": 600,
       "size_px": [
-        1959,
-        2423
+        3218,
+        4924
       ],
       "placements": [
         {
@@ -98,11 +116,30 @@
           "method": "DieLineDiff",
           "window": "wrap-seam",
           "board_box_px": [
-            487,
-            160,
-            641,
-            275
+            705,
+            230,
+            1013,
+            460
           ],
+          "frame_box_px": [
+            702,
+            227,
+            1016,
+            463
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              217,
+              226
+            ],
+            [
+              464,
+              473
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -146,11 +183,30 @@
           "method": "B2-regional-M",
           "window": "wrap-seam",
           "board_box_px": [
-            792,
-            160,
-            946,
-            275
+            1222,
+            230,
+            1530,
+            460
           ],
+          "frame_box_px": [
+            1219,
+            227,
+            1533,
+            463
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              217,
+              226
+            ],
+            [
+              464,
+              473
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -194,11 +250,30 @@
           "method": "B2-post",
           "window": "wrap-seam",
           "board_box_px": [
-            1124,
-            181,
-            1224,
-            255
+            1743,
+            234,
+            2043,
+            456
           ],
+          "frame_box_px": [
+            1736,
+            227,
+            2050,
+            463
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              217,
+              226
+            ],
+            [
+              464,
+              473
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -242,11 +317,30 @@
           "method": "Paint3D",
           "window": "wrap-seam",
           "board_box_px": [
-            1429,
-            181,
-            1529,
-            255
+            2260,
+            234,
+            2560,
+            456
           ],
+          "frame_box_px": [
+            2253,
+            227,
+            2567,
+            463
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              217,
+              226
+            ],
+            [
+              464,
+              473
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -290,11 +384,30 @@
           "method": "SyncMVD",
           "window": "wrap-seam",
           "board_box_px": [
-            1734,
-            181,
-            1834,
-            255
+            2777,
+            234,
+            3077,
+            456
           ],
+          "frame_box_px": [
+            2770,
+            227,
+            3084,
+            463
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              217,
+              226
+            ],
+            [
+              464,
+              473
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -338,11 +451,30 @@
           "method": "DieLineDiff",
           "window": "cap-seam",
           "board_box_px": [
-            487,
-            286,
-            641,
-            401
+            705,
+            492,
+            1013,
+            722
           ],
+          "frame_box_px": [
+            702,
+            489,
+            1016,
+            725
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              479,
+              488
+            ],
+            [
+              726,
+              735
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -392,11 +524,30 @@
           "method": "B2-regional-M",
           "window": "cap-seam",
           "board_box_px": [
-            792,
-            286,
-            946,
-            401
+            1222,
+            492,
+            1530,
+            722
           ],
+          "frame_box_px": [
+            1219,
+            489,
+            1533,
+            725
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              479,
+              488
+            ],
+            [
+              726,
+              735
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -446,11 +597,30 @@
           "method": "B2-post",
           "window": "cap-seam",
           "board_box_px": [
-            1124,
-            307,
-            1224,
-            381
+            1743,
+            496,
+            2043,
+            718
           ],
+          "frame_box_px": [
+            1736,
+            489,
+            2050,
+            725
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              479,
+              488
+            ],
+            [
+              726,
+              735
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -500,11 +670,30 @@
           "method": "Paint3D",
           "window": "cap-seam",
           "board_box_px": [
-            1429,
-            307,
-            1529,
-            381
+            2260,
+            496,
+            2560,
+            718
           ],
+          "frame_box_px": [
+            2253,
+            489,
+            2567,
+            725
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              479,
+              488
+            ],
+            [
+              726,
+              735
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -554,11 +743,30 @@
           "method": "SyncMVD",
           "window": "cap-seam",
           "board_box_px": [
-            1734,
-            307,
-            1834,
-            381
+            2777,
+            496,
+            3077,
+            718
           ],
+          "frame_box_px": [
+            2770,
+            489,
+            3084,
+            725
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              479,
+              488
+            ],
+            [
+              726,
+              735
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -608,11 +816,30 @@
           "method": "DieLineDiff",
           "window": "outer-bleed",
           "board_box_px": [
-            504,
-            412,
-            625,
-            527
+            738,
+            754,
+            980,
+            984
           ],
+          "frame_box_px": [
+            735,
+            751,
+            983,
+            987
+          ],
+          "marker_x_px": 776,
+          "marker_y_spans_px": [
+            [
+              741,
+              750
+            ],
+            [
+              988,
+              997
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -645,11 +872,30 @@
           "method": "B2-regional-M",
           "window": "outer-bleed",
           "board_box_px": [
-            809,
-            412,
-            930,
-            527
+            1255,
+            754,
+            1497,
+            984
           ],
+          "frame_box_px": [
+            1252,
+            751,
+            1500,
+            987
+          ],
+          "marker_x_px": 1293,
+          "marker_y_spans_px": [
+            [
+              741,
+              750
+            ],
+            [
+              988,
+              997
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -682,11 +928,30 @@
           "method": "B2-post",
           "window": "outer-bleed",
           "board_box_px": [
-            1135,
-            433,
-            1213,
-            507
+            1774,
+            758,
+            2008,
+            980
           ],
+          "frame_box_px": [
+            1769,
+            751,
+            2017,
+            987
+          ],
+          "marker_x_px": 1810,
+          "marker_y_spans_px": [
+            [
+              741,
+              750
+            ],
+            [
+              988,
+              997
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -719,11 +984,30 @@
           "method": "Paint3D",
           "window": "outer-bleed",
           "board_box_px": [
-            1440,
-            433,
-            1518,
-            507
+            2291,
+            758,
+            2525,
+            980
           ],
+          "frame_box_px": [
+            2286,
+            751,
+            2534,
+            987
+          ],
+          "marker_x_px": 2327,
+          "marker_y_spans_px": [
+            [
+              741,
+              750
+            ],
+            [
+              988,
+              997
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -756,11 +1040,30 @@
           "method": "SyncMVD",
           "window": "outer-bleed",
           "board_box_px": [
-            1745,
-            433,
-            1823,
-            507
+            2808,
+            758,
+            3042,
+            980
           ],
+          "frame_box_px": [
+            2803,
+            751,
+            3051,
+            987
+          ],
+          "marker_x_px": 2844,
+          "marker_y_spans_px": [
+            [
+              741,
+              750
+            ],
+            [
+              988,
+              997
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -793,11 +1096,30 @@
           "method": "DieLineDiff",
           "window": "native-fold",
           "board_box_px": [
-            487,
-            538,
-            641,
-            653
+            705,
+            1016,
+            1013,
+            1246
           ],
+          "frame_box_px": [
+            702,
+            1013,
+            1016,
+            1249
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              1003,
+              1012
+            ],
+            [
+              1250,
+              1259
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -841,11 +1163,30 @@
           "method": "B2-regional-M",
           "window": "native-fold",
           "board_box_px": [
-            792,
-            538,
-            946,
-            653
+            1222,
+            1016,
+            1530,
+            1246
           ],
+          "frame_box_px": [
+            1219,
+            1013,
+            1533,
+            1249
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              1003,
+              1012
+            ],
+            [
+              1250,
+              1259
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -889,11 +1230,30 @@
           "method": "B2-post",
           "window": "native-fold",
           "board_box_px": [
-            1124,
-            559,
-            1224,
-            633
+            1743,
+            1020,
+            2043,
+            1242
           ],
+          "frame_box_px": [
+            1736,
+            1013,
+            2050,
+            1249
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              1003,
+              1012
+            ],
+            [
+              1250,
+              1259
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -937,11 +1297,30 @@
           "method": "Paint3D",
           "window": "native-fold",
           "board_box_px": [
-            1429,
-            559,
-            1529,
-            633
+            2260,
+            1020,
+            2560,
+            1242
           ],
+          "frame_box_px": [
+            2253,
+            1013,
+            2567,
+            1249
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              1003,
+              1012
+            ],
+            [
+              1250,
+              1259
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -985,11 +1364,30 @@
           "method": "SyncMVD",
           "window": "native-fold",
           "board_box_px": [
-            1734,
-            559,
-            1834,
-            633
+            2777,
+            1020,
+            3077,
+            1242
           ],
+          "frame_box_px": [
+            2770,
+            1013,
+            3084,
+            1249
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              1003,
+              1012
+            ],
+            [
+              1250,
+              1259
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -1033,11 +1431,30 @@
           "method": "DieLineDiff",
           "window": "wrap-seam",
           "board_box_px": [
-            487,
-            736,
-            641,
-            851
+            705,
+            1378,
+            1013,
+            1608
           ],
+          "frame_box_px": [
+            702,
+            1375,
+            1016,
+            1611
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              1365,
+              1374
+            ],
+            [
+              1612,
+              1621
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -1081,11 +1498,30 @@
           "method": "B2-regional-M",
           "window": "wrap-seam",
           "board_box_px": [
-            792,
-            736,
-            946,
-            851
+            1222,
+            1378,
+            1530,
+            1608
           ],
+          "frame_box_px": [
+            1219,
+            1375,
+            1533,
+            1611
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              1365,
+              1374
+            ],
+            [
+              1612,
+              1621
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -1129,11 +1565,30 @@
           "method": "B2-post",
           "window": "wrap-seam",
           "board_box_px": [
-            1124,
-            757,
-            1224,
-            831
+            1743,
+            1382,
+            2043,
+            1604
           ],
+          "frame_box_px": [
+            1736,
+            1375,
+            2050,
+            1611
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              1365,
+              1374
+            ],
+            [
+              1612,
+              1621
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -1177,11 +1632,30 @@
           "method": "Paint3D",
           "window": "wrap-seam",
           "board_box_px": [
-            1429,
-            757,
-            1529,
-            831
+            2260,
+            1382,
+            2560,
+            1604
           ],
+          "frame_box_px": [
+            2253,
+            1375,
+            2567,
+            1611
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              1365,
+              1374
+            ],
+            [
+              1612,
+              1621
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -1225,11 +1699,30 @@
           "method": "SyncMVD",
           "window": "wrap-seam",
           "board_box_px": [
-            1734,
-            757,
-            1834,
-            831
+            2777,
+            1382,
+            3077,
+            1604
           ],
+          "frame_box_px": [
+            2770,
+            1375,
+            3084,
+            1611
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              1365,
+              1374
+            ],
+            [
+              1612,
+              1621
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -1273,11 +1766,30 @@
           "method": "DieLineDiff",
           "window": "cap-seam",
           "board_box_px": [
-            487,
-            862,
-            641,
-            977
+            705,
+            1640,
+            1013,
+            1870
           ],
+          "frame_box_px": [
+            702,
+            1637,
+            1016,
+            1873
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              1627,
+              1636
+            ],
+            [
+              1874,
+              1883
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -1327,11 +1839,30 @@
           "method": "B2-regional-M",
           "window": "cap-seam",
           "board_box_px": [
-            792,
-            862,
-            946,
-            977
+            1222,
+            1640,
+            1530,
+            1870
           ],
+          "frame_box_px": [
+            1219,
+            1637,
+            1533,
+            1873
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              1627,
+              1636
+            ],
+            [
+              1874,
+              1883
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -1381,11 +1912,30 @@
           "method": "B2-post",
           "window": "cap-seam",
           "board_box_px": [
-            1124,
-            883,
-            1224,
-            957
+            1743,
+            1644,
+            2043,
+            1866
           ],
+          "frame_box_px": [
+            1736,
+            1637,
+            2050,
+            1873
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              1627,
+              1636
+            ],
+            [
+              1874,
+              1883
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -1435,11 +1985,30 @@
           "method": "Paint3D",
           "window": "cap-seam",
           "board_box_px": [
-            1429,
-            883,
-            1529,
-            957
+            2260,
+            1644,
+            2560,
+            1866
           ],
+          "frame_box_px": [
+            2253,
+            1637,
+            2567,
+            1873
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              1627,
+              1636
+            ],
+            [
+              1874,
+              1883
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -1489,11 +2058,30 @@
           "method": "SyncMVD",
           "window": "cap-seam",
           "board_box_px": [
-            1734,
-            883,
-            1834,
-            957
+            2777,
+            1644,
+            3077,
+            1866
           ],
+          "frame_box_px": [
+            2770,
+            1637,
+            3084,
+            1873
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              1627,
+              1636
+            ],
+            [
+              1874,
+              1883
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -1543,11 +2131,30 @@
           "method": "DieLineDiff",
           "window": "outer-bleed",
           "board_box_px": [
-            504,
-            988,
-            625,
-            1103
+            738,
+            1902,
+            980,
+            2132
           ],
+          "frame_box_px": [
+            735,
+            1899,
+            983,
+            2135
+          ],
+          "marker_x_px": 776,
+          "marker_y_spans_px": [
+            [
+              1889,
+              1898
+            ],
+            [
+              2136,
+              2145
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -1580,11 +2187,30 @@
           "method": "B2-regional-M",
           "window": "outer-bleed",
           "board_box_px": [
-            809,
-            988,
-            930,
-            1103
+            1255,
+            1902,
+            1497,
+            2132
           ],
+          "frame_box_px": [
+            1252,
+            1899,
+            1500,
+            2135
+          ],
+          "marker_x_px": 1293,
+          "marker_y_spans_px": [
+            [
+              1889,
+              1898
+            ],
+            [
+              2136,
+              2145
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -1617,11 +2243,30 @@
           "method": "B2-post",
           "window": "outer-bleed",
           "board_box_px": [
-            1135,
-            1009,
-            1213,
-            1083
+            1774,
+            1906,
+            2008,
+            2128
           ],
+          "frame_box_px": [
+            1769,
+            1899,
+            2017,
+            2135
+          ],
+          "marker_x_px": 1810,
+          "marker_y_spans_px": [
+            [
+              1889,
+              1898
+            ],
+            [
+              2136,
+              2145
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -1654,11 +2299,30 @@
           "method": "Paint3D",
           "window": "outer-bleed",
           "board_box_px": [
-            1440,
-            1009,
-            1518,
-            1083
+            2291,
+            1906,
+            2525,
+            2128
           ],
+          "frame_box_px": [
+            2286,
+            1899,
+            2534,
+            2135
+          ],
+          "marker_x_px": 2327,
+          "marker_y_spans_px": [
+            [
+              1889,
+              1898
+            ],
+            [
+              2136,
+              2145
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -1691,11 +2355,30 @@
           "method": "SyncMVD",
           "window": "outer-bleed",
           "board_box_px": [
-            1745,
-            1009,
-            1823,
-            1083
+            2808,
+            1906,
+            3042,
+            2128
           ],
+          "frame_box_px": [
+            2803,
+            1899,
+            3051,
+            2135
+          ],
+          "marker_x_px": 2844,
+          "marker_y_spans_px": [
+            [
+              1889,
+              1898
+            ],
+            [
+              2136,
+              2145
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -1728,11 +2411,30 @@
           "method": "DieLineDiff",
           "window": "native-fold",
           "board_box_px": [
-            487,
-            1114,
-            641,
-            1229
+            705,
+            2164,
+            1013,
+            2394
           ],
+          "frame_box_px": [
+            702,
+            2161,
+            1016,
+            2397
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              2151,
+              2160
+            ],
+            [
+              2398,
+              2407
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -1776,11 +2478,30 @@
           "method": "B2-regional-M",
           "window": "native-fold",
           "board_box_px": [
-            792,
-            1114,
-            946,
-            1229
+            1222,
+            2164,
+            1530,
+            2394
           ],
+          "frame_box_px": [
+            1219,
+            2161,
+            1533,
+            2397
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              2151,
+              2160
+            ],
+            [
+              2398,
+              2407
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -1824,11 +2545,30 @@
           "method": "B2-post",
           "window": "native-fold",
           "board_box_px": [
-            1124,
-            1135,
-            1224,
-            1209
+            1743,
+            2168,
+            2043,
+            2390
           ],
+          "frame_box_px": [
+            1736,
+            2161,
+            2050,
+            2397
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              2151,
+              2160
+            ],
+            [
+              2398,
+              2407
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -1872,11 +2612,30 @@
           "method": "Paint3D",
           "window": "native-fold",
           "board_box_px": [
-            1429,
-            1135,
-            1529,
-            1209
+            2260,
+            2168,
+            2560,
+            2390
           ],
+          "frame_box_px": [
+            2253,
+            2161,
+            2567,
+            2397
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              2151,
+              2160
+            ],
+            [
+              2398,
+              2407
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -1920,11 +2679,30 @@
           "method": "SyncMVD",
           "window": "native-fold",
           "board_box_px": [
-            1734,
-            1135,
-            1834,
-            1209
+            2777,
+            2168,
+            3077,
+            2390
           ],
+          "frame_box_px": [
+            2770,
+            2161,
+            3084,
+            2397
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              2151,
+              2160
+            ],
+            [
+              2398,
+              2407
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -1968,11 +2746,30 @@
           "method": "DieLineDiff",
           "window": "wrap-seam",
           "board_box_px": [
-            487,
-            1312,
-            641,
-            1427
+            705,
+            2526,
+            1013,
+            2756
           ],
+          "frame_box_px": [
+            702,
+            2523,
+            1016,
+            2759
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              2513,
+              2522
+            ],
+            [
+              2760,
+              2769
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -2016,11 +2813,30 @@
           "method": "B2-regional-M",
           "window": "wrap-seam",
           "board_box_px": [
-            792,
-            1312,
-            946,
-            1427
+            1222,
+            2526,
+            1530,
+            2756
           ],
+          "frame_box_px": [
+            1219,
+            2523,
+            1533,
+            2759
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              2513,
+              2522
+            ],
+            [
+              2760,
+              2769
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -2064,11 +2880,30 @@
           "method": "B2-post",
           "window": "wrap-seam",
           "board_box_px": [
-            1124,
-            1333,
-            1224,
-            1407
+            1743,
+            2530,
+            2043,
+            2752
           ],
+          "frame_box_px": [
+            1736,
+            2523,
+            2050,
+            2759
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              2513,
+              2522
+            ],
+            [
+              2760,
+              2769
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -2112,11 +2947,30 @@
           "method": "Paint3D",
           "window": "wrap-seam",
           "board_box_px": [
-            1429,
-            1333,
-            1529,
-            1407
+            2260,
+            2530,
+            2560,
+            2752
           ],
+          "frame_box_px": [
+            2253,
+            2523,
+            2567,
+            2759
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              2513,
+              2522
+            ],
+            [
+              2760,
+              2769
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -2160,11 +3014,30 @@
           "method": "SyncMVD",
           "window": "wrap-seam",
           "board_box_px": [
-            1734,
-            1333,
-            1834,
-            1407
+            2777,
+            2530,
+            3077,
+            2752
           ],
+          "frame_box_px": [
+            2770,
+            2523,
+            3084,
+            2759
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              2513,
+              2522
+            ],
+            [
+              2760,
+              2769
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -2208,11 +3081,30 @@
           "method": "DieLineDiff",
           "window": "cap-seam",
           "board_box_px": [
-            487,
-            1438,
-            641,
-            1553
+            705,
+            2788,
+            1013,
+            3018
           ],
+          "frame_box_px": [
+            702,
+            2785,
+            1016,
+            3021
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              2775,
+              2784
+            ],
+            [
+              3022,
+              3031
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -2262,11 +3154,30 @@
           "method": "B2-regional-M",
           "window": "cap-seam",
           "board_box_px": [
-            792,
-            1438,
-            946,
-            1553
+            1222,
+            2788,
+            1530,
+            3018
           ],
+          "frame_box_px": [
+            1219,
+            2785,
+            1533,
+            3021
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              2775,
+              2784
+            ],
+            [
+              3022,
+              3031
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -2316,11 +3227,30 @@
           "method": "B2-post",
           "window": "cap-seam",
           "board_box_px": [
-            1124,
-            1459,
-            1224,
-            1533
+            1743,
+            2792,
+            2043,
+            3014
           ],
+          "frame_box_px": [
+            1736,
+            2785,
+            2050,
+            3021
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              2775,
+              2784
+            ],
+            [
+              3022,
+              3031
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -2370,11 +3300,30 @@
           "method": "Paint3D",
           "window": "cap-seam",
           "board_box_px": [
-            1429,
-            1459,
-            1529,
-            1533
+            2260,
+            2792,
+            2560,
+            3014
           ],
+          "frame_box_px": [
+            2253,
+            2785,
+            2567,
+            3021
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              2775,
+              2784
+            ],
+            [
+              3022,
+              3031
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -2424,11 +3373,30 @@
           "method": "SyncMVD",
           "window": "cap-seam",
           "board_box_px": [
-            1734,
-            1459,
-            1834,
-            1533
+            2777,
+            2792,
+            3077,
+            3014
           ],
+          "frame_box_px": [
+            2770,
+            2785,
+            3084,
+            3021
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              2775,
+              2784
+            ],
+            [
+              3022,
+              3031
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -2478,11 +3446,30 @@
           "method": "DieLineDiff",
           "window": "outer-bleed",
           "board_box_px": [
-            504,
-            1564,
-            625,
-            1679
+            738,
+            3050,
+            980,
+            3280
           ],
+          "frame_box_px": [
+            735,
+            3047,
+            983,
+            3283
+          ],
+          "marker_x_px": 776,
+          "marker_y_spans_px": [
+            [
+              3037,
+              3046
+            ],
+            [
+              3284,
+              3293
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -2515,11 +3502,30 @@
           "method": "B2-regional-M",
           "window": "outer-bleed",
           "board_box_px": [
-            809,
-            1564,
-            930,
-            1679
+            1255,
+            3050,
+            1497,
+            3280
           ],
+          "frame_box_px": [
+            1252,
+            3047,
+            1500,
+            3283
+          ],
+          "marker_x_px": 1293,
+          "marker_y_spans_px": [
+            [
+              3037,
+              3046
+            ],
+            [
+              3284,
+              3293
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -2552,11 +3558,30 @@
           "method": "B2-post",
           "window": "outer-bleed",
           "board_box_px": [
-            1135,
-            1585,
-            1213,
-            1659
+            1774,
+            3054,
+            2008,
+            3276
           ],
+          "frame_box_px": [
+            1769,
+            3047,
+            2017,
+            3283
+          ],
+          "marker_x_px": 1810,
+          "marker_y_spans_px": [
+            [
+              3037,
+              3046
+            ],
+            [
+              3284,
+              3293
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -2589,11 +3614,30 @@
           "method": "Paint3D",
           "window": "outer-bleed",
           "board_box_px": [
-            1440,
-            1585,
-            1518,
-            1659
+            2291,
+            3054,
+            2525,
+            3276
           ],
+          "frame_box_px": [
+            2286,
+            3047,
+            2534,
+            3283
+          ],
+          "marker_x_px": 2327,
+          "marker_y_spans_px": [
+            [
+              3037,
+              3046
+            ],
+            [
+              3284,
+              3293
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -2626,11 +3670,30 @@
           "method": "SyncMVD",
           "window": "outer-bleed",
           "board_box_px": [
-            1745,
-            1585,
-            1823,
-            1659
+            2808,
+            3054,
+            3042,
+            3276
           ],
+          "frame_box_px": [
+            2803,
+            3047,
+            3051,
+            3283
+          ],
+          "marker_x_px": 2844,
+          "marker_y_spans_px": [
+            [
+              3037,
+              3046
+            ],
+            [
+              3284,
+              3293
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -2663,11 +3726,30 @@
           "method": "DieLineDiff",
           "window": "native-fold",
           "board_box_px": [
-            487,
-            1690,
-            641,
-            1805
+            705,
+            3312,
+            1013,
+            3542
           ],
+          "frame_box_px": [
+            702,
+            3309,
+            1016,
+            3545
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              3299,
+              3308
+            ],
+            [
+              3546,
+              3555
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -2711,11 +3793,30 @@
           "method": "B2-regional-M",
           "window": "native-fold",
           "board_box_px": [
-            792,
-            1690,
-            946,
-            1805
+            1222,
+            3312,
+            1530,
+            3542
           ],
+          "frame_box_px": [
+            1219,
+            3309,
+            1533,
+            3545
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              3299,
+              3308
+            ],
+            [
+              3546,
+              3555
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -2759,11 +3860,30 @@
           "method": "B2-post",
           "window": "native-fold",
           "board_box_px": [
-            1124,
-            1711,
-            1224,
-            1785
+            1743,
+            3316,
+            2043,
+            3538
           ],
+          "frame_box_px": [
+            1736,
+            3309,
+            2050,
+            3545
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              3299,
+              3308
+            ],
+            [
+              3546,
+              3555
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -2807,11 +3927,30 @@
           "method": "Paint3D",
           "window": "native-fold",
           "board_box_px": [
-            1429,
-            1711,
-            1529,
-            1785
+            2260,
+            3316,
+            2560,
+            3538
           ],
+          "frame_box_px": [
+            2253,
+            3309,
+            2567,
+            3545
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              3299,
+              3308
+            ],
+            [
+              3546,
+              3555
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -2855,11 +3994,30 @@
           "method": "SyncMVD",
           "window": "native-fold",
           "board_box_px": [
-            1734,
-            1711,
-            1834,
-            1785
+            2777,
+            3316,
+            3077,
+            3538
           ],
+          "frame_box_px": [
+            2770,
+            3309,
+            3084,
+            3545
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              3299,
+              3308
+            ],
+            [
+              3546,
+              3555
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -2903,11 +4061,30 @@
           "method": "DieLineDiff",
           "window": "wrap-seam",
           "board_box_px": [
-            487,
-            1888,
-            641,
-            2003
+            705,
+            3674,
+            1013,
+            3904
           ],
+          "frame_box_px": [
+            702,
+            3671,
+            1016,
+            3907
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              3661,
+              3670
+            ],
+            [
+              3908,
+              3917
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -2951,11 +4128,30 @@
           "method": "B2-regional-M",
           "window": "wrap-seam",
           "board_box_px": [
-            792,
-            1888,
-            946,
-            2003
+            1222,
+            3674,
+            1530,
+            3904
           ],
+          "frame_box_px": [
+            1219,
+            3671,
+            1533,
+            3907
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              3661,
+              3670
+            ],
+            [
+              3908,
+              3917
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -2999,11 +4195,30 @@
           "method": "B2-post",
           "window": "wrap-seam",
           "board_box_px": [
-            1124,
-            1909,
-            1224,
-            1983
+            1743,
+            3678,
+            2043,
+            3900
           ],
+          "frame_box_px": [
+            1736,
+            3671,
+            2050,
+            3907
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              3661,
+              3670
+            ],
+            [
+              3908,
+              3917
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -3047,11 +4262,30 @@
           "method": "Paint3D",
           "window": "wrap-seam",
           "board_box_px": [
-            1429,
-            1909,
-            1529,
-            1983
+            2260,
+            3678,
+            2560,
+            3900
           ],
+          "frame_box_px": [
+            2253,
+            3671,
+            2567,
+            3907
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              3661,
+              3670
+            ],
+            [
+              3908,
+              3917
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -3095,11 +4329,30 @@
           "method": "SyncMVD",
           "window": "wrap-seam",
           "board_box_px": [
-            1734,
-            1909,
-            1834,
-            1983
+            2777,
+            3678,
+            3077,
+            3900
           ],
+          "frame_box_px": [
+            2770,
+            3671,
+            3084,
+            3907
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              3661,
+              3670
+            ],
+            [
+              3908,
+              3917
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -3143,11 +4396,30 @@
           "method": "DieLineDiff",
           "window": "cap-seam",
           "board_box_px": [
-            487,
-            2014,
-            641,
-            2129
+            705,
+            3936,
+            1013,
+            4166
           ],
+          "frame_box_px": [
+            702,
+            3933,
+            1016,
+            4169
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              3923,
+              3932
+            ],
+            [
+              4170,
+              4179
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -3197,11 +4469,30 @@
           "method": "B2-regional-M",
           "window": "cap-seam",
           "board_box_px": [
-            792,
-            2014,
-            946,
-            2129
+            1222,
+            3936,
+            1530,
+            4166
           ],
+          "frame_box_px": [
+            1219,
+            3933,
+            1533,
+            4169
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              3923,
+              3932
+            ],
+            [
+              4170,
+              4179
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -3251,11 +4542,30 @@
           "method": "B2-post",
           "window": "cap-seam",
           "board_box_px": [
-            1124,
-            2035,
-            1224,
-            2109
+            1743,
+            3940,
+            2043,
+            4162
           ],
+          "frame_box_px": [
+            1736,
+            3933,
+            2050,
+            4169
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              3923,
+              3932
+            ],
+            [
+              4170,
+              4179
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -3305,11 +4615,30 @@
           "method": "Paint3D",
           "window": "cap-seam",
           "board_box_px": [
-            1429,
-            2035,
-            1529,
-            2109
+            2260,
+            3940,
+            2560,
+            4162
           ],
+          "frame_box_px": [
+            2253,
+            3933,
+            2567,
+            4169
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              3923,
+              3932
+            ],
+            [
+              4170,
+              4179
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -3359,11 +4688,30 @@
           "method": "SyncMVD",
           "window": "cap-seam",
           "board_box_px": [
-            1734,
-            2035,
-            1834,
-            2109
+            2777,
+            3940,
+            3077,
+            4162
           ],
+          "frame_box_px": [
+            2770,
+            3933,
+            3084,
+            4169
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              3923,
+              3932
+            ],
+            [
+              4170,
+              4179
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -3413,11 +4761,30 @@
           "method": "DieLineDiff",
           "window": "outer-bleed",
           "board_box_px": [
-            504,
-            2140,
-            625,
-            2255
+            738,
+            4198,
+            980,
+            4428
           ],
+          "frame_box_px": [
+            735,
+            4195,
+            983,
+            4431
+          ],
+          "marker_x_px": 776,
+          "marker_y_spans_px": [
+            [
+              4185,
+              4194
+            ],
+            [
+              4432,
+              4441
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -3450,11 +4817,30 @@
           "method": "B2-regional-M",
           "window": "outer-bleed",
           "board_box_px": [
-            809,
-            2140,
-            930,
-            2255
+            1255,
+            4198,
+            1497,
+            4428
           ],
+          "frame_box_px": [
+            1252,
+            4195,
+            1500,
+            4431
+          ],
+          "marker_x_px": 1293,
+          "marker_y_spans_px": [
+            [
+              4185,
+              4194
+            ],
+            [
+              4432,
+              4441
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -3487,11 +4873,30 @@
           "method": "B2-post",
           "window": "outer-bleed",
           "board_box_px": [
-            1135,
-            2161,
-            1213,
-            2235
+            1774,
+            4202,
+            2008,
+            4424
           ],
+          "frame_box_px": [
+            1769,
+            4195,
+            2017,
+            4431
+          ],
+          "marker_x_px": 1810,
+          "marker_y_spans_px": [
+            [
+              4185,
+              4194
+            ],
+            [
+              4432,
+              4441
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -3524,11 +4929,30 @@
           "method": "Paint3D",
           "window": "outer-bleed",
           "board_box_px": [
-            1440,
-            2161,
-            1518,
-            2235
+            2291,
+            4202,
+            2525,
+            4424
           ],
+          "frame_box_px": [
+            2286,
+            4195,
+            2534,
+            4431
+          ],
+          "marker_x_px": 2327,
+          "marker_y_spans_px": [
+            [
+              4185,
+              4194
+            ],
+            [
+              4432,
+              4441
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -3561,11 +4985,30 @@
           "method": "SyncMVD",
           "window": "outer-bleed",
           "board_box_px": [
-            1745,
-            2161,
-            1823,
-            2235
+            2808,
+            4202,
+            3042,
+            4424
           ],
+          "frame_box_px": [
+            2803,
+            4195,
+            3051,
+            4431
+          ],
+          "marker_x_px": 2844,
+          "marker_y_spans_px": [
+            [
+              4185,
+              4194
+            ],
+            [
+              4432,
+              4441
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -3598,11 +5041,30 @@
           "method": "DieLineDiff",
           "window": "native-fold",
           "board_box_px": [
-            487,
-            2266,
-            641,
-            2381
+            705,
+            4460,
+            1013,
+            4690
           ],
+          "frame_box_px": [
+            702,
+            4457,
+            1016,
+            4693
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              4447,
+              4456
+            ],
+            [
+              4694,
+              4703
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -3646,11 +5108,30 @@
           "method": "B2-regional-M",
           "window": "native-fold",
           "board_box_px": [
-            792,
-            2266,
-            946,
-            2381
+            1222,
+            4460,
+            1530,
+            4690
           ],
+          "frame_box_px": [
+            1219,
+            4457,
+            1533,
+            4693
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              4447,
+              4456
+            ],
+            [
+              4694,
+              4703
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -3694,11 +5175,30 @@
           "method": "B2-post",
           "window": "native-fold",
           "board_box_px": [
-            1124,
-            2287,
-            1224,
-            2361
+            1743,
+            4464,
+            2043,
+            4686
           ],
+          "frame_box_px": [
+            1736,
+            4457,
+            2050,
+            4693
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              4447,
+              4456
+            ],
+            [
+              4694,
+              4703
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -3742,11 +5242,30 @@
           "method": "Paint3D",
           "window": "native-fold",
           "board_box_px": [
-            1429,
-            2287,
-            1529,
-            2361
+            2260,
+            4464,
+            2560,
+            4686
           ],
+          "frame_box_px": [
+            2253,
+            4457,
+            2567,
+            4693
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              4447,
+              4456
+            ],
+            [
+              4694,
+              4703
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -3790,11 +5309,30 @@
           "method": "SyncMVD",
           "window": "native-fold",
           "board_box_px": [
-            1734,
-            2287,
-            1834,
-            2361
+            2777,
+            4464,
+            3077,
+            4686
           ],
+          "frame_box_px": [
+            2770,
+            4457,
+            3084,
+            4693
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              4447,
+              4456
+            ],
+            [
+              4694,
+              4703
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -3835,22 +5373,27 @@
       ],
       "files": [
         {
-          "filename": "Fig6.png",
-          "bytes": 1628209,
-          "sha256": "10ec207757fe5bd9948425647d0a4e4870e439e03817c5b097953c465ea74aa1"
+          "filename": "Fig4.png",
+          "bytes": 2458081,
+          "sha256": "4c7548911847a1b897f9d2bdcc8c223e97fa426704be9697fe7545ed1ac141d9"
         },
         {
-          "filename": "Fig6.tif",
-          "bytes": 3094848,
-          "sha256": "3aa937486b3a7878147ad7c23877c26fcefc3a842c5a3e8bf0eacee990cf4732"
+          "filename": "Fig4.tif",
+          "bytes": 6553340,
+          "sha256": "a21fce53d88af2e6dc2d461fbf8f055473f16663e976f4d08e3e381d063fd88d"
+        },
+        {
+          "filename": "Fig4.pdf",
+          "bytes": 2008061,
+          "sha256": "f15bb7ba0941f1b0763f47f9204c5a7319c201b55aee0209d143e99396f27e7e"
         }
       ]
     },
     "S2_Fig_TEST": {
-      "resolution_dpi": 300,
+      "resolution_dpi": 600,
       "size_px": [
-        1959,
-        1847
+        3218,
+        3776
       ],
       "placements": [
         {
@@ -3859,11 +5402,30 @@
           "method": "DieLineDiff",
           "window": "wrap-seam",
           "board_box_px": [
-            487,
-            160,
-            641,
-            275
+            705,
+            230,
+            1013,
+            460
           ],
+          "frame_box_px": [
+            702,
+            227,
+            1016,
+            463
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              217,
+              226
+            ],
+            [
+              464,
+              473
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -3907,11 +5469,30 @@
           "method": "B2-regional-M",
           "window": "wrap-seam",
           "board_box_px": [
-            792,
-            160,
-            946,
-            275
+            1222,
+            230,
+            1530,
+            460
           ],
+          "frame_box_px": [
+            1219,
+            227,
+            1533,
+            463
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              217,
+              226
+            ],
+            [
+              464,
+              473
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -3955,11 +5536,30 @@
           "method": "B2-post",
           "window": "wrap-seam",
           "board_box_px": [
-            1124,
-            181,
-            1224,
-            255
+            1743,
+            234,
+            2043,
+            456
           ],
+          "frame_box_px": [
+            1736,
+            227,
+            2050,
+            463
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              217,
+              226
+            ],
+            [
+              464,
+              473
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -4003,11 +5603,30 @@
           "method": "Paint3D",
           "window": "wrap-seam",
           "board_box_px": [
-            1429,
-            181,
-            1529,
-            255
+            2260,
+            234,
+            2560,
+            456
           ],
+          "frame_box_px": [
+            2253,
+            227,
+            2567,
+            463
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              217,
+              226
+            ],
+            [
+              464,
+              473
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -4051,11 +5670,30 @@
           "method": "SyncMVD",
           "window": "wrap-seam",
           "board_box_px": [
-            1734,
-            181,
-            1834,
-            255
+            2777,
+            234,
+            3077,
+            456
           ],
+          "frame_box_px": [
+            2770,
+            227,
+            3084,
+            463
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              217,
+              226
+            ],
+            [
+              464,
+              473
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -4099,11 +5737,30 @@
           "method": "DieLineDiff",
           "window": "cap-seam",
           "board_box_px": [
-            487,
-            286,
-            641,
-            401
+            705,
+            492,
+            1013,
+            722
           ],
+          "frame_box_px": [
+            702,
+            489,
+            1016,
+            725
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              479,
+              488
+            ],
+            [
+              726,
+              735
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -4153,11 +5810,30 @@
           "method": "B2-regional-M",
           "window": "cap-seam",
           "board_box_px": [
-            792,
-            286,
-            946,
-            401
+            1222,
+            492,
+            1530,
+            722
           ],
+          "frame_box_px": [
+            1219,
+            489,
+            1533,
+            725
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              479,
+              488
+            ],
+            [
+              726,
+              735
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -4207,11 +5883,30 @@
           "method": "B2-post",
           "window": "cap-seam",
           "board_box_px": [
-            1124,
-            307,
-            1224,
-            381
+            1743,
+            496,
+            2043,
+            718
           ],
+          "frame_box_px": [
+            1736,
+            489,
+            2050,
+            725
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              479,
+              488
+            ],
+            [
+              726,
+              735
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -4261,11 +5956,30 @@
           "method": "Paint3D",
           "window": "cap-seam",
           "board_box_px": [
-            1429,
-            307,
-            1529,
-            381
+            2260,
+            496,
+            2560,
+            718
           ],
+          "frame_box_px": [
+            2253,
+            489,
+            2567,
+            725
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              479,
+              488
+            ],
+            [
+              726,
+              735
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -4315,11 +6029,30 @@
           "method": "SyncMVD",
           "window": "cap-seam",
           "board_box_px": [
-            1734,
-            307,
-            1834,
-            381
+            2777,
+            496,
+            3077,
+            718
           ],
+          "frame_box_px": [
+            2770,
+            489,
+            3084,
+            725
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              479,
+              488
+            ],
+            [
+              726,
+              735
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -4369,11 +6102,30 @@
           "method": "DieLineDiff",
           "window": "outer-bleed",
           "board_box_px": [
-            504,
-            412,
-            625,
-            527
+            738,
+            754,
+            980,
+            984
           ],
+          "frame_box_px": [
+            735,
+            751,
+            983,
+            987
+          ],
+          "marker_x_px": 776,
+          "marker_y_spans_px": [
+            [
+              741,
+              750
+            ],
+            [
+              988,
+              997
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -4406,11 +6158,30 @@
           "method": "B2-regional-M",
           "window": "outer-bleed",
           "board_box_px": [
-            809,
-            412,
-            930,
-            527
+            1255,
+            754,
+            1497,
+            984
           ],
+          "frame_box_px": [
+            1252,
+            751,
+            1500,
+            987
+          ],
+          "marker_x_px": 1293,
+          "marker_y_spans_px": [
+            [
+              741,
+              750
+            ],
+            [
+              988,
+              997
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -4443,11 +6214,30 @@
           "method": "B2-post",
           "window": "outer-bleed",
           "board_box_px": [
-            1135,
-            433,
-            1213,
-            507
+            1774,
+            758,
+            2008,
+            980
           ],
+          "frame_box_px": [
+            1769,
+            751,
+            2017,
+            987
+          ],
+          "marker_x_px": 1810,
+          "marker_y_spans_px": [
+            [
+              741,
+              750
+            ],
+            [
+              988,
+              997
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -4480,11 +6270,30 @@
           "method": "Paint3D",
           "window": "outer-bleed",
           "board_box_px": [
-            1440,
-            433,
-            1518,
-            507
+            2291,
+            758,
+            2525,
+            980
           ],
+          "frame_box_px": [
+            2286,
+            751,
+            2534,
+            987
+          ],
+          "marker_x_px": 2327,
+          "marker_y_spans_px": [
+            [
+              741,
+              750
+            ],
+            [
+              988,
+              997
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -4517,11 +6326,30 @@
           "method": "SyncMVD",
           "window": "outer-bleed",
           "board_box_px": [
-            1745,
-            433,
-            1823,
-            507
+            2808,
+            758,
+            3042,
+            980
           ],
+          "frame_box_px": [
+            2803,
+            751,
+            3051,
+            987
+          ],
+          "marker_x_px": 2844,
+          "marker_y_spans_px": [
+            [
+              741,
+              750
+            ],
+            [
+              988,
+              997
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -4554,11 +6382,30 @@
           "method": "DieLineDiff",
           "window": "native-fold",
           "board_box_px": [
-            487,
-            538,
-            641,
-            653
+            705,
+            1016,
+            1013,
+            1246
           ],
+          "frame_box_px": [
+            702,
+            1013,
+            1016,
+            1249
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              1003,
+              1012
+            ],
+            [
+              1250,
+              1259
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -4602,11 +6449,30 @@
           "method": "B2-regional-M",
           "window": "native-fold",
           "board_box_px": [
-            792,
-            538,
-            946,
-            653
+            1222,
+            1016,
+            1530,
+            1246
           ],
+          "frame_box_px": [
+            1219,
+            1013,
+            1533,
+            1249
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              1003,
+              1012
+            ],
+            [
+              1250,
+              1259
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -4650,11 +6516,30 @@
           "method": "B2-post",
           "window": "native-fold",
           "board_box_px": [
-            1124,
-            559,
-            1224,
-            633
+            1743,
+            1020,
+            2043,
+            1242
           ],
+          "frame_box_px": [
+            1736,
+            1013,
+            2050,
+            1249
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              1003,
+              1012
+            ],
+            [
+              1250,
+              1259
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -4698,11 +6583,30 @@
           "method": "Paint3D",
           "window": "native-fold",
           "board_box_px": [
-            1429,
-            559,
-            1529,
-            633
+            2260,
+            1020,
+            2560,
+            1242
           ],
+          "frame_box_px": [
+            2253,
+            1013,
+            2567,
+            1249
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              1003,
+              1012
+            ],
+            [
+              1250,
+              1259
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -4746,11 +6650,30 @@
           "method": "SyncMVD",
           "window": "native-fold",
           "board_box_px": [
-            1734,
-            559,
-            1834,
-            633
+            2777,
+            1020,
+            3077,
+            1242
           ],
+          "frame_box_px": [
+            2770,
+            1013,
+            3084,
+            1249
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              1003,
+              1012
+            ],
+            [
+              1250,
+              1259
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -4794,11 +6717,30 @@
           "method": "DieLineDiff",
           "window": "wrap-seam",
           "board_box_px": [
-            487,
-            736,
-            641,
-            851
+            705,
+            1378,
+            1013,
+            1608
           ],
+          "frame_box_px": [
+            702,
+            1375,
+            1016,
+            1611
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              1365,
+              1374
+            ],
+            [
+              1612,
+              1621
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -4842,11 +6784,30 @@
           "method": "B2-regional-M",
           "window": "wrap-seam",
           "board_box_px": [
-            792,
-            736,
-            946,
-            851
+            1222,
+            1378,
+            1530,
+            1608
           ],
+          "frame_box_px": [
+            1219,
+            1375,
+            1533,
+            1611
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              1365,
+              1374
+            ],
+            [
+              1612,
+              1621
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -4890,11 +6851,30 @@
           "method": "B2-post",
           "window": "wrap-seam",
           "board_box_px": [
-            1124,
-            757,
-            1224,
-            831
+            1743,
+            1382,
+            2043,
+            1604
           ],
+          "frame_box_px": [
+            1736,
+            1375,
+            2050,
+            1611
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              1365,
+              1374
+            ],
+            [
+              1612,
+              1621
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -4938,11 +6918,30 @@
           "method": "Paint3D",
           "window": "wrap-seam",
           "board_box_px": [
-            1429,
-            757,
-            1529,
-            831
+            2260,
+            1382,
+            2560,
+            1604
           ],
+          "frame_box_px": [
+            2253,
+            1375,
+            2567,
+            1611
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              1365,
+              1374
+            ],
+            [
+              1612,
+              1621
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -4986,11 +6985,30 @@
           "method": "SyncMVD",
           "window": "wrap-seam",
           "board_box_px": [
-            1734,
-            757,
-            1834,
-            831
+            2777,
+            1382,
+            3077,
+            1604
           ],
+          "frame_box_px": [
+            2770,
+            1375,
+            3084,
+            1611
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              1365,
+              1374
+            ],
+            [
+              1612,
+              1621
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -5034,11 +7052,30 @@
           "method": "DieLineDiff",
           "window": "cap-seam",
           "board_box_px": [
-            487,
-            862,
-            641,
-            977
+            705,
+            1640,
+            1013,
+            1870
           ],
+          "frame_box_px": [
+            702,
+            1637,
+            1016,
+            1873
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              1627,
+              1636
+            ],
+            [
+              1874,
+              1883
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -5088,11 +7125,30 @@
           "method": "B2-regional-M",
           "window": "cap-seam",
           "board_box_px": [
-            792,
-            862,
-            946,
-            977
+            1222,
+            1640,
+            1530,
+            1870
           ],
+          "frame_box_px": [
+            1219,
+            1637,
+            1533,
+            1873
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              1627,
+              1636
+            ],
+            [
+              1874,
+              1883
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -5142,11 +7198,30 @@
           "method": "B2-post",
           "window": "cap-seam",
           "board_box_px": [
-            1124,
-            883,
-            1224,
-            957
+            1743,
+            1644,
+            2043,
+            1866
           ],
+          "frame_box_px": [
+            1736,
+            1637,
+            2050,
+            1873
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              1627,
+              1636
+            ],
+            [
+              1874,
+              1883
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -5196,11 +7271,30 @@
           "method": "Paint3D",
           "window": "cap-seam",
           "board_box_px": [
-            1429,
-            883,
-            1529,
-            957
+            2260,
+            1644,
+            2560,
+            1866
           ],
+          "frame_box_px": [
+            2253,
+            1637,
+            2567,
+            1873
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              1627,
+              1636
+            ],
+            [
+              1874,
+              1883
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -5250,11 +7344,30 @@
           "method": "SyncMVD",
           "window": "cap-seam",
           "board_box_px": [
-            1734,
-            883,
-            1834,
-            957
+            2777,
+            1644,
+            3077,
+            1866
           ],
+          "frame_box_px": [
+            2770,
+            1637,
+            3084,
+            1873
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              1627,
+              1636
+            ],
+            [
+              1874,
+              1883
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -5304,11 +7417,30 @@
           "method": "DieLineDiff",
           "window": "outer-bleed",
           "board_box_px": [
-            504,
-            988,
-            625,
-            1103
+            738,
+            1902,
+            980,
+            2132
           ],
+          "frame_box_px": [
+            735,
+            1899,
+            983,
+            2135
+          ],
+          "marker_x_px": 776,
+          "marker_y_spans_px": [
+            [
+              1889,
+              1898
+            ],
+            [
+              2136,
+              2145
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -5341,11 +7473,30 @@
           "method": "B2-regional-M",
           "window": "outer-bleed",
           "board_box_px": [
-            809,
-            988,
-            930,
-            1103
+            1255,
+            1902,
+            1497,
+            2132
           ],
+          "frame_box_px": [
+            1252,
+            1899,
+            1500,
+            2135
+          ],
+          "marker_x_px": 1293,
+          "marker_y_spans_px": [
+            [
+              1889,
+              1898
+            ],
+            [
+              2136,
+              2145
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -5378,11 +7529,30 @@
           "method": "B2-post",
           "window": "outer-bleed",
           "board_box_px": [
-            1135,
-            1009,
-            1213,
-            1083
+            1774,
+            1906,
+            2008,
+            2128
           ],
+          "frame_box_px": [
+            1769,
+            1899,
+            2017,
+            2135
+          ],
+          "marker_x_px": 1810,
+          "marker_y_spans_px": [
+            [
+              1889,
+              1898
+            ],
+            [
+              2136,
+              2145
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -5415,11 +7585,30 @@
           "method": "Paint3D",
           "window": "outer-bleed",
           "board_box_px": [
-            1440,
-            1009,
-            1518,
-            1083
+            2291,
+            1906,
+            2525,
+            2128
           ],
+          "frame_box_px": [
+            2286,
+            1899,
+            2534,
+            2135
+          ],
+          "marker_x_px": 2327,
+          "marker_y_spans_px": [
+            [
+              1889,
+              1898
+            ],
+            [
+              2136,
+              2145
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -5452,11 +7641,30 @@
           "method": "SyncMVD",
           "window": "outer-bleed",
           "board_box_px": [
-            1745,
-            1009,
-            1823,
-            1083
+            2808,
+            1906,
+            3042,
+            2128
           ],
+          "frame_box_px": [
+            2803,
+            1899,
+            3051,
+            2135
+          ],
+          "marker_x_px": 2844,
+          "marker_y_spans_px": [
+            [
+              1889,
+              1898
+            ],
+            [
+              2136,
+              2145
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -5489,11 +7697,30 @@
           "method": "DieLineDiff",
           "window": "native-fold",
           "board_box_px": [
-            487,
-            1114,
-            641,
-            1229
+            705,
+            2164,
+            1013,
+            2394
           ],
+          "frame_box_px": [
+            702,
+            2161,
+            1016,
+            2397
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              2151,
+              2160
+            ],
+            [
+              2398,
+              2407
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -5537,11 +7764,30 @@
           "method": "B2-regional-M",
           "window": "native-fold",
           "board_box_px": [
-            792,
-            1114,
-            946,
-            1229
+            1222,
+            2164,
+            1530,
+            2394
           ],
+          "frame_box_px": [
+            1219,
+            2161,
+            1533,
+            2397
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              2151,
+              2160
+            ],
+            [
+              2398,
+              2407
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -5585,11 +7831,30 @@
           "method": "B2-post",
           "window": "native-fold",
           "board_box_px": [
-            1124,
-            1135,
-            1224,
-            1209
+            1743,
+            2168,
+            2043,
+            2390
           ],
+          "frame_box_px": [
+            1736,
+            2161,
+            2050,
+            2397
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              2151,
+              2160
+            ],
+            [
+              2398,
+              2407
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -5633,11 +7898,30 @@
           "method": "Paint3D",
           "window": "native-fold",
           "board_box_px": [
-            1429,
-            1135,
-            1529,
-            1209
+            2260,
+            2168,
+            2560,
+            2390
           ],
+          "frame_box_px": [
+            2253,
+            2161,
+            2567,
+            2397
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              2151,
+              2160
+            ],
+            [
+              2398,
+              2407
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -5681,11 +7965,30 @@
           "method": "SyncMVD",
           "window": "native-fold",
           "board_box_px": [
-            1734,
-            1135,
-            1834,
-            1209
+            2777,
+            2168,
+            3077,
+            2390
           ],
+          "frame_box_px": [
+            2770,
+            2161,
+            3084,
+            2397
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              2151,
+              2160
+            ],
+            [
+              2398,
+              2407
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -5729,11 +8032,30 @@
           "method": "DieLineDiff",
           "window": "wrap-seam",
           "board_box_px": [
-            487,
-            1312,
-            641,
-            1427
+            705,
+            2526,
+            1013,
+            2756
           ],
+          "frame_box_px": [
+            702,
+            2523,
+            1016,
+            2759
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              2513,
+              2522
+            ],
+            [
+              2760,
+              2769
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -5777,11 +8099,30 @@
           "method": "B2-regional-M",
           "window": "wrap-seam",
           "board_box_px": [
-            792,
-            1312,
-            946,
-            1427
+            1222,
+            2526,
+            1530,
+            2756
           ],
+          "frame_box_px": [
+            1219,
+            2523,
+            1533,
+            2759
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              2513,
+              2522
+            ],
+            [
+              2760,
+              2769
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -5825,11 +8166,30 @@
           "method": "B2-post",
           "window": "wrap-seam",
           "board_box_px": [
-            1124,
-            1333,
-            1224,
-            1407
+            1743,
+            2530,
+            2043,
+            2752
           ],
+          "frame_box_px": [
+            1736,
+            2523,
+            2050,
+            2759
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              2513,
+              2522
+            ],
+            [
+              2760,
+              2769
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -5873,11 +8233,30 @@
           "method": "Paint3D",
           "window": "wrap-seam",
           "board_box_px": [
-            1429,
-            1333,
-            1529,
-            1407
+            2260,
+            2530,
+            2560,
+            2752
           ],
+          "frame_box_px": [
+            2253,
+            2523,
+            2567,
+            2759
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              2513,
+              2522
+            ],
+            [
+              2760,
+              2769
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -5921,11 +8300,30 @@
           "method": "SyncMVD",
           "window": "wrap-seam",
           "board_box_px": [
-            1734,
-            1333,
-            1834,
-            1407
+            2777,
+            2530,
+            3077,
+            2752
           ],
+          "frame_box_px": [
+            2770,
+            2523,
+            3084,
+            2759
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              2513,
+              2522
+            ],
+            [
+              2760,
+              2769
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -5969,11 +8367,30 @@
           "method": "DieLineDiff",
           "window": "cap-seam",
           "board_box_px": [
-            487,
-            1438,
-            641,
-            1553
+            705,
+            2788,
+            1013,
+            3018
           ],
+          "frame_box_px": [
+            702,
+            2785,
+            1016,
+            3021
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              2775,
+              2784
+            ],
+            [
+              3022,
+              3031
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -6023,11 +8440,30 @@
           "method": "B2-regional-M",
           "window": "cap-seam",
           "board_box_px": [
-            792,
-            1438,
-            946,
-            1553
+            1222,
+            2788,
+            1530,
+            3018
           ],
+          "frame_box_px": [
+            1219,
+            2785,
+            1533,
+            3021
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              2775,
+              2784
+            ],
+            [
+              3022,
+              3031
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -6077,11 +8513,30 @@
           "method": "B2-post",
           "window": "cap-seam",
           "board_box_px": [
-            1124,
-            1459,
-            1224,
-            1533
+            1743,
+            2792,
+            2043,
+            3014
           ],
+          "frame_box_px": [
+            1736,
+            2785,
+            2050,
+            3021
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              2775,
+              2784
+            ],
+            [
+              3022,
+              3031
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -6131,11 +8586,30 @@
           "method": "Paint3D",
           "window": "cap-seam",
           "board_box_px": [
-            1429,
-            1459,
-            1529,
-            1533
+            2260,
+            2792,
+            2560,
+            3014
           ],
+          "frame_box_px": [
+            2253,
+            2785,
+            2567,
+            3021
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              2775,
+              2784
+            ],
+            [
+              3022,
+              3031
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -6185,11 +8659,30 @@
           "method": "SyncMVD",
           "window": "cap-seam",
           "board_box_px": [
-            1734,
-            1459,
-            1834,
-            1533
+            2777,
+            2792,
+            3077,
+            3014
           ],
+          "frame_box_px": [
+            2770,
+            2785,
+            3084,
+            3021
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              2775,
+              2784
+            ],
+            [
+              3022,
+              3031
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -6239,11 +8732,30 @@
           "method": "DieLineDiff",
           "window": "outer-bleed",
           "board_box_px": [
-            504,
-            1564,
-            625,
-            1679
+            738,
+            3050,
+            980,
+            3280
           ],
+          "frame_box_px": [
+            735,
+            3047,
+            983,
+            3283
+          ],
+          "marker_x_px": 776,
+          "marker_y_spans_px": [
+            [
+              3037,
+              3046
+            ],
+            [
+              3284,
+              3293
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -6276,11 +8788,30 @@
           "method": "B2-regional-M",
           "window": "outer-bleed",
           "board_box_px": [
-            809,
-            1564,
-            930,
-            1679
+            1255,
+            3050,
+            1497,
+            3280
           ],
+          "frame_box_px": [
+            1252,
+            3047,
+            1500,
+            3283
+          ],
+          "marker_x_px": 1293,
+          "marker_y_spans_px": [
+            [
+              3037,
+              3046
+            ],
+            [
+              3284,
+              3293
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -6313,11 +8844,30 @@
           "method": "B2-post",
           "window": "outer-bleed",
           "board_box_px": [
-            1135,
-            1585,
-            1213,
-            1659
+            1774,
+            3054,
+            2008,
+            3276
           ],
+          "frame_box_px": [
+            1769,
+            3047,
+            2017,
+            3283
+          ],
+          "marker_x_px": 1810,
+          "marker_y_spans_px": [
+            [
+              3037,
+              3046
+            ],
+            [
+              3284,
+              3293
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -6350,11 +8900,30 @@
           "method": "Paint3D",
           "window": "outer-bleed",
           "board_box_px": [
-            1440,
-            1585,
-            1518,
-            1659
+            2291,
+            3054,
+            2525,
+            3276
           ],
+          "frame_box_px": [
+            2286,
+            3047,
+            2534,
+            3283
+          ],
+          "marker_x_px": 2327,
+          "marker_y_spans_px": [
+            [
+              3037,
+              3046
+            ],
+            [
+              3284,
+              3293
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -6387,11 +8956,30 @@
           "method": "SyncMVD",
           "window": "outer-bleed",
           "board_box_px": [
-            1745,
-            1585,
-            1823,
-            1659
+            2808,
+            3054,
+            3042,
+            3276
           ],
+          "frame_box_px": [
+            2803,
+            3047,
+            3051,
+            3283
+          ],
+          "marker_x_px": 2844,
+          "marker_y_spans_px": [
+            [
+              3037,
+              3046
+            ],
+            [
+              3284,
+              3293
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -6424,11 +9012,30 @@
           "method": "DieLineDiff",
           "window": "native-fold",
           "board_box_px": [
-            487,
-            1690,
-            641,
-            1805
+            705,
+            3312,
+            1013,
+            3542
           ],
+          "frame_box_px": [
+            702,
+            3309,
+            1016,
+            3545
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              3299,
+              3308
+            ],
+            [
+              3546,
+              3555
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -6472,11 +9079,30 @@
           "method": "B2-regional-M",
           "window": "native-fold",
           "board_box_px": [
-            792,
-            1690,
-            946,
-            1805
+            1222,
+            3312,
+            1530,
+            3542
           ],
+          "frame_box_px": [
+            1219,
+            3309,
+            1533,
+            3545
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              3299,
+              3308
+            ],
+            [
+              3546,
+              3555
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -6520,11 +9146,30 @@
           "method": "B2-post",
           "window": "native-fold",
           "board_box_px": [
-            1124,
-            1711,
-            1224,
-            1785
+            1743,
+            3316,
+            2043,
+            3538
           ],
+          "frame_box_px": [
+            1736,
+            3309,
+            2050,
+            3545
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              3299,
+              3308
+            ],
+            [
+              3546,
+              3555
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -6568,11 +9213,30 @@
           "method": "Paint3D",
           "window": "native-fold",
           "board_box_px": [
-            1429,
-            1711,
-            1529,
-            1785
+            2260,
+            3316,
+            2560,
+            3538
           ],
+          "frame_box_px": [
+            2253,
+            3309,
+            2567,
+            3545
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              3299,
+              3308
+            ],
+            [
+              3546,
+              3555
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -6616,11 +9280,30 @@
           "method": "SyncMVD",
           "window": "native-fold",
           "board_box_px": [
-            1734,
-            1711,
-            1834,
-            1785
+            2777,
+            3316,
+            3077,
+            3538
           ],
+          "frame_box_px": [
+            2770,
+            3309,
+            3084,
+            3545
+          ],
+          "marker_x_px": 2927,
+          "marker_y_spans_px": [
+            [
+              3299,
+              3308
+            ],
+            [
+              3546,
+              3555
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -6662,21 +9345,26 @@
       "files": [
         {
           "filename": "S2_Fig_TEST.png",
-          "bytes": 1236323,
-          "sha256": "c60f84fe751bd37e92ec42b2f79f8fcf68bfa6f3aeaf45f266eab4394f756416"
+          "bytes": 1889987,
+          "sha256": "a0f4045cae1d6a40cdf7344d8d242127b3f36652786f6b97cbcc9062cf8fe38a"
         },
         {
           "filename": "S2_Fig_TEST.tif",
-          "bytes": 2307584,
-          "sha256": "df5560d7af5bc0f8501f44714eb05f7b48943ad84389d8000598e61b781f8ae7"
+          "bytes": 4968204,
+          "sha256": "a864872a316ac57ca16e7ffbc15495325d3961e7a810d0a7b9f2f278a6d68044"
+        },
+        {
+          "filename": "S2_Fig_TEST.pdf",
+          "bytes": 1550654,
+          "sha256": "42ab8d1f65968e7af68e45239983eb763784e58a8962c3f2aae4b2c0f8aef0eb"
         }
       ]
     },
     "S2_Fig_Stress": {
-      "resolution_dpi": 300,
+      "resolution_dpi": 600,
       "size_px": [
-        1654,
-        1271
+        2701,
+        2628
       ],
       "placements": [
         {
@@ -6685,11 +9373,30 @@
           "method": "DieLineDiff",
           "window": "wrap-seam",
           "board_box_px": [
-            487,
-            160,
-            641,
-            275
+            705,
+            230,
+            1013,
+            460
           ],
+          "frame_box_px": [
+            702,
+            227,
+            1016,
+            463
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              217,
+              226
+            ],
+            [
+              464,
+              473
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -6733,11 +9440,30 @@
           "method": "B2-regional-M",
           "window": "wrap-seam",
           "board_box_px": [
-            792,
-            160,
-            946,
-            275
+            1222,
+            230,
+            1530,
+            460
           ],
+          "frame_box_px": [
+            1219,
+            227,
+            1533,
+            463
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              217,
+              226
+            ],
+            [
+              464,
+              473
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -6781,11 +9507,30 @@
           "method": "B2-post",
           "window": "wrap-seam",
           "board_box_px": [
-            1124,
-            181,
-            1224,
-            255
+            1743,
+            234,
+            2043,
+            456
           ],
+          "frame_box_px": [
+            1736,
+            227,
+            2050,
+            463
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              217,
+              226
+            ],
+            [
+              464,
+              473
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -6829,11 +9574,30 @@
           "method": "B2-regional",
           "window": "wrap-seam",
           "board_box_px": [
-            1402,
-            160,
-            1556,
-            275
+            2256,
+            230,
+            2564,
+            460
           ],
+          "frame_box_px": [
+            2253,
+            227,
+            2567,
+            463
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              217,
+              226
+            ],
+            [
+              464,
+              473
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -6877,11 +9641,30 @@
           "method": "DieLineDiff",
           "window": "cap-seam",
           "board_box_px": [
-            487,
-            286,
-            641,
-            401
+            705,
+            492,
+            1013,
+            722
           ],
+          "frame_box_px": [
+            702,
+            489,
+            1016,
+            725
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              479,
+              488
+            ],
+            [
+              726,
+              735
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -6931,11 +9714,30 @@
           "method": "B2-regional-M",
           "window": "cap-seam",
           "board_box_px": [
-            792,
-            286,
-            946,
-            401
+            1222,
+            492,
+            1530,
+            722
           ],
+          "frame_box_px": [
+            1219,
+            489,
+            1533,
+            725
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              479,
+              488
+            ],
+            [
+              726,
+              735
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -6985,11 +9787,30 @@
           "method": "B2-post",
           "window": "cap-seam",
           "board_box_px": [
-            1124,
-            307,
-            1224,
-            381
+            1743,
+            496,
+            2043,
+            718
           ],
+          "frame_box_px": [
+            1736,
+            489,
+            2050,
+            725
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              479,
+              488
+            ],
+            [
+              726,
+              735
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -7039,11 +9860,30 @@
           "method": "B2-regional",
           "window": "cap-seam",
           "board_box_px": [
-            1402,
-            286,
-            1556,
-            401
+            2256,
+            492,
+            2564,
+            722
           ],
+          "frame_box_px": [
+            2253,
+            489,
+            2567,
+            725
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              479,
+              488
+            ],
+            [
+              726,
+              735
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -7093,11 +9933,30 @@
           "method": "DieLineDiff",
           "window": "outer-bleed",
           "board_box_px": [
-            504,
-            412,
-            625,
-            527
+            738,
+            754,
+            980,
+            984
           ],
+          "frame_box_px": [
+            735,
+            751,
+            983,
+            987
+          ],
+          "marker_x_px": 776,
+          "marker_y_spans_px": [
+            [
+              741,
+              750
+            ],
+            [
+              988,
+              997
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -7130,11 +9989,30 @@
           "method": "B2-regional-M",
           "window": "outer-bleed",
           "board_box_px": [
-            809,
-            412,
-            930,
-            527
+            1255,
+            754,
+            1497,
+            984
           ],
+          "frame_box_px": [
+            1252,
+            751,
+            1500,
+            987
+          ],
+          "marker_x_px": 1293,
+          "marker_y_spans_px": [
+            [
+              741,
+              750
+            ],
+            [
+              988,
+              997
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -7167,11 +10045,30 @@
           "method": "B2-post",
           "window": "outer-bleed",
           "board_box_px": [
-            1135,
-            433,
-            1213,
-            507
+            1774,
+            758,
+            2008,
+            980
           ],
+          "frame_box_px": [
+            1769,
+            751,
+            2017,
+            987
+          ],
+          "marker_x_px": 1810,
+          "marker_y_spans_px": [
+            [
+              741,
+              750
+            ],
+            [
+              988,
+              997
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -7204,11 +10101,30 @@
           "method": "B2-regional",
           "window": "outer-bleed",
           "board_box_px": [
-            1419,
-            412,
-            1540,
-            527
+            2289,
+            754,
+            2531,
+            984
           ],
+          "frame_box_px": [
+            2286,
+            751,
+            2534,
+            987
+          ],
+          "marker_x_px": 2327,
+          "marker_y_spans_px": [
+            [
+              741,
+              750
+            ],
+            [
+              988,
+              997
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -7241,11 +10157,30 @@
           "method": "DieLineDiff",
           "window": "native-fold",
           "board_box_px": [
-            487,
-            538,
-            641,
-            653
+            705,
+            1016,
+            1013,
+            1246
           ],
+          "frame_box_px": [
+            702,
+            1013,
+            1016,
+            1249
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              1003,
+              1012
+            ],
+            [
+              1250,
+              1259
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -7289,11 +10224,30 @@
           "method": "B2-regional-M",
           "window": "native-fold",
           "board_box_px": [
-            792,
-            538,
-            946,
-            653
+            1222,
+            1016,
+            1530,
+            1246
           ],
+          "frame_box_px": [
+            1219,
+            1013,
+            1533,
+            1249
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              1003,
+              1012
+            ],
+            [
+              1250,
+              1259
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -7337,11 +10291,30 @@
           "method": "B2-post",
           "window": "native-fold",
           "board_box_px": [
-            1124,
-            559,
-            1224,
-            633
+            1743,
+            1020,
+            2043,
+            1242
           ],
+          "frame_box_px": [
+            1736,
+            1013,
+            2050,
+            1249
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              1003,
+              1012
+            ],
+            [
+              1250,
+              1259
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -7385,11 +10358,30 @@
           "method": "B2-regional",
           "window": "native-fold",
           "board_box_px": [
-            1402,
-            538,
-            1556,
-            653
+            2256,
+            1016,
+            2564,
+            1246
           ],
+          "frame_box_px": [
+            2253,
+            1013,
+            2567,
+            1249
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              1003,
+              1012
+            ],
+            [
+              1250,
+              1259
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -7433,11 +10425,30 @@
           "method": "DieLineDiff",
           "window": "wrap-seam",
           "board_box_px": [
-            487,
-            736,
-            641,
-            851
+            705,
+            1378,
+            1013,
+            1608
           ],
+          "frame_box_px": [
+            702,
+            1375,
+            1016,
+            1611
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              1365,
+              1374
+            ],
+            [
+              1612,
+              1621
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -7481,11 +10492,30 @@
           "method": "B2-regional-M",
           "window": "wrap-seam",
           "board_box_px": [
-            792,
-            736,
-            946,
-            851
+            1222,
+            1378,
+            1530,
+            1608
           ],
+          "frame_box_px": [
+            1219,
+            1375,
+            1533,
+            1611
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              1365,
+              1374
+            ],
+            [
+              1612,
+              1621
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -7529,11 +10559,30 @@
           "method": "B2-post",
           "window": "wrap-seam",
           "board_box_px": [
-            1124,
-            757,
-            1224,
-            831
+            1743,
+            1382,
+            2043,
+            1604
           ],
+          "frame_box_px": [
+            1736,
+            1375,
+            2050,
+            1611
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              1365,
+              1374
+            ],
+            [
+              1612,
+              1621
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "B",
@@ -7577,11 +10626,30 @@
           "method": "B2-regional",
           "window": "wrap-seam",
           "board_box_px": [
-            1402,
-            736,
-            1556,
-            851
+            2256,
+            1378,
+            2564,
+            1608
           ],
+          "frame_box_px": [
+            2253,
+            1375,
+            2567,
+            1611
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              1365,
+              1374
+            ],
+            [
+              1612,
+              1621
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "B",
@@ -7625,11 +10693,30 @@
           "method": "DieLineDiff",
           "window": "cap-seam",
           "board_box_px": [
-            487,
-            862,
-            641,
-            977
+            705,
+            1640,
+            1013,
+            1870
           ],
+          "frame_box_px": [
+            702,
+            1637,
+            1016,
+            1873
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              1627,
+              1636
+            ],
+            [
+              1874,
+              1883
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -7679,11 +10766,30 @@
           "method": "B2-regional-M",
           "window": "cap-seam",
           "board_box_px": [
-            792,
-            862,
-            946,
-            977
+            1222,
+            1640,
+            1530,
+            1870
           ],
+          "frame_box_px": [
+            1219,
+            1637,
+            1533,
+            1873
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              1627,
+              1636
+            ],
+            [
+              1874,
+              1883
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -7733,11 +10839,30 @@
           "method": "B2-post",
           "window": "cap-seam",
           "board_box_px": [
-            1124,
-            883,
-            1224,
-            957
+            1743,
+            1644,
+            2043,
+            1866
           ],
+          "frame_box_px": [
+            1736,
+            1637,
+            2050,
+            1873
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              1627,
+              1636
+            ],
+            [
+              1874,
+              1883
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -7787,11 +10912,30 @@
           "method": "B2-regional",
           "window": "cap-seam",
           "board_box_px": [
-            1402,
-            862,
-            1556,
-            977
+            2256,
+            1640,
+            2564,
+            1870
           ],
+          "frame_box_px": [
+            2253,
+            1637,
+            2567,
+            1873
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              1627,
+              1636
+            ],
+            [
+              1874,
+              1883
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -7841,11 +10985,30 @@
           "method": "DieLineDiff",
           "window": "outer-bleed",
           "board_box_px": [
-            504,
-            988,
-            625,
-            1103
+            738,
+            1902,
+            980,
+            2132
           ],
+          "frame_box_px": [
+            735,
+            1899,
+            983,
+            2135
+          ],
+          "marker_x_px": 776,
+          "marker_y_spans_px": [
+            [
+              1889,
+              1898
+            ],
+            [
+              2136,
+              2145
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -7878,11 +11041,30 @@
           "method": "B2-regional-M",
           "window": "outer-bleed",
           "board_box_px": [
-            809,
-            988,
-            930,
-            1103
+            1255,
+            1902,
+            1497,
+            2132
           ],
+          "frame_box_px": [
+            1252,
+            1899,
+            1500,
+            2135
+          ],
+          "marker_x_px": 1293,
+          "marker_y_spans_px": [
+            [
+              1889,
+              1898
+            ],
+            [
+              2136,
+              2145
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -7915,11 +11097,30 @@
           "method": "B2-post",
           "window": "outer-bleed",
           "board_box_px": [
-            1135,
-            1009,
-            1213,
-            1083
+            1774,
+            1906,
+            2008,
+            2128
           ],
+          "frame_box_px": [
+            1769,
+            1899,
+            2017,
+            2135
+          ],
+          "marker_x_px": 1810,
+          "marker_y_spans_px": [
+            [
+              1889,
+              1898
+            ],
+            [
+              2136,
+              2145
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "L",
@@ -7952,11 +11153,30 @@
           "method": "B2-regional",
           "window": "outer-bleed",
           "board_box_px": [
-            1419,
-            988,
-            1540,
-            1103
+            2289,
+            1902,
+            2531,
+            2132
           ],
+          "frame_box_px": [
+            2286,
+            1899,
+            2534,
+            2135
+          ],
+          "marker_x_px": 2327,
+          "marker_y_spans_px": [
+            [
+              1889,
+              1898
+            ],
+            [
+              2136,
+              2145
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "L",
@@ -7989,11 +11209,30 @@
           "method": "DieLineDiff",
           "window": "native-fold",
           "board_box_px": [
-            487,
-            1114,
-            641,
-            1229
+            705,
+            2164,
+            1013,
+            2394
           ],
+          "frame_box_px": [
+            702,
+            2161,
+            1016,
+            2397
+          ],
+          "marker_x_px": 859,
+          "marker_y_spans_px": [
+            [
+              2151,
+              2160
+            ],
+            [
+              2398,
+              2407
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -8037,11 +11276,30 @@
           "method": "B2-regional-M",
           "window": "native-fold",
           "board_box_px": [
-            792,
-            1114,
-            946,
-            1229
+            1222,
+            2164,
+            1530,
+            2394
           ],
+          "frame_box_px": [
+            1219,
+            2161,
+            1533,
+            2397
+          ],
+          "marker_x_px": 1376,
+          "marker_y_spans_px": [
+            [
+              2151,
+              2160
+            ],
+            [
+              2398,
+              2407
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -8085,11 +11343,30 @@
           "method": "B2-post",
           "window": "native-fold",
           "board_box_px": [
-            1124,
-            1135,
-            1224,
-            1209
+            1743,
+            2168,
+            2043,
+            2390
           ],
+          "frame_box_px": [
+            1736,
+            2161,
+            2050,
+            2397
+          ],
+          "marker_x_px": 1893,
+          "marker_y_spans_px": [
+            [
+              2151,
+              2160
+            ],
+            [
+              2398,
+              2407
+            ]
+          ],
+          "nearest_neighbor_copies": 3,
+          "display_pixels_per_mm": 12.387096774193548,
           "parts": [
             {
               "face": "R",
@@ -8133,11 +11410,30 @@
           "method": "B2-regional",
           "window": "native-fold",
           "board_box_px": [
-            1402,
-            1114,
-            1556,
-            1229
+            2256,
+            2164,
+            2564,
+            2394
           ],
+          "frame_box_px": [
+            2253,
+            2161,
+            2567,
+            2397
+          ],
+          "marker_x_px": 2410,
+          "marker_y_spans_px": [
+            [
+              2151,
+              2160
+            ],
+            [
+              2398,
+              2407
+            ]
+          ],
+          "nearest_neighbor_copies": 2,
+          "display_pixels_per_mm": 12.8,
           "parts": [
             {
               "face": "R",
@@ -8179,13 +11475,18 @@
       "files": [
         {
           "filename": "S2_Fig_Stress.png",
-          "bytes": 785427,
-          "sha256": "462b044c94fc135f82e2f488c8d9f136852dd3757b336d2d184779618219eda9"
+          "bytes": 1222211,
+          "sha256": "84507cc3da2734618288da9c1d8d84b0e48ef553f07fe58b447ef0a0be1b4974"
         },
         {
           "filename": "S2_Fig_Stress.tif",
-          "bytes": 1633166,
-          "sha256": "32deb75598d5e5574423ece4bbcedb250ab6c7969c7cd055435df5dbfc262335"
+          "bytes": 2922858,
+          "sha256": "9c02e790b332a62b97c5d78d277fface52b7b1c60ba2ef0e44326458f9d1c11d"
+        },
+        {
+          "filename": "S2_Fig_Stress.pdf",
+          "bytes": 1043747,
+          "sha256": "8353c8fd83a55d34784591899d770c03509df2214d89745ada21b6831b396b91"
         }
       ]
     }
@@ -8209,9 +11510,50 @@
           "geometry_sha256": "d09c45f26f91b6374e40d708fc0748e7194eb41293ed7274c29fb74b4dd0b616"
         },
         "atlas": {
-          "filename": "DieLineDiff-atlas.png",
+          "filename": "DieLineDiff-atlas-preflight.png",
           "bytes": 3181970,
           "sha256": "4d0c715e5b74c0cca5cdfef0fcc384cec7eb7e41623172b0ad63109cb37fb404"
+        },
+        "atlas_white_flaps": {
+          "filename": "DieLineDiff-atlas-white-flaps.png",
+          "bytes": 3160219,
+          "sha256": "9f2926862035340995de866a35c987dcbf43d1fbd6cc49fdc3f3ee210ea61c0f",
+          "operation": "Set only archived Glue, Tuck and Dust labels to RGB 255,255,255",
+          "region_map_sha256": "4e28b4559880d8715f178733707e2ec795f60b587a916b6429162533fcf2b220",
+          "changed_pixel_count": 193618,
+          "changed_nonflap_pixel_count": 0,
+          "archived_flap_regions": {
+            "Glue": {
+              "label": 7,
+              "pixel_count": 74936,
+              "source_rgb_if_uniform": [
+                255,
+                255,
+                255
+              ],
+              "changed_pixel_count": 0
+            },
+            "Tuck": {
+              "label": 8,
+              "pixel_count": 64594,
+              "source_rgb_if_uniform": [
+                182,
+                138,
+                66
+              ],
+              "changed_pixel_count": 64594
+            },
+            "Dust": {
+              "label": 9,
+              "pixel_count": 129024,
+              "source_rgb_if_uniform": [
+                182,
+                138,
+                66
+              ],
+              "changed_pixel_count": 129024
+            }
+          }
         },
         "windows": {
           "wrap-seam": {
@@ -8245,7 +11587,9 @@
                 ],
                 "transforms": []
               }
-            ]
+            ],
+            "source_atlas_sha256": "4d0c715e5b74c0cca5cdfef0fcc384cec7eb7e41623172b0ad63109cb37fb404",
+            "flap_overlap_px": 0
           },
           "outer-bleed": {
             "filename": "DieLineDiff-outer-bleed.png",
@@ -8267,7 +11611,9 @@
                 ],
                 "transforms": []
               }
-            ]
+            ],
+            "source_atlas_sha256": "4d0c715e5b74c0cca5cdfef0fcc384cec7eb7e41623172b0ad63109cb37fb404",
+            "flap_overlap_px": 0
           },
           "native-fold": {
             "filename": "DieLineDiff-native-fold.png",
@@ -8300,7 +11646,9 @@
                 ],
                 "transforms": []
               }
-            ]
+            ],
+            "source_atlas_sha256": "4d0c715e5b74c0cca5cdfef0fcc384cec7eb7e41623172b0ad63109cb37fb404",
+            "flap_overlap_px": 0
           }
         },
         "folded_render": {
@@ -8308,7 +11656,9 @@
           "bytes": 571414,
           "sha256": "cb47f09e58f38f8e37ab8aec0875a1cb57a50f181c0f3a33eca87f992ce1cbde",
           "mesh_sha256": "1ce3ae426af0b875d3c75c0ea1b26ab3c21d9e160feaaaea8a6d5f0517c99e19",
-          "view": "iso"
+          "view": "iso",
+          "source_atlas_sha256": "9f2926862035340995de866a35c987dcbf43d1fbd6cc49fdc3f3ee210ea61c0f",
+          "changed_pixels_vs_archived_preflight_render": 0
         }
       },
       {
@@ -8326,9 +11676,50 @@
           "geometry_sha256": "d09c45f26f91b6374e40d708fc0748e7194eb41293ed7274c29fb74b4dd0b616"
         },
         "atlas": {
-          "filename": "B2-regional-M-atlas.png",
+          "filename": "B2-regional-M-atlas-preflight.png",
           "bytes": 3616767,
           "sha256": "64818a8b562b1b74ad62deef86d21944de139d434e4123b9df8b3189994ed9ea"
+        },
+        "atlas_white_flaps": {
+          "filename": "B2-regional-M-atlas-white-flaps.png",
+          "bytes": 3574625,
+          "sha256": "f1c42ff5d5ab4dfd4dff9463a6eaa1f17b91c5a0cc9c49b0119c7ea1344f3ce3",
+          "operation": "Set only archived Glue, Tuck and Dust labels to RGB 255,255,255",
+          "region_map_sha256": "4e28b4559880d8715f178733707e2ec795f60b587a916b6429162533fcf2b220",
+          "changed_pixel_count": 193618,
+          "changed_nonflap_pixel_count": 0,
+          "archived_flap_regions": {
+            "Glue": {
+              "label": 7,
+              "pixel_count": 74936,
+              "source_rgb_if_uniform": [
+                255,
+                255,
+                255
+              ],
+              "changed_pixel_count": 0
+            },
+            "Tuck": {
+              "label": 8,
+              "pixel_count": 64594,
+              "source_rgb_if_uniform": [
+                182,
+                138,
+                66
+              ],
+              "changed_pixel_count": 64594
+            },
+            "Dust": {
+              "label": 9,
+              "pixel_count": 129024,
+              "source_rgb_if_uniform": [
+                182,
+                138,
+                66
+              ],
+              "changed_pixel_count": 129024
+            }
+          }
         },
         "windows": {
           "wrap-seam": {
@@ -8362,7 +11753,9 @@
                 ],
                 "transforms": []
               }
-            ]
+            ],
+            "source_atlas_sha256": "64818a8b562b1b74ad62deef86d21944de139d434e4123b9df8b3189994ed9ea",
+            "flap_overlap_px": 0
           },
           "outer-bleed": {
             "filename": "B2-regional-M-outer-bleed.png",
@@ -8384,7 +11777,9 @@
                 ],
                 "transforms": []
               }
-            ]
+            ],
+            "source_atlas_sha256": "64818a8b562b1b74ad62deef86d21944de139d434e4123b9df8b3189994ed9ea",
+            "flap_overlap_px": 0
           },
           "native-fold": {
             "filename": "B2-regional-M-native-fold.png",
@@ -8417,7 +11812,9 @@
                 ],
                 "transforms": []
               }
-            ]
+            ],
+            "source_atlas_sha256": "64818a8b562b1b74ad62deef86d21944de139d434e4123b9df8b3189994ed9ea",
+            "flap_overlap_px": 0
           }
         }
       },
@@ -8436,9 +11833,50 @@
           "geometry_sha256": "9aca51f610d6cb9b16a0c3cf10f1a8aae421419ff0e813bc3df35c327e2d7b9b"
         },
         "atlas": {
-          "filename": "Paint3D-atlas.png",
+          "filename": "Paint3D-atlas-preflight.png",
           "bytes": 1044342,
           "sha256": "bcfab60a92f302f36a03115f2c4e8e4f42e95ddef9a8cfb42d49bd5dd34a8559"
+        },
+        "atlas_white_flaps": {
+          "filename": "Paint3D-atlas-white-flaps.png",
+          "bytes": 1025218,
+          "sha256": "7916c50c9fb13499c7acf3ddedb1feb8996b5a05ea7a77dec4cd8ca26f047736",
+          "operation": "Set only archived Glue, Tuck and Dust labels to RGB 255,255,255",
+          "region_map_sha256": "56ef52853b74f3ae42f723f4b7c7e4c6da29f2939dd948c76e0f69521de747f5",
+          "changed_pixel_count": 81058,
+          "changed_nonflap_pixel_count": 0,
+          "archived_flap_regions": {
+            "Glue": {
+              "label": 7,
+              "pixel_count": 31800,
+              "source_rgb_if_uniform": [
+                255,
+                255,
+                255
+              ],
+              "changed_pixel_count": 0
+            },
+            "Tuck": {
+              "label": 8,
+              "pixel_count": 27058,
+              "source_rgb_if_uniform": [
+                182,
+                138,
+                66
+              ],
+              "changed_pixel_count": 27058
+            },
+            "Dust": {
+              "label": 9,
+              "pixel_count": 54000,
+              "source_rgb_if_uniform": [
+                182,
+                138,
+                66
+              ],
+              "changed_pixel_count": 54000
+            }
+          }
         },
         "windows": {
           "wrap-seam": {
@@ -8472,7 +11910,9 @@
                 ],
                 "transforms": []
               }
-            ]
+            ],
+            "source_atlas_sha256": "bcfab60a92f302f36a03115f2c4e8e4f42e95ddef9a8cfb42d49bd5dd34a8559",
+            "flap_overlap_px": 0
           },
           "outer-bleed": {
             "filename": "Paint3D-outer-bleed.png",
@@ -8494,7 +11934,9 @@
                 ],
                 "transforms": []
               }
-            ]
+            ],
+            "source_atlas_sha256": "bcfab60a92f302f36a03115f2c4e8e4f42e95ddef9a8cfb42d49bd5dd34a8559",
+            "flap_overlap_px": 0
           },
           "native-fold": {
             "filename": "Paint3D-native-fold.png",
@@ -8527,7 +11969,9 @@
                 ],
                 "transforms": []
               }
-            ]
+            ],
+            "source_atlas_sha256": "bcfab60a92f302f36a03115f2c4e8e4f42e95ddef9a8cfb42d49bd5dd34a8559",
+            "flap_overlap_px": 0
           }
         }
       }
