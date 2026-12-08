@@ -1,6 +1,6 @@
 # DieLineDiff 公开归档清单
 
-截至 2026-12-08，已清点 2,550 个归档槽位的 raw 和 preflight PNG，共 **5,100 文件、14.4496 GB**。建议将完整测评图像和从逐盒指标到论文表图的复算数据一起存档，预留约 **14.6 GB**，分卷便于按需下载。发布前由作者确认再分发权、许可证和 DOI。当前工作仅形成清单。
+截至 2026-12-08，已清点 2,550 个归档槽位的 raw 和 preflight PNG，共 **5,100 文件、14.4496 GB**。任务 58 将完整测评图像和论文复算数据分卷暂存。作者确认再分发权和许可证后，用本人账号发布 Zenodo 记录并登记 DOI。
 
 ## 归档范围与体积
 
@@ -84,9 +84,9 @@ Git 文件体积取 `b6232a6a226d106156193b1a647145f89525ef6c` 的未压缩 blob
 
 ## Zenodo 分卷与文件清单
 
-| 建议文件 | 归档内容 |
+| 文件 | 归档内容 |
 | --- | --- |
-| `dielinediff-code.zip` | 作者确认的最终论文复现提交。写入 Git commit、tag、跨平台依赖与运行入口。当前清点基准为 `b6232a6a226d106156193b1a647145f89525ef6c`，K3 实现为 `8f752f94d107a109872b5391d8dd34b76f704cf7`，指标冻结提交为 `33fe37229119c47f7aafdb0b5ee5f3116a2a57d1`。一并收入最终表图与复算所需配置、刀版定义及复现说明。 |
+| `dielinediff-code.zip` | 由 `git archive` 导出复算提交 `a62274c45e1225a3b532b4e77222d70b0aafb9ff`，包括续用的冻结实现、最终 Fig 5 和补充材料脚本。DieLineDiff 实现提交为 `8f752f94d107a109872b5391d8dd34b76f704cf7`，指标冻结提交为 `33fe37229119c47f7aafdb0b5ee5f3116a2a57d1`。 |
 | `briefs-and-settings.zip` | 两份 JSONL、公开的语料与种子映射、提示模板、刀版与色彩配置、批次与方法映射及版本元数据。 |
 | `metrics-and-provenance.zip` | 表中所有论文范围的 CSV 和 JSON、逐盒分数回执、双侧折线、快筛与派生数字、统计及数据图源输入，以及与图像包对应的公开路径索引。出处回执沿用 SHA-256，公开索引使用相对路径并保留档案与槽位键。 |
 | `images-step2-test-<method>.zip` × 20 | TEST 每方法一个包，内有独立的 `raw/` 与 `preflight/` 目录，保留 `<brief-id>-<seed>.png` 和源字节。 |
@@ -94,7 +94,7 @@ Git 文件体积取 `b6232a6a226d106156193b1a647145f89525ef6c` 的未压缩 blob
 | `images-task49-step0.zip` | 按 10 个配置分 raw 与 preflight，并附图像与配置的映射。 |
 | `README.md`、`manifest.csv`、`SHA256SUMS.txt`、`models-sha256.tsv` | 复现步骤、字段字典、来源、许可、各分卷及文件校验。 `manifest.csv` 记录批次、方法、简报、种子、变体、包内路径、字节与 SHA-256。 |
 
-预计约 **30 个文件、14.6 GB**，按清点范围可放入单条记录。Zenodo 当前的默认上限为每条记录 50 GB、100 文件。作者签核前对暂存包逐一复算 SHA-256，按公开索引抽查测试、开发、压力及任务 49 的 raw/preflight 对应关系，并用解包后的档案复算论文全部主表和图表数据。[Zenodo 文件规则](https://help.zenodo.org/docs/deposit/manage-files/) · [Zenodo 配额说明](https://help.zenodo.org/docs/deposit/manage-quota/)
+数据盘暂存共 **30 个文件、14,474,284,542 字节（14.4743 GB）**，包括 26 个独立 ZIP 和 4 个顶层文件。每张 PNG 均与原归档的冻结 SHA-256 一致。Zenodo 当前的默认上限为每条记录 50 GB、100 文件。 [暂存文件字节数及 SHA-256](zenodo-task58-volumes.csv) · [Zenodo 上传配额](https://help.zenodo.org/docs/deposit/create-new-upload/)
 
 ### 模型与配套依赖的 SHA-256 清单
 
@@ -113,7 +113,7 @@ Git 文件体积取 `b6232a6a226d106156193b1a647145f89525ef6c` 的未压缩 blob
 | DINOv2-small | 同上 | `preprocessor_config.json` | `14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828` |
 | ECI 印刷 ICC | `ISOcoated_v2_eci` | `ISOcoated_v2_eci.icc` | `128dc02f7246cc3807af0323695379f64151a8f27a587736acc59f8b6ce894b8` |
 
-DINOv2 三项指纹读取自数据盘缓存。其余核心指纹与已提交的固定配置一致。发布清单还应从最终复现环境补齐评估模型、LPIPS 和 OCR 依赖、色彩 LUT 配置，以及 SyncMVD 与 Paint3D 的实现提交、权重来源及 SHA-256。第三方权重与 ICC 的取得方式及许可指向上游。 [SDXL 权重固定脚本](../code/scripts/fetch_E01_models.py) · [Inpainting 模型清单](experiments/E02/capfix-inpainting-model.json) · [DINOv2 评估配置](../code/configs/E02_metrics.yaml) · [CLIP 与 HPS 固定实现](../code/dielinediff/metrics/learned.py) · [ImageReward 核验](../code/dielinediff/metrics/image_reward.py) · [ICC 固定配置](../code/dielinediff/color/__init__.py)
+`models-sha256.tsv` 已记录 67 项本地核验指纹，覆盖 SDXL、DINOv2、CLIP、HPS、ImageReward、LPIPS AlexNet、PaddleOCR、ICC 与 LUT，以及 SyncMVD 和 Paint3D 的固定源码与权重。第三方权重与 ICC 的取得方式及许可指向上游。 [SDXL 权重固定脚本](../code/scripts/fetch_E01_models.py) · [Inpainting 模型清单](experiments/E02/capfix-inpainting-model.json) · [DINOv2 评估配置](../code/configs/E02_metrics.yaml) · [CLIP、LPIPS 与 HPS 固定实现](../code/dielinediff/metrics/learned.py) · [ImageReward 核验](../code/dielinediff/metrics/image_reward.py) · [ICC 固定配置](../code/dielinediff/color/__init__.py)
 
 ## 授权与发布责任
 
@@ -121,3 +121,38 @@ DINOv2 三项指纹读取自数据盘缓存。其余核心指纹与已提交的�
 - 作者有权许可的简报、评价数据、图像和素材建议采用 CC BY 4.0。对模型生成图与来自第三方基线的图像分别核对适用条款和再分发权。独立列出各部分的范围、归属与许可；上游模型、依赖和色彩配置文件沿用原权属。若确有法律或伦理限制，作者在投稿的 Data Availability Statement 里如实说明原因和取得途径。 [Zenodo 许可证与权利](https://help.zenodo.org/docs/deposit/describe-records/licenses/) · [PLOS ONE 访问限制政策](https://journals.plos.org/plosone/s/data-availability#loc-acceptable-data-access-restrictions)
 - 复现人员在数据盘上准备暂存分卷和清单，请作者核定公开范围。核对公开清单与文稿所引图表，排除账号数据、凭据、平台缓存、中间匿名包、服务日志及 H2。图像及所需数据进入专门的论文归档，GitHub 图件 Release 管理审稿交接素材。
 - 作者本人登录 GitHub 确认复现版本和 tag，登录 Zenodo 确认作者顺序、ORCID、资助、许可证、关联仓库与版本，按需预留 DOI，审核文件可见性并发布。发表时应能以匿名浏览器下载论文所需的数据与代码。投稿声明引用对应版本的 DOI，后续数据更新使用记录版本机制。 [Zenodo 建档与 DOI](https://help.zenodo.org/docs/deposit/create-new-upload/) · [Zenodo 版本管理](https://help.zenodo.org/docs/deposit/manage-versions/)
+
+## 作者上传步骤
+
+1. **核对暂存文件。** 在 AutoDL 数据盘的 `/root/autodl-tmp/ai-design/releases/zenodo-task58` 读取顶层 `README.md` 和 `SHA256SUMS.txt`。在该目录运行 `sha256sum -c SHA256SUMS.txt`。把清单所列文件与 `SHA256SUMS.txt` 复制到可访问 Zenodo 的工作站，再核对 SHA-256。每卷是独立 ZIP，可单独解包。卷内 `MANIFEST.csv` 记录其余成员的路径、字节数和 SHA-256。
+2. **创建一条 Dataset 记录并添加分卷。** 上传代码、简报配置、指标出处三卷，TEST 20 个方法卷、DEV 卷、压力卷、任务 49 快筛卷，以及顶层 README、图像索引、SHA-256 与模型清单。按上方分卷表逐项确认内容。投稿系统单独提交 `S1_Table.xlsx` 至 `S4_Table.xlsx` 与 `S1_Data.zip`。 [Zenodo 建档和上传上限](https://help.zenodo.org/docs/deposit/create-new-upload/) · [补充材料 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-supplement-v1) · [PLOS ONE 补充材料](https://journals.plos.org/plosone/s/supporting-information)
+3. **填写记录元数据。** 题名建议为 *DieLineDiff: Benchmark Data and Reproduction Code for Print-Constrained Multi-Face Diffusion for Foldable Packaging Design*。版本填 `1.0.0`，发布日期填实际首次公开日期。Creators 按作者确认的顺序填写姓名、ORCID 和单位，Funding 使用正式基金名称及编号。关键词可用 `foldable packaging`、`print constraints`、`diffusion models`、`benchmark`、`dieline`。Description 可用下方英文。加入 GitHub 的代码快照链接和两个论文 Release 链接，论文 DOI 生效后加为相关作品。 [Zenodo 元数据字段](https://help.zenodo.org/docs/deposit/describe-records/)
+4. **确认许可范围。** 对确认有权再分发的自有简报、指标和图像选择 CC BY 4.0。作者自有代码如获权属方批准，使用 MIT，并在最终代码快照附版权及许可文本。Zenodo 混合许可可声明多项，在 Description 和 README 列清各卷及成员适用的许可。保留第三方代码、模型、ICC 的原始许可和归属。上游权重通过清单中的上游地址取得。许可或文件有变动时重建相应 ZIP 和全套校验清单，再上传。 [Zenodo 混合许可设置](https://help.zenodo.org/docs/deposit/describe-records/licenses/)
+5. **预留 DOI，核对可见性并发布。** 在草稿用 *Get a DOI now!* 预留版本 DOI，保存并预览元数据和文件列表。审稿期间需要私密访问时，用 *Can preview draft* 生成只读审稿链接。确认可公开后选择 Public files 并点击 Publish，登出检查 DOI、下载和索引。 [Zenodo DOI 和发布步骤](https://help.zenodo.org/docs/deposit/create-new-upload/) · [Zenodo 草稿分享](https://help.zenodo.org/docs/share/link-sharing/)
+6. **回填论文。** 将能解析的版本 DOI 与代码提交或版本链接填入 `paper/manuscript.md` 的 **Data Availability Statement**，同步投稿系统中的数据可用性声明。正文末尾 **S1 Data** 说明和 `paper/supporting-information.md` 的 **S1 Data** 小节指向该版本 DOI，并保留补充材料文件入口。修改研究文件后用 Zenodo 新版本，论文引用与分析一致的版本 DOI。 [PLOS ONE 数据可用性声明](https://journals.plos.org/plosone/s/data-availability) · [Zenodo 版本管理](https://help.zenodo.org/docs/deposit/manage-versions/)
+
+**Description 建议文本**
+
+> This dataset accompanies the DieLineDiff study of print-constrained multi-face diffusion for foldable packaging design. It contains 60 structured packaging briefs, pinned evaluation settings, per-box and per-seed metrics, and raw and preflight atlases for the benchmark and the eight-box exploratory development screen. The 5,100 atlas PNGs are split by cohort and method. A pinned source snapshot, model checksum pointers, a file index, and SHA-256 manifests accompany the image volumes.
+
+### 从分卷复算
+
+校验下载后，把代码卷的 `code/`、简报卷的 `data/` 和 `docs/`、指标卷的 `docs/` 解到同一个工作目录，保留相对路径。各卷 README 与内部清单可单独解出核对。Python 环境需要 NumPy、SciPy、Matplotlib、Pillow 与 XlsxWriter，图件使用 Arial。 [补充材料依赖](../paper/supplement/README.md) · [图件复现](../paper/figures/README.md)
+
+```bash
+export PYTHONPATH="$PWD/code"
+python -m dielinediff.paper_evidence
+python code/dielinediff/paper_supplement.py --output reproduced/supplement
+python -m dielinediff.paper_figures --output reproduced/figures --registration
+```
+
+图像索引的 `volume` 与 `file` 可定位固定选盒的原像素。原像素板脚本的自动选盒核验依赖 AutoDL 的原始目录和回执字节，公开索引保留所用槽位与图像摘要。 [原像素选盒规则与裁切坐标](../paper/figures/native-figures-manifest.json)
+
+需要在数据盘重新组卷时，在含任务 58 脚本和上述代码提交的仓库工作树里用 Python 3.11 或更新版本运行。脚本校验冻结图像哈希、每卷成员和外层 SHA-256。以下命令写入数据盘上的新目录。
+
+```bash
+data=/root/autodl-tmp/ai-design
+python code/dielinediff/paper_archive.py \
+  --data-root "$data" --output "$data/releases/zenodo-task58-rebuild" \
+  --repository "$PWD" --commit a62274c45e1225a3b532b4e77222d70b0aafb9ff
+```
