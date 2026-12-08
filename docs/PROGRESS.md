@@ -4,20 +4,14 @@
 
 ## 当前状态
 
-任务 52 已从三份归档 CSV 生成 [论文派生数字](experiments/E02/paper-evidence/README.md)。双侧折线的 O/B 口径、盒级探索性配对、任务 49 带能量分解和 B–R 折主导比例可一键复算。任务 50 已由 Claude 审查合并，正文由任务 51 先修订故事。
+任务 54 已完成 [论文图件](../paper/figures/README.md) 和 [公开归档清单](DATA_RELEASE_PLAN.md)。Fig 3–5、Fig 6、Fig 1 原像素素材和补充图见 `paper-figures-v1`。Fig 1、Fig 2 由 Claude 在 PowerPoint 绘制。目标期刊为 PLOS ONE。
 
 ## 待办
 
-- [ ] Claude：审查任务 52 的证据脚本和归档输出（`codex/paper-evidence`）。
-- [x] Claude：审查并合并任务 50 的论文故事与大纲（PR #47），修订意见交任务 51。
-- [ ] 作者：确认目标期刊。
-任务 51（论文故事修订第 2 轮）已按 PR #47 中 Claude 的 8 条审查意见完成 [docs/PAPER_STORY.md](PAPER_STORY.md) 修订（仍只改故事与大纲、未写正文；派生数字均标注 `[NEEDS EVIDENCE: 任务 52]` 等待 Codex 输出），推送至分支 `gemini/paper-story-r2` 并待 Claude 复审及作者拍板 §9.1 事项。
-
-## 待办
-
-- [ ] Claude：审查任务 51 修订后的 `docs/PAPER_STORY.md`（分支 `gemini/paper-story-r2`）。
-- [ ] Codex：执行任务 52，生成 `docs/experiments/E02/paper-evidence/` 派生证据文件（分支 `codex/paper-evidence`）。
-- [ ] 作者：拍板 `docs/PAPER_STORY.md` §9.1 事项（最终目标期刊、标题选项、公开数据归档负责方与原图托管口径）。
+- [ ] Claude：审查任务 54 图件和归档清单，取用 Fig 1 素材。
+- [x] Claude：审查并合并任务 51、52（PR #49、#48）。
+- [x] 作者：确认目标期刊为 PLOS ONE。
+- [ ] 作者：确认标题、公开数据归档负责方、许可和原图托管口径。
 - [x] Claude：审查并合并任务 50（PR #47），给出 8 条修订意见并下达任务 51、52。
 - [x] Claude：审查任务 49 的实现、Step 0 快筛和路线 A 交接（PR #46 已合并，路线 B 结束，回到路线 A，Full 保持 K3）。
 - [x] Claude：审查并合并任务 48（PR #45），汇总路线 B2 共识。
@@ -97,6 +91,12 @@
 ---
 
 ## 工作记录
+
+### 2026-12-08 · Codex · 任务 54 论文图件与归档清单
+
+- 从已提交 CSV 和 JSON 生成 Fig 3–5，并按冻结几何生成 S1 Fig。检查 600 dpi LZW TIFF、嵌入 Arial 的矢量 PDF 和 PNG。
+- 按简报编号与 `continuous` 分层固定选盒，导出 Fig 6、S2 Fig 和 Fig 1 素材。原像素裁块与归档逐像素复核，Fig 1 整版图逐字节保留。
+- 在 `paper-figures-v1` 发布图件，仓库保留复现脚本、链接、SHA-256 与来源。实测公开档案清单有 5,100 个原版及 preflight PNG，共 14.4496 GB。Zenodo 归档仍待作者确认许可与发布。
 
 ### 2026-12-08 · claude · main（6）
 - 审查并合并 PR #48（任务 52 证据文件）与 PR #49（任务 51 故事修订）。探索性配对结果：对 B2-regional-M，糊边率的优势清楚（−6.6 个百分点），d 的均值差区间跨过 0；A1、A10 在双侧上都优于 K3，盖侧偏淡与 J3 的 3 mm 保护带有关；B–R 在 34% 的盒×种子中决定 v1 的最大值。
