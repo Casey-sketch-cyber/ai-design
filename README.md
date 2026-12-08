@@ -15,6 +15,15 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
+## 发给 Gemini 的指令（任务 50 · 论文故事与大纲，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、GEMINI.md、tasks/50-gemini-paper-story.md，并先读作者的论文写作方法 https://github.com/Casey-sketch-cyber/paperwrite/blob/main/skills/research-paper-story-writing/SKILL.md 和模板 templates/PAPER_STORY_TEMPLATE.md，
+按任务书读完相关文档与实验报告，把 docs/PAPER_STORY.md 按模板全部填好（论文用英文，故事说明可用中文），并推荐目标期刊。先不要写正文。所有数字必须能追溯到仓库里的结果文件，参考文献严禁编造。
+在分支 gemini/paper-story 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
 ## 发给 Codex 的指令（任务 49，已完成）
 
 ```
