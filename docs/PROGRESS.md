@@ -4,11 +4,12 @@
 
 ## 当前状态
 
-任务 49 已完成 UniFold v3 实现和 80 盒 Step 0 快筛。八个候选全部剪枝，开发集判定、K4 提名和种子 3030 验证未启动。H2 封存。代码与 [路线 B2 实测报告](experiments/E02/ROUTE-B2.md) 交 Claude 审查。
+任务 50（论文写作第 1 阶段）已完成 [docs/PAPER_STORY.md](PAPER_STORY.md)（按 `paperwrite` 模板 §1–§9 填齐，含目标期刊推荐：首选 *PLOS ONE*、备选 *IEEE Access*，大纲按 *PLOS ONE* IMRaD 格式编写），推送至分支 `gemini/paper-story` 并待 Claude 审查与作者确认后再启动正文写作。
 
 ## 待办
 
-- [ ] Claude：审查任务 49 的实现、Step 0 快筛和路线 A 交接（分支 `codex/route-b2`）。
+- [ ] Claude：审查任务 50 的论文故事与大纲 `docs/PAPER_STORY.md`（分支 `gemini/paper-story`），并与作者确认最终目标期刊（*PLOS ONE* vs *IEEE Access*）。
+- [x] Claude：审查任务 49 的实现、Step 0 快筛和路线 A 交接（PR #46 已合并，路线 B 结束，回到路线 A，Full 保持 K3）。
 - [x] Claude：审查并合并任务 48（PR #45），汇总路线 B2 共识。
 - [ ] Claude：审查任务 46 的 UniFold v2 损失分解报告。
 - [x] Claude：审查并合并任务 45 的 UniFold v2 实现与 Step 0 止损结果。
@@ -86,6 +87,18 @@
 ---
 
 ## 工作记录
+
+### 2026-12-08 · gemini · `gemini/paper-story`（任务 50：论文故事与大纲，论文写作第 1 阶段）
+- **做了什么**：
+  - 通读 `AGENTS.md`、`GEMINI.md`、`tasks/50-gemini-paper-story.md`、`paperwrite` 方法与模板（`research-paper-story-writing/SKILL.md`、`PAPER_STORY_TEMPLATE.md`）、`docs/METHOD_PLAN.md`、`docs/METHOD_V3_CONSENSUS.md`、`docs/INNOVATION.md`、`docs/JOURNALS.md`、`docs/DECISIONS.md`、`docs/literature-tree/literature-tree-v1.md`，以及 `STEP2.md`、`TWO-SIDED-TEST.md`、`ROUTE-B2.md` 与对应原始 CSV/JSON（`results-step2.csv`、`step2-stats.json`、`two-sided-test.csv`、`route-b2-screen.csv`、`route-b2-screen-quality.csv`）和核心实现源码（`geometry.py`、`v3_circular.py`、`v3_geometry.py`、`v3_capgeom_geometry.py`、`v3_step2_ring.py`、`v3_step2_caps.py`、`v3_joint_cap_guidance.py`、`v3_inpainting.py`、`v3_matched_baseline.py`、`e02_physical.py`）。
+  - 按 `PAPER_STORY_TEMPLATE.md` 完成 [docs/PAPER_STORY.md](PAPER_STORY.md)（§0–§9 全部填齐，未动笔正文）：
+    - **§0 目标期刊推荐**：首选 ***PLOS ONE***（SCIE，中科院 3 区，2020–2025 零预警，非 MDPI / 非 IEEE Access 零政策风险，以方法严谨性与透明报告为审稿标准，高度契合“18/18 接缝与出血显著占优 + 诚实报告单侧条带 v1 未过非劣 + 提出双侧折线对称性评测新认知”）；备选 ***IEEE Access***（SCIE，审稿最快且 2025–2026 连续发表包装 AI 与客观审计论文，待作者确认单位政策），并注明 *Scientific Reports* 为高 JIF 非限制备选。
+    - **§1–§3 故事、内容映射与题摘**：完成英文五句话故事与无内部代号的核心新认识、8 行关键内容表、3 个英文标题备选、≤ 250 词纯英文摘要结构（无未定义内部代号）与备选 Highlights。
+    - **§4 章节大纲（按 *PLOS ONE* IMRaD 格式）**：Introduction（P1–P5，每段一核心信息）→ Materials and Methods（分模块按 Motivation / Design / Technical advantage 组织，含数据、6 基线、A1–A13 消融、客观指标与盒级统计）→ Results（4 条论断式标题，严格每段一信息并映射图表）→ Discussion（双侧对称性新认识、仅用 1 段引入任务 49 的 8 盒开发集描述性权衡分析、与既有工作对比、实际意义及区分“方法缺陷 vs 范围边界”的局限）→ Supporting Information（`S1 Text`、`S1–S4 Tables`、`S1–S2 Figs`）。
+    - **§5–§9 图表、术语、边界、证据表与待办**：区分 Claude PPT 概念图（Fig 1、Fig 2，少字无数字）与 Codex 脚本数据图/原像素拼版（Fig 3–6）及 4 张主表；统一英文术语与禁用词表（严格遵守任务 50 §3 全部写作边界：不提盲评与预先登记、纯客观指标不作人眼感知结论、不宣称 v1 胜出或不输、不引入已放弃路线）；§8 全部数字逐项追溯至已提交结果文件与源码，已核对文献映射至 `literature/papers.csv` 161 篇 `verified=yes` DOI，5 篇基础方法文献标为 `[CITE: …]` 待建 `references.bib` 前逐条核实；§9 列出待作者、Codex、Claude 与 Gemini 执行的开写前清单。
+- **未做与遇到的坑**：
+  - 核对任务 49 8 盒数据时发现 `route-b2-screen.csv` 中 `E_rms` / `R_rms` 为能量平方根（RMS），平方比 `(E_rms/R_rms)^2` 才对应能量比 `E/R`（与 PR #46 中位数 `0.967 → 0.762–0.853`、`d = 0.227 → 0.253–0.339` 完全一致）；同时核实了 TEST 全 40 盒双侧描述量统一采用 `TWO-SIDED-TEST.md` 与 `two-sided-test.csv` 的冻结口径（环带 8 侧中位 `E/R = 0.9921`、糊边率 `4.27%`），避免与任务 49 报告中不同统计口径混用。
+  - 待办：等待 Claude 审查 `docs/PAPER_STORY.md` 与作者确认目标期刊后，再由 Codex 补齐数据图/原像素拼版、Claude 绘制 Fig 1–2、Gemini 核验 5 条 `[CITE: …]` 生成 `references.bib` 并进入第 2 阶段英文正文撰写。
 
 ### 2026-12-08 · claude · main（4）
 - 作者决定由 Gemini 执笔写论文，Claude 审查。下达任务 50（Gemini）：按 paperwrite 方法先写 `docs/PAPER_STORY.md`（故事、大纲、术语、证据表、目标期刊推荐），确认后再写正文。
