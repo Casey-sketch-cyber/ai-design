@@ -16,7 +16,7 @@
 
 ## 第二步：写正文初稿
 
-- **目标期刊暂按 PLOS ONE**（作者尚未最终确认，换刊时只需调整格式）。标题暂用 `PAPER_STORY.md` §3 的选项 1。
+- **目标期刊为 PLOS ONE**（作者已于 2026-12-08 确认）。标题暂用 `PAPER_STORY.md` §3 的选项 1。
 - 文件：`paper/manuscript.md`（英文 Markdown，PLOS ONE 的 IMRaD 结构），外加 `paper/supporting-information.md`。
 - 写作必须遵循 paperwrite：https://github.com/Casey-sketch-cyber/paperwrite/blob/main/skills/research-paper-story-writing/SKILL.md 。每段只讲一件事，按“背景 → 内容 → 结论”组织，段末落在结论上；先用平实的话说，再引入术语；遵守可读性预算。
 - 顺序：Materials and Methods → Results → Discussion → Introduction → Abstract。按 `PAPER_STORY.md` §4 的段落大纲逐段展开。
