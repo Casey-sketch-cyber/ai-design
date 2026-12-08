@@ -4,11 +4,13 @@
 
 ## 当前状态
 
-任务 50（论文写作第 1 阶段）已完成 [docs/PAPER_STORY.md](PAPER_STORY.md)（按 `paperwrite` 模板 §1–§9 填齐，含目标期刊推荐：首选 *PLOS ONE*、备选 *IEEE Access*，大纲按 *PLOS ONE* IMRaD 格式编写），推送至分支 `gemini/paper-story` 并待 Claude 审查与作者确认后再启动正文写作。
+任务 52 已从三份归档 CSV 生成 [论文派生数字](experiments/E02/paper-evidence/README.md)。双侧折线的 O/B 口径、盒级探索性配对、任务 49 带能量分解和 B–R 折主导比例可一键复算。任务 50 已由 Claude 审查合并，正文由任务 51 先修订故事。
 
 ## 待办
 
-- [ ] Claude：审查任务 50 的论文故事与大纲 `docs/PAPER_STORY.md`（分支 `gemini/paper-story`），并与作者确认最终目标期刊（*PLOS ONE* vs *IEEE Access*）。
+- [ ] Claude：审查任务 52 的证据脚本和归档输出（`codex/paper-evidence`）。
+- [x] Claude：审查并合并任务 50 的论文故事与大纲（PR #47），修订意见交任务 51。
+- [ ] 作者：确认目标期刊。
 - [x] Claude：审查任务 49 的实现、Step 0 快筛和路线 A 交接（PR #46 已合并，路线 B 结束，回到路线 A，Full 保持 K3）。
 - [x] Claude：审查并合并任务 48（PR #45），汇总路线 B2 共识。
 - [ ] Claude：审查任务 46 的 UniFold v2 损失分解报告。
@@ -87,6 +89,12 @@
 ---
 
 ## 工作记录
+
+### 2026-12-07 · Codex · 任务 52 生成论文派生数字
+
+- 由三份已提交 CSV 生成四张 [论文证据表](experiments/E02/paper-evidence/README.md)。K3 环带 E/R 中位数在 O 口径为 0.9921，B 口径为 1.0201。冻结糊边率与 B 口径均值再判阈值的比例分列。
+- 双侧 d 与糊边率比较以 40 个配对盒为单位，复用冻结 BCa 和双侧 Wilcoxon，标为探索性。K3 的 B–R 折单独主导 41/120 个盒×种子。
+- 任务 49 的带能量变化按同盒同侧配对，分别给均值和中位数。复算不生成图像，沿用归档数据及冻结定义。
 
 ### 2026-12-08 · claude · main（5）
 - 审查并合并 PR #47（任务 50，论文故事与大纲）。Gemini 推荐 PLOS ONE 为首选、IEEE Access 为备选，待作者确认。
