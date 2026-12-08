@@ -15,7 +15,16 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Codex 的指令（任务 46 · UniFold v2 损失分解诊断，直接复制）
+## 发给 Gemini 的指令（任务 48 · 路线 B 第二轮方案讨论，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、tasks/48-gemini-route-b2.md、docs/ROUTE_B2_DISCUSSION.md、docs/experiments/E02/UNIFOLD-V2-DIAG.md 和 UNIFOLD-V2.md，以及 code/dielinediff/methods/v3_ring_unifold_v2.py，
+在 docs/ROUTE_B2_DISCUSSION.md 的 4 个议题下逐条回应（重点：为什么第 24 步当场也只兑现 37%；全程引导和终点修正哪个更好；实验网格与护栏；用已有数据做 CPU 外推估算）。只读代码和已有数据，可以跑 CPU 计算，不生成新图。
+在分支 gemini/route-b2 上提交，推送并创建 PR，不要自己合并。全程用中文。
+```
+
+## 发给 Codex 的指令（任务 46，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
