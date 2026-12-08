@@ -4,20 +4,16 @@
 
 ## 当前状态
 
-任务 54 已完成 [论文图件](../paper/figures/README.md) 和 [公开归档清单](DATA_RELEASE_PLAN.md)。Fig 3–5、Fig 6、Fig 1 原像素素材和补充图见 `paper-figures-v1`。Fig 1、Fig 2 由 Claude 在 PowerPoint 绘制。目标期刊为 PLOS ONE。
+任务 56 已按 PR #50 更新 [论文图件](../paper/figures/README.md)。图号为 Fig 3 主结果、Fig 4 原像素板、Fig 5 消融、Fig 6 双侧折线。图件与 Fig 1 素材见 `paper-figures-v2`。正文及图注由任务 55 同步，Fig 1、Fig 2 由 Claude 在 PowerPoint 绘制。
 
 ## 待办
 
-- [ ] Claude：审查任务 54 图件和归档清单，取用 Fig 1 素材。
+- [ ] Claude：审查任务 56 的重排图件和 Fig 1 素材。
+- [x] Claude：审查并合并任务 54（PR #50），修订意见交任务 56。
 - [x] Claude：审查并合并任务 51、52（PR #49、#48）。
 - [x] 作者：确认目标期刊为 PLOS ONE。
 - [ ] 作者：确认标题、公开数据归档负责方、许可和原图托管口径。
-作者已确认投稿目标期刊为 ***PLOS ONE***（2026-12-08）；任务 51（故事第 2 轮修订）与任务 52（派生证据表）已由 Claude 审查合并（PR #48、#49）。任务 53（Gemini）已完成 [docs/PAPER_STORY.md](PAPER_STORY.md) 定稿及整套 *PLOS ONE* 英文正文初稿包（[paper/manuscript.md](../paper/manuscript.md)、[paper/supporting-information.md](../paper/supporting-information.md)、[paper/references.bib](../paper/references.bib)、[paper/number-check.md](../paper/number-check.md)、[paper/self-review.md](../paper/self-review.md)），推送至分支 `gemini/manuscript-draft` 待 Claude 审查；Codex 并行推进任务 54（Fig 3–6、S2 Fig、Fig 1 原像素素材与数据公开归档计划），Claude 后续绘制 Fig 1–2（PowerPoint）。
-
-## 待办
-
-- [ ] Claude：审查任务 53（分支 `gemini/manuscript-draft`）定稿后的 `docs/PAPER_STORY.md` 与整套 `paper/` 初稿包。
-- [ ] Codex：执行任务 54（`tasks/54-codex-paper-figures.md`），输出 Fig 3–6、S2 Fig、Fig 1 原像素素材与 `docs/DATA_RELEASE_PLAN.md`。
+- [x] Claude：审查并合并任务 53 初稿包（PR #51），正文修订交任务 55。
 - [ ] Claude：用 PowerPoint 绘制论文概念图 Fig 1（结合 Codex 的 1:1 原像素切片）与 Fig 2（方法流程图）。
 - [ ] 作者：补齐 `paper/manuscript.md` 中 `[AUTHOR: …]` 署名、单位、通讯邮箱、投稿系统声明（Funding、Competing Interests、Author Contributions、Acknowledgments）并在 Codex 提交归档包后完成 GitHub Release / Zenodo DOI 发布。
 - [x] Gemini：任务 53（定稿 `docs/PAPER_STORY.md` 并完成 *PLOS ONE* 英文初稿、补充材料、56 篇核验 `references.bib`、逐数字核对表与自审报告，分支 `gemini/manuscript-draft`）。
@@ -107,6 +103,11 @@
 
 ### 2026-12-08 · claude · main（8）
 - Claude 用 PowerPoint（可编辑原生形状）绘制 Fig 1（预告图：刀版结构示意、折叠渲染、真实裁块对比）和 Fig 2（框架图：简报 → ① 环形侧面带 → ② 冻结环带上按序补画盖面 → 平面刀版），文件在 `paper/figures/claude/`。Fig 1 只保留环绕缝和外出血两列：这两项是 9/9 显著优势所在，折线列不画对错标记，以免夸大。
+### 2026-12-08 · Codex · 任务 56 论文图件修订
+
+- 调整文件和发布编号。Fig 5 使用依 STEP2 预设方向对齐的秩双列相关和归档 Holm 结果，保留原单位差值及 BCa 区间。Fig 6a 限轴并标记超界计数，6b 保持原样。
+- Fig 4 与 S2 保持同一物理窗口和选盒规则。两种网格以 2×、3× 整数复制，公用窗口框，缝位刻度移至框外。172 个放大裁块与数据盘复算一致。
+- 确认 Fig 1 金色来自冻结预检实际像素。交付带独立哈希的原 preflight 和白翼展示版，白翼版用于折叠渲染。v2 图件及 SHA-256 随 Release 发布。
 
 ### 2026-12-08 · claude · main（7）
 - 审查并合并 PR #50（任务 54，图件与归档清单）和 PR #51（任务 53，论文初稿）。初稿扎实，抽查 20 多个数字全部吻合。
