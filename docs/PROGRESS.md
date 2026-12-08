@@ -4,11 +4,14 @@
 
 ## 当前状态
 
-任务 50（论文写作第 1 阶段）已完成 [docs/PAPER_STORY.md](PAPER_STORY.md)（按 `paperwrite` 模板 §1–§9 填齐，含目标期刊推荐：首选 *PLOS ONE*、备选 *IEEE Access*，大纲按 *PLOS ONE* IMRaD 格式编写），推送至分支 `gemini/paper-story` 并待 Claude 审查与作者确认后再启动正文写作。
+任务 51（论文故事修订第 2 轮）已按 PR #47 中 Claude 的 8 条审查意见完成 [docs/PAPER_STORY.md](PAPER_STORY.md) 修订（仍只改故事与大纲、未写正文；派生数字均标注 `[NEEDS EVIDENCE: 任务 52]` 等待 Codex 输出），推送至分支 `gemini/paper-story-r2` 并待 Claude 复审及作者拍板 §9.1 事项。
 
 ## 待办
 
-- [ ] Claude：审查任务 50 的论文故事与大纲 `docs/PAPER_STORY.md`（分支 `gemini/paper-story`），并与作者确认最终目标期刊（*PLOS ONE* vs *IEEE Access*）。
+- [ ] Claude：审查任务 51 修订后的 `docs/PAPER_STORY.md`（分支 `gemini/paper-story-r2`）。
+- [ ] Codex：执行任务 52，生成 `docs/experiments/E02/paper-evidence/` 派生证据文件（分支 `codex/paper-evidence`）。
+- [ ] 作者：拍板 `docs/PAPER_STORY.md` §9.1 事项（最终目标期刊、标题选项、公开数据归档负责方与原图托管口径）。
+- [x] Claude：审查并合并任务 50（PR #47），给出 8 条修订意见并下达任务 51、52。
 - [x] Claude：审查任务 49 的实现、Step 0 快筛和路线 A 交接（PR #46 已合并，路线 B 结束，回到路线 A，Full 保持 K3）。
 - [x] Claude：审查并合并任务 48（PR #45），汇总路线 B2 共识。
 - [ ] Claude：审查任务 46 的 UniFold v2 损失分解报告。
@@ -87,6 +90,19 @@
 ---
 
 ## 工作记录
+
+### 2026-12-08 · gemini · `gemini/paper-story-r2`（任务 51：论文故事与大纲第 2 轮修订）
+- **做了什么**：
+  - 通读 `AGENTS.md`、`GEMINI.md`、`tasks/51-gemini-paper-story-r2.md`、`tasks/52-codex-paper-evidence.md` 与 PR #47 中 Claude 的 8 条审查意见，逐条修订 [docs/PAPER_STORY.md](PAPER_STORY.md)（仍未动笔正文）：
+    1. **纠正单侧 `v1` 机制表述并补齐 `B–R` 局限**：全面改写 §1 第 5 句、核心信息、§2 Root cause、§3 Highlights、Result 3.3 P3、Discussion P1/P5 与 §7——不再说“单侧指标惩罚清晰均匀折线”，改为准确陈述“`v1` 只罚近折偏密（捕捉到 DieLineDiff 在 `B–R` 折的轻度近折偏密：两侧中位数 `1.0981 / 1.1370` 及少数离群盒），看不见近折偏淡，基线较低的 `v1` 主要来自近折变淡”，并在 Discussion P5 局限性中首条补上 `B–R` 近折偏密。
+    2. **双侧度量严格降调为描述性/探索性**：全文删去用于双侧度量或任务 49 的 `proof`、`demonstrating`、`reverses`、`resolves` 等强措辞；盒级配对差与 BCa 95% CI 全部标为 `exploratory, not pre-specified` 并以 `[NEEDS EVIDENCE: 任务 52]` 占位。
+    3. **“最均匀”严格限定在 7 个比较方法内并如实呈现消融**：明确限定于 DieLineDiff 与 6 个基线；在 Result 3.3 P2、Table 3 下栏、Discussion P5、§7 与 §8 如实列出 `A1`（`d = 0.3114`）与 `A10`（`d = 0.3482`）低于全方法（`0.3618`），不将对称性归功于单一模块。
+    4. **全部派生数字改为对齐任务 52 证据文件并标明口径**：撤下全部临时自算的环带 8 侧 `E/R` 中位数、任务 49 的 `E`/`R` 带能量变化与 `E/R`/`d` 偏移以及 `B–R` 主导占比/P90，改为标注 `[NEEDS EVIDENCE: 任务 52]` 指向 `docs/experiments/E02/paper-evidence/` 下的 4 份输出文件，并写明口径 O（盒×种子观测中位数）与口径 B（盒内 3 种子均值后再取中位数）。
+    5. **压缩摘要关键数字至 6 个以内**：Abstract 正文结果数字严格保留 6 个（`54.7 s`、`1.84`、`52.0%`、`1.46`、`1.34`、`0.362`），其余基线区间与 `p` 值移入正文。
+    6. **更正 3D 基线耗时措辞**：引言 P3、§1 与摘要改为“同卡约慢一倍（约 `106–110 s` 对 `55 s`）”。
+    7. **补充 ≤ 12 词英文标题选项**：§3 选项 1 精简为 10 词（连字符拆分亦仅 12 词），选项 2 为 8 词，保留 12 词（连字符拆分 17 词）详版作选项 3。
+    8. **§9 拆分作者拍板事项并补齐 *PLOS ONE* 公开数据归档项**：拆出 `§9.1 需作者拍板事项`（期刊与单位口径、标题、公开归档与原图托管决策）和 `§9.2 证据/图表/引文/归档待办`（含 Codex 任务 52、原图体积核查与 Zenodo DOI 归档清单）。
+- **未做与待办**：等待 Claude 复审 `gemini/paper-story-r2`、Codex 完成任务 52 派生证据文件、作者拍板 §9.1 事项后再回填 `[NEEDS EVIDENCE: 任务 52]` 并启动第 2 阶段正文写作。
 
 ### 2026-12-08 · claude · main（5）
 - 审查并合并 PR #47（任务 50，论文故事与大纲）。Gemini 推荐 PLOS ONE 为首选、IEEE Access 为备选，待作者确认。
