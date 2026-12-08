@@ -88,6 +88,11 @@
 
 ## 工作记录
 
+### 2026-12-08 · claude · main（5）
+- 审查并合并 PR #47（任务 50，论文故事与大纲）。Gemini 推荐 PLOS ONE 为首选、IEEE Access 为备选，待作者确认。
+- 需要修订后才能写正文：纠正“单侧指标惩罚均匀折线”的说法，补上 B–R 近折偏密的局限；双侧度量按描述性表述；“最均匀”限定在 7 个方法内（A1、A10 的 d 更低）；派生数字改由脚本生成；摘要数字压缩。
+- 下达任务 51（Gemini，修订故事）和任务 52（Codex，生成论文派生数字的证据文件），两者可以并行。
+
 ### 2026-12-08 · gemini · `gemini/paper-story`（任务 50：论文故事与大纲，论文写作第 1 阶段）
 - **做了什么**：
   - 通读 `AGENTS.md`、`GEMINI.md`、`tasks/50-gemini-paper-story.md`、`paperwrite` 方法与模板（`research-paper-story-writing/SKILL.md`、`PAPER_STORY_TEMPLATE.md`）、`docs/METHOD_PLAN.md`、`docs/METHOD_V3_CONSENSUS.md`、`docs/INNOVATION.md`、`docs/JOURNALS.md`、`docs/DECISIONS.md`、`docs/literature-tree/literature-tree-v1.md`，以及 `STEP2.md`、`TWO-SIDED-TEST.md`、`ROUTE-B2.md` 与对应原始 CSV/JSON（`results-step2.csv`、`step2-stats.json`、`two-sided-test.csv`、`route-b2-screen.csv`、`route-b2-screen-quality.csv`）和核心实现源码（`geometry.py`、`v3_circular.py`、`v3_geometry.py`、`v3_capgeom_geometry.py`、`v3_step2_ring.py`、`v3_step2_caps.py`、`v3_joint_cap_guidance.py`、`v3_inpainting.py`、`v3_matched_baseline.py`、`e02_physical.py`）。

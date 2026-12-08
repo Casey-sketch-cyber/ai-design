@@ -15,7 +15,24 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Gemini 的指令（任务 50 · 论文故事与大纲，直接复制）
+## 发给 Gemini 的指令（任务 51 · 论文故事修订，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、GEMINI.md、tasks/51-gemini-paper-story-r2.md 和 PR #47 里 Claude 的审查留言，按 8 条意见修订 docs/PAPER_STORY.md（仍然只改故事与大纲，不写正文；派生数字等 Codex 任务 52 的文件，先写 [NEEDS EVIDENCE: 任务 52]）。
+在分支 gemini/paper-story-r2 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Codex 的指令（任务 52 · 论文证据文件，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、tasks/52-codex-paper-evidence.md 和 PR #47 里 Claude 的审查留言，
+写脚本 code/dielinediff/paper_evidence.py，从已归档的 CSV 生成论文所需的派生数字（双侧折线两种口径汇总、双侧 d 的盒级配对比较（标为探索性）、任务 49 的带能量分解、B–R 折主导统计），输出到 docs/experiments/E02/paper-evidence/。只读已有数据，不生成新图像，不改冻结定义。
+在分支 codex/paper-evidence 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Gemini 的指令（任务 50，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
