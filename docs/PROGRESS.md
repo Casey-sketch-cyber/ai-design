@@ -17,11 +17,23 @@
 - [ ] Claude：用 PowerPoint 绘制论文概念图 Fig 1（结合 Codex 的 1:1 原像素切片）与 Fig 2（方法流程图）。
 - [ ] 作者：补齐 `paper/manuscript.md` 中 `[AUTHOR: …]` 署名、单位、通讯邮箱、投稿系统声明（Funding、Competing Interests、Author Contributions、Acknowledgments）并在 Codex 提交归档包后完成 GitHub Release / Zenodo DOI 发布。
 - [x] Gemini：任务 53（定稿 `docs/PAPER_STORY.md` 并完成 *PLOS ONE* 英文初稿、补充材料、56 篇核验 `references.bib`、逐数字核对表与自审报告，分支 `gemini/manuscript-draft`）。
+目标期刊已确认为 ***PLOS ONE***（2026-12-08）；PR #50（任务 54 图件与归档清单 `paper-figures-v1`）与 PR #51（任务 53 论文初稿）已由 Claude 审查合并。任务 55（Gemini，分支 `gemini/manuscript-r2`）已按 PR #51 的 4 条意见完成正文、补充材料、数字核对表、故事图件清单与自审报告的第 1 轮修订，待 Claude 审查；Codex 并行推进任务 56（图号重排与图件修订 `paper-figures-v2`），Claude 并行用 PowerPoint 绘制 Fig 1–2。
+
+## 待办
+
+- [ ] Claude：审查任务 55（分支 `gemini/manuscript-r2`）第 1 轮修订稿与任务 56（分支 `codex/figure-revisions`）图件修订。
+- [ ] Codex：执行任务 56（`tasks/56-codex-figure-revisions.md`），按新图号输出 `paper-figures-v2`。
+- [ ] Claude：用 PowerPoint 绘制论文概念图 Fig 1（结合 Codex 的 preflight 一致 1:1 切片）与 Fig 2（方法流程图）。
+- [ ] 作者：确认最终标题、公开数据归档许可与责任，补齐 `paper/manuscript.md` 中 `[AUTHOR: …]` 署名、单位、通讯邮箱及投稿系统声明，并在图件与数据定稿后完成 GitHub Release / Zenodo DOI 发布。
+- [x] Gemini：任务 55（按 PR #51 4 条意见完成第 1 轮修订：重排图号 Fig 3–6、清零正文内部代号与路径、收回 5 处无证据因果判断、调整贡献 2 为 `We release …` 并重跑可读性脚本，分支 `gemini/manuscript-r2`）。
+- [x] Claude：审查并合并 PR #50（任务 54）与 PR #51（任务 53），下达任务 55、56。
+- [x] Codex：完成任务 54，输出 `paper-figures-v1` 与 `docs/DATA_RELEASE_PLAN.md`（PR #50 已合并）。
+- [x] Gemini：任务 53（定稿 `docs/PAPER_STORY.md` 并完成 *PLOS ONE* 英文初稿、补充材料、56 篇核验 `references.bib`、逐数字核对表与自审报告，PR #51 已合并）。
 - [x] 作者：确认最终目标期刊为 *PLOS ONE* 并确认 Fig 1 采用“示意 + 1:1 原像素对比切片”方案（2026-12-08）。
 - [x] Claude：审查并合并 PR #48（任务 52 派生证据）与 PR #49（任务 51 故事第 2 轮修订），下达任务 53、54。
 - [x] Codex：完成任务 52，生成 `docs/experiments/E02/paper-evidence/` 派生证据文件（PR #48 已合并）。
 - [x] Gemini：完成任务 51，按 PR #47 8 条意见修订 `docs/PAPER_STORY.md`（PR #49 已合并）。
-- [x] Claude：审查并合并任务 50（PR #47），给出 8 条修订意见并下达任务 51、52。
+- [x] Claude：审查并合并 PR #47（任务 50），给出 8 条修订意见并下达任务 51、52。
 - [x] Claude：审查任务 49 的实现、Step 0 快筛和路线 A 交接（PR #46 已合并，路线 B 结束，回到路线 A，Full 保持 K3）。
 - [x] Claude：审查并合并任务 48（PR #45），汇总路线 B2 共识。
 - [ ] Claude：审查任务 46 的 UniFold v2 损失分解报告。
@@ -108,6 +120,15 @@
 - 调整文件和发布编号。Fig 5 使用依 STEP2 预设方向对齐的秩双列相关和归档 Holm 结果，保留原单位差值及 BCa 区间。Fig 6a 限轴并标记超界计数，6b 保持原样。
 - Fig 4 与 S2 保持同一物理窗口和选盒规则。两种网格以 2×、3× 整数复制，公用窗口框，缝位刻度移至框外。172 个放大裁块与数据盘复算一致。
 - 确认 Fig 1 金色来自冻结预检实际像素。交付带独立哈希的原 preflight 和白翼展示版，白翼版用于折叠渲染。v2 图件及 SHA-256 随 Release 发布。
+### 2026-12-08 · gemini · `gemini/manuscript-r2`（任务 55：论文初稿第 1 轮修订）
+- **做了什么**：
+  - 通读 `AGENTS.md`、`GEMINI.md`、`tasks/55-gemini-manuscript-r2.md`、`tasks/56-codex-figure-revisions.md` 以及 PR #50、PR #51 中 Claude 的审查意见，同步核对 `paper/figures/README.md` 与 `code/dielinediff/paper_native_figures.py`，按 4 条意见修订 [paper/manuscript.md](../paper/manuscript.md)、[paper/supporting-information.md](../paper/supporting-information.md)、[paper/number-check.md](../paper/number-check.md)、[docs/PAPER_STORY.md](PAPER_STORY.md) 与 [paper/self-review.md](../paper/self-review.md)：
+    1. **按首次引用顺序重排图号（*PLOS ONE* 规范）**：重排为 `Fig 1`（预告）→ `Fig 2`（框架）→ `Fig 3`（主结果）→ `Fig 4`（原像素对比板，原 Fig 6）→ `Fig 5`（13 消融秩双列相关效应量图，原 Fig 4）→ `Fig 6`（双侧折线对称性与 8 盒权衡，原 Fig 5），并同步更新图注使之与任务 56 图件设计（整数倍最近邻物理等尺、外侧刻度、秩双列相关 `r`、纵轴核心区聚焦）一致；全文首次引用次序经脚本验证为严格单调 `Fig 1 → S1 Fig → Fig 2 → Fig 3 → Fig 4 → Fig 5 → Fig 6 → S2 Fig`。
+    2. **清零正文内部信息**：删去全部 `[Figure by Claude/Codex ...]` 占位行、`Codex Task 54`、Methods 中全部 `code/dielinediff/...` 与 `data/briefs/...` 路径（统一移入 **S1 Text** 模块映射表）、表注与正文中的 `docs/experiments/...` 与原始 CSV/JSON 文件名（改为指向 **S1 Data** 与公开数据仓库，并在 Supporting Information 补齐 **S1 Data** 条目），以及全部 `J3`（统一改为 `cap texture uplift`）。自动化扫描确认 `paper/manuscript.md` 中 `K3`/`k3`/`Task`/`Codex`/`Claude`/`PowerPoint`/`J3`/`U1`/`docs/`/`code/`/`data/`/`.py`/`.csv`/`.json`/`STEP2`/`TWO-SIDED`/`route-b2`/`paper/` 全部为 **0 残留**；`paper/supporting-information.md` 同样清零 `Task`/`Codex`/`Claude`/`J3`/`docs/`/`route-b2`。
+    3. **收回 5 处无证据因果或机理判断**：删去 3.3 节末句 `"stems from the frozen-ring regime rather than any single ablation module"`；将 3.3 节（及 4.4 #2）的 `"directly induces"` 改为 `"is consistent with"` 并标明 `A10` 为探索性描述对比；删去 3.3 P1 末句 `"rather than random noise"`；将引言 P3（及 4.3 P1）关于斜视角的表述改为 `"likely"` 并锚定至实测近折变淡数据；删去 2.2.1 节 `"Tiled VAE decoding introduces additional vertical stripe artifacts"`。
+    4. **调整贡献 2 表述**：将引言贡献 2 改为 `"We release a reproducible 60-brief RTE benchmark … linked in the Data Availability Statement."`，与文末 Data Availability Statement 占位呼应。
+  - **重新跑可读性脚本并更新自审报告**：`readability_report.py paper/manuscript.md` 实测全文 `5,171` 词，`meanSL = 21.1`，`maxSL = 40`，`>35w = 2%`（Introduction、Results 与 Discussion 三节均为 `0%`），Results `num/100w = 11.2`，56/56 文献全部引用且 0 残留。
+- **未做与待办**：分支 `gemini/manuscript-r2` 等待 Claude 审查；与 Codex 任务 56（`paper-figures-v2`）及 Claude PowerPoint Fig 1–2 会合后交作者补齐 `[AUTHOR: …]` 信息与公开归档发布。
 
 ### 2026-12-08 · claude · main（7）
 - 审查并合并 PR #50（任务 54，图件与归档清单）和 PR #51（任务 53，论文初稿）。初稿扎实，抽查 20 多个数字全部吻合。
