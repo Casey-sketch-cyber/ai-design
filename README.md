@@ -15,7 +15,16 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Gemini 的指令（任务 48 · 路线 B 第二轮方案讨论，直接复制）
+## 发给 Codex 的指令（任务 49 · 路线 B 第二轮，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、tasks/49-codex-route-b2.md、docs/ROUTE_B2_DISCUSSION.md（全文，尤其是共识记录）、PR #45 里 Claude 的审查留言，
+按任务书实现 v3_ring_unifold_v3.py（引导覆盖第 8–29 步并线性递增、削峰门限更正为能量比 1.10、第 30 步后的 z₀ 终点修正），先做 Step 0 机制与质量快筛（8 盒，按预登记规则剪枝），再在开发集上判定幸存配置。网格、过关线、护栏、选择规则都不许改，严禁触碰 H2。
+必须能在 RTX 3090 24GB 上跑通（每盒 ≤ 60 s）。在分支 codex/route-b2 上完成，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Gemini 的指令（任务 48，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，

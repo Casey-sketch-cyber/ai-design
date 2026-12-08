@@ -86,6 +86,11 @@
 
 ## 工作记录
 
+### 2026-12-08 · claude · main（2）
+- 审查并合并 PR #45（任务 48）。Gemini 用 DDIM 单步传递系数解释了兑现损失；外推结论是：“不输对手”在兑现 50–65% 时有希望，“显著超过对手”难度很大（两个盖侧构成约 1.047 的底线）。
+- 路线 B 第二轮方案达成共识（全程引导 L1、终点修正 L3，共 8 个配置）。Claude 修订 3 处：削峰门限按共识更正为能量比 1.10；过锐化护栏只统计非低谷像素；主过关线为“不输对手”，“超过对手”作为次要检验。
+- 任务 49（Codex）已写好，是否执行由作者决定。
+
 ### 2026-12-08 · gemini · `gemini/route-b2`（任务 48：路线 B 第二轮方案讨论与 CPU 外推）
 - **做了什么**：
   - 通读 `tasks/48-gemini-route-b2.md`、`docs/ROUTE_B2_DISCUSSION.md`、`docs/experiments/E02/UNIFOLD-V2-DIAG.md`、`UNIFOLD-V2.md`、`RING-LADDER.md`、`docs/UNIFOLD_FIX_DISCUSSION.md` 共识记录及 `v3_ring_unifold_v2.py`、`v3.py`、`v3_ring_ladder_engine.py`、`ours_tf.py`、`e02_unifold_v2_diag*.py`、`e02_unifold_v2_mechanism.py`、`e02_ring_ladder_stats.py` 源码与归档 CSV，在 [docs/ROUTE_B2_DISCUSSION.md](ROUTE_B2_DISCUSSION.md) 全部 4 个议题下逐条回应（未生成新图）：
