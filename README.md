@@ -15,7 +15,23 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Gemini 的指令（任务 53 · 论文初稿，直接复制）
+## 发给 Gemini 的指令（任务 55 · 初稿修订，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、GEMINI.md、tasks/55-gemini-manuscript-r2.md 和 PR #51 里 Claude 的审查留言，按 4 条意见修改 paper/manuscript.md 等文件（重排图号、删去内部代号与路径、收回无证据的因果判断），重新运行可读性脚本并更新自审报告。
+在分支 gemini/manuscript-r2 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Codex 的指令（任务 56 · 图修订，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、tasks/56-codex-figure-revisions.md 和 PR #50 里 Claude 的审查留言，按 5 条意见修改论文数据图与原像素对比板（重新编号、消融图改用方向统一的效应量、双侧图裁剪纵轴、对比板统一物理尺寸并标出缝的位置、Fig 1 素材改用 preflight 版本）。Fig 1、Fig 2 由 Claude 用 PowerPoint 绘制，你不画。
+大图放 Release paper-figures-v2。在分支 codex/figure-revisions 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Gemini 的指令（任务 53，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
@@ -24,7 +40,7 @@
 在分支 gemini/manuscript-draft 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 
-## 发给 Codex 的指令（任务 54 · 论文数据图与归档清单，直接复制）
+## 发给 Codex 的指令（任务 54，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
