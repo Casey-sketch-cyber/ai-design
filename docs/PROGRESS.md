@@ -4,20 +4,19 @@
 
 ## 当前状态
 
-任务 52 已从三份归档 CSV 生成 [论文派生数字](experiments/E02/paper-evidence/README.md)。双侧折线的 O/B 口径、盒级探索性配对、任务 49 带能量分解和 B–R 折主导比例可一键复算。任务 50 已由 Claude 审查合并，正文由任务 51 先修订故事。
+作者已确认投稿目标期刊为 ***PLOS ONE***（2026-12-08）；任务 51（故事第 2 轮修订）与任务 52（派生证据表）已由 Claude 审查合并（PR #48、#49）。任务 53（Gemini）已完成 [docs/PAPER_STORY.md](PAPER_STORY.md) 定稿及整套 *PLOS ONE* 英文正文初稿包（[paper/manuscript.md](../paper/manuscript.md)、[paper/supporting-information.md](../paper/supporting-information.md)、[paper/references.bib](../paper/references.bib)、[paper/number-check.md](../paper/number-check.md)、[paper/self-review.md](../paper/self-review.md)），推送至分支 `gemini/manuscript-draft` 待 Claude 审查；Codex 并行推进任务 54（Fig 3–6、S2 Fig、Fig 1 原像素素材与数据公开归档计划），Claude 后续绘制 Fig 1–2（PowerPoint）。
 
 ## 待办
 
-- [ ] Claude：审查任务 52 的证据脚本和归档输出（`codex/paper-evidence`）。
-- [x] Claude：审查并合并任务 50 的论文故事与大纲（PR #47），修订意见交任务 51。
-- [ ] 作者：确认目标期刊。
-任务 51（论文故事修订第 2 轮）已按 PR #47 中 Claude 的 8 条审查意见完成 [docs/PAPER_STORY.md](PAPER_STORY.md) 修订（仍只改故事与大纲、未写正文；派生数字均标注 `[NEEDS EVIDENCE: 任务 52]` 等待 Codex 输出），推送至分支 `gemini/paper-story-r2` 并待 Claude 复审及作者拍板 §9.1 事项。
-
-## 待办
-
-- [ ] Claude：审查任务 51 修订后的 `docs/PAPER_STORY.md`（分支 `gemini/paper-story-r2`）。
-- [ ] Codex：执行任务 52，生成 `docs/experiments/E02/paper-evidence/` 派生证据文件（分支 `codex/paper-evidence`）。
-- [ ] 作者：拍板 `docs/PAPER_STORY.md` §9.1 事项（最终目标期刊、标题选项、公开数据归档负责方与原图托管口径）。
+- [ ] Claude：审查任务 53（分支 `gemini/manuscript-draft`）定稿后的 `docs/PAPER_STORY.md` 与整套 `paper/` 初稿包。
+- [ ] Codex：执行任务 54（`tasks/54-codex-paper-figures.md`），输出 Fig 3–6、S2 Fig、Fig 1 原像素素材与 `docs/DATA_RELEASE_PLAN.md`。
+- [ ] Claude：用 PowerPoint 绘制论文概念图 Fig 1（结合 Codex 的 1:1 原像素切片）与 Fig 2（方法流程图）。
+- [ ] 作者：补齐 `paper/manuscript.md` 中 `[AUTHOR: …]` 署名、单位、通讯邮箱、投稿系统声明（Funding、Competing Interests、Author Contributions、Acknowledgments）并在 Codex 提交归档包后完成 GitHub Release / Zenodo DOI 发布。
+- [x] Gemini：任务 53（定稿 `docs/PAPER_STORY.md` 并完成 *PLOS ONE* 英文初稿、补充材料、56 篇核验 `references.bib`、逐数字核对表与自审报告，分支 `gemini/manuscript-draft`）。
+- [x] 作者：确认最终目标期刊为 *PLOS ONE* 并确认 Fig 1 采用“示意 + 1:1 原像素对比切片”方案（2026-12-08）。
+- [x] Claude：审查并合并 PR #48（任务 52 派生证据）与 PR #49（任务 51 故事第 2 轮修订），下达任务 53、54。
+- [x] Codex：完成任务 52，生成 `docs/experiments/E02/paper-evidence/` 派生证据文件（PR #48 已合并）。
+- [x] Gemini：完成任务 51，按 PR #47 8 条意见修订 `docs/PAPER_STORY.md`（PR #49 已合并）。
 - [x] Claude：审查并合并任务 50（PR #47），给出 8 条修订意见并下达任务 51、52。
 - [x] Claude：审查任务 49 的实现、Step 0 快筛和路线 A 交接（PR #46 已合并，路线 B 结束，回到路线 A，Full 保持 K3）。
 - [x] Claude：审查并合并任务 48（PR #45），汇总路线 B2 共识。
@@ -97,6 +96,19 @@
 ---
 
 ## 工作记录
+
+### 2026-12-08 · gemini · `gemini/manuscript-draft`（任务 53：定稿故事与 PLOS ONE 正文初稿）
+- **做了什么**：
+  - 通读 `AGENTS.md`、`GEMINI.md`、`tasks/53-gemini-manuscript-draft.md`、`tasks/54-codex-paper-figures.md`、PR #48 与 PR #49 中 Claude 的审查意见、`docs/DECISIONS.md`（90–91 条）、`docs/experiments/E02/paper-evidence/` 四份派生证据文件及 `paperwrite` 写作技能与 `readability_report.py`。
+  - **1. 定稿 [docs/PAPER_STORY.md](PAPER_STORY.md)**：用任务 52 派生证据表替换全部 23 处 `[NEEDS EVIDENCE: 任务 52]`（显式标注 O 口径观测中位数与 B 口径盒均值中位数），落实 PR #48 三条补充发现（对 `B2-regional-M` 以糊边率 `−6.6 pp` 为主、`d` 的 BCa CI 跨 0 为辅；如实给出 `A1`/`A10` 的双侧优势并将盖侧偏淡与 J3 3.0 mm 硬保护带关联；写清 `B–R` 单独决定 `41/120 = 34.2%` 的盒级 `v1` 最大值）、PR #49 摘要消融措辞修正，以及 *PLOS ONE* 确认与 Fig 1（示意 + 1:1 原像素切片）设计。
+  - **2. 撰写 *PLOS ONE* 英文正文初稿 [paper/manuscript.md](../paper/manuscript.md)**：采用选项 1 标题、256 词纯英文摘要（严格保留 6 个关键结果数字、无关键词），完整 IMRaD 结构（`1. Introduction` → `2. Materials and Methods` → `3. Results` → `4. Discussion` → `Acknowledgments` → `Supporting Information` → `[AUTHOR: …]` 投稿系统声明占位 → `References`），含 4 张主表及 Fig 1–2（Claude PPT）/ Fig 3–6（Codex 任务 54）占位与完整图注。全文经 `readability_report.py` 实测：`5,137` 词，`meanSL 20.5`，`maxSL 40`，`>35w 2%`（Results 与 Discussion 均为 `0%`），Results `num/100w = 11.5`，0 处越界词/禁用夸张词/已放弃路线/盲评与预登记措辞。
+  - **3. 编写补充材料 [paper/supporting-information.md](../paper/supporting-information.md)**：按 *PLOS ONE* 规范含 `S1 Text`（校验和与锁定哈希、物理公式、O/B 口径定义、AI 辅助披露）、由已提交 CSV 自动生成的 `S1–S4 Tables` 与 `S1–S2 Figs` 图注占位。
+  - **4. 构建 100% 核验书目 [paper/references.bib](../paper/references.bib)**：共 56 条（50 条来自 `literature/papers.csv` `verified=yes` + 2026-12-08 通过 Crossref/DataCite API 与官网 HTTP 200 实测核验的 4 篇基础文献与 2 份技术规范），正文 56/56 全引用、零缺失、零未引用、零编造。
+  - **5. 完成逐数字核对表 [paper/number-check.md](../paper/number-check.md) 与自审报告 [paper/self-review.md](../paper/self-review.md)**：逐一映射正文所有数字至原始 CSV/JSON/代码精确值与舍入规则，附 `readability_report.py` 原样输出、五维自审、逐段衔接表与红线核验。
+- **遇到的坑与修复**：
+  - 针对原始浮点 CSV 复算 Table 1–4 时发现 8 处细微舍入偏差（`A3 v1 = 1.4431` 误写为 `1.445` 及 7 处经中间 4 位小数二次舍入导致的 `0.001` 偏差，如 `DieLineDiff HPS v2 = 0.234475 → 0.234`、Stress `DieLineDiff v1 = 1.69049 → 1.690`），已全部按原始浮点直接舍入更正并在 `paper/number-check.md` 留痕。
+  - Crossref API 对 `10.48550/arXiv.*` 返回 HTTP 429，改查官方 DataCite API（HTTP 200）完成 DDIM 与 DINOv2 全作者清单及元数据核验。
+- **未做与待办**：分支 `gemini/manuscript-draft` 等待 Claude 审查；待 Codex 完成任务 54 数据图/归档清单、Claude 完成 Fig 1–2 PPT、作者填写 `[AUTHOR: …]` 署名与声明后合入终稿。
 
 ### 2026-12-08 · claude · main（6）
 - 审查并合并 PR #48（任务 52 证据文件）与 PR #49（任务 51 故事修订）。探索性配对结果：对 B2-regional-M，糊边率的优势清楚（−6.6 个百分点），d 的均值差区间跨过 0；A1、A10 在双侧上都优于 K3，盖侧偏淡与 J3 的 3 mm 保护带有关；B–R 在 34% 的盒×种子中决定 v1 的最大值。
