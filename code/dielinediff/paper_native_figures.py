@@ -4,11 +4,14 @@ import argparse
 import csv
 import hashlib
 import json
+from math import isclose
 from pathlib import Path
 from shutil import copyfile
 
-from PIL import Image, ImageDraw, ImageFont
+import numpy as np
+from PIL import Image, ImageFont
 
+from .dieline.geometry import REGION_LABELS
 from .render.orthographic import VIEWS, load_mesh, render_texture
 
 
@@ -37,10 +40,11 @@ TRANSPOSE = {
 }
 TEST_IDS = tuple(f"E01-{n:03}" for n in range(11, 51))
 STRESS_IDS = tuple(f"S2-{n:03}" for n in range(1, 11))
-DPI = 300
+DPI = 600
 SPAN_MM = 18
 SEAM_DEPTH_MM = 12
 BLEED_INSIDE_MM = 16
+PIXEL_COPIES = ((6.4, 2), (128 / 31, 3))
 
 
 def _sha(path):
@@ -238,61 +242,183 @@ def _blob(path):
     return {"filename": path.name, "bytes": path.stat().st_size, "sha256": _sha(path)}
 
 
+def _pixel_copies(ppm):
+    for density, copies in PIXEL_COPIES:
+        if isclose(ppm, density, rel_tol=1e-9):
+            return copies
+    raise ValueError(f"Unrecognized native grid: {ppm} pixels/mm")
+
+
+def _cut_offset(window, specs, ppm):
+    if window == "outer-bleed":
+        return round(3 * ppm)
+    x0, y0, x1, y1 = specs[0]["crop_px"]
+    return y1 - y0 if "swap_axes" in specs[0]["transforms"] else x1 - x0
+
+
+def _max_text_width(font, labels):
+    return max(round(font.getlength(label)) + 1 for label in labels)
+
+
 def _board(output, name, scope, cases, methods, sources, crops, font):
-    regular, bold = _font(font, 34), _font(font, 36, bold=True)
-    pad, gap, heading, case_heading = 22, 20, 75, 58
-    label_width = max(round(bold.getlength(text)) for text in WINDOW_LABELS.values()) + 30
-    first_column = pad + label_width
-    column = max(round(bold.getlength(LABELS[method])) for method in methods) + gap
-    rows = []
-    for brief, seed, continuous, reason in cases:
-        windows = []
-        for window in WINDOW_LABELS:
-            tiles = [crops[scope, brief, seed, method][window] for method in methods]
-            height = max(tile.height for tile, _ in tiles) + 11
-            windows.append((window, tiles, height))
-        rows.append((brief, seed, continuous, reason, windows))
+    from matplotlib import rc_context
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.figure import Figure
+    from matplotlib.font_manager import FontProperties
+    from matplotlib.patches import Rectangle
+    from numpy import asarray
+
+    font_pt, heading_pt = 8.2, 8.6
+    regular = _font(font, round(font_pt * DPI / 72))
+    bold = _font(font, round(heading_pt * DPI / 72), bold=True)
+    fonts = (FontProperties(fname=regular.path, size=font_pt), FontProperties(fname=bold.path, size=heading_pt))
+    pad, gap, heading, case_heading, tick_space = 32, 36, 96, 86, 32
+    displayed, method_scales = {}, {}
+    for brief, seed, *_ in cases:
+        for method in methods:
+            key = (scope, brief, seed, method)
+            ppm = sources[key][4]["pixels_per_mm"]
+            copies = _pixel_copies(ppm)
+            method_scales.setdefault(method, set()).add(copies)
+            for window, (tile, specs) in crops[key].items():
+                offset = _cut_offset(window, specs, ppm) * copies
+                enlarged = tile.resize((tile.width * copies, tile.height * copies), Image.Resampling.NEAREST)
+                repeated = asarray(tile).repeat(copies, axis=0).repeat(copies, axis=1)
+                if enlarged.tobytes() != repeated.tobytes():
+                    raise RuntimeError(f"An enlarged crop differs from its native source: {key}/{window}")
+                displayed[brief, seed, method, window] = enlarged, specs, copies, offset
+    frames = {}
+    for window in WINDOW_LABELS:
+        tiles = [(tile, offset) for (*_, label), (tile, _, _, offset) in displayed.items() if label == window]
+        frames[window] = (max(offset for _, offset in tiles), max(tile.width - offset for tile, offset in tiles),
+                          max(tile.height for tile, _ in tiles))
+    first_column = pad + _max_text_width(regular, WINDOW_LABELS.values()) + gap
+    column = max(_max_text_width(bold, (LABELS[m] for m in methods)),
+                 max(left + right for left, right, _ in frames.values())) + gap
     width = first_column + len(methods) * column + pad
-    height = pad + heading + sum(case_heading + sum(row[2] for row in windows) + 14
-                                 for *_, windows in rows) + pad
-    if width > 2250 or height > 2625:
+    case_height = case_heading + sum(ht + tick_space for _, _, ht in frames.values()) + 14
+    height = 2 * pad + heading + len(cases) * case_height + 172
+    if not 1578 <= width <= 4500 or height > 5250:
         raise ValueError(f"Native sheet exceeds final PLOS ONE dimensions at {DPI} dpi: {width} x {height}")
-    canvas = Image.new("RGB", (width, height), "white")
-    draw = ImageDraw.Draw(canvas)
+
+    fig = Figure(figsize=((width + 0.01) / DPI, (height + 0.01) / DPI), dpi=DPI, facecolor="white")
+    agg = FigureCanvasAgg(fig)
+    ax = fig.add_axes((0, 0, 1, 1), xlim=(0, width), ylim=(height, 0), autoscale_on=False)
+    ax.set_axis_off()
     gray, ink, blue = "#f0f3f5", "#252d38", "#00679c"
+
+    def label(x, y, value, *, strong=False, color=ink, ha="left"):
+        ax.text(x, y, value, fontproperties=fonts[strong], color=color, ha=ha, va="center")
+
     for i, method in enumerate(methods):
         x = first_column + i * column + column // 2
-        draw.text((x, pad + 28), LABELS[method], font=bold, anchor="mm",
-                  fill=blue if method == "full" else ink)
+        label(x, pad + 34, LABELS[method], strong=True, color=blue if method == "full" else ink, ha="center")
     y = pad + heading
     placements = []
-    for brief, seed, continuous, reason, windows in rows:
-        draw.rectangle((pad, y, width - pad, y + case_heading - 10), fill=gray)
+    for brief, seed, continuous, reason in cases:
+        ax.add_patch(Rectangle((pad, y), width - 2 * pad, case_heading - 12, facecolor=gray, edgecolor="none"))
         flag = "Continuous" if continuous else "Non-continuous"
         extra = "  /  Sparse margin" if reason == "sparse-margin" else ""
-        draw.text((pad + 12, y + 23), f"{brief}   /   {flag}{extra}", font=bold, fill=ink, anchor="lm")
+        label(pad + 16, y + 35, f"{brief}   /   {flag}{extra}", strong=True)
         y += case_heading
-        for window, tiles, row_height in windows:
-            draw.text((pad + 6, y + row_height // 2), WINDOW_LABELS[window], font=regular, fill=ink, anchor="lm")
-            for i, (tile, specs) in enumerate(tiles):
-                key = (scope, brief, seed, methods[i])
-                x = first_column + i * column + (column - tile.width) // 2
-                top = y + (row_height - tile.height) // 2
-                draw.rectangle((x - 1, top - 1, x + tile.width, top + tile.height), outline="#c4cbd2")
-                canvas.paste(tile, (x, top))
+        for window, (left, right, frame_height) in frames.items():
+            frame_top = y + tick_space // 2
+            label(pad + 8, frame_top + frame_height // 2, WINDOW_LABELS[window])
+            for i, method in enumerate(methods):
+                key = (scope, brief, seed, method)
+                tile, specs, copies, offset = displayed[brief, seed, method, window]
+                frame_left = first_column + i * column + (column - left - right) // 2
+                seam = frame_left + left
+                x, top = seam - offset, frame_top + (frame_height - tile.height) // 2
+                box = x, top, x + tile.width, top + tile.height
+                ax.add_patch(Rectangle((frame_left - 3, frame_top - 3), left + right + 6, frame_height + 6,
+                                       fill=False, edgecolor="#9eabb4", lw=0.38))
+                bottom = frame_top + frame_height
+                ticks = ((frame_top - 13, frame_top - 4), (bottom + 4, bottom + 13))
+                for low, high in ticks:
+                    ax.plot((seam, seam), (low, high), lw=0.55, color=ink, solid_capstyle="butt")
                 placements.append({
-                    "brief_id": brief, "seed": seed, "method": LABELS[methods[i]], "window": window,
-                    "board_box_px": (x, top, x + tile.width, top + tile.height), "parts": specs,
-                    "source": sources[key][4],
+                    "brief_id": brief, "seed": seed, "method": LABELS[method], "window": window,
+                    "board_box_px": box,
+                    "frame_box_px": (frame_left - 3, frame_top - 3, frame_left + left + right + 3, bottom + 3),
+                    "marker_x_px": seam, "marker_y_spans_px": ticks,
+                    "nearest_neighbor_copies": copies,
+                    "display_pixels_per_mm": sources[key][4]["pixels_per_mm"] * copies,
+                    "parts": specs, "source": sources[key][4],
                 })
-            y += row_height
+            y += frame_height + tick_space
         y += 14
+    caption = [f"{LABELS[method]} " + "/".join(f"×{n}" for n in sorted(method_scales[method])) for method in methods]
+    label(pad + 8, y + 52, "Nearest-neighbor pixel copies   ·   " + "   ·   ".join(caption[:3]))
+    label(pad + 8, y + 124, "   ·   ".join(caption[3:]))
+
+    agg.draw()
+    board = Image.frombytes("RGBA", agg.get_width_height(), agg.buffer_rgba()).convert("RGB")
+    if board.size != (width, height):
+        raise RuntimeError(f"Plot renderer changed the pixel grid: {board.size}")
+    method_keys = {LABELS[method]: method for method in methods}
+    for placement in placements:
+        key = placement["brief_id"], placement["seed"], method_keys[placement["method"]], placement["window"]
+        x0, y0, x1, y1 = placement["board_box_px"]
+        box = (x0, y0, x1, y1)
+        tile = displayed[key][0]
+        if board.crop(box).getextrema() != ((255, 255),) * 3:
+            raise RuntimeError(f"A board mark overlaps the original-pixel window: {key}")
+        board.paste(tile, (x0, y0))
+        if board.crop(box).tobytes() != tile.tobytes():
+            raise RuntimeError(f"The rendered board changed a crop: {key}")
+        # Only the PDF backend places embedded images on the vector decoration layer.
+        ax.imshow(tile, extent=(x0, x1, y1, y0), aspect="auto", interpolation="none")
     result = {"resolution_dpi": DPI, "size_px": [width, height], "placements": placements, "files": []}
-    for extension, parameters in (("png", {"optimize": True}), ("tif", {"compression": "tiff_lzw"})):
+    for extension, parameters in (("png", {"optimize": True}),
+                                  ("tif", {"compression": "tiff_lzw", "tiffinfo": {317: 2}})):
         file = output / f"{name}.{extension}"
-        canvas.save(file, dpi=(DPI, DPI), **parameters)
+        board.save(file, dpi=(DPI, DPI), **parameters)
+        if extension == "tif" and file.stat().st_size >= 10_000_000:
+            raise ValueError(f"Native sheet TIFF exceeds the paper upload limit: {file}")
         result["files"].append(_blob(file))
+    pdf = output / f"{name}.pdf"
+    with rc_context({"pdf.fonttype": 42, "pdf.use14corefonts": False}):
+        fig.savefig(pdf, format="pdf", dpi=DPI, metadata={"CreationDate": None, "ModDate": None})
+    result["files"].append(_blob(pdf))
     return result
+
+
+def _white_flap_atlas(atlas, geometry):
+    """White the flap labels of a display copy, preserving the measured preflight raster."""
+    mask_path = geometry / "region_map.png"
+    with Image.open(mask_path) as image:
+        labels = np.array(image)
+    pixels = np.asarray(atlas)
+    if labels.shape != pixels.shape[:2] or pixels.shape[2:] != (3,):
+        raise ValueError(f"Preflight atlas and its archived flap mask differ in shape: {mask_path}")
+    flap_labels = {name: REGION_LABELS[name] for name in ("Glue", "Tuck", "Dust")}
+    flap_mask = np.isin(labels, tuple(flap_labels.values()))
+    white = pixels.copy()
+    white[flap_mask] = 255
+    changed = np.any(white != pixels, axis=-1)
+    if np.any(changed & ~flap_mask) or not np.all(white[flap_mask] == 255):
+        raise ValueError("White-flap display pixels must differ only in the archived flap mask")
+    region_audit = {}
+    for name, label in flap_labels.items():
+        inside = labels == label
+        source = pixels[inside]
+        if not len(source):
+            raise ValueError(f"Archived flap mask has no {name} pixels: {mask_path}")
+        region_audit[name] = {
+            "label": label,
+            "pixel_count": len(source),
+            "source_rgb_if_uniform": source[0].tolist() if np.all(source == source[0]) else None,
+            "changed_pixel_count": int(np.count_nonzero(changed & inside)),
+        }
+    audit = {
+        "operation": "Set only archived Glue, Tuck and Dust labels to RGB 255,255,255",
+        "region_map_sha256": _sha(mask_path),
+        "changed_pixel_count": int(np.count_nonzero(changed)),
+        "changed_nonflap_pixel_count": 0,
+        "archived_flap_regions": region_audit,
+    }
+    return Image.fromarray(white), flap_mask, audit
 
 
 def _fig1(destination, case, sources, crops):
@@ -303,20 +429,51 @@ def _fig1(destination, case, sources, crops):
         key = ("test", brief, seed, method)
         atlas, _, original, geometry, info = sources[key]
         label = LABELS[method]
-        full_atlas = destination / f"{label}-atlas.png"
+        full_atlas = destination / f"{label}-atlas-preflight.png"
         copyfile(original, full_atlas)
-        item = {"method": label, "source": info, "atlas": _blob(full_atlas), "windows": {}}
+        archived_atlas = _blob(full_atlas)
+        if archived_atlas["sha256"] != info["preflight_sha256"]:
+            raise ValueError(f"Copied Fig 1 preflight is not the scored archive: {label}")
+        white, flap_mask, audit = _white_flap_atlas(atlas, geometry)
+        production_atlas = destination / f"{label}-atlas-white-flaps.png"
+        white.save(production_atlas, optimize=True)
+        item = {
+            "method": label,
+            "source": info,
+            "atlas": archived_atlas,
+            "atlas_white_flaps": {**_blob(production_atlas), **audit},
+            "windows": {},
+        }
         for name in ("wrap-seam", "outer-bleed", "native-fold"):
             tile, specs = crops[key][name]
+            for spec in specs:
+                x0, y0, x1, y1 = spec["crop_px"]
+                if np.any(flap_mask[y0:y1, x0:x1]):
+                    raise ValueError(f"Fig 1 window intersects the white-flap display mask: {label}/{name}")
             path = destination / f"{label}-{name}.png"
             tile.save(path, optimize=True)
-            item["windows"][name] = {**_blob(path), "size_px": list(tile.size), "parts": specs}
+            item["windows"][name] = {
+                **_blob(path),
+                "size_px": list(tile.size),
+                "parts": specs,
+                "source_atlas_sha256": archived_atlas["sha256"],
+                "flap_overlap_px": 0,
+            }
         if method == "full":
             obj = geometry / "box.obj"
-            image = render_texture(load_mesh(obj), atlas, *VIEWS["iso"], size=960)
+            mesh = load_mesh(obj)
+            image = render_texture(mesh, white, *VIEWS["iso"], size=960)
+            reference = render_texture(mesh, atlas, *VIEWS["iso"], size=960)
+            changed = np.any(np.asarray(image) != np.asarray(reference), axis=-1)
             path = destination / f"{label}-folded-iso.png"
             image.save(path, optimize=True)
-            item["folded_render"] = {**_blob(path), "mesh_sha256": _sha(obj), "view": "iso"}
+            item["folded_render"] = {
+                **_blob(path),
+                "mesh_sha256": _sha(obj),
+                "view": "iso",
+                "source_atlas_sha256": item["atlas_white_flaps"]["sha256"],
+                "changed_pixels_vs_archived_preflight_render": int(np.count_nonzero(changed)),
+            }
         result.append(item)
     return {"brief_id": brief, "seed": seed, "methods": result}
 
@@ -329,7 +486,7 @@ def export(archive_root, output, *, repo=None, font=None):
     output.mkdir(parents=True, exist_ok=True)
     manifest = {
         "selection": {
-            "Fig6": main, "S2_Fig_TEST": test_extra, "S2_Fig_Stress": stress,
+            "Fig4": main, "S2_Fig_TEST": test_extra, "S2_Fig_Stress": stress,
             "strata": "TEST continuous flag, ascending brief ID within each stratum; seed 42",
             "sparse_margin": "Lowest unused TEST ID whose archived DieLineDiff seed-42 cap gate activated",
             "stress": "First two S2 briefs by ascending ID; seed 7777",
@@ -345,10 +502,16 @@ def export(archive_root, output, *, repo=None, font=None):
                 "native-fold": "R/right and B/left",
             },
         },
+        "board_display": {
+            "native_grid_multipliers": [{"pixels_per_mm": ppm, "integer_pixel_copies": copies,
+                                          "display_pixels_per_mm": ppm * copies} for ppm, copies in PIXEL_COPIES],
+            "frame": "Same physical window and common frame within each row; rounded native pixel bounds",
+            "markers": "External top/bottom ticks at the seam, fold or trim boundary",
+        },
         "boards": {},
     }
     for name, scope, selected, methods in (
-        ("Fig6", "test", main, TEST_METHODS),
+        ("Fig4", "test", main, TEST_METHODS),
         ("S2_Fig_TEST", "test", test_extra, TEST_METHODS),
         ("S2_Fig_Stress", "stress", stress, STRESS_METHODS),
     ):

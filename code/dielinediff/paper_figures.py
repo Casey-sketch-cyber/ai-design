@@ -242,6 +242,7 @@ _MAIN_ABLATIONS = (
     ("Other components", (
         ("a5", "oog_pct", "Raw OOG (pp)"),
         ("a6", "cap_6_delta_e00", "Cap 6-seam ΔE00"),
+        ("a6", "elapsed_seconds", "Runtime (s)"),
         ("a11", "top_native_edge_energy_0_3", "Top near-fold energy"),
         ("a11", "elapsed_seconds", "Runtime (s)"),
         ("a12", "cap_6_lpips", "Cap 6-seam LPIPS"),
@@ -258,10 +259,15 @@ def _main_ablation_estimate(index, method, metric):
     center = row["mean_difference"]
     low = row["bca_95"]["mean"]["low"]
     high = row["bca_95"]["mean"]["high"]
-    base = row["reference_mean"]
-    if None in (center, low, high) or base <= 0:
+    if None in (center, low, high):
         return None
-    return (center, low, high), tuple(value / base * 100 for value in (center, low, high)), row["wilcoxon_p_holm"]
+    direction = row["expected_ablation_minus_full"]
+    rank = row["rank_biserial_at_zero"]
+    sign = {None: None, "increase": 1, "decrease": -1}[direction]
+    if rank is not None and not -1.0 <= rank <= 1.0:
+        raise ValueError(f"Invalid archived rank-biserial correlation: {method}/{metric}")
+    effect = sign * rank if sign is not None and rank is not None else None
+    return (center, low, high), effect, row["wilcoxon_p_holm"], direction
 
 
 def _main_number(value, *, signed=False):
@@ -269,8 +275,8 @@ def _main_number(value, *, signed=False):
     return formatted.replace("-", "−")
 
 
-def figure4(archive):
-    """Plot complete archived paired effects on a common relative scale."""
+def figure5(archive):
+    """Align archived paired rank effects to the registered direction of worsening."""
     index = {(row["method"], row["metric"], row["variant"]): row
              for row in _main_stats(archive)["ablations"]["tests"]
              if row["reference"] == "full"}
@@ -284,10 +290,9 @@ def figure4(archive):
                               _main_ablation_estimate(index, method, metric)))
             offset += 1.00
         offset += 0.27
-    relative_limits = [bound for _, _, _, result in positions if result is not None for bound in result[1][1:]]
     with mpl.rc_context(_MAIN_STYLE):
         fig = plt.figure(figsize=(7.42, 8.55))
-        grid = fig.add_gridspec(1, 3, width_ratios=(2.20, 2.98, 2.17), wspace=0.024,
+        grid = fig.add_gridspec(1, 3, width_ratios=(2.20, 2.98, 2.17), wspace=0.045,
                                left=0.044, right=0.974, top=0.930, bottom=0.108)
         labels = fig.add_subplot(grid[0, 0])
         forest = fig.add_subplot(grid[0, 1], sharey=labels)
@@ -297,11 +302,9 @@ def figure4(archive):
         forest.spines["left"].set_visible(False)
         forest.tick_params(left=False, labelleft=False, axis="y")
         forest.set_ylim(offset - 0.30, -0.6)
-        forest.set_xscale("symlog", linthresh=1.0, linscale=0.85, base=10)
-        forest.set_xlim(min(-105, min(relative_limits) * 1.17), max(2200, max(relative_limits) * 1.22))
-        ticks = [-100, -10, -1, 0, 1, 10, 100, 1000]
-        forest.set_xticks(ticks, [str(tick).replace("-", "−") for tick in ticks])
-        forest.set_xlabel("Paired mean change (% of DieLineDiff)", labelpad=9)
+        forest.set_xlim(-1, 1)
+        forest.set_xticks((-1, -0.5, 0, 0.5, 1), ("−1", "−0.5", "0", "0.5", "1"))
+        forest.set_xlabel("Rank-biserial r (+ = worse)", labelpad=9)
         forest.set_axisbelow(True)
         forest.grid(axis="x", color=_MAIN_GRID, linewidth=0.65)
         forest.axvline(0, color="#697881", linewidth=0.85)
@@ -318,14 +321,17 @@ def figure4(archive):
             if result is None:
                 values.text(0.030, position, "Unavailable", ha="left", va="center")
                 continue
-            native, relative, p = result
+            native, effect, p, direction = result
             significant = p is not None and p < 0.05
             color = _MAIN_ACCENT if significant else _MAIN_GRAY
-            center, low, high = relative
-            _main_interval(forest, low, high, position, color=color, cap=0.15)
-            forest.plot(center, position, marker="o" if significant else "s", linestyle="none",
-                        markersize=4.6, markeredgecolor=color, markeredgewidth=1.0,
-                        markerfacecolor=color if significant else "white")
+            if effect is None:
+                forest.text(0, position, "No preset direction" if direction is None else "Undefined r",
+                            ha="center", va="center", fontsize=8, color=_MAIN_GRAY,
+                            bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0})
+            else:
+                forest.plot(effect, position, marker="o" if significant else "s", linestyle="none",
+                            clip_on=False, markersize=4.6, markeredgecolor=color, markeredgewidth=1.0,
+                            markerfacecolor=color if significant else "white")
             values.text(0.025, position,
                         f"{_main_number(native[0], signed=True)} [{_main_number(native[1])}, {_main_number(native[2])}]",
                         ha="left", va="center", fontsize=8.25)
@@ -340,13 +346,13 @@ def figure4(archive):
         return fig
 
 
-def _five_rows(path):
+def _read_crease_rows(path):
     with path.open(encoding="utf-8", newline="") as stream:
         return list(csv.DictReader(stream))
 
 
 def _fold_boxes(fig, spec, archive):
-    source = _test_index(_five_rows(archive / "two-sided-test.csv"))
+    source = _test_index(_read_crease_rows(archive / "two-sided-test.csv"))
     values = {}
     for method in PLOT_METHODS:
         for fold, faces in FOLD_FACES.items():
@@ -354,12 +360,11 @@ def _fold_boxes(fig, spec, archive):
                 rows = [source[method][(*case, fold, face)] for case in TEST_CASES]
                 energy = np.asarray([float(row["energy_ratio"]) for row in rows])
                 if not np.all(np.isfinite(energy) & (energy > 0)):
-                    raise ValueError(f"Fig 5 requires finite positive archived E/R: {method}/{fold}/{face}")
+                    raise ValueError(f"Fig 6 requires finite positive archived E/R: {method}/{fold}/{face}")
                 values[method, fold, face] = np.log(energy)
     offsets = np.linspace(-0.54, 0.54, len(PLOT_METHODS))
     faces_at = np.array([0.0, 1.46])
-    bound_low = min(a.min() for a in values.values())
-    bound_high = max(a.max() for a in values.values())
+    bound_low, bound_high = -4.0, 3.0
     previous = None
     for column, (fold, faces) in enumerate(FOLD_FACES.items()):
         ax = fig.add_subplot(spec[0, column], sharey=previous)
@@ -380,11 +385,21 @@ def _fold_boxes(fig, spec, archive):
             )
             ax.scatter(faces_at + offset, [np.median(a) for a in series], marker=marker,
                        color=color, s=7 if method != "full" else 10, linewidths=0.6, zorder=4)
-        ax.set_title(fold.replace("-", "–"), fontweight="bold", pad=5)
+        ax.set_title(fold.replace("-", "–"), fontweight="bold", pad=17)
         ax.set_xticks(faces_at, faces)
         ax.set_xlim(-0.70, 2.16)
-        ax.set_ylim(bound_low - 0.25, bound_high + 0.25)
-        ax.tick_params(axis="x", length=0, pad=3)
+        ax.set_ylim(bound_low, bound_high)
+        ax.set_yticks((-4, -3, -2, -1, 0, 1, 2, 3))
+        ax.tick_params(axis="x", length=0, pad=14)
+        for position, face in zip(faces_at, faces, strict=True):
+            side_values = np.concatenate([values[method, fold, face] for method in PLOT_METHODS])
+            for count, y, symbol, alignment in (
+                (np.count_nonzero(side_values < bound_low), -0.022, "↓", "top"),
+                (np.count_nonzero(side_values > bound_high), 1.022, "↑", "bottom"),
+            ):
+                if count:
+                    ax.text(position, y, f"{symbol}{count}", transform=ax.get_xaxis_transform(),
+                            ha="center", va=alignment, fontsize=8, color="#3F494F")
         if column:
             ax.tick_params(axis="y", left=False, labelleft=False)
             ax.spines["left"].set_visible(False)
@@ -397,11 +412,11 @@ def _fold_boxes(fig, spec, archive):
 
 
 def _tradeoff(fig, box, archive):
-    rows = _five_rows(archive / "paper-evidence" / "route-b2-band-decomposition.csv")
+    rows = _read_crease_rows(archive / "paper-evidence" / "route-b2-band-decomposition.csv")
     if (len(rows) != 10 or len({row["configuration"] for row in rows}) != 10
             or any((row["analysis"], row["seed"], row["n_boxes"], row["n_ring_side_observations"])
                    != ("descriptive", "42", "8", "64") for row in rows)):
-        raise ValueError("Fig 5b needs the archived Task 49 eight-box descriptive results")
+        raise ValueError("Fig 6b needs the archived Task 49 eight-box descriptive results")
     shape = {"zero": "o", "L1": "D", "L3": "^", "L2": "s"}
     labels = {"zero": "Unguided", "L1": "Steps 8–29", "L3": "8–29 + endpoint", "L2": "Endpoint only"}
     band = box.subgridspec(1, 3, width_ratios=(5.7, 0.17, 1.85), wspace=0.42)
@@ -411,7 +426,7 @@ def _tradeoff(fig, box, archive):
     points = [tuple(float(row[field]) for field in ("v1_mean", "energy_ratio_median", "delta_m4_mean"))
               for row in rows]
     if not np.isfinite(points).all():
-        raise ValueError("Non-finite archived values in Fig 5b")
+        raise ValueError("Non-finite archived values in Fig 6b")
     for row, (v1, ratio, drift) in zip(rows, points, strict=True):
         key = row["configuration"].split("_", 1)[0]
         ax.scatter(v1, ratio, s=37, marker=shape[key], color=colormap(scale(drift)), edgecolors="#21272A",
@@ -442,7 +457,7 @@ def _tradeoff(fig, box, archive):
     return ax
 
 
-def figure5(archive):
+def figure6(archive):
     fig = plt.figure(figsize=(7.45, 5.42))
     grid = fig.add_gridspec(2, 5, left=0.10, right=0.97, bottom=0.12, top=0.85,
                            hspace=0.57, wspace=0.14, height_ratios=(1.25, 1.0))
@@ -551,7 +566,7 @@ def main():
     font_manager.findfont("Arial", fallback_to_default=False)
     args.output.mkdir(parents=True, exist_ok=True)
     with mpl.rc_context(FIGURE_STYLE):
-        for name, build in (("Fig3", figure3), ("Fig4", figure4), ("Fig5", figure5)):
+        for name, build in (("Fig3", figure3), ("Fig5", figure5), ("Fig6", figure6)):
             _export(build(ARCHIVE), args.output, name)
         if args.registration:
             _export(figure_registration(), args.output, "S1_Fig")
