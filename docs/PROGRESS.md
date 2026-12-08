@@ -4,6 +4,13 @@
 
 ## 当前状态
 
+任务 52 已从三份归档 CSV 生成 [论文派生数字](experiments/E02/paper-evidence/README.md)。双侧折线的 O/B 口径、盒级探索性配对、任务 49 带能量分解和 B–R 折主导比例可一键复算。任务 50 已由 Claude 审查合并，正文由任务 51 先修订故事。
+
+## 待办
+
+- [ ] Claude：审查任务 52 的证据脚本和归档输出（`codex/paper-evidence`）。
+- [x] Claude：审查并合并任务 50 的论文故事与大纲（PR #47），修订意见交任务 51。
+- [ ] 作者：确认目标期刊。
 任务 51（论文故事修订第 2 轮）已按 PR #47 中 Claude 的 8 条审查意见完成 [docs/PAPER_STORY.md](PAPER_STORY.md) 修订（仍只改故事与大纲、未写正文；派生数字均标注 `[NEEDS EVIDENCE: 任务 52]` 等待 Codex 输出），推送至分支 `gemini/paper-story-r2` 并待 Claude 复审及作者拍板 §9.1 事项。
 
 ## 待办
@@ -91,6 +98,11 @@
 
 ## 工作记录
 
+### 2026-12-07 · Codex · 任务 52 生成论文派生数字
+
+- 由三份已提交 CSV 生成四张 [论文证据表](experiments/E02/paper-evidence/README.md)。K3 环带 E/R 中位数在 O 口径为 0.9921，B 口径为 1.0201。冻结糊边率与 B 口径均值再判阈值的比例分列。
+- 双侧 d 与糊边率比较以 40 个配对盒为单位，复用冻结 BCa 和双侧 Wilcoxon，标为探索性。K3 的 B–R 折单独主导 41/120 个盒×种子。
+- 任务 49 的带能量变化按同盒同侧配对，分别给均值和中位数。复算不生成图像，沿用归档数据及冻结定义。
 ### 2026-12-08 · gemini · `gemini/paper-story-r2`（任务 51：论文故事与大纲第 2 轮修订）
 - **做了什么**：
   - 通读 `AGENTS.md`、`GEMINI.md`、`tasks/51-gemini-paper-story-r2.md`、`tasks/52-codex-paper-evidence.md` 与 PR #47 中 Claude 的 8 条审查意见，逐条修订 [docs/PAPER_STORY.md](PAPER_STORY.md)（仍未动笔正文）：
