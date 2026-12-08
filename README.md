@@ -15,7 +15,25 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Gemini 的指令（任务 55 · 初稿修订，直接复制）
+## 发给 Gemini 的指令（任务 57 · 修订第 2 轮与投稿格式，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、GEMINI.md、tasks/57-gemini-manuscript-r3.md 和 PR #52 里 Claude 的审查留言。
+先修正 preflight 的事实描述、局限性措辞和全部图注，再按 PLOS ONE 官方投稿要求整理格式（数字编号引用、生成 Word 稿、投稿清单）。
+在分支 gemini/manuscript-r3 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Codex 的指令（任务 58 · 补充材料与归档包，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、tasks/58-codex-supplementary-and-release.md、docs/DATA_RELEASE_PLAN.md 和 PR #53 里 Claude 的审查留言。
+生成 S1–S4 表和 S1 Data（放 Release），在数据盘组装 Zenodo 分卷并写好作者上传步骤（不要上传），再按建议微调消融图。
+在分支 codex/supplementary 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Gemini 的指令（任务 55，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
@@ -23,7 +41,7 @@
 在分支 gemini/manuscript-r2 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 
-## 发给 Codex 的指令（任务 56 · 图修订，直接复制）
+## 发给 Codex 的指令（任务 56，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
