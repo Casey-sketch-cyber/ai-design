@@ -153,6 +153,7 @@ def _trace_rows(record, identity, recipe):
         if len(sides) != len(SIDES) or {(side["face"], side["edge"]) for side in sides} != SIDES.keys():
             raise ValueError(f"Wrong Step 0 latent folds: {identity}/{step['step']}")
         triggered = violations = 0
+        projection_ratios = []
         for side in sides:
             energies = tuple(side[field] for field in fields)
             if (any(len(values) != 4 or not all(isfinite(value) and value >= 0 for value in values)
@@ -163,6 +164,9 @@ def _trace_rows(record, identity, recipe):
             violations += sum(flag and final < floor for flag, final, floor in zip(
                 side["triggered"], side["E_final"], side["fp16_audit_floor"], strict=True,
             ))
+            projection_ratios.extend(final / floor for flag, final, floor in zip(
+                side["triggered"], side["E_final"], side["floor"], strict=True,
+            ) if flag and floor > 0)
         if violations != step["peak_violations"]:
             raise ValueError(f"Step 0 peak violation count does not match final RMS: {identity}")
         rows.append({
@@ -171,6 +175,7 @@ def _trace_rows(record, identity, recipe):
             "active_pixels": active, "rewritten_pixels": rewritten, "abs_delta_sum": total,
             "mean_abs_delta": mean, "fp16_rewrite_rate": rewritten / active if active else None,
             "latent_triggered_channels": triggered, "peak_violations": violations,
+            "minimum_fp16_rms_over_projection_floor": min(projection_ratios, default=None),
             "peak_backoffs": step["peak_backoffs"], "peak_zeroed": step["peak_zeroed"],
         })
     rows[-1].update({field: endpoint[field] for field in (
@@ -202,6 +207,7 @@ def _comparison(boxes, folds, steps, baseline_p10, zero_ok, duplicate_count, ini
     violations = sum(step["peak_violations"] for step in steps)
     drift = {field: fmean(box[f"{field}_drift"] for box in boxes) for field in QUALITY}
     latent = _complete_median(box["z0_realization"] for box in boxes)
+    fp16_ratios = (step["minimum_fp16_rms_over_projection_floor"] for step in steps)
     checks = {
         "0": zero_ok,
         "1": duplicate_count == 0,
@@ -218,6 +224,8 @@ def _comparison(boxes, folds, steps, baseline_p10, zero_ok, duplicate_count, ini
         "initial_triggered_sides": initial_triggers, "fp16_rewrite_rate": update,
         "mean_abs_delta": _mean_defined(step["mean_abs_delta"] for step in steps if step["active_pixels"]),
         "peak_violations": violations, "endpoint_peak_violations": sum(box["endpoint_peak_violations"] for box in boxes),
+        "minimum_fp16_rms_over_projection_floor": min((ratio for ratio in fp16_ratios if ratio is not None),
+                                                       default=None),
         "peak_backoffs": sum(step["peak_backoffs"] for step in steps),
         "peak_zeroed": sum(step["peak_zeroed"] for step in steps),
         "p10_e_over_i": p10, "p10_drop": drop, "z0_median": latent,

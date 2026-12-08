@@ -12,6 +12,7 @@ from .e02_ring_ladder_report import _band_table, _cap_table, _format, _guard_tab
 from .e02_ring_ladder_report import _percent, _phase_table, _side_tables, _status, _table
 from .e02_ring_ladder_stats import summarize_method
 from .e02_route_b2 import REFERENCE_METHODS, TASK41_RUN, _read_csv
+from .e02_route_b2_generation import ENDPOINT_CONTROL, RECIPES
 
 
 CHECKS = {
@@ -46,13 +47,14 @@ def _screen_table(screen):
         rows.append((
             name, _percent(row["valley_median"]), _percent(row["peak_median"]), _percent(row["fp16_rewrite_rate"]),
             row["duplicate_pairs"], f'{row["peak_violations"]} / {row["endpoint_peak_violations"]}',
+            _format(row["minimum_fp16_rms_over_projection_floor"], 6),
             f'{row["peak_backoffs"]} / {row["peak_zeroed"]}', _format(row["mean_abs_delta"], 6),
             _format(row["p10_e_over_i"]), _format(row["p10_drop"]),
             *(_format(drift[field]) for field in QUALITY), _format(row["elapsed_seconds_max"], 2),
             _format(row["peak_memory_mib_max"] / 1024, 2), outcome,
         ))
     return _table((
-        "配置", "RGB 补低谷", "RGB 削峰", "FP16 改写", "重复对数", "红线总数 / z₀", "回退 / 置零",
+        "配置", "RGB 补低谷", "RGB 削峰", "FP16 改写", "重复对数", "红线总数 / z₀", "FP16 最低 E/floor", "回退 / 置零",
         "平均 |Δx̂₀/z₀|", "P10(E/I)", "P10 降幅", "ΔM4", "ΔIR", "ΔHPS", "Δ七缝 LPIPS",
         "最长秒数", "峰值 GiB", "剪枝结果",
     ), rows)
@@ -145,11 +147,24 @@ def render(root, directory):
         + ("次要目标达成。" if step1.get("secondary_goal_met") else
            "次要目标未达成。" if step1 else "开发集次要目标未评估。") + cross
     )
+    candidates = {recipe.name: screen["configurations"][recipe.name] for recipe in RECIPES}
+    control = screen["configurations"][ENDPOINT_CONTROL.name]
+    failed_by = {key: sum(key in row["pruned_by"] for row in candidates.values()) for key in ("3", "6", "8")}
+    best_valley, best = max(candidates.items(), key=lambda item: item[1]["valley_median"] or float("-inf"))
+    screen_findings = (
+        f"八个候选中，{sum(bool(row['checks']['2']) for row in candidates.values())} 个达到 RGB 补低谷门槛，"
+        f"最高为 {best_valley} 的 {_percent(best['valley_median'])}。"
+        f"RGB 削峰、折带 P10 和 M4 漂移分别剪枝 {failed_by['3']}、{failed_by['6']}、{failed_by['8']} 个。"
+        f"纯终点对照的 RGB 补低谷为 {_percent(control['valley_median'])}，"
+        f"RGB 削峰为 {_percent(control['peak_median'])}，ΔM4 为 {_format(control['quality_drift']['m4_repeat_score'])}。"
+    )
     parts = [
-        "# 任务 49 · 路线 B2 全程引导与终点修正", intro,
+        "# 任务 49 · 路线 B2 全程引导与终点修正", intro, screen_findings,
         "以 C1a 为底座，K3 盖面合成流程保持冻结。L1 在第 8–29 步引导，γ 按任务书线性插值。"
         "第 30 步由原 UNet 与 DDIM 结束，L2 在 FP32 z₀ 上单次更新再转 FP16。"
-        "削峰用能量比 1.10 触发，投影的 1.01 RMS 安全垫沿用 v2。H2 处于封存状态。",
+        "削峰用能量比 1.10 触发，FP32 投影的 1.01 RMS 安全垫沿用 v2。"
+        "FP16 写回逐折侧以 `fp16_audit_floor` 核验，计入实际量化后的面内和参考带 RMS。H2 处于封存状态。"
+        " [v2 最终伪代码](../../UNIFOLD_FIX_DISCUSSION.md#最终伪代码)",
         f"本轮实现回执为 `{step0['revision']}`，登记轮次 {step0['round']}。"
         + (f"修正说明为 {step0['change']}。" if step0["change"] else "本轮使用初始实现。"),
         "## 表 0 · 机制与质量快筛",
@@ -167,6 +182,8 @@ def render(root, directory):
         + f"耗时复跑 {len(step0['timing_retries'])} 盒，环带与盖面的 GPU 时钟、温度、功耗逐盒留档。",
         "改写率对有活跃写入的引导步与终点等权平均。P10 在 64 条环带侧上计算。"
         "低谷补偿逐盒累计固定 C1a 掩码上的 σ 改善与缺口，再取八盒中位数。RGB 削峰取固定触发折侧的中位数。",
+        "首组完成时曾暂停核对 FP16 舍入。复核任务 45 的最终伪代码后，从同一批已完成的检查点续跑，"
+        "沿用同一实现、网格与判定规则。表中最低 E/floor 使用投影前的 floor，红线计数使用实际写回的审计 floor。",
         "## 表 1 · 开发集主表", state, _main_table(methods),
         *([_guard_table(gates)] if gates else []),
         "## 表 2 · 双侧 E/R 护栏", *_side_tables(methods),
@@ -198,7 +215,8 @@ def render(root, directory):
         "## 复现与数据",
         "```bash\nbash code/scripts/run_E02_route_b2.sh step0\nbash code/scripts/run_E02_route_b2.sh step1\n```",
         f"数据盘归档位于 `{directory}`，含 Step 0 决策、逐盒分数、环带与盖面时钟、原像素板及逐步 FP16 回执。",
-        "[快筛逐项数据](route-b2-screen.csv) · [逐盒资源](route-b2-screen-resources.csv)"
+        "[快筛逐项数据](route-b2-screen.csv) · [逐盒质量](route-b2-screen-quality.csv)"
+        " · [逐盒资源](route-b2-screen-resources.csv)"
         " · [任务书](../../../tasks/49-codex-route-b2.md) · [任务 41](RING-LADDER.md)",
     ]
     if step1:
