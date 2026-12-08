@@ -15,7 +15,25 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Gemini 的指令（任务 51 · 论文故事修订，直接复制）
+## 发给 Gemini 的指令（任务 53 · 论文初稿，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、GEMINI.md、tasks/53-gemini-manuscript-draft.md，以及 PR #48、#49 里 Claude 的审查留言，并遵循 https://github.com/Casey-sketch-cyber/paperwrite/blob/main/skills/research-paper-story-writing/SKILL.md 。
+先用 docs/experiments/E02/paper-evidence/ 的数字定稿 docs/PAPER_STORY.md，再按 PLOS ONE 格式写英文正文初稿 paper/manuscript.md，以及补充材料、references.bib（严禁编造文献）、逐数字核对表和自审报告。
+在分支 gemini/manuscript-draft 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Codex 的指令（任务 54 · 论文数据图与归档清单，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、tasks/54-codex-paper-figures.md 和 docs/PAPER_STORY.md 第 5 节。
+Fig 1、Fig 2 由 Claude 用 PowerPoint 绘制，你只提供 Fig 1 的原像素素材。你负责数据图 Fig 3–5（脚本从已提交 CSV 生成，顶会风格配色，PLOS ONE 尺寸，输出 TIFF/PDF/PNG）、Fig 6 原像素对比板（按固定规则选盒，不挑结果），以及公开归档清单 docs/DATA_RELEASE_PLAN.md（不要实际上传）。大图放 GitHub Release，不提交进 Git。
+在分支 codex/paper-figures 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Gemini 的指令（任务 51，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
@@ -23,7 +41,7 @@
 在分支 gemini/paper-story-r2 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 
-## 发给 Codex 的指令（任务 52 · 论文证据文件，直接复制）
+## 发给 Codex 的指令（任务 52，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，

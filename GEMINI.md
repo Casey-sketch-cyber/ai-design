@@ -2,7 +2,7 @@
 
 先读完本仓库根目录的 `AGENTS.md`，按其中的工作规则执行。
 
-当前指派给 Gemini 的任务：`tasks/51-gemini-paper-story-r2.md`（论文故事修订第 2 轮）。
+当前指派给 Gemini 的任务：`tasks/53-gemini-manuscript-draft.md`（补齐故事证据并写论文初稿）。
 
 When choosing a topic, building a literature tree or judging innovation points, first read and follow
 https://github.com/Casey-sketch-cyber/findInnovation/blob/main/skills/research-innovation-points/SKILL.md
