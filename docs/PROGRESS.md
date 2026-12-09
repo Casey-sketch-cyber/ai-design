@@ -124,6 +124,11 @@
 
 ## 工作记录
 
+### 2026-12-09 · claude · main
+- 审查并合并 PR #54（任务 58：S1–S4 表、S1 Data、Zenodo 分卷 14.47 GB 已暂存未上传、Fig 5 v3）和 PR #55（任务 57：preflight 描述已更正，生成 PLOS ONE 投稿包和 Word 稿）。
+- Claude 导出 Fig 1、Fig 2 的 600 dpi TIFF，暂存在分支 `claude/fig-tiff`，由 Codex 移入 Release。
+- 下达任务 59（Gemini：LPIPS 骨干网络更正、摘要措辞、补充文件接入清单、cover letter）和任务 60（Codex：Fig 1、Fig 2 的 Release 与图件自查）。
+
 ### 2026-12-08 · Codex · 任务 58 补充材料与公开归档包
 
 - 从冻结数据生成四个单工作表 XLSX 与含英文数据字典的 S1 Data。按纸稿精度核对四表的 2,126 个数值。

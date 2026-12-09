@@ -15,7 +15,24 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Gemini 的指令（任务 57 · 修订第 2 轮与投稿格式，直接复制）
+## 发给 Gemini 的指令（任务 59 · 投稿前收尾，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、GEMINI.md、tasks/59-gemini-final-polish.md 和 PR #55 里 Claude 的审查留言。
+更正 LPIPS 骨干网络（AlexNet v0.1）、限定摘要中的“全面胜出”措辞、把补充文件接入投稿清单，并起草英文 cover letter（审稿人一律留 [AUTHOR]，不要编造人名），最后重新生成 Word 稿。
+在分支 gemini/final-polish 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Codex 的指令（任务 60 · Fig 1、Fig 2 的 Release，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，并 fetch 分支 claude/fig-tiff，
+阅读 AGENTS.md 和 tasks/60-codex-fig12-release.md。把 staging-fig12/ 中的 Fig1.tif、Fig2.tif 以及 main 上的两个 pptx 上传到新 Release paper-figures-claude-v1（核对 SHA-256），更新图件清单并按 PLOS 要求自查 TIFF，完成后删除分支 claude/fig-tiff。
+在分支 codex/fig12-release 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Gemini 的指令（任务 57，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
@@ -24,7 +41,7 @@
 在分支 gemini/manuscript-r3 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 
-## 发给 Codex 的指令（任务 58 · 补充材料与归档包，直接复制）
+## 发给 Codex 的指令（任务 58，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
