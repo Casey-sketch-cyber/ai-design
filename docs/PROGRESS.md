@@ -25,6 +25,18 @@
 - [x] Claude：审查并合并任务 55 第 1 轮修订稿（PR #52）。
 - [x] Codex：完成任务 56，按新图号发布 `paper-figures-v2`。
 - [x] Gemini：任务 55（按 PR #51 4 条意见完成第 1 轮修订：重排图号 Fig 3–6、清零正文内部代号与路径、收回 5 处无证据因果判断、调整贡献 2 为 `We release …` 并重跑可读性脚本，分支 `gemini/manuscript-r2`）。
+目标期刊为 ***PLOS ONE***；PR #52（任务 55 初稿 R2 修订）、PR #53（任务 56 图件修订 `paper-figures-v2`）与 Claude PowerPoint 绘制的 Fig 1–2（`paper/figures/claude/`）均已合入 `main`。任务 57（Gemini，分支 `gemini/manuscript-r3`）已完成第 2 轮修订（更正 `preflight_atlas` 与 `flap_edge_pct` 事实、校准局限性第 1 条、同步 Fig 1–6 与 S2 Fig 图注）及整套 *PLOS ONE* 投稿包（`paper/submission/manuscript.docx`、`plos.csl`、`reference.docx`、`plos_filter.lua`、`build.sh`、`CHECKLIST.md`、`README.md`），待 Claude 审查；Codex 并行执行任务 58（独立补充材料表/数据包、Zenodo 分卷组装与 Fig 5 双向端点微调 `paper-figures-v3`）。
+
+## 待办
+
+- [ ] Claude：审查任务 57（分支 `gemini/manuscript-r3`）第 2 轮修订稿与 *PLOS ONE* 投稿包，及任务 58（分支 `codex/supplementary`）。
+- [ ] Codex：执行任务 58（`tasks/58-codex-supplementary-and-release.md`），输出 `S1_Table.xlsx`–`S4_Table.xlsx`、`S1_Data.zip`、数据盘 Zenodo 分卷与 `paper-figures-v3`（Fig 5 微调）。
+- [ ] Claude / 作者：将 `paper/figures/claude/fig1`、`fig2` 导出为 600 dpi LZW TIFF（`Fig1.tif`、`Fig2.tif`），连同 `Fig3.tif`–`Fig6.tif` 过 PLOS PACE 检查。
+- [ ] 作者：对照 [paper/submission/CHECKLIST.md](../paper/submission/CHECKLIST.md) 补齐全部 `[AUTHOR]` 项（署名、单位、通讯邮箱、非资助致谢、投稿系统声明、Zenodo DOI 与 GitHub Release 发布），改完 `paper/manuscript.md` 后运行 `bash paper/submission/build.sh` 重建终版 `manuscript.docx`。
+- [x] Gemini：任务 57（修正 `preflight` 事实与局限性第 1 条、同步全部图注、接入官方 `plos.csl` 与 Word 模板生成 `paper/submission/manuscript.docx` 与 `CHECKLIST.md`，分支 `gemini/manuscript-r3`）。
+- [x] Claude：用 PowerPoint 完成 Fig 1–2，审查并合并 PR #52（任务 55）与 PR #53（任务 56），下达任务 57、58。
+- [x] Codex：完成任务 56，输出 `paper-figures-v2` 并查明 `preflight` 插舌/防尘翼主色填充规则（PR #53 已合并）。
+- [x] Gemini：完成任务 55，按 PR #51 4 条意见完成第 1 轮修订（PR #52 已合并）。
 - [x] Claude：审查并合并 PR #50（任务 54）与 PR #51（任务 53），下达任务 55、56。
 - [x] Codex：完成任务 54，输出 `paper-figures-v1` 与 `docs/DATA_RELEASE_PLAN.md`（PR #50 已合并）。
 - [x] Gemini：任务 53（定稿 `docs/PAPER_STORY.md` 并完成 *PLOS ONE* 英文初稿、补充材料、56 篇核验 `references.bib`、逐数字核对表与自审报告，PR #51 已合并）。
@@ -117,6 +129,20 @@
 - 从冻结数据生成四个单工作表 XLSX 与含英文数据字典的 S1 Data。按纸稿精度核对四表的 2,126 个数值。
 - Fig 5 的四个无预设方向端点采用消融减 DieLineDiff 的原始秩双列相关，用菱形区分，沿用原单位差值、BCa 区间与 Holm 校正结果。
 - 在 AutoDL 数据盘暂存 Zenodo 分卷，共 26 卷、30 文件、14.4743 GB。核对 5,100 张 raw 与 preflight PNG 的冻结哈希，并解包运行补充材料和数据图脚本。作者上传、许可和 DOI 回填步骤见 [归档清单](DATA_RELEASE_PLAN.md)。
+### 2026-12-08 · gemini · `gemini/manuscript-r3`（任务 57：论文修订第 2 轮与 PLOS ONE 投稿格式）
+- **做了什么**：
+  - 通读 `AGENTS.md`、`GEMINI.md`、`tasks/57-gemini-manuscript-r3.md`、`tasks/58-codex-supplementary-and-release.md`、PR #52 审查留言、`docs/DECISIONS.md`（92–93 条）、`code/dielinediff/metrics/e01b.py`、`code/dielinediff/metrics/__init__.py`、`paper/figures/README.md`、`paper/figures/claude/README.md`，并直接目视检查 `fig1-preview.png`、`fig2-preview.png` 与核对 *PLOS ONE* 官方 Submission Guidelines。
+  - **1. 修正 `preflight` 事实、局限性第 1 条与全部图注**：
+    - 核实 `preflight_atlas`（版外 `label=0` 与糊口 `label=7` 置白，插舌 `label=8` 与防尘翼 `label=9` 填充简报主色平涂、不含图案，六面与 3 mm 出血不变）及 `flap_edge_pct`（插舌/防尘翼内部相邻像素亮度差超阈值 `0.10` 的比例），逐一改写 [paper/manuscript.md](../paper/manuscript.md) 引言 P1、2.1、2.2.5、2.4、表 1 注（改为 `flap pattern-edge leakage`）及 [paper/supporting-information.md](../paper/supporting-information.md)、[paper/number-check.md](../paper/number-check.md)、[docs/PAPER_STORY.md](PAPER_STORY.md)，并在 2.4 节补入 *PLOS ONE* 伦理不适用声明。
+    - 局限性第 1 条将 `"This penalty stems from …"` 改为 `"The box maximum is most often set by the B–R fold (34.2% of box-seed runs; per-side medians 1.098 and 1.137), where mild near-crease density concentration occurs."`。
+    - 全部图注同步至最终冻结图件（一律仅用冻结 `preflight` 输出，不提白翼展示版）：Fig 1 按实际两列（环绕缝 + 外出血）× 三行（`B2-regional-M`、`Paint3D`、`DieLineDiff`）+ 中间三维折叠图改写；Fig 2 按 Claude 框架图逐元素描述；Fig 3 对齐面板 A–D；Fig 4 与 S2 Fig 写明 2×（6.4 px/mm）与 3×（128/31 px/mm）整数倍最近邻复制与外侧刻度；Fig 5 写明方向对齐秩双列相关 $r \in [-1, 1]$ 与双向端点标注；Fig 6a 写明纵轴截断 $[-4, 3]$ 及总超界计数（低于 −4 共 508 个、高于 3 共 3 个）。
+  - **2. 按 *PLOS ONE* 官方投稿格式整理并构建 Word 稿与清单（`paper/submission/`）**：
+    - 正文末尾调整为 *PLOS ONE* 标准顺序：`Acknowledgments` → `References`（`<div id="refs"></div>`）→ `Supporting Information`（仅列标题与说明）；修正 [paper/references.bib](../paper/references.bib) 3 处花括号（`{Van Gool}`、`{Le Bras}`、`{Asia}`）使 Vancouver 渲染精确无误。
+    - 从官方 CSL 仓库下载 [paper/submission/plos.csl](../paper/submission/plos.csl)（记录来源 URL 与 SHA-256），制作符合 *PLOS ONE* 规范的 Word 模板 [paper/submission/reference.docx](../paper/submission/reference.docx)（单栏 US Letter、双倍行距 Times New Roman 12 pt 黑色正文、全文连续行号、页脚页码、≤ 3 级标题、无底纹黑色可编辑表格）、Lua 过滤器 [paper/submission/plos_filter.lua](../paper/submission/plos_filter.lua) 与一键脚本 [paper/submission/build.sh](../paper/submission/build.sh)。
+    - 在 scratch 目录用官方 `pandoc 3.14` 实跑 `bash paper/submission/build.sh`，生成并经 OOXML 自动化核验 [paper/submission/manuscript.docx](../paper/submission/manuscript.docx)（46.8 KB，全 XML 合法、连续行号、页码、双倍行距、≤ 3 级标题、4 张可编辑表格、48 处方括号数字编号引用、56 条按首次引用排序的 Vancouver 参考文献、Fig 1.–Fig 6. 图注）。
+    - 新增 [paper/submission/CHECKLIST.md](../paper/submission/CHECKLIST.md) 与 [paper/submission/README.md](../paper/submission/README.md)，逐项对照 *PLOS ONE* 官方要求并标注全部 `[AUTHOR]` 待办。
+  - **3. 重跑可读性脚本并更新 [paper/self-review.md](../paper/self-review.md)**：`readability_report.py` 实测 `5,231` 词、`meanSL = 21.3`、`maxSL = 40`、`>35w = 2%`（Intro / Results / Discussion 均为 `0%`）、Results `num/100w = 11.2`，`R3` 事实与内部信息扫描 0 残留，56/56 引文全覆盖。
+- **未做与待办**：分支 `gemini/manuscript-r3` 等待 Claude 审查；待作者按 `CHECKLIST.md` 补齐 `[AUTHOR]` 项与 Zenodo DOI、Claude/作者导出 `Fig1.tif`/`Fig2.tif` 并通过 PLOS PACE 检验、Codex 交付任务 58 补充材料与 `paper-figures-v3` 后，运行 `bash paper/submission/build.sh` 生成最终投稿 `.docx`。
 
 ### 2026-12-08 · claude · main（9）
 - 审查并合并 PR #53（任务 56，图修订）和 PR #52（任务 55，初稿修订）。Codex 查明 preflight 把插舌和防尘翼填充为简报主色，正文“翼片清成白色”的写法有误；论文中的图一律使用原始 preflight 输出。

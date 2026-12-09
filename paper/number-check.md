@@ -32,7 +32,7 @@
 | Sec 2.2.4 | Cap texture uplift steps `6–22`, stride `2`, `3.0 mm` protected, `9–12 mm` ring ref, `γ = 0.40` | `(6, 22, 2)`, `protected_mm = 3.0`, `reference_mm = (9.0, 12.0)`, `guidance_gamma = 0.40` | `code/dielinediff/methods/v3_step2_caps.py` L43, L46–47; `v3_joint_cap_guidance.py` L8–9 |
 | Sec 2.2.5 | `33³` LUT, final `30%` steps, stride `3`, strength `0.20` | `make_lut(..., size=33)`, `projection_tail: 0.30`, `projection_interval: 3`, `projection_strength: 0.20` | `code/dielinediff/color/__init__.py` L66; `v3_step2_ring.py` L34–36 |
 | Sec 2.3 | `10` DEV (`E01-001..010`), `40` TEST (`E01-011..050`, `10` cats × `4`, `20/20` cont./non-cont.), seeds `42, 1234, 2026` (`120` runs/method); `10` stress (`S2-001..010`, seed `7777`) | Exact counts & IDs verified | `data/briefs/E01_briefs.jsonl`, `data/briefs/S2_stress_briefs.jsonl`, `code/configs/E02_step2_k3.yaml` L13–17 |
-| Sec 2.4 | `4.0 px/mm`, `SDR` `0.5 mm` / floor `1.0 ΔE00`, `LPIPS` `5.0 mm`, `M2` `4.0 mm`, `M3` `3.0 mm` / `ΔE00 <= 9.0`, `v1` `0–3 mm` vs `9–12 mm` / floor `(3/255)^2`, blur `< 0.5`, `CLIPScore` margin `−0.05` | Exact constants verified | `code/configs/E02_metrics.yaml` L1–34; `code/dielinediff/metrics/physical.py` L16–21; `docs/experiments/E02/STEP2.md` L112 |
+| Sec 2.4 | `4.0 px/mm`, `SDR` `0.5 mm` / floor `1.0 ΔE00`, `LPIPS` `5.0 mm`, `M2` `4.0 mm`, `M3` `3.0 mm` / `ΔE00 <= 9.0`, `flap_edge_threshold` `0.10`, `v1` `0–3 mm` vs `9–12 mm` / floor `(3/255)^2`, blur `< 0.5`, `CLIPScore` margin `−0.05` | Exact constants verified | `code/configs/E02_metrics.yaml` L1–34; `code/dielinediff/metrics/__init__.py` L21; `physical.py` L16–21; `STEP2.md` L112 |
 | Sec 2.5 | Within-box seed variance `84.3%–100.0%`; `10,000` sign-flip permutations; `1.2×` non-inferiority (`1.343` vs `1.119`) | `0.8429` to `1.0000` (across seam/bleed/strip diffs); `10,000` draws; `1.3427` vs `1.1189` | `docs/experiments/E02/STEP2.md` L11, L106, L388–403 |
 
 ---
@@ -56,7 +56,7 @@
 | Table 1 / Sec 3.1 | `M4 Repeat`: `DieLineDiff` vs 6 baselines | `0.798` vs `0.853`, `0.853` (`p=4.6e-6`), `0.787`, `0.787`, `0.702`, `0.686` | `0.7980` vs `0.8534`, `0.8527` (`p=4.6e-6`), `0.7871`, `0.7873`, `0.7023`, `0.6860` | `STEP2.md` L166–167, L199, L240–242 |
 | Table 1 / Sec 3.1 | `Raw OOG %`: `DieLineDiff` vs 6 baselines | `0.015` vs `0.120`, `0.115`, `0.000`, `1.805`, `2.897`, `0.030` | `0.0154` vs `0.1201`, `0.1147`, `0.0000`, `1.8051`, `2.8974`, `0.0298` | `STEP2.md` L173–174, L200, L243–245 |
 | Table 1 / Sec 3.1 | Runtime (`s/box`) & Peak VRAM (`GiB = MiB/1024`) | `54.7 s / 10.27 GiB` vs `43.1 / 10.21`, `43.1 / 10.21`, `14.2 / 9.70`, `14.0 / 9.70`, `105.7 / 4.12`, `110.2 / 4.89` | `54.68 s / 10520.3 MiB` vs `43.10 / 10455.8`, `43.14 / 10453.6`, `14.24 / 9929.0`, `14.04 / 9929.0`, `105.71 / 4223.1`, `110.19 / 5011.4` | `STEP2.md` L522–528 |
-| Table 1 Note | Flap ink leakage (`preflight`) | `0.0%` all methods | `0.0000%` | `results-step2.csv` (`flap_edge_pct`) |
+| Table 1 Note | Flap pattern-edge leakage (`preflight`) | `0.0%` all methods | `0.0000%` (`flap_edge_threshold = 0.10`) | `results-step2.csv` (`flap_edge_pct`); `code/dielinediff/metrics/__init__.py` L21, L111–119, L232 |
 
 ---
 
