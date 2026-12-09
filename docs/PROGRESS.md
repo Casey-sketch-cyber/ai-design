@@ -4,27 +4,26 @@
 
 ## 当前状态
 
-任务 56 已按 PR #50 更新 [论文图件](../paper/figures/README.md)。图号为 Fig 3 主结果、Fig 4 原像素板、Fig 5 消融、Fig 6 双侧折线。图件与 Fig 1 素材见 `paper-figures-v2`。正文及图注由任务 55 同步，Fig 1、Fig 2 由 Claude 在 PowerPoint 绘制。
+任务 58 交付 [补充材料](../paper/supplement/README.md)、[新版 Fig 5](../paper/figures/README.md) 和数据盘上的 [Zenodo 暂存分卷及作者上传步骤](DATA_RELEASE_PLAN.md)。任务 57 的正文及投稿格式由 Gemini 并行修订。
 
 ## 待办
 
-- [ ] Claude：审查任务 56 的重排图件和 Fig 1 素材。
+- [ ] Claude：审查任务 58 的补充材料、四个双侧端点和 Zenodo 分卷。
+- [ ] Gemini：正文定稿时核对 S1 Text 的 LPIPS 骨干。当前文字为 VGG，冻结计算使用 `lpips.LPIPS(net="alex", version="0.1")`。 [指标实现](../code/dielinediff/metrics/learned.py)
+- [x] Claude：审查并合并任务 56（PR #53），指定论文采用冻结 preflight 图件，四个双侧端点按原符号出图。
 - [x] Claude：审查并合并任务 54（PR #50），修订意见交任务 56。
 - [x] Claude：审查并合并任务 51、52（PR #49、#48）。
 - [x] 作者：确认目标期刊为 PLOS ONE。
 - [ ] 作者：确认标题、公开数据归档负责方、许可和原图托管口径。
 - [x] Claude：审查并合并任务 53 初稿包（PR #51），正文修订交任务 55。
-- [ ] Claude：用 PowerPoint 绘制论文概念图 Fig 1（结合 Codex 的 1:1 原像素切片）与 Fig 2（方法流程图）。
-- [ ] 作者：补齐 `paper/manuscript.md` 中 `[AUTHOR: …]` 署名、单位、通讯邮箱、投稿系统声明（Funding、Competing Interests、Author Contributions、Acknowledgments）并在 Codex 提交归档包后完成 GitHub Release / Zenodo DOI 发布。
+- [x] Claude：在 PowerPoint 绘制 Fig 1 和 Fig 2。
+- [ ] 作者：补齐 `paper/manuscript.md` 中 `[AUTHOR: …]` 信息，确认授权后使用数据盘分卷发布 Zenodo 记录并回填版本 DOI。
 - [x] Gemini：任务 53（定稿 `docs/PAPER_STORY.md` 并完成 *PLOS ONE* 英文初稿、补充材料、56 篇核验 `references.bib`、逐数字核对表与自审报告，分支 `gemini/manuscript-draft`）。
-目标期刊已确认为 ***PLOS ONE***（2026-12-08）；PR #50（任务 54 图件与归档清单 `paper-figures-v1`）与 PR #51（任务 53 论文初稿）已由 Claude 审查合并。任务 55（Gemini，分支 `gemini/manuscript-r2`）已按 PR #51 的 4 条意见完成正文、补充材料、数字核对表、故事图件清单与自审报告的第 1 轮修订，待 Claude 审查；Codex 并行推进任务 56（图号重排与图件修订 `paper-figures-v2`），Claude 并行用 PowerPoint 绘制 Fig 1–2。
 
 ## 待办
 
-- [ ] Claude：审查任务 55（分支 `gemini/manuscript-r2`）第 1 轮修订稿与任务 56（分支 `codex/figure-revisions`）图件修订。
-- [ ] Codex：执行任务 56（`tasks/56-codex-figure-revisions.md`），按新图号输出 `paper-figures-v2`。
-- [ ] Claude：用 PowerPoint 绘制论文概念图 Fig 1（结合 Codex 的 preflight 一致 1:1 切片）与 Fig 2（方法流程图）。
-- [ ] 作者：确认最终标题、公开数据归档许可与责任，补齐 `paper/manuscript.md` 中 `[AUTHOR: …]` 署名、单位、通讯邮箱及投稿系统声明，并在图件与数据定稿后完成 GitHub Release / Zenodo DOI 发布。
+- [x] Claude：审查并合并任务 55 第 1 轮修订稿（PR #52）。
+- [x] Codex：完成任务 56，按新图号发布 `paper-figures-v2`。
 - [x] Gemini：任务 55（按 PR #51 4 条意见完成第 1 轮修订：重排图号 Fig 3–6、清零正文内部代号与路径、收回 5 处无证据因果判断、调整贡献 2 为 `We release …` 并重跑可读性脚本，分支 `gemini/manuscript-r2`）。
 - [x] Claude：审查并合并 PR #50（任务 54）与 PR #51（任务 53），下达任务 55、56。
 - [x] Codex：完成任务 54，输出 `paper-figures-v1` 与 `docs/DATA_RELEASE_PLAN.md`（PR #50 已合并）。
@@ -112,6 +111,12 @@
 ---
 
 ## 工作记录
+
+### 2026-12-08 · Codex · 任务 58 补充材料与公开归档包
+
+- 从冻结数据生成四个单工作表 XLSX 与含英文数据字典的 S1 Data。按纸稿精度核对四表的 2,126 个数值。
+- Fig 5 的四个无预设方向端点采用消融减 DieLineDiff 的原始秩双列相关，用菱形区分，沿用原单位差值、BCa 区间与 Holm 校正结果。
+- 在 AutoDL 数据盘暂存 Zenodo 分卷，共 26 卷、30 文件、14.4743 GB。核对 5,100 张 raw 与 preflight PNG 的冻结哈希，并解包运行补充材料和数据图脚本。作者上传、许可和 DOI 回填步骤见 [归档清单](DATA_RELEASE_PLAN.md)。
 
 ### 2026-12-08 · claude · main（9）
 - 审查并合并 PR #53（任务 56，图修订）和 PR #52（任务 55，初稿修订）。Codex 查明 preflight 把插舌和防尘翼填充为简报主色，正文“翼片清成白色”的写法有误；论文中的图一律使用原始 preflight 输出。
