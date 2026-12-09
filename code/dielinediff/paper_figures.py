@@ -263,10 +263,10 @@ def _main_ablation_estimate(index, method, metric):
         return None
     direction = row["expected_ablation_minus_full"]
     rank = row["rank_biserial_at_zero"]
-    sign = {None: None, "increase": 1, "decrease": -1}[direction]
+    sign = {None: 1, "increase": 1, "decrease": -1}[direction]
     if rank is not None and not -1.0 <= rank <= 1.0:
         raise ValueError(f"Invalid archived rank-biserial correlation: {method}/{metric}")
-    effect = sign * rank if sign is not None and rank is not None else None
+    effect = sign * rank if rank is not None else None
     return (center, low, high), effect, row["wilcoxon_p_holm"], direction
 
 
@@ -276,7 +276,7 @@ def _main_number(value, *, signed=False):
 
 
 def figure5(archive):
-    """Align archived paired rank effects to the registered direction of worsening."""
+    """Align directed effects to worsening and retain the raw sign for two-sided endpoints."""
     index = {(row["method"], row["metric"], row["variant"]): row
              for row in _main_stats(archive)["ablations"]["tests"]
              if row["reference"] == "full"}
@@ -293,7 +293,7 @@ def figure5(archive):
     with mpl.rc_context(_MAIN_STYLE):
         fig = plt.figure(figsize=(7.42, 8.55))
         grid = fig.add_gridspec(1, 3, width_ratios=(2.20, 2.98, 2.17), wspace=0.045,
-                               left=0.044, right=0.974, top=0.930, bottom=0.108)
+                               left=0.044, right=0.974, top=0.930, bottom=0.125)
         labels = fig.add_subplot(grid[0, 0])
         forest = fig.add_subplot(grid[0, 1], sharey=labels)
         values = fig.add_subplot(grid[0, 2], sharey=labels)
@@ -304,7 +304,7 @@ def figure5(archive):
         forest.set_ylim(offset - 0.30, -0.6)
         forest.set_xlim(-1, 1)
         forest.set_xticks((-1, -0.5, 0, 0.5, 1), ("−1", "−0.5", "0", "0.5", "1"))
-        forest.set_xlabel("Rank-biserial r (+ = worse)", labelpad=9)
+        forest.set_xlabel("Rank-biserial r", labelpad=7)
         forest.set_axisbelow(True)
         forest.grid(axis="x", color=_MAIN_GRID, linewidth=0.65)
         forest.axvline(0, color="#697881", linewidth=0.85)
@@ -323,13 +323,14 @@ def figure5(archive):
                 continue
             native, effect, p, direction = result
             significant = p is not None and p < 0.05
-            color = _MAIN_ACCENT if significant else _MAIN_GRAY
             if effect is None:
-                forest.text(0, position, "No preset direction" if direction is None else "Undefined r",
+                forest.text(0, position, "Undefined r",
                             ha="center", va="center", fontsize=8, color=_MAIN_GRAY,
                             bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0})
             else:
-                forest.plot(effect, position, marker="o" if significant else "s", linestyle="none",
+                marker = "D" if direction is None else "o"
+                color = "#75496E" if direction is None else _MAIN_ACCENT
+                forest.plot(effect, position, marker=marker, linestyle="none",
                             clip_on=False, markersize=4.6, markeredgecolor=color, markeredgewidth=1.0,
                             markerfacecolor=color if significant else "white")
             values.text(0.025, position,
@@ -337,12 +338,14 @@ def figure5(archive):
                         ha="left", va="center", fontsize=8.25)
         legend = (
             Line2D([], [], color=_MAIN_ACCENT, marker="o", markersize=5, linestyle="none",
-                   label="Holm p < 0.05"),
-            Line2D([], [], color=_MAIN_GRAY, marker="s", markerfacecolor="none", markersize=5, linestyle="none",
-                   label="Holm p ≥ 0.05"),
+                   label="Directed endpoint (+ = worse)"),
+            Line2D([], [], color="#75496E", marker="D", markersize=5, linestyle="none",
+                   label="two-sided endpoint (raw sign)"),
         )
-        fig.legend(handles=legend, loc="lower center", bbox_to_anchor=(0.51, 0.016),
+        fig.legend(handles=legend, loc="lower center", bbox_to_anchor=(0.51, 0.035),
                    ncols=2, frameon=False, handletextpad=0.5, columnspacing=1.5)
+        fig.text(0.51, 0.022, "Filled: Holm p < 0.05    Open: Holm p ≥ 0.05",
+                 ha="center", va="center", fontsize=8)
         return fig
 
 
