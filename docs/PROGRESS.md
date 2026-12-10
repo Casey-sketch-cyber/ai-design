@@ -136,6 +136,11 @@
 
 ## 工作记录
 
+### 2026-12-10 · claude · main
+- 审查并合并 PR #56（任务 60，Fig 1、Fig 2 Release）和 PR #57（任务 59：LPIPS 骨干改为 AlexNet、摘要限定范围、cover letter）。
+- Claude 把 Fig 1、Fig 2 的图内文字改为 ≥ 8 pt（Codex 自查时发现原为 7 pt），新的 TIFF 暂存在分支 `claude/fig-tiff-v2`。
+- 下达任务 61（Gemini：按“围绕突破点”原则压缩正文，原 Fig 6 改为 S3 Fig）和任务 62（Codex：更新 Fig 1、Fig 2 的 Release，并重新编号补充图）。
+
 ### 2026-12-09 · Codex · 任务 60 发布 Claude 论文图件
 
 - 将暂存的 Fig 1、Fig 2 TIFF 与 `main` 的两份可编辑 PPTX 发布到 `paper-figures-claude-v1`。发布清单记录了四份原件的下载地址、字节数和 SHA-256。

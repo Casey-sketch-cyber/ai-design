@@ -15,7 +15,24 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Gemini 的指令（任务 59 · 投稿前收尾，直接复制）
+## 发给 Gemini 的指令（任务 61 · 围绕突破点压缩正文，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、GEMINI.md、tasks/61-gemini-focus-revision.md 和 PR #57 里 Claude 的审查留言。
+按作者“围绕突破点、弱点只在局限性中简要提及”的原则压缩正文：标题去掉 Two-Sided，贡献保留两条，条带部分压成一小段，原表 3 并入 S4 Table，原 Fig 6 改为 S3 Fig，删去讨论 4.1、4.2，cover letter 同步压缩。不改任何数字和方法描述。最后重建 Word 稿。
+在分支 gemini/focus-revision 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Codex 的指令（任务 62 · 图件 Release 更新，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，并 fetch 分支 claude/fig-tiff-v2，
+阅读 AGENTS.md 和 tasks/62-codex-figure-release-v2.md。把 ≥ 8 pt 版的 Fig 1、Fig 2（TIFF 与 PPTX）上传到新 Release paper-figures-claude-v2 并核对 SHA-256、重新自查；把原 Fig 6 改名为 S3 Fig，放进新 Release paper-figures-v4；同步更新图件清单，完成后删除分支 claude/fig-tiff-v2。
+在分支 codex/figure-release-v2 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
+## 发给 Gemini 的指令（任务 59，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
@@ -24,7 +41,7 @@
 在分支 gemini/final-polish 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 
-## 发给 Codex 的指令（任务 60 · Fig 1、Fig 2 的 Release，直接复制）
+## 发给 Codex 的指令（任务 60，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，并 fetch 分支 claude/fig-tiff，
