@@ -1,6 +1,14 @@
 # DieLineDiff: Print-Constrained Diffusion for Foldable Packaging and Two-Sided Crease Evaluation
 
-[AUTHOR: Full author list, institutional affiliations, and corresponding author email address.]
+Tianhua Zhao^1^, Zhantu Liang^2,3^\*
+
+^1^ College of Arts and Media, Shenyang Institute of Technology, Fushun 113122, China
+
+^2^ Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences, Shenzhen 518055, China
+
+^3^ Institute of Ultrasonic Technology, Shenzhen Polytechnic University, Shenzhen 518055, China
+
+\* Corresponding author. E-mail: [AUTHOR: corresponding author e-mail]
 
 ## Abstract
 
@@ -241,8 +249,6 @@ We separate genuine methodological limitations of DieLineDiff from deliberate sc
 7. **Single hardware platform (scope boundary):** Runtime and VRAM budgets were benchmarked solely on one NVIDIA RTX 3090 (24 GB) GPU.
 
 ## Acknowledgments
-
-[AUTHOR: Add non-funding acknowledgments here. Do not include funding sources or grant numbers in Acknowledgments per PLOS ONE policy; funding belongs exclusively in the submission portal Funding Statement.]
 
 **AI tool disclosure:** Large language model coding and writing assistants were used during software engineering, automated statistical verification, and manuscript drafting; all quantitative results derive directly from reproducible execution scripts and archived experiment logs verified by the authors.
 

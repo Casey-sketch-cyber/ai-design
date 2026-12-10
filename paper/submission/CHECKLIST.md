@@ -98,3 +98,20 @@
 
 8. **Cover Letter & Suggested Reviewers (`[AUTHOR]` — Submission Portal):**
    - **Action (`[AUTHOR]`):** Prepare brief PLOS ONE cover letter summarizing why the work fits *PLOS ONE*'s rigorous methodology and open-science scope, and provide suggested Academic Editor / reviewers if requested.
+
+## 作者已确认的声明（2026-12-10）
+
+在投稿系统中照此填写：
+
+- **Authors and affiliations**: Tianhua Zhao¹ (first author); Zhantu Liang²,³ (corresponding author).
+  - ¹ College of Arts and Media, Shenyang Institute of Technology, Fushun 113122, China;
+  - ² Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences, Shenzhen 518055, China;
+  - ³ Institute of Ultrasonic Technology, Shenzhen Polytechnic University, Shenzhen 518055, China.
+  - 通讯作者邮箱：**仍待作者提供**。
+- **Funding Statement**: "The author(s) received no specific funding for this work."
+- **Competing Interests**: "The authors have declared that no competing interests exist."
+- **Author Contributions (CRediT)**：按作者的说明映射，作者可在系统中再调整。
+  - Tianhua Zhao: Methodology; Writing – original draft; Writing – review & editing.（作者原话：负责实验设计和论文撰写）
+  - Zhantu Liang: Conceptualization; Methodology.（作者原话：负责创新点设计以及实验设计）
+- **Suggested / opposed reviewers**: 不提供。
+- **Acknowledgments**: 无非资助类致谢，已删去占位符；保留 AI 工具声明。
