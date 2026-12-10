@@ -13,8 +13,8 @@
 | Continuous line numbers (never restarting per page) & page numbers | **Ready** | `<w:lnNumType w:countBy="1" w:restart="continuous"/>` in `word/document.xml` and centered `PAGE` field in `word/footer1.xml`. |
 | Section heading depth ≤ 3 levels | **Ready** | Verified in `manuscript.docx`: Title (`Title` style) + strictly 3 heading levels (`Heading1`, `Heading2`, `Heading3`; zero `Heading4`+). |
 | No footnotes | **Ready** | Zero footnotes in `paper/manuscript.md` and `manuscript.docx`. |
-| Title page: full title, short title (≤ 100 chars), authors, affiliations, corresponding author email | **`[AUTHOR]`** | Replace `[AUTHOR: Full author list, institutional affiliations, and corresponding author email address.]` at top of `paper/manuscript.md` (and rebuild `manuscript.docx` via `bash paper/submission/build.sh`), and enter a short title (≤ 100 characters, e.g., `DieLineDiff: Print-Constrained Packaging Diffusion`) in Editorial Manager. |
-| Abstract ≤ 300 words, no citations, no keywords in manuscript body | **Ready** | **256 words**, 0 citations, 6 headline numbers, no keywords in manuscript body (enter keywords only in Editorial Manager). |
+| Title page: authors, affiliations, superscripts, corresponding email, short title (≤ 100 chars) | **`[AUTHOR]`** | Authors & affiliations already filled in `paper/manuscript.md` (`Tianhua Zhao^1^, Zhantu Liang^2,3^\*`, superscripts verified in `manuscript.docx`). Author only needs to replace `[AUTHOR: corresponding author e-mail]` (and rebuild `manuscript.docx` via `bash paper/submission/build.sh`) and enter a short title (≤ 100 chars, e.g., `DieLineDiff: Print-Constrained Packaging Diffusion`) in Editorial Manager. |
+| Abstract ≤ 300 words, no citations, no keywords in manuscript body | **Ready** | **260 words**, 0 citations, 6 headline numbers, primary seam & bleed scope explicit, no keywords in manuscript body (enter keywords only in Editorial Manager). |
 
 ---
 
@@ -39,31 +39,34 @@
 
 ---
 
-## 4. Figures (Separate High-Resolution Uploads)
+## 4. Figures (Separate High-Resolution Uploads — All Frozen `preflight` Outputs)
 
-*PLOS ONE figure specifications: **TIFF** (LZW compression) or **EPS**; **300–600 dpi**; width **2.63–7.50 in (6.68–19.05 cm)**; max height **8.75 in (22.23 cm)**; file size **< 10 MB** per file; fonts **Arial, Times, or Symbol (8–12 pt)**; captions placed in manuscript right after first-citation paragraph (bold **`Fig N.`**); upload figure files separately (do **not** embed in `manuscript.docx`). All figures use frozen `preflight` outputs only.*
+*PLOS ONE figure specifications: **TIFF** (LZW compression) or **EPS**; **300–600 dpi**; width **2.63–7.50 in (6.68–19.05 cm)**; max height **8.75 in (22.23 cm)**; file size **< 10 MB** per file; fonts **Arial, Times, or Symbol (8–12 pt)**; captions placed in manuscript right after first-citation paragraph (bold **`Fig N.`**); upload figure files separately (do **not** embed in `manuscript.docx`).*
 
-| Figure | In-Text First Citation & Caption Order | Source / Asset Status | Size & Spec Check |
-| --- | --- | --- | --- |
-| **Fig 1** | Sec 1 P4 (`Fig 1.` right after P4) | Claude PowerPoint/SVG ready (`paper/figures/claude/fig1/fig1.pptx`, `fig1.svg`) | **`[AUTHOR]` / Claude:** Export `Fig1.tif` (600 dpi, RGB, LZW, width ≤ 7.5 in, < 10 MB, Arial 8–12 pt) and run PLOS PACE check. |
-| **Fig 2** | Sec 2.2 (`Fig 2.` right after Sec 2.2 intro) | Claude PowerPoint/SVG ready (`paper/figures/claude/fig2/fig2.pptx`, `fig2.svg`) | **`[AUTHOR]` / Claude:** Export `Fig2.tif` (600 dpi, RGB, LZW, width ≤ 7.5 in, < 10 MB, Arial 8–12 pt) and run PLOS PACE check. |
-| **Fig 3** | Sec 3.1 P1 (`Fig 3.` after Table 1) | Ready (`paper-figures-v2/Fig3.tif`) | **0.81 MB** (< 10 MB), 600 dpi LZW TIFF, Arial, width ~18.9 cm (≤ 19.05 cm). |
-| **Fig 4** | Sec 3.1 P2 (`Fig 4.` right after P2) | Ready (`paper-figures-v2/Fig4.tif`) | **6.55 MB** (< 10 MB), 600 dpi LZW TIFF, Arial, integer 2×/3× nearest-neighbor crops + exterior ticks. |
-| **Fig 5** | Sec 3.2 P1 (`Fig 5.` after Table 2) | Ready in `v2` (`1.43 MB`); Codex Task 58 updates two-sided markers in **`paper-figures-v3/Fig5.tif`** | **`[AUTHOR]`:** Upload final `Fig5.tif` from `paper-figures-v3` once merged (< 10 MB, 600 dpi LZW TIFF). |
-| **Fig 6** | Sec 3.3 P2 (`Fig 6.` right after P2; `Fig 6b` in Sec 4.2) | Ready (`paper-figures-v2/Fig6.tif`) | **1.02 MB** (< 10 MB), 600 dpi LZW TIFF, y-axis truncated to `[−4, 3]` with out-of-range counts (508 below −4, 3 above 3). |
-| PLOS PACE pre-submission diagnostic | All main figures `Fig1.tif`–`Fig6.tif` | https://pacev2.apexcovantage.com/ | **`[AUTHOR]`:** Verify all 6 TIFF files pass PLOS PACE before final submission. |
+| File | First Citation | Source / Release | Size | SHA-256 & Spec Check |
+| --- | --- | --- | ---: | --- |
+| `Fig1.tif` | Sec 1 P4 | Release `paper-figures-claude-v1` *(pending Codex Task 60; exported 600 dpi LZW TIFF, 7.0 in wide from `paper/figures/claude/fig1/`)* | Pending | Pending Task 60 SHA-256; update once `paper-figures-claude-v1` is published. |
+| `Fig2.tif` | Sec 2.2 | Release `paper-figures-claude-v1` *(pending Codex Task 60; exported 600 dpi LZW TIFF, 7.0 in wide from `paper/figures/claude/fig2/`)* | Pending | Pending Task 60 SHA-256; update once `paper-figures-claude-v1` is published. |
+| `Fig3.tif` | Sec 3.1 P1 | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig3.tif) | 0.81 MB (813,072 B) | `3e487f8f9f68acbea7e7c57a610598c5d03350b4e6fa41dc1356fb474d99c773` · 600 dpi LZW RGB TIFF, Arial, ≤ 19.05 cm. |
+| `Fig4.tif` | Sec 3.1 P2 | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig4.tif) | 6.55 MB (6,553,340 B) | `a21fce53d88af2e6dc2d461fbf8f055473f16663e976f4d08e3e381d063fd88d` · 600 dpi LZW RGB TIFF, 2×/3× nearest-neighbor + exterior ticks. |
+| `Fig5.tif` | Sec 3.2 P1 | [paper-figures-v3](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v3/Fig5.tif) | 1.43 MB (1,429,554 B) | `3ad84329fb99ff9f763eb119636712ad66991561c6511a93caf74ce8343cbaf9` · 600 dpi LZW RGB TIFF, circles (directional) + diamonds (two-sided endpoints). |
+| `Fig6.tif` | Sec 3.3 P2 / 4.2 | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig6.tif) | 1.02 MB (1,024,572 B) | `60db04d3b3157796617af224cb9e235cd23a51f57497163163bde69eadbd55a4` · 600 dpi LZW RGB TIFF, `[-4, 3]` axis + out-of-range counts (508 / 3). |
+| PLOS PACE check | `Fig1.tif`–`Fig6.tif` | https://pacev2.apexcovantage.com/ | — | **`[AUTHOR]`:** Run PLOS PACE pre-submission diagnostic on all 6 TIFF files before final upload. |
 
 ---
 
 ## 5. Supporting Information (Separate Files; Captions Only at End of Manuscript)
 
-| File Label | Manuscript Caption Status | Upload File & Action |
-| --- | --- | --- |
-| **S1 Text** | Listed under `Supporting Information` in `manuscript.md` & `manuscript.docx` | **`[AUTHOR]` / Codex:** Export S1 Text section from `paper/supporting-information.md` as `S1_Text.pdf` (or `.docx`, < 10 MB). |
-| **S1–S4 Tables** | Listed under `Supporting Information` (`S1 Table`–`S4 Table`) | Generated by Codex Task 58 as `S1_Table.xlsx`–`S4_Table.xlsx` (`paper-supplement-v1`). |
-| **S1 Data** | Listed under `Supporting Information` (`S1 Data`) | Generated by Codex Task 58 as `S1_Data.zip` (`paper-supplement-v1`, < 10 MB check or link via Zenodo DOI). |
-| **S1 Fig** | Listed under `Supporting Information` (`S1 Fig`) | Ready (`paper-figures-v2/S1_Fig.tif`, **1.24 MB** < 10 MB). |
-| **S2 Fig** | Listed under `Supporting Information` (`S2 Fig`) | **`[AUTHOR]`:** `paper-figures-v2` provides `S2_Fig_TEST.tif` (**4.97 MB**) and `S2_Fig_Stress.tif` (**2.92 MB**). Per PLOS ONE 1:1 file-to-caption rule, either combine into a single `S2_Fig.pdf` (< 10 MB) or split the manuscript caption into `S2 Fig` (TEST) and `S3 Fig` (Stress) before upload. |
+| File Label | Upload Filename | Source / Release | Size | SHA-256 & Action |
+| --- | --- | --- | ---: | --- |
+| **S1 Text** | `S1_Text.pdf` *(or `.docx`)* | `paper/supporting-information.md` (S1 Text section; AlexNet LPIPS v0.1 corrected) | < 1 MB | **`[AUTHOR]`:** Export S1 Text section of `paper/supporting-information.md` to PDF/DOCX (< 10 MB) before upload. |
+| **S1 Table** | `S1_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S1_Table.xlsx) | 11.6 KB (11,578 B) | `f4988f203e21cc1f5899f56096ac2886ff233ff03f24f4815b96043ae44a5476` · Ready (< 10 MB). |
+| **S2 Table** | `S2_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S2_Table.xlsx) | 11.1 KB (11,106 B) | `8645856154ab894a977154a78bc3428993c75438dcaff6d1a2c2aff641babc66` · Ready (< 10 MB). |
+| **S3 Table** | `S3_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S3_Table.xlsx) | 18.0 KB (17,994 B) | `29ec225bfd1ef1bf9cda64dedfb62ac6ee2dba4e88f8cc43c02b3caf77988bc5` · Ready (< 10 MB). |
+| **S4 Table** | `S4_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S4_Table.xlsx) | 17.7 KB (17,673 B) | `dadb156df4cb8d76910ee70e3959ff97b0d027fff66c46065da02707fcf9ee88` · Ready (< 10 MB). |
+| **S1 Data** | `S1_Data.zip` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S1_Data.zip) | 3.78 MB (3,780,412 B) | `72531876b3b8f11c56aa32edaf7d813637a38d3caaa909918b18c556c5c1ff67` · Ready (< 10 MB; includes English data dictionary). |
+| **S1 Fig** | `S1_Fig.tif` | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S1_Fig.tif) | 1.24 MB (1,241,416 B) | `d80940a32b17dc6ff9a2c5deb749410493db58513800032b3dd3bc3387c9ee9e` · Ready (< 10 MB). |
+| **S2 Fig** | `S2_Fig_TEST.tif` & `S2_Fig_Stress.tif` | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v2) | 4.97 MB + 2.92 MB | TEST `a864872a316ac57ca16e7ffbc15495325d3961e7a810d0a7b9f2f278a6d68044`; Stress `9c02e790b332a62b97c5d78d277fface52b7b1c60ba2ef0e44326458f9d1c11d`. **`[AUTHOR]`:** Per PLOS ONE 1:1 file-to-caption rule, either merge into one `S2_Fig.pdf` (< 10 MB) or split manuscript caption into `S2 Fig` (TEST) and `S3 Fig` (Stress) before upload. |
 
 ---
 
@@ -71,33 +74,32 @@
 
 *(In PLOS ONE, Data Availability, Funding, Competing Interests, and Author Contributions are entered exclusively in the Editorial Manager submission form—**never** put funding details inside Acknowledgments.)*
 
-1. **Ethics Statement (`Not Applicable`):**
-   - **In manuscript (Methods 2.4):** Already included verbatim: *"Evaluation is strictly objective and involves no human participants, personal data, or animal subjects; institutional ethics review and informed consent are therefore not applicable."*
-   - **In Editorial Manager (`[AUTHOR]`):** Select *"This study did not involve human participants, human tissue, or animal subjects"* / state **Not applicable**.
+1. **Ethics Statement (`Not Applicable` — Ready):**
+   - **In manuscript (Methods 2.4):** Included verbatim: *"Evaluation is strictly objective and involves no human participants, personal data, or animal subjects; institutional ethics review and informed consent are therefore not applicable."*
+   - **In Editorial Manager (`[AUTHOR]`):** Select *"This study did not involve human participants, human tissue, or animal subjects"* / **Not applicable**.
 
-2. **AI Tool Usage Disclosure (PLOS ONE Mandatory Policy):**
-   - **In manuscript (`Acknowledgments` & `S1 Text`):** Already included verbatim: *"Large language model coding and writing assistants were used during software engineering, automated statistical verification, and manuscript drafting; all quantitative results derive directly from reproducible execution scripts and archived experiment logs verified by the authors."*
-   - **`[AUTHOR]`:** Review and confirm this disclosure accurately reflects all AI assistance used and verify compliance with PLOS authorship/integrity responsibility rules.
+2. **AI Tool Usage Disclosure (PLOS ONE Mandatory Policy — Ready):**
+   - **In manuscript (`Acknowledgments` & `S1 Text`):** Included verbatim: *"Large language model coding and writing assistants were used during software engineering, automated statistical verification, and manuscript drafting; all quantitative results derive directly from reproducible execution scripts and archived experiment logs verified by the authors."*
 
 3. **Data Availability Statement (`[AUTHOR]` — Submission Portal):**
    - **Draft text ready to paste after Zenodo DOI minting:**
-     > *"All minimal underlying data, packaging briefs, source code, statistical logs, and raw/preflight image archives required to reproduce all tables, metrics, and figures are publicly available without restriction in Zenodo (DOI: `[AUTHOR: insert Zenodo DOI]`) and the GitHub release `[AUTHOR: insert GitHub release tag & URL]`."*
-   - **Action (`[AUTHOR]`):** Execute upload steps in `docs/DATA_RELEASE_PLAN.md` (updated by Codex Task 58) under the author's Zenodo and GitHub accounts, confirm licenses (e.g., MIT for code, CC BY 4.0 for data/briefs), and paste the minted DOI into Editorial Manager.
+     > *"All minimal underlying data, packaging briefs, source code, statistical logs, and raw/preflight image archives required to reproduce all tables, metrics, and figures are publicly available without restriction in Zenodo (DOI: `[AUTHOR: DOI]`) and the GitHub release `[AUTHOR: GitHub release URL]`."*
+   - **Action (`[AUTHOR]`):** Follow the step-by-step upload guide in `docs/DATA_RELEASE_PLAN.md` (volumes cataloged in `docs/zenodo-task58-volumes.csv`) under the author's Zenodo and GitHub accounts, confirm licenses (MIT for code, CC BY 4.0 for data/briefs), and paste the minted DOI into Editorial Manager and `paper/submission/cover-letter.md`.
 
-4. **Funding Statement (`[AUTHOR]` — Submission Portal ONLY, NOT in Acknowledgments):**
-   - **Action (`[AUTHOR]`):** Enter grant numbers, funder names, funder URLs, and whether funders had any role in study design, data collection/analysis, decision to publish, or manuscript preparation—or state: *"The authors received no specific funding for this work."*
+4. **Funding Statement (Confirmed — enter in Submission Portal ONLY, NOT in Acknowledgments):**
+   - Paste verbatim: *"The author(s) received no specific funding for this work."*
 
-5. **Competing Interests (`[AUTHOR]` — Submission Portal):**
-   - **Action (`[AUTHOR]`):** Declare any financial/non-financial competing interests, or state: *"The authors have declared that no competing interests exist."*
+5. **Competing Interests (Confirmed — Submission Portal):**
+   - Paste verbatim: *"The authors have declared that no competing interests exist."*
 
-6. **Author Contributions — CRediT Taxonomy (`[AUTHOR]` — Submission Portal):**
-   - **Action (`[AUTHOR]`):** Assign each author's CRediT roles (*Conceptualization, Data Curation, Formal Analysis, Investigation, Methodology, Software, Validation, Visualization, Writing – Original Draft, Writing – Review & Editing*) and verify ORCID IDs.
+6. **Author Contributions — CRediT Taxonomy (Confirmed — Submission Portal; `[AUTHOR]` verify ORCIDs):**
+   - Enter confirmed roles listed in Section 7 below and link each author's ORCID ID.
 
-7. **Acknowledgments (`[AUTHOR]` — Manuscript Body, Non-Funding Only):**
-   - **Action (`[AUTHOR]`):** Replace the `[AUTHOR: Add non-funding acknowledgments here...]` placeholder in `paper/manuscript.md` (or remove the placeholder if no non-funding acknowledgments apply) and rebuild `paper/submission/manuscript.docx` via `bash paper/submission/build.sh`.
+7. **Acknowledgments (Confirmed — Manuscript Body):**
+   - Non-funding acknowledgments placeholder removed; AI tool usage disclosure retained in `paper/manuscript.md`.
 
-8. **Cover Letter & Suggested Reviewers (`[AUTHOR]` — Submission Portal):**
-   - **Action (`[AUTHOR]`):** Prepare brief PLOS ONE cover letter summarizing why the work fits *PLOS ONE*'s rigorous methodology and open-science scope, and provide suggested Academic Editor / reviewers if requested.
+8. **Cover Letter & Suggested Reviewers (`paper/submission/cover-letter.md` — `[AUTHOR]` fill date, e-mail, Zenodo DOI, GitHub URL):**
+   - Drafted in `paper/submission/cover-letter.md` (≤ 1 page, signed by corresponding author Zhantu Liang; **no suggested or opposed reviewers** per author decision).
 
 ## 作者已确认的声明（2026-12-10）
 

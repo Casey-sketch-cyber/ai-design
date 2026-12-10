@@ -1,6 +1,6 @@
-# Five-Dimensional Adversarial Self-Review & Readability Report (`paper/manuscript.md` — R3)
+# Five-Dimensional Adversarial Self-Review & Readability Report (`paper/manuscript.md` — Final Polish R4)
 
-> 本报告按 `paperwrite`（`research-paper-story-writing/SKILL.md` §8–§11）、`tasks/57-gemini-manuscript-r3.md` 与 PR #52 Claude 审查意见更新，包含：1) R3 修订后 `readability_report.py` 实测输出；2) 五维对抗式自审；3) 逐段首尾句逻辑流测试；4) 任务 57 事实修正、图注同步与 *PLOS ONE* 投稿包核验记录。
+> 本报告按 `paperwrite`（`research-paper-story-writing/SKILL.md` §8–§11）、`tasks/59-gemini-final-polish.md` 与 PR #55 Claude 审查意见更新，包含：1) 终稿 `readability_report.py` 实测输出；2) 五维对抗式自审；3) 逐段首尾句逻辑流测试；4) 任务 59 投稿前收尾与 Word 稿核验记录。
 
 ---
 
@@ -11,25 +11,26 @@
 ```text
 Section     words  meanSL  maxSL   >35w  num/100w  labels/100w
 Introduction    741    23.1     35     0%       4.5          0.0
-2            2027    21.2     40     5%       5.9          0.6
+2            2029    21.3     40     5%       5.9          0.6
 3            1631    20.9     35     0%      11.2          0.7
 4             832    20.9     33     0%       7.6          0.0
-ALL          5231    21.3     40     2%
+ALL          5233    21.3     40     2%
 ```
 
-| Readability Measure | `paperwrite` Target | Manuscript Result (R3) | Status |
+| Readability Measure | `paperwrite` Target | Manuscript Result (Final Polish) | Status |
 | --- | --- | --- | --- |
 | Mean sentence length (`meanSL`) | ≤ 25 words (20–23 comfortable) | **21.3 words** (`20.9–23.1` across sections) | **PASS** |
 | Share of sentences > 35 words (`>35w`) | ≤ 15% (stretch aim < 5%) | **2%** overall (**0%** in Intro, Results, and Discussion) | **PASS** |
 | Longest sentence (`maxSL`) | ≤ 40–50 words | **40 words** (`35` in Intro & Results, `33` in Discussion) | **PASS** |
 | Numbers per 100 words in Results (`Sec 3`) | ≤ 8–12 | **11.2** | **PASS** |
 | Technical labels per 100 words (`Sec 3–4`) | ≤ 2.0 | **0.7** (Sec 3), **0.0** (Sec 4) | **PASS** |
-| Abstract length & headline numbers (*PLOS ONE*) | ≤ 300 words, ≤ 6 key numbers | **256 words**, **6 numbers** (`54.7`, `1.84`, `52.0%`, `1.455`, `1.343`, `0.362`) | **PASS** |
+| Abstract length & headline numbers (*PLOS ONE*) | ≤ 300 words, ≤ 6 key numbers | **260 words**, **6 numbers** (`54.7`, `1.84`, `52.0%`, `1.455`, `1.343`, `0.362`) | **PASS** |
 
 *修订过程记录*：
-- **R1（任务 53）**：完成英文初稿，经首轮可读性精简达 `5,137` 词、`meanSL 20.5`、`>35w 2%`、`Results num/100w 11.5`。
-- **R2（任务 55）**：按 PR #51 4 条意见重排图号、清零内部代号与路径、收回 5 处无证据因果/机理判断、调整贡献 2 为 `We release …`；`5,171` 词、`meanSL 21.1`、`>35w 2%`、`Results num/100w 11.2`。
-- **R3（任务 57）**：按 PR #52 意见逐处更正 `preflight_atlas`（版外与糊口置白，插舌与防尘翼填简报主色平涂、不含图案）与 `flap_edge_pct`（翼片图案边缘泄漏，阈值 `0.10`）事实描述，补入 *PLOS ONE* 伦理不适用声明，将局限性第 1 条 `"stems from"` 改为 `"is most often set by the B–R fold (34.2% of box-seed runs)"`，全面同步 Fig 1–6 与 S2 Fig 图注至最终冻结图件，重排 `References` 至 `Supporting Information` 之前并用 `pandoc 3.14` + 官方 `plos.csl` + `reference.docx` 构建并检验 `paper/submission/manuscript.docx`。全文维持 `5,231` 词、`meanSL = 21.3`、`maxSL = 40`、`>35w = 2%`（Intro / Results / Discussion 均为 **0%**）。
+- **R1（任务 53）**：完成英文初稿，`5,137` 词、`meanSL 20.5`、`>35w 2%`、`Results num/100w 11.5`。
+- **R2（任务 55）**：重排图号、清零内部代号与路径、收回 5 处无证据因果判断、调整贡献 2；`5,171` 词、`meanSL 21.1`、`>35w 2%`、`Results num/100w 11.2`。
+- **R3（任务 57）**：修正 `preflight_atlas` 与 `flap_edge_pct` 事实描述、校准局限性第 1 条、同步全部图注、接入官方 `plos.csl` 与 Word 模板生成 `paper/submission/manuscript.docx` 与 `CHECKLIST.md`；`5,231` 词、`meanSL 21.3`、`>35w 2%`。
+- **R4（任务 59 投稿前收尾）**：更正 S1 Text 与正文 2.4 节 LPIPS 骨干网络为 `AlexNet`（`lpips.LPIPS(net="alex", version="0.1")`），限定摘要“胜出”范围为 `on the primary seam and bleed metrics`，同步 Fig 5 图注至 `paper-figures-v3` 菱形双侧端点图例，接入任务 58 补充材料与 Fig 5 v3 的精确链接/SHA-256，起草一页内英文 cover letter，完整保留 Claude 已写入的作者、单位、资助、利益冲突与 CRediT 声明并重建 `paper/submission/manuscript.docx`（OOXML 核验全部作者上标正确显示）。全文维持 `5,233` 词、`meanSL = 21.3`、`maxSL = 40`、`>35w = 2%`（Intro / Results / Discussion 均为 **0%**）。
 
 ---
 
@@ -40,19 +41,18 @@ ALL          5231    21.3     40     2%
 - **Is the failure meaningful and the idea non-obvious?** Yes: planar baselines break non-native seams (`SDR 4.91–6.78`) and truncate bleed (`32.5%–44.7%`), 3D mesh texturing suffers heavy near-crease fading (`56.3%–67.8%` blur) at double the runtime (`105.7–110.2 s`), while ablations show MultiDiffusion (`A2`), StyleAligned (`A6`), and SEGA (`A11`) degrade seams or add cost without gain, and direct latent suppression of `v1` (Sec 4.2) shifts ring $E/R$ downward and increases repetition `M4`. **Status: `pass`.**
 
 ### 2.2 Clarity
-- **Reproducibility & factual accuracy:** Exact carton dimensions, canvas sizes, padding modes, SDEdit strength, high-pass $\sigma$, margin-sparsity threshold, cap texture uplift schedule, 33³ LUT profile, **exact `preflight_atlas` fixed-region rules** (white outside & glue flap, brief primary solid fill on tuck & dust flaps, panels & bleed untouched), exact `flap_edge_pct` threshold (`0.10`), seeds, and SHA-256 weight pins are verified directly against source code and documented in Sec 2 and **S1 Text**. **Status: `pass`.**
-- **Consistency with final figures:** Every caption (`Fig 1`–`Fig 6`, `S1 Fig`, `S2 Fig`) matches the finalized figure files (`paper/figures/claude/fig1`, `fig2`, and `paper-figures-v2` / upcoming `v3` `Fig5`) strictly on frozen `preflight` outputs (no white-flap display variant mentioned). **Status: `pass`.**
-- **Submission typography:** `paper/submission/manuscript.docx` satisfies *PLOS ONE* single-column, double-spaced Times New Roman 12 pt, continuous line numbering, page numbers, ≤ 3 heading levels, Vancouver square-bracket numbered citations `[1]`, 56 numbered references ordered by first citation, editable black-text tables, and `Fig 1.`–`Fig 6.` captions right after first mention. **Status: `pass`.**
+- **Reproducibility & factual accuracy:** Exact carton dimensions, canvas sizes, padding modes, SDEdit strength, high-pass $\sigma$, margin-sparsity threshold, cap texture uplift schedule, 33³ LUT profile, exact `preflight_atlas` fixed-region rules, exact `flap_edge_pct` threshold (`0.10`), **AlexNet-based LPIPS v0.1** (`lpips.LPIPS(net="alex", version="0.1")`), seeds, and SHA-256 weight pins are verified directly against source code and documented in Sec 2 and **S1 Text**. **Status: `pass`.**
+- **Consistency with final figures & submission artifacts:** Every caption (`Fig 1`–`Fig 6`, `S1 Fig`, `S2 Fig`) matches finalized figure assets (including `paper-figures-v3` Fig 5 diamond two-sided markers) strictly on frozen `preflight` outputs. `paper/submission/manuscript.docx` passes full OOXML audit with properly rendered author affiliation superscripts (`<w:vertAlign w:val="superscript"/>`), double spacing, continuous line numbering, page numbers, ≤ 3 heading levels, 56 numbered Vancouver references, and 4 editable black-text tables. **Status: `pass`.**
 
 ### 2.3 Strength of results
-- **Effect magnitude & consistency:** 18/18 Holm-significant wins across all six baselines on `7-seam SDR`, `7-seam LPIPS`, and `M3` bleed (`40/40` on `SDR` and `M2` vs. planar baselines), consistent across seeds (`42, 1234, 2026`), continuity strata (`20/20`), original 12-seam/bleed metrics (`9/9`), and out-of-domain stress briefs (`S2-001..010`) on seams and bleed. **Status: `pass`.**
+- **Effect magnitude & consistency:** 18/18 Holm-significant wins across all six baselines on primary seam (`7-seam SDR`, `7-seam LPIPS`) and bleed (`M3`) metrics (`40/40` on `SDR` and `M2` vs. planar baselines), explicitly scoped to primary seam and bleed metrics in both Abstract and main text; consistent across seeds (`42, 1234, 2026`), continuity strata (`20/20`), original 12-seam/bleed metrics (`9/9`), and out-of-domain stress briefs (`S2-001..010`) on seams and bleed. **Status: `pass`.**
 - **Honest failure reporting:** `v1` non-inferiority failure (`1.455` vs. `1.343`) and `B–R` box-maximum frequency (`34.2%`), modest auxiliary `d` difference vs. `B2-regional-M` (BCa CI crossing zero), `A1`/`A10` lower descriptive `d` and blur rate (exploratory `A10` contrast described cautiously as *consistent with* cap-side fading), stress-test cap blur (`90.0% / 70.0%`), null ablations (`A3, A5, A12, A13`), and lower proxy scores than unconstrained `B2-post`. **Status: `pass`.**
 
 ### 2.4 Completeness
-- Six baselines (planar + matched regional + 3D multi-view), 13 ablations (`A1–A13`), variance decomposition (**S2 Table**), continuity stratification (**S2 Table**), O vs. B dual aggregations (**Table 3**, **S4 Table**), out-of-domain stress test (**Table 4**), and controlled 8-box sensitivity trade-off (Sec 4.2, **Fig 6b**, **S4 Table**). **Status: `pass`.**
+- Six baselines, 13 ablations (`A1–A13`), variance decomposition (**S2 Table**), continuity stratification (**S2 Table**), O vs. B dual aggregations (**Table 3**, **S4 Table**), out-of-domain stress test (**Table 4**), controlled 8-box sensitivity trade-off (Sec 4.2, **Fig 6b**, **S4 Table**), separate Supporting Information workbooks & dataset (`S1_Table.xlsx`–`S4_Table.xlsx`, `S1_Data.zip` in `paper-supplement-v1`), and one-page *PLOS ONE* cover letter (`paper/submission/cover-letter.md`). **Status: `pass`.**
 
 ### 2.5 Soundness
-- Single fixed `SHA-256`-pinned configuration without per-brief tuning; independent brief-boxes ($N = 40$) as inference unit; confirmatory Holm tests strictly separated from descriptive/exploratory comparisons; all unsupported causal/mechanistic phrasings retracted (including Limitation #1 `"stems from"` → `"is most often set by the B–R fold (34.2% of box-seed runs)"`). **Status: `pass`.**
+- Single fixed `SHA-256`-pinned configuration without per-brief tuning; independent brief-boxes ($N = 40$) as inference unit; confirmatory Holm tests strictly separated from descriptive/exploratory comparisons; all unsupported causal/mechanistic phrasings retracted; zero fabricated references or hype words. **Status: `pass`.**
 
 ---
 
@@ -60,7 +60,7 @@ ALL          5231    21.3     40     2%
 
 | Section / Paragraph | Role | Opening Focus | Closing Takeaway | Status |
 | --- | --- | --- | --- | --- |
-| Sec 1 P1 | Context & stakes | RTE cartons dominate retail/rural agricultural packaging | Print-ready die-lines (including white glue flap & solid-color tuck/dust flaps) require topology-aware synthesis | Pass |
+| Sec 1 P1 | Context & stakes | RTE cartons dominate retail/rural agricultural packaging | Print-ready die-lines (white glue flap & solid-color tuck/dust flaps) require topology-aware synthesis | Pass |
 | Sec 1 P2 | Challenge (2D) | General 2D diffusion & layout pipelines treat sheets as flat rectangles | Existing 2D/panoramic methods target spheres or periodic tiles, not cartons with bleed | Pass |
 | Sec 1 P3 | Challenge (3D + metrics) | Multi-view 3D texturing enforces 3D adjacency (oblique views *likely* contribute to measured fading) | Existing visual auditing lacks a two-sided physical measure of crease fidelity | Pass |
 | Sec 1 P4 | Solution | Introduces training-free DieLineDiff on frozen SDXL (**Fig 1**) | Registers 7 non-native seams & bleed natively at roughly half 3D runtime | Pass |
@@ -82,25 +82,13 @@ ALL          5231    21.3     40     2%
 
 ---
 
-## 4. Task 57 R3 Verification & PLOS ONE Packaging Audit
+## 4. Task 59 Final-Polish Verification Audit
 
-1. **`preflight_atlas` & `flap_edge_pct` factual correction (`paper/manuscript.md`, `supporting-information.md`, `number-check.md`, `PAPER_STORY.md`):**
-   - Verified directly against `code/dielinediff/metrics/e01b.py` (`preflight_atlas`) and `code/dielinediff/metrics/__init__.py` (`_flap_edges`, `flap_edge_threshold = 0.10`): exterior (`label 0`) & glue flap (`label 7`) set to white `(255, 255, 255)`; tuck (`label 8`) & dust (`label 9`) flaps filled with solid flat brief primary color (`main_color`); panels & bleed untouched.
-   - Automated scan confirms **0 remaining occurrences** of `"ink-free"`, `"flap ink leakage"`, `"clears … to white"`, or `"white-flap"` in `paper/manuscript.md`.
-2. **Limitation #1 wording:** `"This penalty stems from …"` replaced with `"The box maximum is most often set by the B–R fold (34.2% of box-seed runs; per-side medians 1.098 and 1.137), where mild near-crease density concentration occurs."` (**0 occurrences** of `"stems from"` in `paper/manuscript.md`).
-3. **Final figure caption sync (`Fig 1`–`Fig 6`, `S1–S2 Fig`):**
-   - `Fig 1`: 2 columns (`L–B` wraparound seam + `3 mm` outer bleed), 3 rows (`B2-regional-M`, `Paint3D`, `DieLineDiff`), center isometric 3D render, integer nearest-neighbor scale alignment, frozen `preflight` only.
-   - `Fig 2`: Matches Claude's PowerPoint/SVG diagram element-for-element (color-coded brief, snowflake frozen SDXL, Stage 1 circular wraparound & blue vertical bleed buffers, Stage 2 locked strips, dashed 3.0 mm mask, 3 bottom icons, flat `preflight` atlas & CMYK dots).
-   - `Fig 3`: Panels A–D with BCa 95% CIs and Holm asterisks.
-   - `Fig 4` & `S2 Fig`: Explicit 2× (`6.4 px/mm`) / 3× (`128/31 px/mm`) integer nearest-neighbor replication and exterior tick marks.
-   - `Fig 5`: Direction-aligned rank-biserial correlation $r \in [-1, 1]$ + Holm markers + two-sided endpoint note + right-hand raw $\Delta$ & BCa 95% CI.
-   - `Fig 6a`: $\ln(E/R)$ truncated to $[-4, 3]$ with marginal out-of-range counts (508 below $-4$, 3 above $3$).
-4. **PLOS ONE Submission Build (`paper/submission/`):**
-   - `paper/submission/plos.csl` fetched from official CSL GitHub repo (`SHA-256: 9E4E46B754097CCC48377AEEECCF28E1D58C3FAC169A46CBC7EF8A5FAD97C35F`).
-   - `bash paper/submission/build.sh` tested cleanly under Git Bash with `pandoc 3.14` → produced `paper/submission/manuscript.docx` (`46,824` bytes).
-   - OOXML audit of `paper/submission/manuscript.docx`: all XML parts valid; `<w:lnNumType w:countBy="1" w:restart="continuous"/>` present; footer `PAGE` field present; double spacing (`480`) in Times New Roman 12 pt black; strictly 3 heading levels (`Title` + `Heading1`–`Heading3`, zero `Heading4`+); 4 editable `<w:tbl>` Word tables; 0 raw `[@...]` remaining; 48 square-bracket Vancouver citations (`[1,2]`, `[3–7]`, ...); 56 numbered `Bibliography` entries (`1.`–`56.`, including corrected `Van Gool L`, `Le Bras RJ`, `ACM SIGGRAPH Asia`) placed above `Supporting Information`; all 6 captions normalized to `Fig 1.`–`Fig 6.`.
-   - `paper/submission/CHECKLIST.md` created with every PLOS ONE requirement and `[AUTHOR]` tags.
-5. **Hard-boundary & internal-leak scan:**
-   - **0** internal artifacts (`K3`, `Task`, `Codex`, `Claude`, `PowerPoint`, `J3`, `U1`, `docs/`, `code/`, `data/`, `.py`, `.csv`, `.json`, `STEP2`, `TWO-SIDED`, `route-b2`, `paper/`) in `paper/manuscript.md`.
-   - **0** blind review / preregistration / abandoned routes / hype words / human-perception claims / CJK characters.
-   - **56/56** BibTeX references verified and cited.
+1. **LPIPS backbone correction (`AlexNet` v0.1):** Verified against `code/dielinediff/metrics/learned.py:62` (`lpips.LPIPS(net="alex", version="0.1")`). Corrected in `paper/supporting-information.md` (S1 Text §1 & §3) and stated explicitly in `paper/manuscript.md` (Sec 2.4). Scan confirms **0 occurrences** of `VGG` across `paper/manuscript.md` and `paper/supporting-information.md`.
+2. **Abstract scoping:** Updated to `"It statistically outperforms all six planar and multi-view baselines on the primary seam and bleed metrics, while ablations isolate how the topology and bleed-buffer modules drive these gains."` (260 words ≤ 300; 6 headline numbers).
+3. **Fig 5 v3 caption sync:** Updated `paper/manuscript.md` Fig 5 caption to describe circles (directional endpoints) and diamonds (four two-sided endpoints plotted with raw `Ablation − DieLineDiff` sign), filled vs. open Holm significance markers.
+4. **Supplement & Figure manifest integration:** All Task 58 assets (`S1_Table.xlsx`–`S4_Table.xlsx`, `S1_Data.zip` in `paper-supplement-v1`; `Fig5.tif` in `paper-figures-v3`) plus `paper-figures-v2` assets integrated with exact byte sizes, URLs, and SHA-256 digests into `paper/submission/CHECKLIST.md` and `paper/submission/README.md`, with `Fig1.tif`/`Fig2.tif` explicitly tracked for Codex Task 60 (`paper-figures-claude-v1`).
+5. **Cover letter (`paper/submission/cover-letter.md`):** Concise one-page English letter (453 words), zero hype words, zero suggested/opposed reviewers, signed by corresponding author Zhantu Liang with both confirmed affiliations and `[AUTHOR: e-mail]`, Zenodo DOI `[AUTHOR: DOI]`, stating no prior submission, no funding, no competing interests, ethics N/A, and AI disclosure.
+6. **Preserved author declarations & rebuilt `paper/submission/manuscript.docx`:** Claude's 2026-12-10 author, affiliation, funding, competing-interest, CRediT, and Acknowledgments entries preserved verbatim. Rebuilt `manuscript.docx` via `bash paper/submission/build.sh` (`pandoc 3.14`); OOXML audit verified:
+   - Author superscripts rendered via `<w:vertAlign w:val="superscript"/>` (`Tianhua Zhao¹`, `Zhantu Liang²,³*`, affiliations `¹`, `²`, `³`).
+   - All XML valid, continuous line numbers, centered footer page numbers, double-spaced Times New Roman 12 pt, ≤ 3 heading levels, 4 editable `<w:tbl>` tables, 56 numbered Vancouver references (`0` raw `[@...]` tags), 56/56 BibTeX cited, **0** internal leaks or boundary violations.
