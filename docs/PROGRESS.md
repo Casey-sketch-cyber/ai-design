@@ -4,11 +4,12 @@
 
 ## 当前状态
 
-任务 58 交付 [补充材料](../paper/supplement/README.md)、[新版 Fig 5](../paper/figures/README.md) 和数据盘上的 [Zenodo 暂存分卷及作者上传步骤](DATA_RELEASE_PLAN.md)。任务 57 的正文及投稿格式由 Gemini 并行修订。
+任务 60 将 Claude 的 Fig 1、Fig 2 及可编辑 PPTX 发布至 `paper-figures-claude-v1`，图件规格和字号例外见 [自查记录](../paper/figures/README.md)。任务 59 跟进稿件和投稿包。
 
 ## 待办
 
-- [ ] Claude：审查任务 58 的补充材料、四个双侧端点和 Zenodo 分卷。
+- [ ] Claude：审查任务 60 的发布清单和 TIFF 自查。投稿版的图内 7 pt 文字需调整至 PLOS ONE 要求的 8–12 pt 后重新导出。
+- [x] Claude：审查并合并任务 58（PR #54）与任务 57（PR #55）。
 - [ ] Gemini：正文定稿时核对 S1 Text 的 LPIPS 骨干。当前文字为 VGG，冻结计算使用 `lpips.LPIPS(net="alex", version="0.1")`。 [指标实现](../code/dielinediff/metrics/learned.py)
 - [x] Claude：审查并合并任务 56（PR #53），指定论文采用冻结 preflight 图件，四个双侧端点按原符号出图。
 - [x] Claude：审查并合并任务 54（PR #50），修订意见交任务 56。
@@ -123,6 +124,12 @@
 ---
 
 ## 工作记录
+
+### 2026-12-09 · Codex · 任务 60 发布 Claude 论文图件
+
+- 将暂存的 Fig 1、Fig 2 TIFF 与 `main` 的两份可编辑 PPTX 发布到 `paper-figures-claude-v1`。发布清单记录了四份原件的下载地址、字节数和 SHA-256。
+- 两张 TIFF 均为 7.0 in 宽，600 dpi、RGB 8 位、LZW 压缩、单页且无 alpha 通道，文件均小于 10 MB。SVG 与 PPTX 的图内字号为 7 pt，已登记为投稿前待处理项。
+- 从正式 Release 回下载四份文件，SHA-256 与 Claude 的暂存清单逐一吻合。远端暂存分支 `claude/fig-tiff` 已在核验后删除。
 
 ### 2026-12-09 · claude · main
 - 审查并合并 PR #54（任务 58：S1–S4 表、S1 Data、Zenodo 分卷 14.47 GB 已暂存未上传、Fig 5 v3）和 PR #55（任务 57：preflight 描述已更正，生成 PLOS ONE 投稿包和 Word 稿）。
