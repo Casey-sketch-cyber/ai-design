@@ -32,8 +32,8 @@ def lock(cx, cy, col="#FFFFFF", eid="lock"):
         f'<rect x="{cx-2.4:.1f}" y="{cy-0.6:.1f}" width="4.8" height="3.6" rx="0.5" fill="{col}"/></g>')
 
 def badge(cx, cy, n, eid):
-    add(f'<g id="{eid}"><circle cx="{cx}" cy="{cy}" r="5.2" fill="{ACC}"/>'
-        f'<text x="{cx}" y="{cy+2.4}" text-anchor="middle" font-size="7" font-weight="bold" fill="#FFFFFF">{n}</text></g>')
+    add(f'<g id="{eid}"><circle cx="{cx}" cy="{cy}" r="5.8" fill="{ACC}"/>'
+        f'<text x="{cx}" y="{cy+2.8}" text-anchor="middle" font-size="8" font-weight="bold" fill="#FFFFFF">{n}</text></g>')
 
 # ---------------- brief (input) ----------------
 bx, by, bw, bh = 8, 70, 46, 58
@@ -109,7 +109,7 @@ xs = [s2x+30, s2x+s2w/2, s2x+s2w-30]
 # init: smooth square + high-pass squiggle
 x = xs[0]
 add(f'<g id="n:init" data-kind="node"><rect x="{x-14}" y="{iy-7}" width="10" height="14" rx="1" fill="#E9DCC6" stroke="{LINE}" stroke-width="0.5"/>'
-    f'<text x="{x-1.2}" y="{iy+2.4}" text-anchor="middle" font-size="7" fill="{INK}">+</text>'
+    f'<text x="{x-1.2}" y="{iy+2.8}" text-anchor="middle" font-size="8" fill="{INK}">+</text>'
     f'<rect x="{x+1.5}" y="{iy-7}" width="10" height="14" rx="1" fill="#FFFFFF" stroke="{LINE}" stroke-width="0.5"/>'
     f'<path d="M{x+2.5},{iy} q1.1,-4 2.2,0 t2.2,0 t2.2,0 t1.6,0" fill="none" stroke="{INK}" stroke-width="0.6"/></g>')
 # gate: diamond with two branches

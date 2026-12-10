@@ -95,7 +95,7 @@ add(f'<g id="n:icon-bleed"><rect x="{bx-10}" y="7" width="20" height="11" fill="
 for i, (m, label, marks) in enumerate(rows):
     y = gy + i*(ch + gap)
     ours = m == "DieLineDiff"
-    add(f'<text x="{gx-6:.1f}" y="{y+ch/2+2.4:.1f}" text-anchor="end" font-size="7" '
+    add(f'<text x="{gx-6:.1f}" y="{y+ch/2+2.8:.1f}" text-anchor="end" font-size="8" '
         f'font-weight="{"bold" if ours else "normal"}" fill="{ACC if ours else INK}">{label}</text>')
     for j, w in enumerate(["wrap-seam", "outer-bleed"]):
         x = col_x[w]
