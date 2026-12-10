@@ -1,9 +1,11 @@
 # DieLineDiff 论文图件
 
-图号按正文首次引用的顺序排列。图件下载地址、字节数和 SHA-256 见 [发布清单](release-assets.csv)，选盒、裁块、缝位坐标与源图哈希见 [素材回执](native-figures-manifest.json)。 [Fig 5 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v3) · [其余图件 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v2) · [PLOS ONE 图件规范](https://journals.plos.org/plosone/s/figures)
+图号按正文首次引用的顺序排列。图件下载地址、字节数和 SHA-256 见 [发布清单](release-assets.csv)，选盒、裁块、缝位坐标与源图哈希见 [素材回执](native-figures-manifest.json)。 [Fig 1–2 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-claude-v1) · [Fig 5 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v3) · [其余图件 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v2)
 
 | 图件 | 内容 | 下载 |
 | --- | --- | --- |
+| Fig 1 | 刀版结构、折叠效果和原像素对比 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v1/Fig1.tif) · [可编辑 PPTX](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v1/fig1.pptx) |
+| Fig 2 | DieLineDiff 方法流程 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v1/Fig2.tif) · [可编辑 PPTX](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v1/fig2.pptx) |
 | Fig 1 素材 | 同盒预检整版、白翼展示版、同位裁块与折叠渲染 | [素材说明](fig1-assets/README.md) · [ZIP](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig1-assets.zip) |
 | Fig 3 | 七方法主结果与耗时 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig3.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig3.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig3.png) |
 | Fig 4 | 四盒五方法原像素比较 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig4.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig4.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig4.png) |
@@ -11,6 +13,17 @@
 | Fig 6 | 双侧折线分布与 8 盒带能量权衡 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig6.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig6.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig6.png) |
 | S1 Fig | 刀版与环带、盖面坐标配准 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S1_Fig.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S1_Fig.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S1_Fig.png) |
 | S2 Fig | TEST 扩展案例与压力测试原像素比较 | TEST [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_TEST.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_TEST.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_TEST.png) · 压力 [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_Stress.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_Stress.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_Stress.png) |
+
+## Fig 1–2 的 TIFF 投稿自查
+
+两份 TIFF 取自 Claude 的暂存提交 `7c97c6d`，两份可编辑 PPTX 取自 `main` 的 `c842d7b`。四个 Release 下载文件的 SHA-256 均与暂存清单一致。 [文件大小与 SHA-256](release-assets.csv)
+
+| 文件 | 像素尺寸 | 印刷尺寸（英寸） | 分辨率 | 文件大小（字节） |
+| --- | ---: | ---: | ---: | ---: |
+| `Fig1.tif` | 4200 × 1967 | 7.000 × 3.278 | 600 × 600 dpi | 5,854,606 |
+| `Fig2.tif` | 4200 × 1717 | 7.000 × 2.862 | 600 × 600 dpi | 6,407,516 |
+
+两张 TIFF 均为 RGB（每通道 8 位）、LZW 压缩、单页、已扁平化且无 alpha 通道。宽度、分辨率和文件大小符合要求。图内字号由 SVG 母版和 PPTX 源核实为 **7 pt**，低于 PLOS ONE 的 **8–12 pt** 要求。Release 保留原始字节，投稿版需由 Claude 调整字号并重新导出。 [PLOS ONE 图件规范](https://journals.plos.org/plosone/s/figures#loc-text-within-figures) · [Claude 图件源文件](claude/README.md)
 
 ## 数据图口径
 

@@ -4,6 +4,37 @@
 
 ## 当前状态
 
+任务 60 将 Claude 的 Fig 1、Fig 2 及可编辑 PPTX 发布至 `paper-figures-claude-v1`，图件规格和字号例外见 [自查记录](../paper/figures/README.md)。任务 59 跟进稿件和投稿包。
+
+## 待办
+
+- [ ] Claude：审查任务 60 的发布清单和 TIFF 自查。投稿版的图内 7 pt 文字需调整至 PLOS ONE 要求的 8–12 pt 后重新导出。
+- [x] Claude：审查并合并任务 58（PR #54）与任务 57（PR #55）。
+- [ ] Gemini：正文定稿时核对 S1 Text 的 LPIPS 骨干。当前文字为 VGG，冻结计算使用 `lpips.LPIPS(net="alex", version="0.1")`。 [指标实现](../code/dielinediff/metrics/learned.py)
+- [x] Claude：审查并合并任务 56（PR #53），指定论文采用冻结 preflight 图件，四个双侧端点按原符号出图。
+- [x] Claude：审查并合并任务 54（PR #50），修订意见交任务 56。
+- [x] Claude：审查并合并任务 51、52（PR #49、#48）。
+- [x] 作者：确认目标期刊为 PLOS ONE。
+- [ ] 作者：确认标题、公开数据归档负责方、许可和原图托管口径。
+- [x] Claude：审查并合并任务 53 初稿包（PR #51），正文修订交任务 55。
+- [x] Claude：在 PowerPoint 绘制 Fig 1 和 Fig 2。
+- [ ] 作者：补齐 `paper/manuscript.md` 中 `[AUTHOR: …]` 信息，确认授权后使用数据盘分卷发布 Zenodo 记录并回填版本 DOI。
+- [x] Gemini：任务 53（定稿 `docs/PAPER_STORY.md` 并完成 *PLOS ONE* 英文初稿、补充材料、56 篇核验 `references.bib`、逐数字核对表与自审报告，分支 `gemini/manuscript-draft`）。
+
+## 待办
+
+- [x] Claude：审查并合并任务 55 第 1 轮修订稿（PR #52）。
+- [x] Codex：完成任务 56，按新图号发布 `paper-figures-v2`。
+- [x] Gemini：任务 55（按 PR #51 4 条意见完成第 1 轮修订：重排图号 Fig 3–6、清零正文内部代号与路径、收回 5 处无证据因果判断、调整贡献 2 为 `We release …` 并重跑可读性脚本，分支 `gemini/manuscript-r2`）。
+目标期刊为 ***PLOS ONE***；PR #52（任务 55 初稿 R2 修订）、PR #53（任务 56 图件修订 `paper-figures-v2`）与 Claude PowerPoint 绘制的 Fig 1–2（`paper/figures/claude/`）均已合入 `main`。任务 57（Gemini，分支 `gemini/manuscript-r3`）已完成第 2 轮修订（更正 `preflight_atlas` 与 `flap_edge_pct` 事实、校准局限性第 1 条、同步 Fig 1–6 与 S2 Fig 图注）及整套 *PLOS ONE* 投稿包（`paper/submission/manuscript.docx`、`plos.csl`、`reference.docx`、`plos_filter.lua`、`build.sh`、`CHECKLIST.md`、`README.md`），待 Claude 审查；Codex 并行执行任务 58（独立补充材料表/数据包、Zenodo 分卷组装与 Fig 5 双向端点微调 `paper-figures-v3`）。
+
+## 待办
+
+- [ ] Claude：审查任务 57（分支 `gemini/manuscript-r3`）第 2 轮修订稿与 *PLOS ONE* 投稿包，及任务 58（分支 `codex/supplementary`）。
+- [ ] Codex：执行任务 58（`tasks/58-codex-supplementary-and-release.md`），输出 `S1_Table.xlsx`–`S4_Table.xlsx`、`S1_Data.zip`、数据盘 Zenodo 分卷与 `paper-figures-v3`（Fig 5 微调）。
+- [ ] Claude / 作者：将 `paper/figures/claude/fig1`、`fig2` 导出为 600 dpi LZW TIFF（`Fig1.tif`、`Fig2.tif`），连同 `Fig3.tif`–`Fig6.tif` 过 PLOS PACE 检查。
+- [ ] 作者：对照 [paper/submission/CHECKLIST.md](../paper/submission/CHECKLIST.md) 补齐全部 `[AUTHOR]` 项（署名、单位、通讯邮箱、非资助致谢、投稿系统声明、Zenodo DOI 与 GitHub Release 发布），改完 `paper/manuscript.md` 后运行 `bash paper/submission/build.sh` 重建终版 `manuscript.docx`。
+- [x] Gemini：任务 57（修正 `preflight` 事实与局限性第 1 条、同步全部图注、接入官方 `plos.csl` 与 Word 模板生成 `paper/submission/manuscript.docx` 与 `CHECKLIST.md`，分支 `gemini/manuscript-r3`）。
 目标期刊为 ***PLOS ONE***；PR #54（任务 58：补充表 `S1_Table.xlsx`–`S4_Table.xlsx`、`S1_Data.zip`、Zenodo 暂存分卷与 Fig 5 v3）与 PR #55（任务 57：preflight 修正与投稿包）已由 Claude 审查合并，作者与声明信息已定稿（2026-12-10）。任务 59（Gemini，分支 `gemini/final-polish`）已完成投稿前收尾（更正 LPIPS 骨干为 AlexNet v0.1、限定摘要胜出范围、同步 Fig 5 v3 图注、接入全部补充文件与 SHA-256 至投稿清单、起草一页内英文 cover letter、保留全部作者与声明不变并重建验证含作者上标的 `manuscript.docx`），待 Claude 审查；Codex 并行推进任务 60（将 Fig 1、Fig 2 的 600 dpi TIFF 移入 Release `paper-figures-claude-v1`）。
 
 ## 待办
@@ -105,6 +136,11 @@
 
 ## 工作记录
 
+### 2026-12-09 · Codex · 任务 60 发布 Claude 论文图件
+
+- 将暂存的 Fig 1、Fig 2 TIFF 与 `main` 的两份可编辑 PPTX 发布到 `paper-figures-claude-v1`。发布清单记录了四份原件的下载地址、字节数和 SHA-256。
+- 两张 TIFF 均为 7.0 in 宽，600 dpi、RGB 8 位、LZW 压缩、单页且无 alpha 通道，文件均小于 10 MB。SVG 与 PPTX 的图内字号为 7 pt，已登记为投稿前待处理项。
+- 从正式 Release 回下载四份文件，SHA-256 与 Claude 的暂存清单逐一吻合。远端暂存分支 `claude/fig-tiff` 已在核验后删除。
 ### 2026-12-10 · gemini · `gemini/final-polish`（任务 59：投稿前收尾与英文 Cover Letter）
 - **做了什么**：
   - 通读 `AGENTS.md`、`GEMINI.md`、`tasks/59-gemini-final-polish.md`、`tasks/60-codex-fig12-release.md`、PR #55 审查留言、`docs/DECISIONS.md`（94–95 条）、`code/dielinediff/metrics/learned.py`、`paper/supplement/release-assets.csv` 与 `paper/figures/release-assets.csv`：
