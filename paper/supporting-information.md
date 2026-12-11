@@ -1,4 +1,4 @@
-# Supporting Information — DieLineDiff: Print-Constrained Diffusion for Foldable Packaging and Two-Sided Crease Evaluation
+# Supporting Information — DieLineDiff: Print-Constrained Diffusion for Seam and Bleed Continuity in Foldable Packaging
 
 ---
 
@@ -44,7 +44,13 @@ The five algorithmic modules of DieLineDiff are formulated as follows:
 - **One-Sided Crease Strip Index (`v1`):** For each side of each native fold, compute along-fold first-difference squared energy $E$ in 0–3 mm and $R$ in 9–12 mm (`strip` normalized to $[0, 1]$). Side score is $s = 1 + \max(0, E - R) / (R + (3/255)^2)$; fold score averages both sides; box score is the maximum across the five native folds.
 - **Descriptive Two-Sided Crease Metrics (`d`, Blur Rate, O vs. B Aggregations):** On the exact same bands $E$ and $R$, each fold side yields $E/R$ and $|\log(E/R)|$. Box-level $d$ averages $|\log(E/R)|$ over all 10 native fold sides, and box-level blur rate measures the fraction of sides with $E/R < 0.5$ (averaged across three seeds per box). For grouped summaries (`Ring 8`, `Cap 2`, `All 10`), **Observation-level aggregation (O)** takes medians and quantiles directly over all box×seed×side rows ($n = 960, 240, 1200$), whereas **Box-averaged aggregation (B)** averages the three seeds per box-side first ($n = 320, 80, 400$) before computing medians and quantiles (**S1 Data**).
 
-### 4. AI Tool Usage Disclosure
+### 4. Descriptive Two-Sided Crease Diagnostics and Controlled Eight-Box Development-Set Trade-Off Analysis
+
+To interpret why DieLineDiff exceeds the non-inferiority bound on the one-sided crease strip index `v1` (`1.455` vs. threshold `1.343`), we evaluated descriptive two-sided crease symmetry across all seven compared methods and three audited ablations (`A1`, `A3`, `A10`) on the held-out test set (**S4 Table**, **S3 Fig a**). Across the seven compared methods, DieLineDiff records the lowest overall near-crease blur rate (`9.3%` vs. `15.8%` for `B2-regional-M`, `43.6%` for `B2-post`, `56.3%` for `SyncMVD`, and `67.8%` for `Paint3D`) and smallest mean log-energy deviation ($d = 0.362$ vs. `0.415–2.138`). In exploratory box-level paired comparisons (*exploratory, not pre-specified*, **S4B**), DieLineDiff lowers near-crease blur rate relative to `B2-regional-M` by `−6.6` percentage points (BCa 95% CI `[−10.6, −3.7]`, unadjusted Wilcoxon $p = 0.00024$), while the paired mean difference in $d$ is smaller and auxiliary (`−0.053`, BCa CI `[−0.103, +0.007]`; Hodges–Lehmann `−0.073`, $p = 0.022$). Across the eight side-ring fold sides, DieLineDiff stays near unity (median $E/R$ `0.992` under O and `1.020` under B; blur rate `4.3%`), whereas along `B–R` it shows mild near-crease density concentration (per-side medians `1.098` on `B` and `1.137` on `R`, setting the box-maximum `v1` in `41/120` = `34.2%` of box-seed runs, **S4C**). Along the two cap-side folds, DieLineDiff displays relative fading (`F–T(T)` `0.615`, `B–Btm(Btm)` `0.804`); removing cap texture uplift (`A10`) reduces blur rate on 17 boxes versus 1 (exploratory $p = 0.00011$) and raises cap-side $E/R$ to `0.796` and `1.034` (**S4 Overview**), consistent with a margin density step outside the 3.0 mm crease protection mask.
+
+To examine whether one-sided `v1` can be pushed down directly on the same frozen SDXL backbone without sacrificing fold symmetry, we ran a controlled sensitivity sweep on an eight-box development subset (8 briefs, seed 42, 64 side-ring fold sides, descriptive only; **S3 Fig b**, **S4E**). Applying trajectory-level latent energy guidance across denoising steps 8–29 (eight schedules, with or without a final-step update) lowered eight-box `v1` from `1.474` down to `1.121–1.228`, while an endpoint-only control reached `1.342`. Paired band-energy decomposition (**S4E**), however, shows that reference-band RMS (`9–12 mm`) grew by `+13.4%` to `+23.9%` (squared energy `+29.3%` to `+55.7%`), outpacing near-crease RMS growth of `+4.5%` to `+6.5%` (squared energy `+9.3%` to `+13.6%`). Consequently, side-ring median $E/R$ dropped from `0.967` to `0.762–0.853`, mean $|\log(E/R)|$ worsened from `0.227` to `0.253–0.339`, and inter-face repetition `M4` rose by `+0.012` to `+0.023`. Aggressively suppressing one-sided `v1` in frozen latent space therefore tends to trade away fold symmetry and visual diversity for a lower one-sided score.
+
+### 5. AI Tool Usage Disclosure
 
 In accordance with *PLOS ONE* transparency guidelines, AI coding and writing assistants were utilized for software module implementation, automated verification script authoring, and English manuscript drafting and readability editing. All experimental configurations, statistical computations, and quantitative tables were executed deterministically from committed source code and independently audited against archived CSV and JSON logs.
 
@@ -252,6 +258,25 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 
 ## S4 Table. Complete Two-Sided Crease Symmetry, Exploratory Paired Comparisons, Fold Dominance, Stress Medians, and Eight-Box Trade-Off Decomposition
 
+### S4 Overview. Consolidated One-Sided `v1` and Descriptive Two-Sided Crease Symmetry Summary ($N = 40$ Held-Out Briefs; **S1 Data**)
+
+| Method | One-sided v1 ↓ | Mean $d$ ↓ | Blur Rate (%) ↓ | Exploratory ΔBlur vs. Method (pp) [BCa CI], $p$ | Exploratory Δ$d$ vs. Method [BCa CI], $p$ | Ring-8 Median $E/R$ (O / B) | B–R Medians B / R (O) | Cap Medians F–T(T) / B–Btm(Btm) (O) |
+| --- | ---: | ---: | ---: | --- | --- | --- | --- | --- |
+| **Compared methods (7)** | | | | | | | | |
+| DieLineDiff | 1.455 | 0.362 | **9.3** | — | — | 0.992 / 1.020 | 1.098 / 1.137 | 0.615 / 0.804 |
+| B2-regional-M | **1.119** | 0.415 | 15.8 | −6.6 [−10.6, −3.7], 0.00024 | −0.053 [−0.103, +0.007], 0.022 | 0.749 / 0.790 | 0.712 / 0.785 | 0.663 / 0.704 |
+| B2-regional | 1.136 | 0.436 | 18.0 | −8.8 [−12.7, −5.4], $1.8 \times 10^{-5}$ | −0.074 [−0.124, −0.013], 0.0022 | 0.739 / 0.789 | 0.693 / 0.797 | 0.681 / 0.610 |
+| B2-post | 1.297 | 0.804 | 43.6 | −34.3 [−40.4, −28.8], $1.8 \times 10^{-12}$ | −0.442 [−0.551, −0.350], $5.5 \times 10^{-12}$ | 0.552 / 0.623 | 0.420 / 0.660 | 0.617 / 0.475 |
+| B2 | 1.298 | 0.806 | 43.6 | −34.3 [−40.4, −28.8], $1.8 \times 10^{-12}$ | −0.444 [−0.552, −0.352], $5.5 \times 10^{-12}$ | 0.551 / 0.622 | 0.419 / 0.660 | 0.614 / 0.472 |
+| Paint3D | 1.189 | 2.093 | 67.8 | −58.6 [−63.5, −53.8], $1.8 \times 10^{-12}$ | −1.731 [−1.989, −1.494], $1.8 \times 10^{-12}$ | 0.148 / 0.248 | 0.035 / 0.301 | 0.960 / 0.540 |
+| SyncMVD | 1.358 | 2.138 | 56.3 | −47.0 [−52.6, −39.7], $1.8 \times 10^{-11}$ | −1.776 [−2.071, −1.443], $9.1 \times 10^{-12}$ | 0.124 / 0.213 | 0.020 / 0.184 | 1.107 / 1.000 |
+| **Ablations audited (3)** | | | | | | | | |
+| A1 (no circular pad) | 1.353 | 0.311 | 7.4 | +1.8 [+0.2, +3.7], 0.055 | +0.050 [+0.014, +0.097], 0.042 | 1.001 / 1.027 | 1.122 / 1.078 | 0.658 / 0.842 |
+| A3 (single ring prompt) | 1.443 | 0.406 | 11.8 | −2.5 [−4.9, −0.1], 0.059 | −0.044 [−0.096, +0.012], 0.132 | 1.002 / 1.024 | 1.115 / 1.137 | 0.589 / 0.808 |
+| A10 (no cap texture uplift) | 1.502 | 0.348 | 7.3 | +2.0 [+1.2, +3.2], 0.00011 | +0.014 [+0.007, +0.021], 0.00068 | 0.992 / 1.020 | 1.098 / 1.137 | 0.796 / 1.034 |
+
+*Notes:* Paired differences are `DieLineDiff − Reference` (negative values favor DieLineDiff) and are explicitly **exploratory, not pre-specified** (unadjusted two-sided Wilcoxon $p$). For `B2-regional-M`, Hodges–Lehmann shift on $d$ is −0.073 (BCa 95% CI [−0.118, −0.013]). Aggregation **O** takes medians over all box×seed×side observations ($n = 960$ for Ring-8, $n = 120$ per fold side); aggregation **B** averages three seeds per box-side first ($n = 320$ for Ring-8).
+
 ### S4A. Grouped Two-Sided Energy Ratios Under Observation-Level (O) and Box-Averaged (B) Aggregations (**S1 Data**)
 
 | Method | Group | O: N | O: Median E/R | O: P10 | O: P90 | O: Blur (%) | B: N | B: Median E/R | B: P10 | B: P90 | B: Box-Mean Blur (%) | B: Mean<0.5 Share (%) |
@@ -370,3 +395,9 @@ The public data repository accompanying this manuscript archives all minimal und
 ## S2 Fig. Additional Qualitative Original-Pixel Comparison Boards
 
 **S2 Fig.** **Supplementary original-pixel comparisons across additional held-out test briefs (`E01-015`, `E01-016`, and sparse-margin `E01-047`, seed 42) and out-of-domain stress briefs (`S2-001` and `S2-002`, seed 7777; frozen `preflight` outputs).** Crops are displayed at matched physical scale using integer nearest-neighbor pixel replication without smoothing interpolation (2× for 6.4 px/mm grids: DieLineDiff, `B2-regional-M`, `B2-regional`; 3× for 128/31 px/mm grids: `B2-post`, `Paint3D`, `SyncMVD`), with exterior tick marks marking seam, fold, and trim positions without occluding pixels, illustrating both seam/bleed continuity and high-contrast cap-side damping failure modes.
+
+---
+
+## S3 Fig. Descriptive Two-Sided Crease Symmetry and Controlled Development-Set Trade-Off Analysis
+
+**S3 Fig.** **Descriptive two-sided crease symmetry and controlled development-set trade-off analysis.** (a) Natural-log energy ratios $\ln(E/R)$ across the five native folds for all seven compared methods ($N = 40$ held-out test briefs, 120 box-seed observations per fold side; dashed line marks $E/R = 1$). Boxplots and whiskers are computed over all observations, while the vertical display range is truncated to $[-4, 3]$ so differences between DieLineDiff and `B2-regional-M` remain legible; marginal arrows annotate the total number of out-of-range observations per fold side across the seven methods (508 below $-4$ and 3 above $3$ overall). (b) Descriptive eight-box development-set sensitivity sweep (8 boxes, seed 42, descriptive) plotting one-sided `v1` against side-ring median $E/R$, colored by inter-face repetition drift ($\Delta\text{M4}$).

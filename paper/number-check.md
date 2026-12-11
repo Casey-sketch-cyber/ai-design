@@ -1,6 +1,6 @@
 # Manuscript Number-by-Number Verification Table (`paper/manuscript.md`)
 
-> 本对照表逐条列出 `paper/manuscript.md` 正文与表 1–4 中的全部定量数字、原文精读原始值（保留四位或原始精度）、舍入口径以及仓库中已提交的来源文件与精确行/列位置，供 Claude 逐项核对。
+> 本对照表逐条列出 `paper/manuscript.md` 正文（表 1–3）以及移入补充材料（`S1 Text §4`、`S4 Table`、`S3 Fig`）中的全部定量数字、原文精读原始值（保留四位或原始精度）、舍入口径以及仓库中已提交的来源文件与精确行/列位置，供 Claude 逐项核对。
 
 ---
 
@@ -11,9 +11,9 @@
 | Abstract / Sec 1 | `54.7 s` (`55 s` approx.) | `54.6776 s` | 1 decimal (`s/box`) | `docs/experiments/E02/STEP2.md` L522 (`Full`, `平均秒/盒`); `results-step2.csv` (`method=full, cohort=test, variant=preflight, elapsed_seconds`) |
 | Abstract / Sec 1 | `1.84` (`7-seam SDR`) | `1.8413` | 2 decimals | `docs/experiments/E02/STEP2.md` L75 (`Full`, `七缝 SDR`); `results-step2.csv` (`non_native_7_sdr`) |
 | Abstract / Sec 1 | `4.91–17.19` (6 baselines `SDR`) | `4.9077` (`B2-regional`) to `17.1909` (`SyncMVD`) | 2 decimals | `docs/experiments/E02/STEP2.md` L75–77, L210–212 (`参照均值`) |
-| Abstract | `52.0%` (`M3` bleed fill) | `52.0271%` | 1 decimal | `docs/experiments/E02/STEP2.md` L81 (`Full`, `M3 出血 %`) |
+| Abstract / Sec 1 | `52.0%` (`M3` bleed fill) | `52.0271%` | 1 decimal | `docs/experiments/E02/STEP2.md` L81 (`Full`, `M3 出血 %`) |
 | Abstract | `1.455` (`v1`) vs. `1.343` (threshold) | `1.4550` vs. `1.3427` (`1.2 × 1.1189`) | 3 decimals | `docs/experiments/E02/STEP2.md` L106 (`条带 v1 非劣`) |
-| Abstract | `0.362` (mean two-sided `d`) | `0.3618` | 3 decimals | `docs/experiments/E02/TWO-SIDED-TEST.md` L11 (`Full (K3)`, `d 均值`) |
+| S1 Text §4 / S4 Table | `0.362` (mean two-sided `d`, moved from Abstract per Task 61) | `0.3618` | 3 decimals | `docs/experiments/E02/TWO-SIDED-TEST.md` L11 (`Full (K3)`, `d 均值`) |
 | Sec 1 P3 | `106–110 s` (3D baselines) | `105.71 s` (`Paint3D`), `110.19 s` (`SyncMVD`) | Rounded range | `docs/experiments/E02/STEP2.md` L526–527 (`平均秒/盒`) |
 | Sec 1 P5 / Contrib 2 | `40` held-out briefs; `60`-brief benchmark; `13` ablations; `24 GB` GPU; `4 px/mm` | `40` TEST + `10` DEV + `10` Stress = `60`; `A1–A13`; RTX 3090 `24 GB`; `PIXELS_PER_MM = 4.0` | Exact integers | `data/briefs/E01_briefs.jsonl`, `S2_stress_briefs.jsonl`, `code/configs/E02_step2_k3.yaml`, `code/configs/E02_metrics.yaml` L26 |
 
@@ -80,40 +80,40 @@
 
 ---
 
-## 5. Section 3.3 & Table 3 (One-Sided `v1`, Fold Dominance, and Two-Sided Symmetry, $N = 40$)
+## 5. Section 3.3 & S4 Table / S1 Text §4 / S3 Fig (One-Sided `v1`, Fold Dominance, and Supplementary Two-Sided Symmetry, $N = 40$; former Table 3 merged into S4 Table per Task 61)
 
-| Row / Prose Item | Metric | Manuscript Value | Exact Source Value | Source File & Exact Row / Line |
+| Row / Prose Item | Metric | Manuscript / Supplement Value | Exact Source Value | Source File & Exact Row / Line |
 | --- | --- | --- | --- | --- |
-| Sec 3.3 P1 | `DieLineDiff` `v1` vs `B2-regional-M` & threshold | `1.455 [1.376, 1.701]` vs `1.119`, threshold `1.343`, shift `+0.336`, Holm `p=2.1e-10` | `1.4550 [1.3759, 1.7013]` vs `1.1189`, `1.3427`, `+0.3361`, `2.1e-10` | `STEP2.md` L86, L106 |
-| Sec 3.3 P1 | `B–R` sole max count & share | `41` of `120` (`34.2%`) | `max_count=41`, `n_box_seeds=120`, `max_share=0.341667` | `paper-evidence/fold-dominance.csv` L4 |
-| Table 3 | `DieLineDiff` `B–R` medians (O) | `1.098 / 1.137` (P90s `1.693 / 1.499` in S4 Table) | `1.098051 / 1.137011` (`P90: 1.693153 / 1.499478`) | `paper-evidence/fold-dominance.csv` L4; `two-sided-summary.csv` L9–10 |
-| Table 3 | `Mean d` & `Blur Rate %` (7 methods + `A1, A3, A10`) | `DieLineDiff`: `0.362 / 9.3%`; `B2-regional-M`: `0.415 / 15.8%`; `B2-regional`: `0.436 / 18.0%`; `B2-post`: `0.804 / 43.6%`; `B2`: `0.806 / 43.6%`; `Paint3D`: `2.093 / 67.8%`; `SyncMVD`: `2.138 / 56.3%`; `A1`: `0.311 / 7.4%`; `A3`: `0.406 / 11.8%`; `A10`: `0.348 / 7.3%` | `0.3618 / 9.25%`; `0.4151 / 15.83%`; `0.4355 / 18.00%`; `0.8038 / 43.58%`; `0.8056 / 43.58%`; `2.0927 / 67.83%`; `2.1376 / 56.25%`; `0.3114 / 7.42%`; `0.4057 / 11.75%`; `0.3482 / 7.25%` | `TWO-SIDED-TEST.md` L11–20; `paper-evidence/two-sided-paired.csv` L2–19 |
-| Table 3 / Sec 3.3 P2 | Exploratory vs. `B2-regional-M` (`blur` & `d`) | Blur `−6.6 [−10.6, −3.7] pp`, `p=0.00024`; `d −0.053 [−0.103, +0.007]`, HL `−0.073 [−0.118, −0.013]`, `p=0.022` | Blur `−6.583% [−10.583%, −3.667%]`, `p=0.0002443`; `d −0.05329 [−0.10341, +0.00683]`, HL `−0.07284 [−0.11824, −0.01339]`, `p=0.02155` | `paper-evidence/two-sided-paired.csv` L8–9 |
-| Table 3 | Exploratory vs. other 5 baselines (`B2-regional`, `B2-post`, `B2`, `Paint3D`, `SyncMVD`) | Every mean diff, BCa 95% CI, and unadjusted Wilcoxon `p` in Table 3 | Verified 1:1 against exact CSV floats | `paper-evidence/two-sided-paired.csv` L2–7, L10–13 |
-| Table 3 / Sec 3.3 P3 | Exploratory vs. `A1`, `A3`, `A10` | `A1`: blur `+1.8 [+0.2, +3.7]`, `p=0.055`, `d +0.050 [+0.014, +0.097]`, `p=0.042`; `A3`: blur `−2.5`, `p=0.059`, `d −0.044`, `p=0.132`; `A10`: blur `+2.0 [+1.2, +3.2]` (`1` win / `17` losses), `p=0.00011`, `d +0.014 [+0.007, +0.021]`, `p=0.00068` | Exact CSV values (`A10` blur `wins=1, ties=22, losses=17`, `p=0.0001068`) | `paper-evidence/two-sided-paired.csv` L14–19 |
-| Table 3 / Sec 3.3 P3 | Ring-8 Median `E/R` (O / B) & blur rate | `DieLineDiff`: `0.992 / 1.020` (`4.3%` blur); `B2-regional-M`: `0.749 / 0.790`; `B2-regional`: `0.739 / 0.789`; `B2-post`: `0.552 / 0.623`; `B2`: `0.551 / 0.622`; `Paint3D`: `0.148 / 0.248`; `SyncMVD`: `0.124 / 0.213`; `A1`: `1.001 / 1.027`; `A3`: `1.002 / 1.024`; `A10`: `0.992 / 1.020` | Exact `o_box_seed_side_e_over_r_median` / `b_box_side_seed_mean_e_over_r_median` (DieLineDiff ring blur `4.2708%`) | `paper-evidence/two-sided-summary.csv` L2, L15, L28, L41, L54, L67, L80, L93, L106, L119 |
-| Table 3 / Sec 3.3 P3 | Cap medians `F–T(T)` / `B–Btm(Btm)` (O) & `A10` jump | `DieLineDiff`: `0.615 / 0.804` (blur `39.2% / 19.2%`); `A10`: `0.796 / 1.034` | `0.6153 / 0.8039` (`39.17% / 19.17%`); `A10`: `0.7965 / 1.0344` | `paper-evidence/two-sided-summary.csv` L12, L14, L129, L131 |
-| Table 3 | `A1`, `A3`, `A10` `One-sided v1` | `1.353`, `1.443`, `1.502` | `1.3526`, `1.4431`, `1.5017` | `results-step2.csv` (`a1, a3, a10`, `stripe_index`) |
+| Sec 3.3 | `DieLineDiff` `v1` vs `B2-regional-M` & threshold | `1.455 [1.376, 1.701]` vs `1.119`, threshold `1.343`, shift `+0.336`, Holm `p=2.1e-10` | `1.4550 [1.3759, 1.7013]` vs `1.1189`, `1.3427`, `+0.3361`, `2.1e-10` | `STEP2.md` L86, L106 |
+| Sec 3.3 / S4C | `B–R` sole max count & share | `41` of `120` (`34.2%`) | `max_count=41`, `n_box_seeds=120`, `max_share=0.341667` | `paper-evidence/fold-dominance.csv` L4 |
+| S4 Overview / S1 Text §4 | `DieLineDiff` `B–R` medians (O) | `1.098 / 1.137` (P90s `1.693 / 1.499` in S4C) | `1.098051 / 1.137011` (`P90: 1.693153 / 1.499478`) | `paper-evidence/fold-dominance.csv` L4; `two-sided-summary.csv` L9–10 |
+| S4 Overview / S1 Text §4 | `Mean d` & `Blur Rate %` (7 methods + `A1, A3, A10`) | `DieLineDiff`: `0.362 / 9.3%`; `B2-regional-M`: `0.415 / 15.8%`; `B2-regional`: `0.436 / 18.0%`; `B2-post`: `0.804 / 43.6%`; `B2`: `0.806 / 43.6%`; `Paint3D`: `2.093 / 67.8%`; `SyncMVD`: `2.138 / 56.3%`; `A1`: `0.311 / 7.4%`; `A3`: `0.406 / 11.8%`; `A10`: `0.348 / 7.3%` | `0.3618 / 9.25%`; `0.4151 / 15.83%`; `0.4355 / 18.00%`; `0.8038 / 43.58%`; `0.8056 / 43.58%`; `2.0927 / 67.83%`; `2.1376 / 56.25%`; `0.3114 / 7.42%`; `0.4057 / 11.75%`; `0.3482 / 7.25%` | `TWO-SIDED-TEST.md` L11–20; `paper-evidence/two-sided-paired.csv` L2–19 |
+| S4 Overview / S4B / S1 Text §4 | Exploratory vs. `B2-regional-M` (`blur` & `d`) | Blur `−6.6 [−10.6, −3.7] pp`, `p=0.00024`; `d −0.053 [−0.103, +0.007]`, HL `−0.073 [−0.118, −0.013]`, `p=0.022` | Blur `−6.583% [−10.583%, −3.667%]`, `p=0.0002443`; `d −0.05329 [−0.10341, +0.00683]`, HL `−0.07284 [−0.11824, −0.01339]`, `p=0.02155` | `paper-evidence/two-sided-paired.csv` L8–9 |
+| S4 Overview / S4B | Exploratory vs. other 5 baselines (`B2-regional`, `B2-post`, `B2`, `Paint3D`, `SyncMVD`) | Every mean diff, BCa 95% CI, and unadjusted Wilcoxon `p` in S4 Overview & S4B | Verified 1:1 against exact CSV floats | `paper-evidence/two-sided-paired.csv` L2–7, L10–13 |
+| S4 Overview / S4B / S1 Text §4 | Exploratory vs. `A1`, `A3`, `A10` | `A1`: blur `+1.8 [+0.2, +3.7]`, `p=0.055`, `d +0.050 [+0.014, +0.097]`, `p=0.042`; `A3`: blur `−2.5`, `p=0.059`, `d −0.044`, `p=0.132`; `A10`: blur `+2.0 [+1.2, +3.2]` (`1` win / `17` losses), `p=0.00011`, `d +0.014 [+0.007, +0.021]`, `p=0.00068` | Exact CSV values (`A10` blur `wins=1, ties=22, losses=17`, `p=0.0001068`) | `paper-evidence/two-sided-paired.csv` L14–19 |
+| S4 Overview / S4A / S1 Text §4 | Ring-8 Median `E/R` (O / B) & blur rate | `DieLineDiff`: `0.992 / 1.020` (`4.3%` blur); `B2-regional-M`: `0.749 / 0.790`; `B2-regional`: `0.739 / 0.789`; `B2-post`: `0.552 / 0.623`; `B2`: `0.551 / 0.622`; `Paint3D`: `0.148 / 0.248`; `SyncMVD`: `0.124 / 0.213`; `A1`: `1.001 / 1.027`; `A3`: `1.002 / 1.024`; `A10`: `0.992 / 1.020` | Exact `o_box_seed_side_e_over_r_median` / `b_box_side_seed_mean_e_over_r_median` (DieLineDiff ring blur `4.2708%`) | `paper-evidence/two-sided-summary.csv` L2, L15, L28, L41, L54, L67, L80, L93, L106, L119 |
+| S4 Overview / S1 Text §4 | Cap medians `F–T(T)` / `B–Btm(Btm)` (O) & `A10` jump | `DieLineDiff`: `0.615 / 0.804` (blur `39.2% / 19.2%`); `A10`: `0.796 / 1.034` | `0.6153 / 0.8039` (`39.17% / 19.17%`); `A10`: `0.7965 / 1.0344` | `paper-evidence/two-sided-summary.csv` L12, L14, L129, L131 |
+| S4 Overview | `A1`, `A3`, `A10` `One-sided v1` | `1.353`, `1.443`, `1.502` | `1.3526`, `1.4431`, `1.5017` | `results-step2.csv` (`a1, a3, a10`, `stripe_index`) |
 
 ---
 
-## 6. Section 3.4 & Table 4 (Out-of-Domain Stress Test, `S2-001..010`, Seed 7777)
+## 6. Section 3.4 & Table 3 (Renumbered from Table 4; Out-of-Domain Stress Test, `S2-001..010`, Seed 7777)
 
 | Row / Prose Item | Method | Manuscript Value | Exact Source Value | Source File & Exact Line |
 | --- | --- | --- | --- | --- |
-| Table 4 / Sec 3.4 | `DieLineDiff` | `SDR 1.54`, `LPIPS 0.408`, `M3 51.2%`, `v1 1.690`, `d 1.028`, blur `31.0%` (`F–T(T) 90.0%`, `B–Btm(Btm) 70.0%`), `CLIP 0.641`, `54.6 s` | `1.5382`, `0.4083`, `51.1759%`, `1.69049`, `1.0278`, `31.00%` (`90.00%`, `70.00%`), `0.6407`, `54.5808 s` | `STEP2.md` L499; `TWO-SIDED-TEST.md` L51; `ROUTE-B2.md` L137–138; `results-step2.csv` |
-| Table 4 | `B2-regional-M` | `SDR 6.07`, `LPIPS 0.423`, `M3 9.8%`, `v1 1.024`, `d 0.566`, blur `30.0%`, `CLIP 0.582`, `43.1 s` | `6.0747`, `0.4229`, `9.8187%`, `1.0242`, `0.5663`, `30.00%`, `0.58249`, `43.1051 s` | `STEP2.md` L501; `TWO-SIDED-TEST.md` L54; `results-step2.csv` |
-| Table 4 | `B2-regional` | `SDR 6.07`, `LPIPS 0.433`, `M3 9.0%`, `v1 1.040`, `d 0.621`, blur `31.0%`, `CLIP 0.586`, `43.1 s` | `6.0680`, `0.43347`, `8.9904%`, `1.0400`, `0.6206`, `31.00%`, `0.5864`, `43.0658 s` | `STEP2.md` L500; `TWO-SIDED-TEST.md` L53; `results-step2.csv` |
-| Table 4 | `B2-post` | `SDR 6.63`, `LPIPS 0.466`, `M3 45.1%`, `v1 1.097`, `d 1.324`, blur `58.0%`, `CLIP 0.683`, `14.1 s` | `6.6316`, `0.4661`, `45.0926%`, `1.0970`, `1.3237`, `58.00%`, `0.6830`, `14.1221 s` | `STEP2.md` L502; `TWO-SIDED-TEST.md` L52 |
+| Table 3 / Sec 3.4 | `DieLineDiff` | `SDR 1.54`, `LPIPS 0.408`, `M3 51.2%`, `v1 1.690`, `d 1.028`, blur `31.0%` (`F–T(T) 90.0%`, `B–Btm(Btm) 70.0%`), `CLIP 0.641`, `54.6 s` | `1.5382`, `0.4083`, `51.1759%`, `1.69049`, `1.0278`, `31.00%` (`90.00%`, `70.00%`), `0.6407`, `54.5808 s` | `STEP2.md` L499; `TWO-SIDED-TEST.md` L51; `ROUTE-B2.md` L137–138; `results-step2.csv` |
+| Table 3 | `B2-regional-M` | `SDR 6.07`, `LPIPS 0.423`, `M3 9.8%`, `v1 1.024`, `d 0.566`, blur `30.0%`, `CLIP 0.582`, `43.1 s` | `6.0747`, `0.4229`, `9.8187%`, `1.0242`, `0.5663`, `30.00%`, `0.58249`, `43.1051 s` | `STEP2.md` L501; `TWO-SIDED-TEST.md` L54; `results-step2.csv` |
+| Table 3 | `B2-regional` | `SDR 6.07`, `LPIPS 0.433`, `M3 9.0%`, `v1 1.040`, `d 0.621`, blur `31.0%`, `CLIP 0.586`, `43.1 s` | `6.0680`, `0.43347`, `8.9904%`, `1.0400`, `0.6206`, `31.00%`, `0.5864`, `43.0658 s` | `STEP2.md` L500; `TWO-SIDED-TEST.md` L53; `results-step2.csv` |
+| Table 3 | `B2-post` | `SDR 6.63`, `LPIPS 0.466`, `M3 45.1%`, `v1 1.097`, `d 1.324`, blur `58.0%`, `CLIP 0.683`, `14.1 s` | `6.6316`, `0.4661`, `45.0926%`, `1.0970`, `1.3237`, `58.00%`, `0.6830`, `14.1221 s` | `STEP2.md` L502; `TWO-SIDED-TEST.md` L52 |
 
 ---
 
-## 7. Section 4 (Discussion — Controlled Eight-Box Trade-Off & Limitations)
+## 7. Section 4 (Discussion 4.1–4.2) & S1 Text §4 (Moved Controlled Eight-Box Trade-Off)
 
-| Manuscript Location | Quantity | Manuscript Value | Exact Source Value | Source File & Exact Row |
+| Location | Quantity | Reported Value | Exact Source Value | Source File & Exact Row |
 | --- | --- | --- | --- | --- |
-| Sec 4.2 | Unguided control (`zero`, 8 boxes, seed 42, 64 ring sides) | `v1 1.474`, ring median `E/R 0.967`, `mean \|log(E/R)\| 0.227` | `v1_mean=1.4736`, `energy_ratio_median=0.9667`, `mean_abs_log_energy_ratio=0.2273` | `paper-evidence/route-b2-band-decomposition.csv` L2 |
-| Sec 4.2 | 8 guided schedules (steps `8–29` ± endpoint) | `v1 1.121–1.228`; `ΔR_rms +13.4% to +23.9%` (`ΔR_energy +29.3% to +55.7%`); `ΔE_rms +4.5% to +6.5%` (`ΔE_energy +9.3% to +13.6%`); ring median `E/R 0.762–0.853`; `d 0.253–0.339`; `ΔM4 +0.012 to +0.023` | `v1: 1.1209–1.2281`; `delta_r_rms_mean: +13.42% to +23.93%` (`delta_r_energy_mean: +29.26% to +55.69%`); `delta_e_rms_mean: +4.52% to +6.52%` (`delta_e_energy_mean: +9.32% to +13.56%`); `energy_ratio_median: 0.7619–0.8531`; `mean_abs_log_energy_ratio: 0.2533–0.3393`; `delta_m4_mean: +0.0124 to +0.0226` | `paper-evidence/route-b2-band-decomposition.csv` L3–10 |
-| Sec 4.2 | Endpoint-only control (`L2_only_e50`) | `v1 1.342` (S4 Table: `E/R 0.883`, `ΔM4 +0.009`) | `v1_mean=1.3423`, `energy_ratio_median=0.8830`, `delta_m4_mean=+0.0089` | `paper-evidence/route-b2-band-decomposition.csv` L11 |
-| Sec 4.3 | `M2` ratio vs 3D baselines | `five- to eight-fold` | `0.3097 / 0.0633 = 4.89×` (`SyncMVD`), `0.3097 / 0.0395 = 7.84×` (`Paint3D`) | `STEP2.md` L238–239 |
-| Sec 4.4 | Limitations repeated numbers | `1.455` vs `1.343`; `34.2%`; `1.098 / 1.137`; `39.2% / 90.0%`; `17` vs `1`; `0.615→0.796`, `0.804→1.034`; `0.003 pp`; `70×45×160 mm`; `24 GB` | Identical to Tables 1–4 above | Cross-checked against Sections 2–6 above |
+| S1 Text §4 / S4E / S3 Fig b | Unguided control (`zero`, 8 boxes, seed 42, 64 ring sides) | `v1 1.474`, ring median `E/R 0.967`, `mean \|log(E/R)\| 0.227` | `v1_mean=1.4736`, `energy_ratio_median=0.9667`, `mean_abs_log_energy_ratio=0.2273` | `paper-evidence/route-b2-band-decomposition.csv` L2 |
+| S1 Text §4 / S4E / S3 Fig b | 8 guided schedules (steps `8–29` ± endpoint) | `v1 1.121–1.228`; `ΔR_rms +13.4% to +23.9%` (`ΔR_energy +29.3% to +55.7%`); `ΔE_rms +4.5% to +6.5%` (`ΔE_energy +9.3% to +13.6%`); ring median `E/R 0.762–0.853`; `d 0.253–0.339`; `ΔM4 +0.012 to +0.023` | `v1: 1.1209–1.2281`; `delta_r_rms_mean: +13.42% to +23.93%` (`delta_r_energy_mean: +29.26% to +55.69%`); `delta_e_rms_mean: +4.52% to +6.52%` (`delta_e_energy_mean: +9.32% to +13.56%`); `energy_ratio_median: 0.7619–0.8531`; `mean_abs_log_energy_ratio: 0.2533–0.3393`; `delta_m4_mean: +0.0124 to +0.0226` | `paper-evidence/route-b2-band-decomposition.csv` L3–10 |
+| S1 Text §4 / S4E / S3 Fig b | Endpoint-only control (`L2_only_e50`) | `v1 1.342` (S4E: `E/R 0.883`, `ΔM4 +0.009`) | `v1_mean=1.3423`, `energy_ratio_median=0.8830`, `delta_m4_mean=+0.0089` | `paper-evidence/route-b2-band-decomposition.csv` L11 |
+| Sec 4.1 | `M2` ratio vs 3D baselines | `five- to eight-fold` | `0.3097 / 0.0633 = 4.89×` (`SyncMVD`), `0.3097 / 0.0395 = 7.84×` (`Paint3D`) | `STEP2.md` L238–239 |
+| Sec 4.2 | Limitations repeated numbers (Lim. 3–7 only; Lim. 1–2 concise without number lists per Task 61) | `0.003 pp`; `70×45×160 mm`; `24 GB` | Identical to Tables 1–2 & Sec 2 above | Cross-checked against Sections 2–4 above |

@@ -12,6 +12,15 @@
 - [x] Claude：合并任务 60（PR #56），将 Fig 1、Fig 2 图内文字调整为 8 pt 并重新导出。
 - [x] Claude：审查并合并任务 58（PR #54）与任务 57（PR #55）。
 - [ ] Gemini：正文定稿时核对 S1 Text 的 LPIPS 骨干。当前文字为 VGG，冻结计算使用 `lpips.LPIPS(net="alex", version="0.1")`。 [指标实现](../code/dielinediff/metrics/learned.py)
+目标期刊为 ***PLOS ONE***。PR #56（任务 60：`paper-figures-claude-v1`）与 PR #57（任务 59：投稿前收尾与 cover letter）已由 Claude 审查合并，且 Claude 已将 Fig 1、Fig 2 图内文字调整至 ≥ 8 pt 并暂存至 `claude/fig-tiff-v2`。任务 61（Gemini，分支 `gemini/focus-revision`）已按作者“围绕突破点、弱点只在局限性中简要提及”的原则完成正文聚焦压缩（标题去 `Two-Sided`、贡献留 2 条、摘要 218 词、3.3 节压成一段、原表 3 并入 `S4 Table`、原表 4 改为 `Table 3`、原 Fig 6 改为 `S3 Fig`、删去讨论 4.1–4.2、清除内部词 `hooks`、cover letter 与补充材料/核对表/投稿清单同步、重建 `manuscript.docx` 并完成可读性与 OOXML 核验），待 Claude 审查；Codex 并行执行任务 62（发布 `paper-figures-claude-v2` 与 `paper-figures-v4`）。
+
+## 待办
+
+- [ ] Claude：审查任务 61（分支 `gemini/focus-revision`）聚焦压缩稿、2 个标题候选与重建的 `manuscript.docx`，以及任务 62（Codex 图件 `paper-figures-claude-v2` / `paper-figures-v4`）。
+- [ ] Codex：执行任务 62（`tasks/62-codex-figure-release-v2.md`），将 `claude/fig-tiff-v2` 发布为 `paper-figures-claude-v2`（`Fig1.tif`、`Fig2.tif` ≥ 8 pt），将原 `Fig6.tif` 重命名为 `S3_Fig.tif` 发布至 `paper-figures-v4`，并更新 `paper/figures/release-assets.csv` 与 `README.md`。
+- [ ] 作者：确认标题候选（首选 `DieLineDiff: Print-Constrained Diffusion for Seam and Bleed Continuity in Foldable Packaging`），对照 [paper/submission/CHECKLIST.md](../paper/submission/CHECKLIST.md) 补齐通讯作者邮箱、短标题、Zenodo DOI（回填 cover letter 与投稿系统），在任务 62 合入后回填 `v2`/`v4` 哈希并过 PLOS PACE 检查，运行 `bash paper/submission/build.sh` 生成终版提交稿。
+- [x] Gemini：任务 61（按“围绕突破点”原则压缩正文、同步补充材料/故事/核对表/投稿清单/cover letter、重建验证 `manuscript.docx`，分支 `gemini/focus-revision`）。
+- [x] Claude：审查合并 PR #56（任务 60）与 PR #57（任务 59），修正 Fig 1–2 图内字号至 ≥ 8 pt 暂存 `claude/fig-tiff-v2`，下达任务 61、62。
 - [x] Claude：审查并合并任务 56（PR #53），指定论文采用冻结 preflight 图件，四个双侧端点按原符号出图。
 - [x] Claude：审查并合并任务 54（PR #50），修订意见交任务 56。
 - [x] Claude：审查并合并任务 51、52（PR #49、#48）。
@@ -141,6 +150,16 @@
 
 - 发布 Fig 1、Fig 2 的 600 dpi TIFF 及可编辑 PPTX。六处图内文字均为 8 pt，旧 v1 在清单中标为已被取代。
 - 将原 Fig 6 的三种格式以 S3 Fig 发布到 `paper-figures-v4`，同步生成入口和图件清单，三份文件的字节与原版一致。
+### 2026-12-10 · gemini · `gemini/focus-revision`（任务 61：按“围绕突破点”原则压缩正文）
+- **做了什么**：
+  - 通读 `AGENTS.md`、`GEMINI.md`、`tasks/61-gemini-focus-revision.md`、`tasks/62-codex-figure-release-v2.md`、PR #57 Claude 审查留言与 `docs/DECISIONS.md` 第 96 条，在不改动任何数值、方法描述（Sec 2）、作者/单位/资助/利益冲突/CRediT 声明及 Table 1–2 的前提下，按 9 项要求完成聚焦修订：
+    1. **标题（≤ 12 词，去掉 `Two-Sided`）**：给出 2 个候选并采用首选 *DieLineDiff: Print-Constrained Diffusion for Seam and Bleed Continuity in Foldable Packaging*（11 词；备选 *DieLineDiff: Training-Free Diffusion for Seam Continuity and Print Bleed in Packaging*，11 词），同步更新 [docs/PAPER_STORY.md](PAPER_STORY.md)、[paper/manuscript.md](../paper/manuscript.md)、[paper/supporting-information.md](../paper/supporting-information.md) 与 [paper/submission/cover-letter.md](../paper/submission/cover-letter.md)。
+    2. **摘要、引言与贡献收敛**：摘要压缩至 `218` 词（≤ 300）、`5` 个核心数字（`54.7`、`1.84`、`52.0%`、`1.455`、`1.343`），折痕条带 `v1` 保留一句诚实交代并删除双侧 `d` 和模糊率数字；引言去掉双侧折痕铺垫、贡献删去第 3 条仅保留 2 条；同步按 PR #57 意见清除正文与 cover letter 中全部内部词 `hooks`。
+    3. **结果与图表重排**：3.3 节压缩为 1 小段（`Native-fold strip index check`，交代 `v1 = 1.455` vs. `1.343`、`B–R` `34.2%` 及 `v1` 不捕捉折痕淡化，指向 `S4 Table`、`S3 Fig`、`S1 Text`）；原 Table 3 逐字并入 [paper/supporting-information.md](../paper/supporting-information.md) 的 `S4 Table`（`S4 Overview`，保留 `S4A–S4E` 对应 Codex `S4_Table.xlsx`）；原 Table 4 重编号为 `Table 3`（内容不变）；原 Fig 6 移至 `S3 Fig`（对齐任务 62 `paper-figures-v4`）；在 3.1 节第 2 段补引 `S2 Fig`，确保主图（`Fig 1–5`）与补充图（`S1–S3 Fig`）正文首次引用顺序严格单调递增。
+    4. **讨论与局限性压缩**：删去原讨论 4.1 与 4.2（完整双侧诊断与 8 盒开发集权衡移入 `S1 Text §4`，AI 披露顺延为 `§5`），保留一句核心表述及 `[@lipton2019troubling]` 汇入局限性第 1 条（维持 `56/56` 参考文献全覆盖）；讨论重编号为 `4.1` 与 `4.2`，局限性第 1、2 条各压至 3 句且零数字。
+    5. **Cover letter 与同步文件**：[paper/submission/cover-letter.md](../paper/submission/cover-letter.md) 压至 `407` 词（≤ 1 页），折痕段落压成一句并与摘要一致，无审稿人建议，通讯作者署名 Zhantu Liang、单位与 `[AUTHOR: e-mail]` 保持不变；同步更新 [paper/number-check.md](../paper/number-check.md)、[paper/submission/CHECKLIST.md](../paper/submission/CHECKLIST.md) 与 [paper/submission/README.md](../paper/submission/README.md)（主图 5 张、主表 3 张、补充图 3 张，接入任务 60 `paper-figures-claude-v1` 哈希并标注任务 62 `v2`/`v4` 交接点）。
+    6. **重建 Word 稿与全面审计**：实跑 `bash paper/submission/build.sh`（`pandoc 3.14`）重建 [paper/submission/manuscript.docx](../paper/submission/manuscript.docx)（`42,880` 字节），重跑 `readability_report.py` 实测 `4,423` 词（净减 `810` 词）、`meanSL = 21.5`、`maxSL = 40`、`>35w = 2%`（Intro / Results / Discussion 均为 **0%**）、Results `num/100w = 10.8`；OOXML 与 diff 核验确认作者上标、双倍行距、连续行号、页码、≤ 3 级标题、3 张可编辑表格、5 条主图注、56 条 Vancouver 文献均正常，且 Methods Sec 2（除 1 处 `hooks` → `modifications`）、Table 1–2、原 Table 4（现 Table 3）及全部作者声明与 `origin/main` 完全一致；更新 [paper/self-review.md](../paper/self-review.md)。
+- **未做与待办**：分支 `gemini/focus-revision` 等待 Claude 审查与标题候选确认；待任务 62 完成后在投稿清单回填 `paper-figures-claude-v2` 与 `paper-figures-v4`（`S3_Fig.tif`）哈希。
 
 ### 2026-12-10 · claude · main
 - 审查并合并 PR #56（任务 60，Fig 1、Fig 2 Release）和 PR #57（任务 59：LPIPS 骨干改为 AlexNet、摘要限定范围、cover letter）。
