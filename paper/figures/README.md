@@ -1,35 +1,35 @@
 # DieLineDiff 论文图件
 
-图号按正文首次引用的顺序排列。图件下载地址、字节数和 SHA-256 见 [发布清单](release-assets.csv)，选盒、裁块、缝位坐标与源图哈希见 [素材回执](native-figures-manifest.json)。 [Fig 1–2 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-claude-v1) · [Fig 5 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v3) · [其余图件 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v2)
+图号按正文首次引用的顺序排列。图件下载地址、字节数和 SHA-256 见 [发布清单](release-assets.csv)，选盒、裁块、缝位坐标与源图哈希见 [素材回执](native-figures-manifest.json)。 [Fig 1–2 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-claude-v2) · [Fig 5 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v3) · [S3 Fig Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v4) · [其余图件 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v2)
 
 | 图件 | 内容 | 下载 |
 | --- | --- | --- |
-| Fig 1 | 刀版结构、折叠效果和原像素对比 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v1/Fig1.tif) · [可编辑 PPTX](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v1/fig1.pptx) |
-| Fig 2 | DieLineDiff 方法流程 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v1/Fig2.tif) · [可编辑 PPTX](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v1/fig2.pptx) |
+| Fig 1 | 刀版结构、折叠效果和原像素对比 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig1.tif) · [可编辑 PPTX](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/fig1.pptx) |
+| Fig 2 | DieLineDiff 方法流程 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig2.tif) · [可编辑 PPTX](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/fig2.pptx) |
 | Fig 1 素材 | 同盒预检整版、白翼展示版、同位裁块与折叠渲染 | [素材说明](fig1-assets/README.md) · [ZIP](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig1-assets.zip) |
 | Fig 3 | 七方法主结果与耗时 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig3.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig3.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig3.png) |
 | Fig 4 | 四盒五方法原像素比较 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig4.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig4.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig4.png) |
 | Fig 5 | A1–A13 配对效应量 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v3/Fig5.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v3/Fig5.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v3/Fig5.png) |
-| Fig 6 | 双侧折线分布与 8 盒带能量权衡 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig6.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig6.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig6.png) |
 | S1 Fig | 刀版与环带、盖面坐标配准 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S1_Fig.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S1_Fig.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S1_Fig.png) |
 | S2 Fig | TEST 扩展案例与压力测试原像素比较 | TEST [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_TEST.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_TEST.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_TEST.png) · 压力 [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_Stress.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_Stress.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_Stress.png) |
+| S3 Fig | 双侧折线分布与 8 盒带能量权衡 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v4/S3_Fig.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v4/S3_Fig.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v4/S3_Fig.png) |
 
 ## Fig 1–2 的 TIFF 投稿自查
 
-两份 TIFF 取自 Claude 的暂存提交 `7c97c6d`，两份可编辑 PPTX 取自 `main` 的 `c842d7b`。四个 Release 下载文件的 SHA-256 均与暂存清单一致。 [文件大小与 SHA-256](release-assets.csv)
+两份 TIFF 来自暂存提交 `8642b9d`，两份 PPTX 来自 `main` 提交 `c20ee2d`。四份原件与正式下载文件的 SHA-256 均与 Claude 的暂存清单一致。发布清单中 `current` 为当前文件，`superseded` 为已由 v2 取代的 v1 原件。 [文件大小与 SHA-256](release-assets.csv) · [v1 历史归档](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-claude-v1)
 
 | 文件 | 像素尺寸 | 印刷尺寸（英寸） | 分辨率 | 文件大小（字节） |
 | --- | ---: | ---: | ---: | ---: |
-| `Fig1.tif` | 4200 × 1967 | 7.000 × 3.278 | 600 × 600 dpi | 5,854,606 |
-| `Fig2.tif` | 4200 × 1717 | 7.000 × 2.862 | 600 × 600 dpi | 6,407,516 |
+| `Fig1.tif` | 4200 × 1967 | 7.000 × 3.278 | 600 × 600 dpi | 5,856,728 |
+| `Fig2.tif` | 4200 × 1717 | 7.000 × 2.862 | 600 × 600 dpi | 6,408,188 |
 
-两张 TIFF 均为 RGB（每通道 8 位）、LZW 压缩、单页、已扁平化且无 alpha 通道。宽度、分辨率和文件大小符合要求。图内字号由 SVG 母版和 PPTX 源核实为 **7 pt**，低于 PLOS ONE 的 **8–12 pt** 要求。Release 保留原始字节，投稿版需由 Claude 调整字号并重新导出。 [PLOS ONE 图件规范](https://journals.plos.org/plosone/s/figures#loc-text-within-figures) · [Claude 图件源文件](claude/README.md)
+两张 TIFF 均为单页扁平 RGB（每通道 8 位）、LZW 压缩、无 alpha 通道，文件均小于 10 MB。按 7 英寸印刷宽度核对，SVG 母版与 PPTX 的六处文字均为 **8 pt**，达到 PLOS ONE 要求的 8–12 pt。两份 PPTX 的文本均指定 Arial。完整解码后目视检查，文字清晰，未见裁切或重叠。 [PLOS ONE 图件规范](https://journals.plos.org/plosone/s/figures) · [Claude 图件源文件](claude/README.md)
 
 ## 数据图口径
 
 - Fig 3 使用 TEST preflight 的 40 盒 × 三个种子。先在盒内平均种子，点为 40 盒均值，线为按盒重采样的 95% BCa 区间。前三个面板的星号来自 STEP2 对应方法的归档 Holm 校正结果，耗时散点同时展示两个轴的盒级区间。 [逐盒结果](../../docs/experiments/E02/results-step2.csv) · [统计归档](../../docs/experiments/E02/step2-stats.json)
 - Fig 5 的横轴为 STEP2 归档的配对秩双列相关 `r ∈ [−1, 1]`。圆点按预设的恶化方向对齐，正值表示消融后变差。菱形为 A6 盖缝 ΔE00、A10 两个盖环能量比和 A11 贴折能量，采用 Ablation 减 DieLineDiff 的原始符号，图例标为 “two-sided endpoint”。两类标记均以实心表示 Wilcoxon 的 Holm `p < 0.05`，空心表示 `p ≥ 0.05`。右列给出 Ablation 减 DieLineDiff 的原单位均值差及其 95% BCa 区间。A5 的 OOG 用 raw，其余用 preflight。 [统计归档](../../docs/experiments/E02/step2-stats.json)
-- Fig 6a 使用七个主方法的 TEST 折侧数据，每方法×折线×侧各 120 个盒×种子。ln(E/R) 的箱体、须和离群值仍从完整观测计算，显示范围为 [−4, 3]。边缘箭头的数字合计该折侧七个方法落在相应界外的观测，共 508 个低于 −4、3 个高于 3。Fig 6b 保持原八盒描述性散点，横轴 v1、纵轴环带八侧 E/R 中位数、色阶 ΔM4。 [TEST 折侧归档](../../docs/experiments/E02/two-sided-test.csv) · [八盒带能量分解](../../docs/experiments/E02/paper-evidence/route-b2-band-decomposition.csv)
+- S3 Fig 原为 Fig 6。图内仅使用面板标记，v4 的 TIFF、PDF、PNG 与 v2 的三个原文件逐字节一致。面板 a 使用七个主方法的 TEST 折侧数据，每方法×折线×侧各 120 个盒×种子。ln(E/R) 的箱体、须和离群值仍从完整观测计算，显示范围为 [−4, 3]。边缘箭头的数字合计该折侧七个方法落在相应界外的观测，共 508 个低于 −4、3 个高于 3。面板 b 展示原八盒描述性散点，横轴 v1、纵轴环带八侧 E/R 中位数、色阶 ΔM4。 [TEST 折侧归档](../../docs/experiments/E02/two-sided-test.csv) · [八盒带能量分解](../../docs/experiments/E02/paper-evidence/route-b2-band-decomposition.csv)
 - S1 Fig 用冻结 RTE 几何绘制 1280 × 1024 环带及 2× 紧贴盖面画布。条纹代表环带缓冲或贴合盖面的冻结侧条，四个侧面共享配色和标签。 [坐标配准来源](../../docs/experiments/E02/REPORT.md) · [盖面几何来源](../../docs/experiments/E02/CAPGEOM.md)
 
 ## 原像素比较与 Fig 1 素材

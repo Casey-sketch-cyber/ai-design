@@ -363,7 +363,7 @@ def _fold_boxes(fig, spec, archive):
                 rows = [source[method][(*case, fold, face)] for case in TEST_CASES]
                 energy = np.asarray([float(row["energy_ratio"]) for row in rows])
                 if not np.all(np.isfinite(energy) & (energy > 0)):
-                    raise ValueError(f"Fig 6 requires finite positive archived E/R: {method}/{fold}/{face}")
+                    raise ValueError(f"S3 Fig requires finite positive archived E/R: {method}/{fold}/{face}")
                 values[method, fold, face] = np.log(energy)
     offsets = np.linspace(-0.54, 0.54, len(PLOT_METHODS))
     faces_at = np.array([0.0, 1.46])
@@ -419,7 +419,7 @@ def _tradeoff(fig, box, archive):
     if (len(rows) != 10 or len({row["configuration"] for row in rows}) != 10
             or any((row["analysis"], row["seed"], row["n_boxes"], row["n_ring_side_observations"])
                    != ("descriptive", "42", "8", "64") for row in rows)):
-        raise ValueError("Fig 6b needs the archived Task 49 eight-box descriptive results")
+        raise ValueError("S3 Fig panel b needs the archived Task 49 eight-box descriptive results")
     shape = {"zero": "o", "L1": "D", "L3": "^", "L2": "s"}
     labels = {"zero": "Unguided", "L1": "Steps 8–29", "L3": "8–29 + endpoint", "L2": "Endpoint only"}
     band = box.subgridspec(1, 3, width_ratios=(5.7, 0.17, 1.85), wspace=0.42)
@@ -429,7 +429,7 @@ def _tradeoff(fig, box, archive):
     points = [tuple(float(row[field]) for field in ("v1_mean", "energy_ratio_median", "delta_m4_mean"))
               for row in rows]
     if not np.isfinite(points).all():
-        raise ValueError("Non-finite archived values in Fig 6b")
+        raise ValueError("Non-finite archived values in S3 Fig panel b")
     for row, (v1, ratio, drift) in zip(rows, points, strict=True):
         key = row["configuration"].split("_", 1)[0]
         ax.scatter(v1, ratio, s=37, marker=shape[key], color=colormap(scale(drift)), edgecolors="#21272A",
@@ -569,7 +569,7 @@ def main():
     font_manager.findfont("Arial", fallback_to_default=False)
     args.output.mkdir(parents=True, exist_ok=True)
     with mpl.rc_context(FIGURE_STYLE):
-        for name, build in (("Fig3", figure3), ("Fig5", figure5), ("Fig6", figure6)):
+        for name, build in (("Fig3", figure3), ("Fig5", figure5), ("S3_Fig", figure6)):
             _export(build(ARCHIVE), args.output, name)
         if args.registration:
             _export(figure_registration(), args.output, "S1_Fig")

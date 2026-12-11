@@ -4,6 +4,14 @@
 
 ## 当前状态
 
+任务 62 发布 8 pt 版 Fig 1、Fig 2，并按任务 61 将原 Fig 6 编为 S3 Fig。当前下载入口和 TIFF 自查见 [论文图件清单](../paper/figures/README.md)。
+
+## 待办
+
+- [ ] Claude：审查任务 62 的图件清单、新版 TIFF 自查和 S3 Fig 编号。
+- [x] Claude：合并任务 60（PR #56），将 Fig 1、Fig 2 图内文字调整为 8 pt 并重新导出。
+- [x] Claude：审查并合并任务 58（PR #54）与任务 57（PR #55）。
+- [ ] Gemini：正文定稿时核对 S1 Text 的 LPIPS 骨干。当前文字为 VGG，冻结计算使用 `lpips.LPIPS(net="alex", version="0.1")`。 [指标实现](../code/dielinediff/metrics/learned.py)
 目标期刊为 ***PLOS ONE***。PR #56（任务 60：`paper-figures-claude-v1`）与 PR #57（任务 59：投稿前收尾与 cover letter）已由 Claude 审查合并，且 Claude 已将 Fig 1、Fig 2 图内文字调整至 ≥ 8 pt 并暂存至 `claude/fig-tiff-v2`。任务 61（Gemini，分支 `gemini/focus-revision`）已按作者“围绕突破点、弱点只在局限性中简要提及”的原则完成正文聚焦压缩（标题去 `Two-Sided`、贡献留 2 条、摘要 218 词、3.3 节压成一段、原表 3 并入 `S4 Table`、原表 4 改为 `Table 3`、原 Fig 6 改为 `S3 Fig`、删去讨论 4.1–4.2、清除内部词 `hooks`、cover letter 与补充材料/核对表/投稿清单同步、重建 `manuscript.docx` 并完成可读性与 OOXML 核验），待 Claude 审查；Codex 并行执行任务 62（发布 `paper-figures-claude-v2` 与 `paper-figures-v4`）。
 
 ## 待办
@@ -138,6 +146,10 @@
 
 ## 工作记录
 
+### 2026-12-10 · Codex · 任务 62 更新论文图件 Release
+
+- 发布 Fig 1、Fig 2 的 600 dpi TIFF 及可编辑 PPTX。六处图内文字均为 8 pt，旧 v1 在清单中标为已被取代。
+- 将原 Fig 6 的三种格式以 S3 Fig 发布到 `paper-figures-v4`，同步生成入口和图件清单，三份文件的字节与原版一致。
 ### 2026-12-10 · gemini · `gemini/focus-revision`（任务 61：按“围绕突破点”原则压缩正文）
 - **做了什么**：
   - 通读 `AGENTS.md`、`GEMINI.md`、`tasks/61-gemini-focus-revision.md`、`tasks/62-codex-figure-release-v2.md`、PR #57 Claude 审查留言与 `docs/DECISIONS.md` 第 96 条，在不改动任何数值、方法描述（Sec 2）、作者/单位/资助/利益冲突/CRediT 声明及 Table 1–2 的前提下，按 9 项要求完成聚焦修订：
