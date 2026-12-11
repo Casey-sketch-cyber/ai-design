@@ -146,6 +146,9 @@
 
 ## 工作记录
 
+### 2026-12-10 · claude · main（2）
+- 作者要求改用 LaTeX：下达任务 66（Codex：按 PLOS 官方 LaTeX 模板生成投稿版 main.pdf，以及插图阅读版 main-reading.pdf；与 md 逐段比对，不改内容）。任务 65 改为以 LaTeX 版为主要核对对象。
+
 ### 2026-12-10 · claude · main（作者新指示）
 - cover letter 日期定为 December 10, 2026。
 - 下达任务 63（Codex：用作者提供的 Zenodo 令牌建草稿、预留 DOI、上传并回填，不发布）、任务 64（Gemini：论文中文版，供作者阅读）、任务 65（Codex：逐项核对 PLOS ONE 投稿格式，纯格式问题直接修，内容问题交 Claude）。

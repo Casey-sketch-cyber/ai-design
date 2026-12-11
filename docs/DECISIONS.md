@@ -94,3 +94,4 @@
 | 2026-12-08 | Fig 5 用菱形展示未预设方向的四个端点，保留消融减 DieLineDiff 的原始秩双列相关符号。空实保持归档的 Holm 显著性。 | PR #53 建议让 A6、A10 和 A11 的四项结果在效应轴上可见。 [Claude 审查](https://github.com/Casey-sketch-cyber/ai-design/pull/53#issuecomment-7521428100) | Claude、Codex |
 | 2026-12-10 | 作者信息定稿：一作 Tianhua Zhao（沈阳工学院艺术与传媒学院）；通讯作者 Zhantu Liang（中国科学院深圳先进技术研究院；深圳职业技术大学超声技术研究所）。无资助，无利益冲突，不提供建议审稿人。CRediT：Zhao 负责 Methodology 与 Writing，Liang 负责 Conceptualization 与 Methodology | 作者提供 | 作者 |
 | 2026-12-10 | 按作者的写作原则（围绕突破点，弱点只在局限性中简要提及）压缩正文：标题去掉 Two-Sided；贡献只保留两条；结果 3.3 压为一小段，原表 3 并入 S4 Table，原 Fig 6 改为 S3 Fig；删去讨论 4.1、4.2。数字与方法描述不变，表 1 的 v1 列照旧如实报告 | 本文的突破点是非原生接缝连续与出血铺满；条带部分在原稿中篇幅过重 | 作者（写作原则）、Claude |
+| 2026-12-10 | 投稿稿改为 PLOS ONE 官方 LaTeX 模板版本（Codex 任务 66），另出一份插图阅读版 PDF 供作者通读；`paper/manuscript.md` 仍是内容的唯一来源 | 作者觉得 Word 稿阅读费劲 | 作者 |

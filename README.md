@@ -15,6 +15,14 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
+## 发给 Codex 的指令（任务 66 · LaTeX 版，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，阅读 AGENTS.md 和 tasks/66-codex-latex.md。
+按 PLOS ONE 官方 LaTeX 模板（从 https://journals.plos.org/plosone/s/latex 下载，不改模板版式）把 paper/manuscript.md 转成 LaTeX，生成投稿版 main.pdf 和插图阅读版 main-reading.pdf，放在 paper/latex/。不改任何文字和数字，转换后与 md 逐段比对并附上比对结果。任务 65 的格式核对改以 LaTeX 版为主。
+在分支 codex/latex 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
 ## 发给 Codex 的指令（任务 63 与 65 · Zenodo 上传与 PLOS 格式核对，直接复制）
 
 ```
