@@ -177,7 +177,7 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | A6 | Cap 6-seam ΔE00 | preflight | 5.9911 | 5.2861 | 0.7050 [0.6052, 0.8090] | 0.6960 | +40/0/−0 | 1e-10 | 0.0056 |
 | A6 | Cap 6-seam LPIPS | preflight | 0.3931 | 0.3854 | 0.0077 [0.0052, 0.0101] | 0.0080 | +35/0/−5 | 2.9e-05 | 0.0056 |
 | A6 | Time (s/box) | preflight | 60.6614 | 54.6776 | 5.9838 [5.8985, 6.0637] | 5.9806 | 40/0/0 | 1e-10 | 0.0056 |
-| A6 | Peak VRAM (MiB) | preflight | 11519.3760 | 10520.3448 | 999.0312 [999.0312, 999.0312] | 999.0312 | 40/0/0 | 1e-10 | 0.0056 |
+| A6 | Peak VRAM (MiB) | preflight | 11519.3760 | 10520.3448 | 999.0313 [999.0313, 999.0313] | 999.0313 | 40/0/0 | 1e-10 | 0.0056 |
 | A7 | Cap 6-seam ΔE00 | preflight | 11.1731 | 5.2861 | 5.8870 [5.3575, 6.4262] | 5.8607 | 40/0/0 | 1e-10 | 0.0056 |
 | A7 | Cap 6-seam LPIPS | preflight | 0.4052 | 0.3854 | 0.0199 [0.0172, 0.0224] | 0.0199 | 40/0/0 | 1e-10 | 0.0056 |
 | A7 | 7-seam SDR | preflight | 3.6264 | 1.8413 | 1.7852 [1.6374, 1.9426] | 1.7622 | 40/0/0 | 1e-10 | 0.0056 |
@@ -284,7 +284,7 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | DieLineDiff | Ring (8 sides) | 960 | 0.9921 | 0.6465 | 1.4784 | 4.27 | 320 | 1.0201 | 0.8497 | 1.3254 | 4.27 | 1.25 |
 | DieLineDiff | Cap (2 sides) | 240 | 0.7269 | 0.2380 | 1.0831 | 29.17 | 80 | 0.6918 | 0.4073 | 0.9585 | 29.17 | 16.25 |
 | DieLineDiff | All (10 sides) | 1200 | 0.9512 | 0.5193 | 1.4273 | 9.25 | 400 | 0.9815 | 0.6691 | 1.2729 | 9.25 | 4.25 |
-| B2 | Ring (8 sides) | 960 | 0.5513 | 0.1858 | 1.1799 | 44.27 | 320 | 0.6218 | 0.3112 | 1.0654 | 44.27 | 33.12 |
+| B2 | Ring (8 sides) | 960 | 0.5513 | 0.1858 | 1.1799 | 44.27 | 320 | 0.6218 | 0.3112 | 1.0654 | 44.27 | 33.13 |
 | B2 | Cap (2 sides) | 240 | 0.5624 | 0.1913 | 0.9193 | 40.83 | 80 | 0.5657 | 0.3332 | 0.7655 | 40.83 | 26.25 |
 | B2 | All (10 sides) | 1200 | 0.5569 | 0.1871 | 1.1290 | 43.58 | 400 | 0.6096 | 0.3157 | 1.0282 | 43.58 | 31.75 |
 | B2-post | Ring (8 sides) | 960 | 0.5520 | 0.1866 | 1.1794 | 44.38 | 320 | 0.6231 | 0.3128 | 1.0608 | 44.38 | 32.81 |
@@ -328,14 +328,14 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | Blur Rate (%) | SyncMVD | 9.25 | 56.25 | -47.00 [-52.58, -39.67] | -50.00 [-55.00, -41.67] | 37/1/2 | 1.819e-11 |
 | Mean d | Paint3D | 0.3618 | 2.0927 | -1.7308 [-1.9890, -1.4936] | -1.7014 [-1.9674, -1.4405] | 40/0/0 | 1.819e-12 |
 | Blur Rate (%) | Paint3D | 9.25 | 67.83 | -58.58 [-63.46, -53.83] | -58.33 [-61.67, -51.67] | 40/0/0 | 1.819e-12 |
-
-*Note:* Differences are DieLineDiff − Reference; negative values favor DieLineDiff. Win/Tie/Loss counts boxes where DieLineDiff is lower / equal / higher than the reference ($N = 40$).
 | Mean d | A1 | 0.3618 | 0.3114 | 0.0504 [0.0142, 0.0973] | 0.0342 [0.0016, 0.0780] | 15/0/25 | 0.04219 |
 | Blur Rate (%) | A1 | 9.25 | 7.42 | 1.83 [0.17, 3.67] | 1.67 [0.00, 3.33] | 12/8/20 | 0.05474 |
 | Mean d | A3 | 0.3618 | 0.4057 | -0.0439 [-0.0956, 0.0119] | -0.0377 [-0.0998, 0.0084] | 21/0/19 | 0.1316 |
 | Blur Rate (%) | A3 | 9.25 | 11.75 | -2.50 [-4.92, -0.08] | -2.50 [-5.00, 0.00] | 21/5/14 | 0.05917 |
 | Mean d | A10 | 0.3618 | 0.3482 | 0.0136 [0.0066, 0.0209] | 0.0130 [0.0060, 0.0204] | 13/0/27 | 0.0006755 |
 | Blur Rate (%) | A10 | 9.25 | 7.25 | 2.00 [1.17, 3.17] | 1.67 [0.00, 3.33] | 1/22/17 | 0.0001068 |
+
+*Note:* Differences are DieLineDiff − Reference; negative values favor DieLineDiff. Win/Tie/Loss counts boxes where DieLineDiff is lower / equal / higher than the reference ($N = 40$).
 
 ### S4C. Per-Fold `v1` Dominance Counts and `B–R` Quantiles (**S1 Data**, 120 Box-Seeds)
 
