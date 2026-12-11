@@ -13,8 +13,8 @@
 | Continuous line numbers (never restarting per page) & page numbers | **Ready** | `<w:lnNumType w:countBy="1" w:restart="continuous"/>` in `word/document.xml` and centered `PAGE` field in `word/footer1.xml`. |
 | Section heading depth ≤ 3 levels | **Ready** | Verified in `manuscript.docx`: Title (`Title` style) + strictly 3 heading levels (`Heading1`, `Heading2`, `Heading3`; zero `Heading4`+). |
 | No footnotes | **Ready** | Zero footnotes in `paper/manuscript.md` and `manuscript.docx`. |
-| Title page: authors, affiliations, superscripts, corresponding email, short title (≤ 100 chars) | **`[AUTHOR]`** | Authors & affiliations already filled in `paper/manuscript.md` (`Tianhua Zhao^1^, Zhantu Liang^2,3^\*`, superscripts verified in `manuscript.docx`). Author only needs to replace `[AUTHOR: corresponding author e-mail]` (and rebuild `manuscript.docx` via `bash paper/submission/build.sh`) and enter a short title (≤ 100 chars, e.g., `DieLineDiff: Print-Constrained Packaging Diffusion`) in Editorial Manager. |
-| Abstract ≤ 300 words, no citations, no keywords in manuscript body | **Ready** | **260 words**, 0 citations, 6 headline numbers, primary seam & bleed scope explicit, no keywords in manuscript body (enter keywords only in Editorial Manager). |
+| Title page: authors, affiliations, superscripts, corresponding email, short title (≤ 100 chars) | **`[AUTHOR]`** | Title updated (`DieLineDiff: Print-Constrained Diffusion for Seam and Bleed Continuity in Foldable Packaging`, 11 words; Candidate 2 available in `docs/PAPER_STORY.md`). Authors & affiliations already filled in `paper/manuscript.md` (`Tianhua Zhao^1^, Zhantu Liang^2,3^\*`, superscripts verified in `manuscript.docx`). Author only needs to replace `[AUTHOR: corresponding author e-mail]` (and rebuild `manuscript.docx` via `bash paper/submission/build.sh`) and enter a short title (≤ 100 chars, e.g., `DieLineDiff: Seam and Bleed Continuity in Foldable Packaging`) in Editorial Manager. |
+| Abstract ≤ 300 words, no citations, no keywords in manuscript body | **Ready** | **218 words**, 0 citations, 5 headline numbers (`54.7`, `1.84`, `52.0%`, `1.455`, `1.343`), primary seam & bleed breakthrough centered, no keywords in manuscript body (enter keywords only in Editorial Manager). |
 
 ---
 
@@ -29,29 +29,28 @@
 
 ---
 
-## 3. Tables (Editable In-Text Word Objects)
+## 3. Tables (Editable In-Text Word Objects — 3 Main Tables)
 
 | Requirement (PLOS ONE) | Status | Verification / Action |
 | --- | --- | --- |
-| Tables placed directly in manuscript after first citation as editable cell-based Word tables | **Ready** | All 4 tables (`Table 1`–`Table 4`) verified as native `<w:tbl>` objects in `manuscript.docx` (no images, no nested tables, no text boxes). |
+| Tables placed directly in manuscript after first citation as editable cell-based Word tables | **Ready** | All 3 main tables (`Table 1` benchmark, `Table 2` ablations, `Table 3` out-of-domain stress test; former Table 3 merged into `S4 Table`) verified as native `<w:tbl>` objects in `manuscript.docx` (no images, no nested tables, no text boxes). |
 | Black text, unshaded cells, concise caption above table | **Ready** | `Table` style in `reference.docx` enforces black horizontal rules, `#000000` text, zero background shading, and compact single-spaced 9.5 pt cells. |
-| Final visual width check on wide tables (`Table 1`, `Table 3`) | **`[AUTHOR]`** | Open `paper/submission/manuscript.docx` in Microsoft Word / LibreOffice before upload to verify `Table 1` (15 cols) and `Table 3` (9 cols) wrap cleanly within page margins (adjust column widths or landscape section if preferred). |
+| Final visual width check on wide table (`Table 1`) | **`[AUTHOR]`** | Open `paper/submission/manuscript.docx` in Microsoft Word / LibreOffice before upload to verify `Table 1` (15 cols) wraps cleanly within page margins (adjust column widths or landscape section if preferred). |
 
 ---
 
-## 4. Figures (Separate High-Resolution Uploads — All Frozen `preflight` Outputs)
+## 4. Main Figures (5 Separate High-Resolution Uploads — All Frozen `preflight` Outputs)
 
 *PLOS ONE figure specifications: **TIFF** (LZW compression) or **EPS**; **300–600 dpi**; width **2.63–7.50 in (6.68–19.05 cm)**; max height **8.75 in (22.23 cm)**; file size **< 10 MB** per file; fonts **Arial, Times, or Symbol (8–12 pt)**; captions placed in manuscript right after first-citation paragraph (bold **`Fig N.`**); upload figure files separately (do **not** embed in `manuscript.docx`).*
 
 | File | First Citation | Source / Release | Size | SHA-256 & Spec Check |
 | --- | --- | --- | ---: | --- |
-| `Fig1.tif` | Sec 1 P4 | Release `paper-figures-claude-v1` *(pending Codex Task 60; exported 600 dpi LZW TIFF, 7.0 in wide from `paper/figures/claude/fig1/`)* | Pending | Pending Task 60 SHA-256; update once `paper-figures-claude-v1` is published. |
-| `Fig2.tif` | Sec 2.2 | Release `paper-figures-claude-v1` *(pending Codex Task 60; exported 600 dpi LZW TIFF, 7.0 in wide from `paper/figures/claude/fig2/`)* | Pending | Pending Task 60 SHA-256; update once `paper-figures-claude-v1` is published. |
+| `Fig1.tif` | Sec 1 P4 | Current: [paper-figures-claude-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v1/Fig1.tif) *(superseded once Codex Task 62 publishes `paper-figures-claude-v2` with ≥ 8 pt text)* | 5.85 MB (5,854,606 B) | `v1`: `8d8e690e02935b5b2d6bdc4ae78a1c983ef4ae97ea72546442e0cdd3692fc2f4` · 600 dpi LZW RGB, 7.00 in wide; update to `paper-figures-claude-v2` (≥ 8 pt text) once Task 62 merges. |
+| `Fig2.tif` | Sec 2.2 | Current: [paper-figures-claude-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v1/Fig2.tif) *(superseded once Codex Task 62 publishes `paper-figures-claude-v2` with ≥ 8 pt text)* | 6.41 MB (6,407,516 B) | `v1`: `fbc3189282a3eaf7d59f3985da65904bbf0f129f746bf0c36f2954d70b0bb059` · 600 dpi LZW RGB, 7.00 in wide; update to `paper-figures-claude-v2` (≥ 8 pt text) once Task 62 merges. |
 | `Fig3.tif` | Sec 3.1 P1 | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig3.tif) | 0.81 MB (813,072 B) | `3e487f8f9f68acbea7e7c57a610598c5d03350b4e6fa41dc1356fb474d99c773` · 600 dpi LZW RGB TIFF, Arial, ≤ 19.05 cm. |
 | `Fig4.tif` | Sec 3.1 P2 | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig4.tif) | 6.55 MB (6,553,340 B) | `a21fce53d88af2e6dc2d461fbf8f055473f16663e976f4d08e3e381d063fd88d` · 600 dpi LZW RGB TIFF, 2×/3× nearest-neighbor + exterior ticks. |
 | `Fig5.tif` | Sec 3.2 P1 | [paper-figures-v3](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v3/Fig5.tif) | 1.43 MB (1,429,554 B) | `3ad84329fb99ff9f763eb119636712ad66991561c6511a93caf74ce8343cbaf9` · 600 dpi LZW RGB TIFF, circles (directional) + diamonds (two-sided endpoints). |
-| `Fig6.tif` | Sec 3.3 P2 / 4.2 | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig6.tif) | 1.02 MB (1,024,572 B) | `60db04d3b3157796617af224cb9e235cd23a51f57497163163bde69eadbd55a4` · 600 dpi LZW RGB TIFF, `[-4, 3]` axis + out-of-range counts (508 / 3). |
-| PLOS PACE check | `Fig1.tif`–`Fig6.tif` | https://pacev2.apexcovantage.com/ | — | **`[AUTHOR]`:** Run PLOS PACE pre-submission diagnostic on all 6 TIFF files before final upload. |
+| PLOS PACE check | `Fig1.tif`–`Fig5.tif` | https://pacev2.apexcovantage.com/ | — | **`[AUTHOR]`:** Run PLOS PACE pre-submission diagnostic on all 5 main TIFF files before final upload. |
 
 ---
 
@@ -59,14 +58,15 @@
 
 | File Label | Upload Filename | Source / Release | Size | SHA-256 & Action |
 | --- | --- | --- | ---: | --- |
-| **S1 Text** | `S1_Text.pdf` *(or `.docx`)* | `paper/supporting-information.md` (S1 Text section; AlexNet LPIPS v0.1 corrected) | < 1 MB | **`[AUTHOR]`:** Export S1 Text section of `paper/supporting-information.md` to PDF/DOCX (< 10 MB) before upload. |
+| **S1 Text** | `S1_Text.pdf` *(or `.docx`)* | `paper/supporting-information.md` (S1 Text §§1–5; includes AlexNet LPIPS v0.1 and development-set crease trade-off analysis) | < 1 MB | **`[AUTHOR]`:** Export S1 Text section of `paper/supporting-information.md` to PDF/DOCX (< 10 MB) before upload. |
 | **S1 Table** | `S1_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S1_Table.xlsx) | 11.6 KB (11,578 B) | `f4988f203e21cc1f5899f56096ac2886ff233ff03f24f4815b96043ae44a5476` · Ready (< 10 MB). |
 | **S2 Table** | `S2_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S2_Table.xlsx) | 11.1 KB (11,106 B) | `8645856154ab894a977154a78bc3428993c75438dcaff6d1a2c2aff641babc66` · Ready (< 10 MB). |
 | **S3 Table** | `S3_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S3_Table.xlsx) | 18.0 KB (17,994 B) | `29ec225bfd1ef1bf9cda64dedfb62ac6ee2dba4e88f8cc43c02b3caf77988bc5` · Ready (< 10 MB). |
-| **S4 Table** | `S4_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S4_Table.xlsx) | 17.7 KB (17,673 B) | `dadb156df4cb8d76910ee70e3959ff97b0d027fff66c46065da02707fcf9ee88` · Ready (< 10 MB). |
+| **S4 Table** | `S4_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S4_Table.xlsx) | 17.7 KB (17,673 B) | `dadb156df4cb8d76910ee70e3959ff97b0d027fff66c46065da02707fcf9ee88` · Ready (< 10 MB; consolidated overview table also documented in `paper/supporting-information.md`). |
 | **S1 Data** | `S1_Data.zip` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S1_Data.zip) | 3.78 MB (3,780,412 B) | `72531876b3b8f11c56aa32edaf7d813637a38d3caaa909918b18c556c5c1ff67` · Ready (< 10 MB; includes English data dictionary). |
 | **S1 Fig** | `S1_Fig.tif` | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S1_Fig.tif) | 1.24 MB (1,241,416 B) | `d80940a32b17dc6ff9a2c5deb749410493db58513800032b3dd3bc3387c9ee9e` · Ready (< 10 MB). |
-| **S2 Fig** | `S2_Fig_TEST.tif` & `S2_Fig_Stress.tif` | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v2) | 4.97 MB + 2.92 MB | TEST `a864872a316ac57ca16e7ffbc15495325d3961e7a810d0a7b9f2f278a6d68044`; Stress `9c02e790b332a62b97c5d78d277fface52b7b1c60ba2ef0e44326458f9d1c11d`. **`[AUTHOR]`:** Per PLOS ONE 1:1 file-to-caption rule, either merge into one `S2_Fig.pdf` (< 10 MB) or split manuscript caption into `S2 Fig` (TEST) and `S3 Fig` (Stress) before upload. |
+| **S2 Fig** | `S2_Fig_TEST.tif` & `S2_Fig_Stress.tif` | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v2) | 4.97 MB + 2.92 MB | TEST `a864872a316ac57ca16e7ffbc15495325d3961e7a810d0a7b9f2f278a6d68044`; Stress `9c02e790b332a62b97c5d78d277fface52b7b1c60ba2ef0e44326458f9d1c11d`. **`[AUTHOR]`:** Per PLOS ONE 1:1 file-to-caption rule, either merge into one `S2_Fig.pdf` (< 10 MB) or split manuscript caption into `S2 Fig` (TEST) and `S4 Fig` (Stress) before upload. |
+| **S3 Fig** | `S3_Fig.tif` *(renamed from `Fig6.tif`)* | Release `paper-figures-v4` *(pending Codex Task 62; identical content currently at [paper-figures-v2/Fig6.tif](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig6.tif))* | 1.02 MB (1,024,572 B) | Current `Fig6.tif` SHA-256: `60db04d3b3157796617af224cb9e235cd23a51f57497163163bde69eadbd55a4`; update link & SHA-256 to `paper-figures-v4/S3_Fig.tif` once Task 62 merges. |
 
 ---
 
@@ -99,7 +99,7 @@
    - Non-funding acknowledgments placeholder removed; AI tool usage disclosure retained in `paper/manuscript.md`.
 
 8. **Cover Letter & Suggested Reviewers (`paper/submission/cover-letter.md` — `[AUTHOR]` fill date, e-mail, Zenodo DOI, GitHub URL):**
-   - Drafted in `paper/submission/cover-letter.md` (≤ 1 page, signed by corresponding author Zhantu Liang; **no suggested or opposed reviewers** per author decision).
+   - Drafted in `paper/submission/cover-letter.md` (407 words, ≤ 1 page, signed by corresponding author Zhantu Liang; **no suggested or opposed reviewers** per author decision).
 
 ## 作者已确认的声明（2026-12-10）
 
