@@ -86,9 +86,22 @@
 | 陈述既往与 PLOS 有关本稿的沟通、建议学术编辑，列出有异议的审稿人（若有）；版面费申请另填。[投稿信要求](https://journals.plos.org/plosone/s/submission-guidelines#loc-cover-letter) · [投稿系统](https://journals.plos.org/plosone/s/submit-now) | 信中没有版面费请求。作者已决定不提供建议或回避的审稿人；尚未列出 Academic Editors，也未记录此前是否就本稿与 PLOS 有过沟通。 | 需作者确认 | 通讯作者确认沟通史，按官方编委名单选择 2–5 位合适的 Academic Editors，完成投稿信和系统字段。 |
 | 论文摘要、投稿信应准确表述对照和统计依据。[结果报告](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 摘要及信以一句话并称六种基线；§3.1 分别报告三种主要基线和三种辅助基线，使用不同的比较家族。 | 需作者确认 | Claude 对照 K3 登记及归档表，确认两组结论的措辞是否应分别限定；保持原统计量。 |
 | 系统录入题名、摘要、作者与声明，选择稿件类型和分类，最后核准转换 PDF。[PLOS 投稿步骤](https://journals.plos.org/plosone/s/submit-now) | 本地已备主稿、投稿信、5 张主图及 9 个补充附件。投稿信含 DOI 和代码地址占位符。系统分类、最终日期、利益关系、版权来源、费用及编译 PDF 尚须本人确认。 | 需作者确认 | 通讯作者选择 Research Article 和学科分类，逐项填报，复核图片署名/许可、附件顺序及编译后稿件，再决定提交。 |
-| 根据稿件类型选择上传格式；LaTeX 源件规则适用于 LaTeX 投稿。[LaTeX 指南](https://journals.plos.org/plosone/s/latex) · [附件提交](https://journals.plos.org/plosone/s/submit-now) | 本稿交付可编辑 DOCX，公式也在 Word 中可编辑。 | 符合 | 投稿文件类型选 Manuscript；无需额外生成 TeX 稿。 |
+| 根据稿件类型选择上传格式；LaTeX 源件规则适用于 LaTeX 投稿。[LaTeX 指南](https://journals.plos.org/plosone/s/latex) · [附件提交](https://journals.plos.org/plosone/s/submit-now) | 本稿交付可编辑 DOCX，公式也在 Word 中可编辑。 | 符合 | 任务 65 核查了 Word 稿；新建 LaTeX 主投稿件的复核见下方任务 66。 |
 
 ### 审计后的处理
 
 - **任务 67 已处理。** 样本量、统计环境与检验家族见 §2.3、§2.5；七缝感知距离逐项校正值见 §3.1；折主导计数见 §3.3。摘要和首次出现的缩写已修订，六篇会议论文及 DINOv2 改为正式出版版本。
 - **作者确认。** 据实核准 AI 用途和相关图注、单位标准地址、通讯作者 ORCID、与 PLOS 的沟通史和学术编辑建议。DOI、投稿信的归档链接与审稿访问方式待任务 68 实际保存草稿后回填。
+
+### 任务 66 的 LaTeX 投稿版复核（2026-12-10）
+
+本节适用于 `paper/latex/main.tex` 与 `main.pdf`。模板为 PLOS 官方 3.8（2026 年 4 月），配套 `plos2025.bst`。原包、模板与样式的完整校验值，以及两版 PDF 的校验值见[构建说明](../latex/README.md)。[PLOS ONE LaTeX 指南](https://journals.plos.org/plosone/s/latex) · [官方 ZIP](https://journals.plos.org/plosone/s/file?id=1457/PLOS_latex_template.zip)
+
+| 复核项目 | 实际结果 | 官方依据 |
+| --- | --- | --- |
+| 初次提交的稿件与附件 | 投稿 PDF 共 16 页，含正文、表格、图注、参考文献与补充说明，嵌图数为 0。五张主图及九件补充文件按清单分别上传。19 页作者阅读 PDF 另存 Release。 | [LaTeX 提交要求](https://journals.plos.org/plosone/s/latex) · [图件](https://journals.plos.org/plosone/s/figures) |
+| 源文件、宏包、行号、页码 | 保留模板所有原始宏包和宏定义。单一投稿 TeX 中包含正文和 BibTeX 实际产生的完整书目。沿用模板的首页、正文页边距及页码，PDF 实测两版行号均连续为 1–398。引言换页后，模板的左页脚偏移把编译日期移出纸面，正文与右下页码完整。 | [LaTeX 指南](https://journals.plos.org/plosone/s/latex) · [模板注释](https://journals.plos.org/plosone/s/file?id=1457/PLOS_latex_template.zip) |
+| 表、图注与交叉引用 | 三张可编辑、无嵌套的 `tabular` 表含表头共 277 个单元，逐格对照 Markdown 相同。五条图注、三张表紧跟各自首次引用段。逐页检查图注、表头、数值列和表注，定稿日志无溢出或未解析引用。 | [表格指南](https://journals.plos.org/plosone/s/tables) · [图件指南](https://journals.plos.org/plosone/s/figures) |
+| 正文、数学和编号书目 | 两版生成源与 Markdown 的 122 块、9,479 个规范化标记逐段相同。74 次引用涉及 55 条书目，排序为首次引用顺序。样式使用原包自带的版本。23 条源文献缺页码，BibTeX 的相应提示已记录。 | [参考文献](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) · [LaTeX 参考文献](https://journals.plos.org/plosone/s/latex) |
+| 补充材料与数据声明 | 文末九项文件说明与独立附件顺序一致。正式 Zenodo 草稿已预留 DOI `10.5281/zenodo.25077557`，Data availability 和 S1 Data 说明均有可点击 DOI，正文也链接到固定的代码版本。公开可下载性须在作者公开记录后核验。 | [补充材料](https://journals.plos.org/plosone/s/supporting-information) · [数据政策](https://journals.plos.org/plosone/s/data-availability) |
+| 作者阅读版的内容一致性 | 去掉页脚与行号后，两个实际 PDF 的 8,190 个文本项顺序和内容完全相同。阅读版嵌入的图 1–5 全部通过与已核图源的 RGB 像素比对。期刊投稿使用无图版本，编辑系统生成的文件由作者在提交时核准。 | [LaTeX 投稿](https://journals.plos.org/plosone/s/latex) · [投稿步骤](https://journals.plos.org/plosone/s/submit-now) |
