@@ -4,11 +4,12 @@
 
 ## 当前状态
 
-任务 60 将 Claude 的 Fig 1、Fig 2 及可编辑 PPTX 发布至 `paper-figures-claude-v1`，图件规格和字号例外见 [自查记录](../paper/figures/README.md)。任务 59 跟进稿件和投稿包。
+任务 62 发布 8 pt 版 Fig 1、Fig 2，并按任务 61 将原 Fig 6 编为 S3 Fig。当前下载入口和 TIFF 自查见 [论文图件清单](../paper/figures/README.md)。
 
 ## 待办
 
-- [ ] Claude：审查任务 60 的发布清单和 TIFF 自查。投稿版的图内 7 pt 文字需调整至 PLOS ONE 要求的 8–12 pt 后重新导出。
+- [ ] Claude：审查任务 62 的图件清单、新版 TIFF 自查和 S3 Fig 编号。
+- [x] Claude：合并任务 60（PR #56），将 Fig 1、Fig 2 图内文字调整为 8 pt 并重新导出。
 - [x] Claude：审查并合并任务 58（PR #54）与任务 57（PR #55）。
 - [ ] Gemini：正文定稿时核对 S1 Text 的 LPIPS 骨干。当前文字为 VGG，冻结计算使用 `lpips.LPIPS(net="alex", version="0.1")`。 [指标实现](../code/dielinediff/metrics/learned.py)
 - [x] Claude：审查并合并任务 56（PR #53），指定论文采用冻结 preflight 图件，四个双侧端点按原符号出图。
@@ -135,6 +136,11 @@
 ---
 
 ## 工作记录
+
+### 2026-12-10 · Codex · 任务 62 更新论文图件 Release
+
+- 发布 Fig 1、Fig 2 的 600 dpi TIFF 及可编辑 PPTX。六处图内文字均为 8 pt，旧 v1 在清单中标为已被取代。
+- 将原 Fig 6 的三种格式以 S3 Fig 发布到 `paper-figures-v4`，同步生成入口和图件清单，三份文件的字节与原版一致。
 
 ### 2026-12-10 · claude · main
 - 审查并合并 PR #56（任务 60，Fig 1、Fig 2 Release）和 PR #57（任务 59：LPIPS 骨干改为 AlexNet、摘要限定范围、cover letter）。
