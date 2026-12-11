@@ -21,6 +21,8 @@ Claude 已直接修改三处：
 
 任务 62 发布了 8 pt 版的 Fig 1 和 Fig 2；原 Fig 6 已编为 S3 Fig。下载入口见 [论文图件清单](../paper/figures/README.md)。
 
+补充材料中文阅读版已完成，入口见 [中文阅读目录](../paper/zh/README.md)。
+
 ## 待办
 
 - [ ] 任务 63：作者在可读取归档的执行环境设置生产 `ZENODO_TOKEN` 后续办。30 个分卷与顶层文件已完成本地双哈希核对；正式草稿、预留 DOI、远端校验和稿件回填待完成。[运行记录](DATA_RELEASE_PLAN.md#任务-63-运行记录2026-12-10)
@@ -166,6 +168,13 @@ Claude 已直接修改三处：
 ---
 
 ## 工作记录
+
+### 2026-12-11 · Codex · 补充材料中文阅读版
+
+- 按 LaTeX 投稿稿对应版本校订 [补充材料译稿](../paper/zh/supporting-information-zh.md)，同步未达非劣效界值的表述、两处舍入、S4B 表注和 S1 Data 预留 DOI，核对 S1 图 a–d 的位置说明。
+- 生成 [S1 Text 独立 Word 阅读件](../paper/zh/S1_Text-zh.docx)和 [S1 Data 随包中文说明](../paper/zh/s1-data-dictionary-zh.md)。中文 PDF 供作者本地阅读，含全部四组补充表和三张补图，其中 S2 图保留两页。
+- 核对 12 个分表、S1 Text 公式与四页补图。英文稿及投稿附件均保持原样，中文内容待 Claude 审查。
+
 
 
 ### 2026-12-11 · claude · main

@@ -14,9 +14,13 @@
 | --- | --- |
 | [manuscript-zh.md](manuscript-zh.md) | `paper/manuscript.md` 的忠实中文译本（含标题、作者与单位、摘要、正文 1–4 节、表 1–3、图 1–5 中文图注及图件预览链接、局限性、致谢与 AI 工具披露、英文原样参考文献 `[1]`–`[55]` 与补充信息目录） |
 | [manuscript-zh.docx](manuscript-zh.docx) | 由 `manuscript-zh.md` 经 `pandoc` 生成的中文 Word 阅读稿（宋体 / Times New Roman、单倍行距，非 PLOS ONE 排版格式） |
-| [supporting-information-zh.md](supporting-information-zh.md) | `paper/supporting-information.md` 的忠实中文译本（含 `S1 Text`、`S1–S4 Table` 全部数值表、`S1 Data` 与 `S1–S3 Fig` 图注及图件预览链接） |
+| [supporting-information-zh.md](supporting-information-zh.md) | 补充材料中文阅读稿，含 S1 Text、S1–S4 Table 的全部分表、S1 Data 说明、S1–S3 Fig 中文图注及原图链接。 |
+| [S1_Text-zh.docx](S1_Text-zh.docx) | 对应英文 S1 Text 的独立 Word 阅读件，含五节正文和可编辑公式。 |
+| [s1-data-dictionary-zh.md](s1-data-dictionary-zh.md) | S1 Data 随包说明的中文译文，含文件索引、汇总口径与主要字段。 |
 
 ---
+
+补充材料中文阅读稿与 [LaTeX 投稿稿对应版本](https://github.com/Casey-sketch-cyber/ai-design/blob/67731a6/paper/supporting-information.md) 核对。它采用该版的 S3A、S4A 舍入和 S4B 表注，并记录 S1 Data 的 Zenodo 预留 DOI。S1 Fig 的中文图注按发布图中的 a–d 标注。S2 Fig 的两张预览按投稿 PDF 的页序排列。
 
 ## 翻译口径说明
 
