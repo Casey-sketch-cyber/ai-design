@@ -27,7 +27,7 @@
     </date>
     <terms>
       <term name="presented at">presented at</term>
-      <term name="retrieved">available</term>
+      <term name="retrieved">available from</term>
       <term name="section" form="short">sect.</term>
     </terms>
   </locale>
@@ -61,6 +61,12 @@
           <text variable="publisher"/>
         </group>
       </if>
+      <else-if type="manuscript">
+        <group delimiter=" " suffix=".">
+          <text variable="publisher"/>
+          <text variable="genre" prefix="[" suffix="]"/>
+        </group>
+      </else-if>
       <else>
         <choose>
           <if type="article-newspaper article-journal article-magazine" match="none">
@@ -80,9 +86,18 @@
   </macro>
   <macro name="access">
     <choose>
-      <if variable="DOI">
-        <text variable="DOI" prefix="doi:"/>
+      <if type="manuscript" variable="URL" match="all">
+        <group delimiter=". ">
+          <group delimiter=": ">
+            <text term="retrieved" text-case="capitalize-first"/>
+            <text variable="URL"/>
+          </group>
+          <text variable="DOI" prefix="doi: "/>
+        </group>
       </if>
+      <else-if variable="DOI">
+        <text variable="DOI" prefix="doi: "/>
+      </else-if>
       <else-if variable="URL">
         <group delimiter=". ">
           <group delimiter=": ">
@@ -103,7 +118,7 @@
   </macro>
   <macro name="accessed-date">
     <choose>
-      <if variable="URL">
+      <if variable="accessed">
         <group prefix="[" suffix="]" delimiter=" ">
           <text term="cited" text-case="lowercase"/>
           <date variable="accessed" form="text"/>
@@ -251,10 +266,11 @@
         <text macro="accessed-date" prefix=" "/>
       </else-if>
       <else>
-        <group suffix=".">
+        <group delimiter=" ">
           <date variable="issued">
             <date-part name="year"/>
           </date>
+          <text macro="accessed-date"/>
         </group>
       </else>
     </choose>

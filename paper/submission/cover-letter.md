@@ -4,7 +4,7 @@ December 10, 2026
 
 Dear Editors of *PLOS ONE*,
 
-We are pleased to submit our original research article, **"DieLineDiff: Print-Constrained Diffusion for Seam and Bleed Continuity in Foldable Packaging,"** for consideration in *PLOS ONE*.
+We are pleased to submit our original research article, **"DieLineDiff: Print-constrained diffusion for seam and bleed continuity in foldable packaging,"** for consideration in *PLOS ONE*.
 
 Foldable paperboard cartons are printed as flat two-dimensional die-lines whose panels must align continuously after three-dimensional folding while extending cleanly into exterior print-bleed margins. General planar diffusion models break artwork along non-adjacent folded seams and truncate bleed borders, whereas multi-view three-dimensional mesh texturing pipelines roughly double single-GPU runtime and exhibit heavy near-crease texture fading without flat bleed support. We introduce DieLineDiff, a training-free pipeline built on frozen Stable Diffusion XL that pairs horizontal circular padding in a cylindrical side-ring pass with sequential read-only cap outpainting, harmonic-plus-high-pass initialization, a margin-sparsity gate, isotropic cap texture uplift, and late-step CMYK lookup-table projection.
 

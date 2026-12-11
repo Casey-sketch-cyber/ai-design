@@ -4,6 +4,8 @@
 
 ## 当前状态
 
+任务 65 已按 PLOS ONE 官方页面审计主稿、投稿信、5 张主图和 9 份补充附件。格式修正、实际渲染和待决内容见[逐项审计](../paper/submission/PLOS-FORMAT-AUDIT.md)。任务 63 的 DOI 待取得后复核。
+
 任务 62 发布 8 pt 版 Fig 1、Fig 2，并按任务 61 将原 Fig 6 编为 S3 Fig。当前下载入口和 TIFF 自查见 [论文图件清单](../paper/figures/README.md)。
 
 ## 待办
@@ -145,6 +147,12 @@
 ---
 
 ## 工作记录
+
+### 2026-12-10 · Codex · 任务 65 完成 PLOS ONE 投稿格式审计
+
+- 对 49 项要求附官方链接并核对文件，逐页复核 33 页主稿及单页投稿信，校正首引、图注、可编辑表格与参考文献。
+- 核对 5 张主图与 9 份补充附件。新增可独立提交的 S1 Text、含 Overview 的 S4 Table，并复建两页 S2 Fig。
+- [审计表](../paper/submission/PLOS-FORMAT-AUDIT.md)列明需 Claude 处理的缩写、统计报告、部分引用版本与 AI 披露，以及需作者确认的投稿信息和数据访问状态。
 
 ### 2026-12-10 · claude · main（作者新指示）
 - cover letter 日期定为 December 10, 2026。

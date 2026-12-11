@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Reproducible PLOS ONE Word (.docx) build script.
 # Builds paper/submission/manuscript.docx from paper/manuscript.md and
-# paper/references.bib using the official PLOS CSL style (Vancouver numbered
-# square-bracket citations) and PLOS ONE reference.docx template (single-column,
+# paper/references.bib using the locally adapted CSL Project PLOS style (Vancouver numbered
+# square-bracket citations) and project reference.docx template (single-column,
 # double-spaced Times New Roman 12 pt, continuous line numbers, page numbers,
 # <= 3 heading levels, black editable tables).
 #
@@ -10,7 +10,7 @@
 #   bash paper/submission/build.sh
 #
 # Requirements:
-#   - pandoc >= 2.11 (tested with pandoc 3.14; includes built-in --citeproc)
+#   - pandoc >= 2.11 (tested with pandoc 3.8.3; includes built-in --citeproc)
 #
 # CSL source:
 #   https://raw.githubusercontent.com/citation-style-language/styles/master/plos.csl
@@ -43,4 +43,10 @@ OUTPUT_DOCX="${SCRIPT_DIR}/manuscript.docx"
   --reference-doc="${REF_DOCX}" \
   --output="${OUTPUT_DOCX}"
 
-echo "Built ${OUTPUT_DOCX} using $("${PANDOC_BIN}" --version | head -n 1)"
+"${PANDOC_BIN}" "${SCRIPT_DIR}/cover-letter.md" \
+  --from=markdown+hard_line_breaks \
+  --reference-doc="${SCRIPT_DIR}/cover-letter-reference.docx" \
+  --to=docx \
+  --output="${SCRIPT_DIR}/cover-letter.docx"
+
+echo "Built manuscript.docx and cover-letter.docx using $("${PANDOC_BIN}" --version | head -n 1)"
