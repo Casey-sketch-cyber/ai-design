@@ -1,0 +1,51 @@
+# 论文中文阅读版（仅供作者审阅，不用于投稿）
+
+> **重要说明**：本目录中的中文稿件与补充信息**仅供作者阅读和内容核对使用，不用于期刊投稿**。所有表述、数字、统计量、图表与格式规范均以英文投稿定稿为准：
+> - 英文投稿 Word 稿：[paper/submission/manuscript.docx](../submission/manuscript.docx)
+> - 英文手稿源文件：[paper/manuscript.md](../manuscript.md)
+> - 英文补充信息源文件：[paper/supporting-information.md](../supporting-information.md)
+> - 投稿系统声明（资助、利益冲突、作者贡献 CRediT、数据可用性与投稿核对清单）：[paper/submission/CHECKLIST.md](../submission/CHECKLIST.md)
+
+---
+
+## 目录文件
+
+| 文件 | 说明 |
+| --- | --- |
+| [manuscript-zh.md](manuscript-zh.md) | `paper/manuscript.md` 的忠实中文译本（含标题、作者与单位、摘要、正文 1–4 节、表 1–3、图 1–5 中文图注及图件预览链接、局限性、致谢与 AI 工具披露、英文原样参考文献 `[1]`–`[55]` 与补充信息目录） |
+| [manuscript-zh.docx](manuscript-zh.docx) | 由 `manuscript-zh.md` 经 `pandoc` 生成的中文 Word 阅读稿（宋体 / Times New Roman、单倍行距，非 PLOS ONE 排版格式） |
+| [supporting-information-zh.md](supporting-information-zh.md) | `paper/supporting-information.md` 的忠实中文译本（含 `S1 Text`、`S1–S4 Table` 全部数值表、`S1 Data` 与 `S1–S3 Fig` 图注及图件预览链接） |
+
+---
+
+## 翻译口径说明
+
+1. **忠实与零改动**：严格对照最新 `main` 英文定稿逐段翻译，不增删论点或段落，不改动任何数值、符号、统计量、置信区间与 $p$ 值。
+2. **术语与缩写规范**：核心术语严格对齐 [docs/PAPER_STORY.md](../../docs/PAPER_STORY.md) 第 6 节术语表，首次出现时括注英文原文；方法名与指标缩写（如 `DieLineDiff`、`SDR`、`LPIPS`、`M2`、`M3`、`M4`、`v1`、`CLIPScore`、`HPS v2`、`ImageReward`、`preflight`、`raw` 等）保留英文原貌。
+3. **参考文献与图件**：文末 55 条参考文献保留英文原样，编号 `[1]`–`[55]` 与英文定稿 `paper/submission/manuscript.docx` 一一对应；正文与补充信息中各图位置均标注 `【图 N：中文图注】` 并附 GitHub Release 预览链接（注：Fig 1–2 的 `paper-figures-claude-v2` Release 提供 TIFF/PPTX，同时附仓库内 PNG 预览链接）。
+
+---
+
+## 核心术语中英对照速查
+
+| 中文译法 | 英文术语 / 缩写 |
+| --- | --- |
+| 反向插口盒 | reverse-tuck-end (RTE) |
+| 原生平面折线（5 条） | native planar folds (`F–L`, `F–R`, `B–R`, `F–T`, `B–Btm`) |
+| 非原生三维接缝（7 条） | non-native 3D seams (`L–B` 水平环绕接缝 + 6 条盖侧接缝) |
+| 圆柱侧环阶段 / 水平循环填充 | cylindrical side-ring pass / horizontal circular padding |
+| 开放垂直出血缓冲区 | open vertical bleed buffers |
+| 顺序只读盖面外绘 | sequential frozen-ring cap outpainting |
+| 谐波加高频纹理初始化 | harmonic-plus-high-pass texture initialization |
+| 边缘稀疏度门控 | margin-sparsity gate |
+| 单侧各向同性潜空间纹理增强（盖面纹理增强） | single-sided isotropic latent texture uplift (cap texture uplift) |
+| 后期 CMYK LUT 投影 | late-step CMYK LUT projection |
+| 统一确定性印前规范化 | unified deterministic prepress normalization (`preflight`) |
+| 提示词匹配的平面区域基线 | matched planar regional baseline (`B2-regional-M`) |
+| 接缝不连续比 | Seam Discontinuity Ratio (`SDR`) |
+| 跨缝感知距离 | cross-seam perceptual distance (`LPIPS`) |
+| 双准则出血填充率 | dual-criterion bleed fill (`M3`) |
+| 单侧折痕条带指数 | one-sided crease strip index (`v1`) |
+| 描述性双侧折痕对称性指标 / 近折痕模糊率 | descriptive two-sided crease symmetry ($d = \|\log(E/R)\|$) / near-crease blur rate ($E/R < 0.5$) |
+| 观测级聚合 / 盒均值聚合 | observation-level aggregation (O) / box-averaged aggregation (B) |
+| 学习型偏好代理分数 | learned preference proxy scores (`HPS v2`, `ImageReward`) |
