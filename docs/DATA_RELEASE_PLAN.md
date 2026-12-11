@@ -135,6 +135,26 @@ Git 文件体积取 `b6232a6a226d106156193b1a647145f89525ef6c` 的未压缩 blob
 
 > This dataset accompanies the DieLineDiff study of print-constrained multi-face diffusion for foldable packaging design. It contains 60 structured packaging briefs, pinned evaluation settings, per-box and per-seed metrics, and raw and preflight atlases for the benchmark and the eight-box exploratory development screen. The 5,100 atlas PNGs are split by cohort and method. A pinned source snapshot, model checksum pointers, a file index, and SHA-256 manifests accompany the image volumes.
 
+### 任务 63 运行记录（2026-12-10）
+
+已在 AutoDL 数据盘实读 26 个 ZIP 与 4 个顶层文件，共 14,474,284,542 字节。每个文件的大小和 SHA-256 均与仓库冻结清单相同，另逐项计算了 MD5。`SHA256SUMS.txt` 覆盖其余 29 项，自身 SHA-256 由仓库清单校验。[逐文件记录](zenodo-task63-checks.csv) · [冻结清单](zenodo-task58-volumes.csv)
+
+本轮执行环境没有读取到生产令牌或独立的 Sandbox 令牌。当前状态为**仅本地校验完成**。正式站及 Sandbox 均未建档，未预留 DOI，未上传或发布。记录中 `zenodo_md5` 和 `download_sha256` 两列留空。脚本的离线模拟覆盖中断续传、回读不一致、已发布状态及元数据不一致；这些检查不能替代 Zenodo 实际回执。
+
+**续办草稿。** 在能访问分卷的执行环境中使用 Python 3.9+ 和 requests。作者将正式站个人令牌设为环境变量 `ZENODO_TOKEN`，权限为 `deposit:write` 及 `deposit:actions`。另有 `ZENODO_SANDBOX_TOKEN` 时，先用 `--sandbox` 和单独的核对表路径完成同一流程。下例从仓库根目录运行；核对表与相邻的草稿 ID 文件均保存在分卷目录外。令牌不作为命令参数。[Zenodo API](https://developers.zenodo.org/)
+
+```bash
+staged=/root/autodl-tmp/ai-design/releases/zenodo-task58
+receipts=/root/autodl-tmp/ai-design/task63-upload
+mkdir -p "$receipts"
+python3 code/scripts/zenodo_upload.py "$staged" --check-only --receipt "$receipts/local-receipt.csv"
+python3 code/scripts/zenodo_upload.py "$staged" --receipt "$receipts/production-receipt.csv"
+```
+
+任务 63 的题名使用 *DieLineDiff: Benchmark Data and Reproduction Code for Print-Constrained Diffusion for Seam and Bleed Continuity in Foldable Packaging*。脚本为未经发布的 Dataset 草稿预留 DOI、核对版本与作者信息，说明自有数据和图像 CC BY 4.0、自有代码 MIT、第三方资源保留原许可。上传后逐件对照 Zenodo 的 MD5，并流式读回文件核对 SHA-256。中断后用同一个核对表路径重跑；建档请求结果不明时先查明原草稿 ID，使用 `--draft-id` 续办。保持单个上传进程。脚本仅保存草稿；定稿的公开日期及最终发布由作者确认。
+
+取得正式站预留 DOI 后，回填论文、补充材料、投稿信和投稿清单，再重新生成 Word 文件。预留 DOI 在发布前不解析，审稿所需的私密链接只通过合适的私密渠道提供。核对表只有带 `verified-draft` 状态及双方摘要的行才证明上传与回读完成。
+
 ### 从分卷复算
 
 校验下载后，把代码卷的 `code/`、简报卷的 `data/` 和 `docs/`、指标卷的 `docs/` 解到同一个工作目录，保留相对路径。各卷 README 与内部清单可单独解出核对。Python 环境需要 NumPy、SciPy、Matplotlib、Pillow 与 XlsxWriter，图件使用 Arial。 [补充材料依赖](../paper/supplement/README.md) · [图件复现](../paper/figures/README.md)
