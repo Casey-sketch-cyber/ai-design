@@ -228,6 +228,10 @@ We separate genuine methodological limitations of DieLineDiff from deliberate sc
 
 7. **Single hardware platform (scope boundary):** Runtime and VRAM budgets were benchmarked solely on one NVIDIA RTX 3090 (24 GB) GPU.
 
+## Data availability
+
+Zenodo has reserved DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557) for the benchmark data and reproduction code. The record will be made public upon publication. The [archived source code](https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff) identifies the exact revision used for the archive.
+
 ## Acknowledgments
 
 **AI tool disclosure:** The authors used three AI assistants: Claude (Anthropic) for study design review, code review, and figure drawing; Codex (OpenAI) for experiment code, statistical scripts, data archiving, and submission formatting; and Gemini (Google) for manuscript drafting and translation. All experiments were executed by scripts in the public repository, and every reported number was regenerated from archived outputs and checked against the experiment logs. The authors reviewed and edited all text and figures and take full responsibility for the content.
@@ -248,7 +252,7 @@ We separate genuine methodological limitations of DieLineDiff from deliberate sc
 
 **S4 Table. Consolidated one-sided `v1` and descriptive two-sided crease symmetry summary across the seven compared methods and three audited ablations, observation-level (O) and box-averaged (B) grouped energy ratios, exploratory box-level paired intervals, fold-dominance counts, stress-test per-fold medians, and eight-box development-set band-energy decomposition.**
 
-**S1 Data. Minimal underlying dataset comprising the 60 structured packaging briefs, per-box and per-fold-side CSV/JSON evaluation tables, paired statistical outputs, and development-set band-energy decomposition tables archived in the public repository.**
+**S1 Data. Minimal underlying dataset comprising the 60 structured packaging briefs, per-box and per-fold-side CSV/JSON evaluation tables, paired statistical outputs, and development-set band-energy decomposition tables.** The reserved dataset DOI is [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557).
 
 **S1 Fig. Coordinate registration schematic mapping the 70 × 45 × 160 mm RTE die-line onto the 1280 × 1024 cylindrical side-ring canvas and tight 2× frozen-ring cap canvas.**
 
