@@ -4,14 +4,14 @@
 
 ## 当前状态
 
-任务 62 发布 8 pt 版 Fig 1、Fig 2，并按任务 61 将原 Fig 6 编为 S3 Fig。当前下载入口和 TIFF 自查见 [论文图件清单](../paper/figures/README.md)。
+目标期刊为 ***PLOS ONE***。PR #58（任务 62：`paper-figures-claude-v2` 与 `paper-figures-v4` `S3_Fig.tif`）与 PR #59（任务 61：围绕突破点压缩正文并定稿标题）已由 Claude 审查合并，cover letter 日期已定为 December 10, 2026。任务 64（Gemini，分支 `gemini/chinese-version`）已完成供作者阅读的论文中文版（`paper/zh/manuscript-zh.md`、`paper/zh/supporting-information-zh.md`、`paper/zh/manuscript-zh.docx`、`paper/zh/README.md`，未修改英文稿），待 Claude 审查；Codex 并行执行任务 63（Zenodo 草稿上传）与任务 65（PLOS ONE 投稿格式核对）。
 
 ## 待办
 
-- [ ] Claude：审查任务 62 的图件清单、新版 TIFF 自查和 S3 Fig 编号。
-- [x] Claude：合并任务 60（PR #56），将 Fig 1、Fig 2 图内文字调整为 8 pt 并重新导出。
-- [x] Claude：审查并合并任务 58（PR #54）与任务 57（PR #55）。
-- [ ] Gemini：正文定稿时核对 S1 Text 的 LPIPS 骨干。当前文字为 VGG，冻结计算使用 `lpips.LPIPS(net="alex", version="0.1")`。 [指标实现](../code/dielinediff/metrics/learned.py)
+- [ ] Claude：审查任务 64（分支 `gemini/chinese-version`）论文中文版及 PR 说明中记录的英文稿疑似格式/措辞小点，以及 Codex 任务 63、65。
+- [ ] Codex：执行任务 63（Zenodo 草稿建档、预留 DOI 与回填，不发布）与任务 65（PLOS ONE 投稿格式逐项核对）。
+- [x] Gemini：任务 64（忠实翻译 `paper/manuscript.md` 与 `paper/supporting-information.md` 至 `paper/zh/`，生成宋体单倍行距 `manuscript-zh.docx` 与 `README.md`，未修改英文稿，分支 `gemini/chinese-version`）。
+- [x] Claude：审查合并 PR #58（任务 62）与 PR #59（任务 61），写入通讯作者邮箱与 cover letter 日期，下达任务 63、64、65。
 目标期刊为 ***PLOS ONE***。PR #56（任务 60：`paper-figures-claude-v1`）与 PR #57（任务 59：投稿前收尾与 cover letter）已由 Claude 审查合并，且 Claude 已将 Fig 1、Fig 2 图内文字调整至 ≥ 8 pt 并暂存至 `claude/fig-tiff-v2`。任务 61（Gemini，分支 `gemini/focus-revision`）已按作者“围绕突破点、弱点只在局限性中简要提及”的原则完成正文聚焦压缩（标题去 `Two-Sided`、贡献留 2 条、摘要 218 词、3.3 节压成一段、原表 3 并入 `S4 Table`、原表 4 改为 `Table 3`、原 Fig 6 改为 `S3 Fig`、删去讨论 4.1–4.2、清除内部词 `hooks`、cover letter 与补充材料/核对表/投稿清单同步、重建 `manuscript.docx` 并完成可读性与 OOXML 核验），待 Claude 审查；Codex 并行执行任务 62（发布 `paper-figures-claude-v2` 与 `paper-figures-v4`）。
 
 ## 待办
@@ -145,6 +145,16 @@
 ---
 
 ## 工作记录
+
+### 2026-12-10 · gemini · `gemini/chinese-version`（任务 64：论文中文版，供作者阅读）
+- **做了什么**：
+  - 通读 `AGENTS.md`、`GEMINI.md`、`tasks/64-gemini-chinese-version.md`、`docs/PAPER_STORY.md` 术语表、`paper/figures/release-assets.csv`、`paper/manuscript.md` 与 `paper/supporting-information.md`，在不改动英文稿任何一字的前提下完成整套中文阅读版：
+    1. **[paper/zh/manuscript-zh.md](../paper/zh/manuscript-zh.md)**：逐段忠实翻译 `paper/manuscript.md`（96 对 96 块一对一对应，含标题、作者拼音与官方中文单位、摘要、正文 1–4 节、表 1–3、图 1–5 中文图注及 Release 预览链接、局限性、致谢与 AI 工具披露、英文原样 55 条参考文献及补充信息目录）。核心术语按 `docs/PAPER_STORY.md` 第 6 节统一译法并在首次出现时括注英文，方法与指标缩写保留英文，所有 46 处行内引用编号 `[1]`–`[55]` 与 55 条英文参考文献与 `paper/submission/manuscript.docx` 逐条一致。
+    2. **[paper/zh/supporting-information-zh.md](../paper/zh/supporting-information-zh.md)**：逐节忠实翻译 `paper/supporting-information.md`（`S1 Text` §§1–5、`S1–S4 Table` 全部 12 张子表共 244 行数据、`S1 Data` 及 `S1–S3 Fig` 图注与 Release PNG 预览链接）。
+    3. **[paper/zh/manuscript-zh.docx](../paper/zh/manuscript-zh.docx)**：由 `pandoc 3.14` 配合宋体（`SimSun`）+ `Times New Roman` 单倍行距模板生成，OOXML 核验通过作者上标（`Tianhua Zhao¹`、`Zhantu Liang²,³*`、`¹`、`²`、`³`）、3 张可编辑表格、73 个原生 OMML 数学公式、55 条编号英文参考文献、0 处未渲染 LaTeX 或 `[@`。
+    4. **[paper/zh/README.md](../paper/zh/README.md)**：明确说明中文版仅供作者阅读、不用于投稿，以英文版 `paper/submission/manuscript.docx` 为准，并附目录清单、中英术语速查与投稿声明入口。
+    5. **自动化核验**：全量脚本比对证实主文散文 `137/137` 小数/百分比、补充信息散文 `92/92` 小数/百分比、全部 `15` 张表格（`268` 行数据）数值单元格、11 个 SHA-256/commit 校验和、22 条代码/数据路径、13 个图件 URL 全部 100% 匹配，违禁词 0 命中；同时将翻译过程中发现的英文稿疑似格式/措辞小点（表号与补充表首次引用顺序、Sec 3.3 / S1 Text §4 的 `non-inferiority margin` 措辞一致性、3 处 half-to-even 四舍五入等）汇总至 PR 说明供 Claude 判断，未改动英文稿。
+- **未做与待办**：分支 `gemini/chinese-version` 等待 Claude 审查。
 
 ### 2026-12-10 · claude · main（作者新指示）
 - cover letter 日期定为 December 10, 2026。
