@@ -13,12 +13,25 @@ function Header(el)
     )
   else
     el.level = el.level - 1
+    if FORMAT == "docx" and pandoc.utils.stringify(el.content) == "Abstract" then
+      -- PLOS asks for the title page and author information on a separate page.
+      return { pandoc.RawBlock("openxml",
+        '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'), el }
+    end
     return el
   end
 end
 
 function Code(el)
   return pandoc.Str(el.text)
+end
+
+-- PLOS requests ordinary text for isolated variables and symbols. Keep full
+-- equations as editable Word equations.
+function Math(el)
+  if el.mathtype == "InlineMath" and el.text:match("^%a$") then
+    return pandoc.Emph({ pandoc.Str(el.text) })
+  end
 end
 
 function Para(el)
