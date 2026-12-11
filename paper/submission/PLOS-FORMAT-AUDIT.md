@@ -1,8 +1,8 @@
 # PLOS ONE 投稿格式审计
 
-本次核对以 2026-12-10 同步的 `main`（`d0808a0`）为底稿。Word 主稿重建后逐页核查，共 33 页。投稿信 1 页，5 张主图和 9 个补充文件逐项核对。PLOS ONE 对初投稿实行格式豁免，直至编辑作出预接收决定；下表按完整投稿规范检查，便于作者在审稿前交付可复核的稿件。[PLOS 初投说明](https://journals.plos.org/plosone/s/getting-started) · [本仓库投稿附件清单](README.md)
+本次核对以 2026-12-10 同步的 `main`（`d0808a0`）为底稿。任务 65 原稿共 33 页。任务 67 补入统计方法后重建的英文主稿共 34 页，表 1、表 2 的续页均重复表头，表 3 位于第 22 页。投稿信 1 页，5 张主图和 9 个补充文件逐项核对。PLOS ONE 对初投稿实行格式豁免，直至编辑作出预接收决定；下表按完整投稿规范检查，便于作者在审稿前交付可复核的稿件。[PLOS 初投说明](https://journals.plos.org/plosone/s/getting-started) · [本仓库投稿附件清单](README.md)
 
-任务 63 与本次审计并行。本版未包含预留 DOI。数据可用性声明、稿件中归档的时态和链接，需要在任务 63 取得实际结果后复核。
+任务 63 已完成归档文件的本地校验。本版未包含预留 DOI，取得 DOI 后按任务 68 复核数据可用性声明和链接。
 
 ### 主稿版式、标题页、结构与表格
 
@@ -15,8 +15,8 @@
 | [完整标题、短标题与大小写](https://journals.plos.org/plosone/s/submission-guidelines#loc-title)、[独立标题页](https://journals.plos.org/plosone/s/submission-guidelines#loc-title-page) | 完整标题 92 字符，短标题 60 字符（含空格），同列于独立首页，摘要从第 2 页开始。官方上限分别为 250、100 字符。 | 符合 | 将原题和既有清单里的短题调整为 sentence case，保留模型名称 DieLineDiff。 |
 | [作者姓名与单位](https://journals.plos.org/plosone/s/submission-guidelines#loc-author-list)、[通讯作者](https://journals.plos.org/plosone/s/submission-guidelines#loc-corresponding-author) | Tianhua Zhao 对应单位 1，Zhantu Liang 对应单位 2、3，上标星号指向通讯作者与邮箱 liangzhantu@szpu.edu.cn。三处单位含机构、城市、邮编和国家，当前未列省名；官网要求适用时列州/省。 | 需作者确认 | 通讯作者标记已统一为上标。请两位作者确认各单位标准英文地址和省名、在线系统首选单位，并由通讯作者在个人资料录入 ORCID。 |
 | [组织顺序](https://journals.plos.org/plosone/s/submission-guidelines#loc-manuscript-organization)、[Results、Discussion 与 Conclusions](https://journals.plos.org/plosone/s/submission-guidelines#loc-results-discussion-conclusions) | 标题页→Abstract→Introduction→Materials and methods→Results→Discussion→Acknowledgments→References→Supporting information。Discussion 含结论和局限，可合写，未要求另设 Conclusions。 | 符合 | 核对重建 DOCX，文献表在所有补充图表说明之前。 |
-| [摘要](https://journals.plos.org/plosone/s/submission-guidelines#loc-abstract) | 摘要 220 词（按空白分词），Word 将连接号等按自身规则计为 221 词；均低于 300 词，引用数为 0。 | 符合 | 检查源段落、成稿和首次引用位置。 |
-| [缩写首现及用量](https://journals.plos.org/plosone/s/submission-guidelines#loc-abbreviations)、[摘要尽量少用缩写](https://journals.plos.org/plosone/s/submission-guidelines#loc-abstract) | 首现已解释 RTE、SDXL、SDR、LUT；摘要的 UNet、CMYK、GPU 以及正文的 LPIPS、ICC、HPS v2、BCa、VRAM 等首现缺全称或定义，摘要还含较细的技术实现。 | 不符合 | 交 Claude 和作者决定必要术语，精简摘要的技术细节，为保留的非标准缩写补全首次定义并核查是否在正文至少使用三次。 |
+| [摘要](https://journals.plos.org/plosone/s/submission-guidelines#loc-abstract) | 修订后摘要为 204 词（按空白分词），无引文。 | 已处理（任务 67） | 简化侧环与盖面生成的实现细节，保留接缝、出血、运行时间与非劣界数值。 |
+| [缩写首现及用量](https://journals.plos.org/plosone/s/submission-guidelines#loc-abbreviations)、[摘要尽量少用缩写](https://journals.plos.org/plosone/s/submission-guidelines#loc-abstract) | 摘要采用直述。UNet、CMYK、GPU、LPIPS、ICC、HPS v2、BCa、VRAM 等在正文首次使用时已解释。 | 已处理（任务 67） | 对照指标论文、固定统计脚本和补充方法，复核英文用语并同步中文。 |
 | [表的位置与表注](https://journals.plos.org/plosone/s/tables#loc-organization)、[表格格式](https://journals.plos.org/plosone/s/tables#loc-formatting-rules-and-constraints) | Table 1–3 按序首引；每表紧跟首引段，表号和标题在表上、注释在表下。三个原生单元格表格均为黑字、无底纹和竖线，未嵌套，无文本框。官网允许实色底纹和格线，并非一概禁止。 | 符合 | 移除 Methods 中过早的 Table 2 交叉引用。Table 1 转置为七个方法列，逐格对比原表的 98 个结果及标记。调整列宽，核对跨页重复表头和数值可读性。 |
 
 ### 引用与参考文献
@@ -25,21 +25,21 @@
 | --- | --- | --- | --- |
 | [正文按首次出现顺序用方括号数字引用，摘要不引文](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) | 按 citeproc 解析的引文键逐次比较，74 次引用涉及 55 个不同来源；首次出现顺序与文末 1–55 完全一致。DOCX 的 55 个文献段落连续编号，摘要无引文，文中无残留引用键。 | 符合 | 已把投稿清单原记载的 56 条更正为 55 条。 |
 | [Vancouver 作者列署，超过六人列前六人加 et al.](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) | 比对注册元数据后补足饼干包装论文、PosterMaker、Paint3D、MVPaint、ImageReward 和 HPS v2 原有不足的作者列表。Word 中 9 条七人以上文献均显示六位作者及 et al.。 | 符合 | 已修复 BibTeX，以原论文署名为准，保留同一批引用文献。 |
-| [期刊名使用 NCBI 所列缩写，完整 DOI 可替代卷页](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) | 19 篇期刊论文按 NLM 刊名表或目录记录核对，包括 Appl Sci (Basel)、ACM Trans Graph、Scand Stat Theory Appl。未找到对应 NLM 缩写的 J Eng Des 使用 ISO 4 形式，Ann Math Statist 用出版者登记的缩写，1945 年 Biometr Bull 用 NLM 记录的旧刊名形式。[NLM 刊名表](https://ftp.ncbi.nlm.nih.gov/pubmed/J_Entrez.txt) · [ACM 刊名](https://www.ncbi.nlm.nih.gov/nlmcatalog/101152234) · [Biometrics 刊名沿革](https://www.ncbi.nlm.nih.gov/nlmcatalog?term=%22Biometrics%22%5BTitle+Abbreviation%5D) | 符合 | 在文献数据中补短刊名；保留会议正式名称的大小写。 |
-| [DOI 写作完整的 doi: 10.…；在线来源给可用链接](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) | 重建的 55 条中 52 条有完整 DOI，另 3 条提供定位到来源的 URL。原 Holm 条目的 DOI 服务返回 404，JSTOR 可核实相同作者、标题、1979 年第 6 卷及 65–70 页。[原论文卷期](https://www.jstor.org/stable/i412579) | 符合 | 修正 DOI 标签空格，Holm 条目改用原论文的 JSTOR 永久链接和卷页。 |
-| [预印本列存档标识、来源类型、年份、访问日期和链接](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) | 5 条明确以预印本引用的文献均已核对 arXiv 摘要页，Word 显示 arXiv 标识、[Preprint]、年份、访问日期、链接和 DOI。另有 6 条以会议形式列出的条目（10、13、17、25、41、44）指向 arXiv DOI；第 49 条 DINOv2 引用预印本，仓库原记录另注明其正式期刊版。 | 需作者确认 | 预印本格式已修。请 Claude 与作者确认讨论所依据的版本，使会议条目的出版出处与永久标识一致，并决定 DINOv2 是否改引发表版。 |
+| [期刊名使用 NCBI 所列缩写，完整 DOI 可替代卷页](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) | 原核查覆盖 19 篇期刊论文。本次采用 DINOv2 的 TMLR 版本后，共 20 篇期刊论文。已核对的刊名包括 Appl Sci (Basel)、ACM Trans Graph、Scand Stat Theory Appl。未找到对应 NLM 缩写的 J Eng Des 使用 ISO 4 形式，Ann Math Statist 用出版者登记的缩写，1945 年 Biometr Bull 用 NLM 记录的旧刊名形式。[NLM 刊名表](https://ftp.ncbi.nlm.nih.gov/pubmed/J_Entrez.txt) · [ACM 刊名](https://www.ncbi.nlm.nih.gov/nlmcatalog/101152234) · [Biometrics 刊名沿革](https://www.ncbi.nlm.nih.gov/nlmcatalog?term=%22Biometrics%22%5BTitle+Abbreviation%5D) | 符合 | 在文献数据中补短刊名；保留会议正式名称的大小写。 |
+| [DOI 写作完整的 doi: 10.…；在线来源给可用链接](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) | 55 条参考文献中 45 条有 DOI，其余 10 条有来源链接。Holm 的原始论文可由卷页及 JSTOR 稳定链接定位。 | 已处理（任务 67） | 六条会议引用和 DINOv2 均换用正式出版来源。 |
+| [预印本列存档标识、来源类型、年份、访问日期和链接](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) | 六篇会议论文均找到正式版本及页码。第 49 条 DINOv2 改引 2024 年发表于 Transactions on Machine Learning Research 的版本；现余四条明确标为预印本。 | 已处理（任务 67） | 逐篇核查会议论文集或 TMLR 的正式记录，保留正文使用的 55 个文献键，复核 Word 中的对应编号。 |
 | [资源库和在线来源的引用；可用性及复现用软件版本](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) · [PLOS 代码政策](https://journals.plos.org/plosone/s/materials-and-software-sharing) | 模型第 40 条有作者、名称、年份、存放平台、访问日期及确切版本链接，S1 Text 另给相应模型固定标识。第 45 条 ICC 配置文件给机构、文件名、年份和官网，S1 Text 给校验值。 | 符合 | 补访问日期，模型链接固定到仓库实际使用的提交。统计软件版本另见下项。 |
 
 ### 统计报告与复现说明
 
 | 要求（附官方链接） | 现状 | 结论 | 处理方式 |
 | --- | --- | --- | --- |
-| [统计方法写明软件和版本、可复现步骤、分析代码库标识](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | Methods §2.5 给出检验方法、配对置换次数和区间类型。统计代码使用 NumPy 和 SciPy，但该节未给实际执行的 Python/NumPy/SciPy 版本或对应源码的永久标识。模型校验值无法标识统计软件环境。 | 不符合 | Claude 据实际运行环境补统计软件版本、所用脚本固定提交和代码存档定位；与任务 63 的归档状态对齐。 |
-| [说明研究设计、分析单位、样本量及其确定方式](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | §2.3、§2.5 陈述每个方法使用相同的 40 盒，三种子先按盒平均，再以 40 对结果检验；40 盒覆盖 10 个品类，每品类 4 盒。文中称各盒独立，未给选择 40 的依据或说明箱间独立的理由。 | 需作者确认 | Claude 对照实际 K3 登记（docs/STEP2_K3_STATS_PREREG.md）解释样本量由来、品类内设计和推断范围；若未作功效计算，可照实说明。 |
-| [检验方向、独立性/对称性等适用条件、数据变换和多重比较](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | §2.5 给出 Wilcoxon、符号翻转、Holm 和探索性双侧比较；指标部分定义对数能量比。正文未完整写出主终点中接缝/出血的单侧、v1 配对差与消融的双侧，以及主要、辅助、原窗口等校正家族；0.05 出现在表图注。 | 不符合 | Claude 按已执行的 K3 统计文件明列 α、方向及理由、校正家族范围、零差/并列秩和检验假设；区分排序分数、非劣门槛与优效检验，不增设其他路线的分析。 |
-| [缺失值、排除和异常值处理](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 脚本保留缺失及不可评估状态，登记规定样本齐备才判主要终点；§2.5 未说明主分析是否有异常值剔除、缺测或排除。 | 需作者确认 | Claude 对照运行记录填明样本实际流向和异常值处理；无删值时明示。仅在确有排除时给出其原因及相应敏感性信息。 |
-| [效应量、置信区间、检验统计量和比例的分子分母](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 主表、Fig 5、S3/S4 有盒级配对效应、95% BCa 区间和部分胜/平/负计数。34.2% 折主导等百分比在正文未就地给计数（S4C 有每折分子、120 盒种子分母）；对 Wilcoxon 的秩和统计量，脚本有 w_plus/w_minus，正文未说明查阅位置。 | 需作者确认 | Claude 给关键频数型比例的分子/分母，注明检验统计量对应归档字段。面积覆盖率、归一化连续指标与频数型百分比分开说明。 |
-| [p≥0.001 报确值；较小 p 的可选表示](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | §3.1 合并比较的上界为 Holm p ≤ 0.0016，未逐一给出相关比较的确值。其他结果有确值及多个小于 0.001 的精确科学记数值。官方允许小 p 报 p < 0.001，也提及遗传关联研究可用指数形式。图例 0.05 仅释义标记。 | 需作者确认 | Claude 指明各比较确值所在表或数据行，尤其是 ≥0.001 的项。此审计保留已算出的原值，与期刊举例一致的非遗传学显示方式可在投稿时统一。 |
+| [统计方法写明软件和版本、可复现步骤、分析代码库标识](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | §2.5 列出 Python 3.12.3、NumPy 2.1.3、SciPy 1.17.1 及固定提交中的统计脚本。 | 已处理（任务 67） | 对照报告启动器、登记哈希、运行前的 e01 安装日志和虚拟环境配置。 |
+| [说明研究设计、分析单位、样本量及其确定方式](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 固定基准预留 40 份测试简报，10 个品类各 4 份。对每盒三个种子先取均值，再在同一简报上配对比较。 | 已处理（任务 67） | §2.3 与 §2.5 写明样本量由预登记分割决定，推断单位为盒。 |
+| [检验方向、独立性/对称性等适用条件、数据变换和多重比较](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | §2.5 给出配对检验方向、秩与并列值处理、α、主要 12 项、原口径 9 项、辅助 51 项、CLIP 非劣 3 项及消融 56 项的校正范围，并区分非劣界判定与优效检验。 | 已处理（任务 67） | 以 K3 登记、冻结统计实现及结果 JSON 的家族长度交叉核验。 |
+| [缺失值、排除和异常值处理](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 20 种方法各有 40 盒 × 3 种子。数值分析未剔除盒、种子或异常值。消融家族的 3 个图块盲评对比缺测，保留于校正家族，53 个对比可评估。 | 已处理（任务 67） | 复核 4,800 个唯一测试记录（两种图像口径）及盲评缺失状态。 |
+| [效应量、置信区间、检验统计量和比例的分子分母](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | §3.3 写明 B–R 在 120 次盒–种子运行中有 41 次取得最高折分（34.2%）；§2.5 指明 S1 Data 中正负符号秩和以及全精度调整 p 值的文件与字段。 | 已处理（任务 67） | 对照 fold-dominance.csv 的逐折数据与 step2-stats.json 的符号秩统计量。 |
+| [p≥0.001 报确值；较小 p 的可选表示](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | §3.1 就三种主要基线分别给出七缝 LPIPS 的 Holm 校正 p 值，S1 Data 有全精度结果。 | 已处理（任务 67） | 从原始盒–种子记录独立复算全部 12 项主家族校正值，与归档逐项一致。 |
 | [绘图显示分布，底层个体数据、图与摘要统计可供核验](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 数据图展示盒级结果或配对效应与区间，补表及 S1 Data 汇集相应记录。作者所述 GitHub 源码及 Zenodo 档案最终对外可访问性须与投稿时点一致。 | 需作者确认 | 作者在投稿前核对数据声明、评审可访问性和下游数据链接；不要把草稿状态描述为已公开。 |
 
 ### 主图
@@ -70,13 +70,13 @@
 
 | 要求（附官方链接） | 现状 | 结论 | 处理方式 |
 | --- | --- | --- | --- |
-| 在投稿系统填写能定位最小数据集的声明，发表时数据及复现所需元数据应可访问。[数据可用性](https://journals.plos.org/plosone/s/data-availability) | S1 Data 含指标、设计简报及字典。完整的 5,100 张图像分卷已暂存，当前稿件缺少版本 DOI 和与归档一致的代码链接。清单模板用了已经公开的时态。 | 需作者确认 | 任务 63 取得预留 DOI 后联动正文、S1 Data 说明、信与清单。草稿阶段可说明预计公开日期或条件，并向编辑私下提供审稿访问途径；发表前匿名验证公开下载。 |
+| 在投稿系统填写能定位最小数据集的声明，发表时数据及复现所需元数据应可访问。[数据可用性](https://journals.plos.org/plosone/s/data-availability) | S1 Data 含指标、设计简报及字典。完整的 5,100 张图像分卷已暂存，当前稿件缺少版本 DOI 和与归档一致的代码链接。清单模板用了已经公开的时态。 | 需作者确认 | 任务 68 取得预留 DOI 后联动正文、S1 Data 说明、信与清单。草稿阶段可说明预计公开日期或条件，并向编辑私下提供审稿访问途径；发表前匿名验证公开下载。 |
 | 提供支撑结果的可复用自编代码、依赖和访问途径，建议明确开源许可并长期归档。[代码共享](https://journals.plos.org/plosone/s/materials-and-software-sharing) | 归档卷固定代码提交 `a62274c45e1225a3b532b4e77222d70b0aafb9ff`，另有复算步骤、模型校验和。任务 63 指定自有代码 MIT、自有数据和图像 CC BY 4.0。 | 需作者确认 | 公开时核对实际代码卷的许可文本、第三方归属及可下载版本，将固定链接填入声明。 |
 | 如实申报资助，把资助与致谢分列。[资助政策](https://journals.plos.org/plosone/s/disclosure-of-funding-sources) · [致谢](https://journals.plos.org/plosone/s/submission-guidelines#loc-acknowledgments) | 已确认无专项资助，投稿清单和信中均有指定英文句子，主稿致谢中没有资助内容。 | 符合 | 通讯作者在 Financial Disclosure 栏照录作者已确认的原句。 |
 | 全体作者披露可能的利益冲突。[利益冲突政策](https://journals.plos.org/plosone/s/competing-interests) | 清单和信均记录作者确认无利益冲突。 | 符合 | 在投稿系统 Competing Interests 栏照录。 |
 | 涉及人、动物或组织样本的研究应给出相应伦理信息。[Editorial Manager 伦理栏](https://journals.plos.org/plosone/s/submit-now) | §2.4 说明这项计算研究没有人类受试者、个人数据或动物；投稿信与清单一致。临床试验注册及动物研究清单均不适用。 | 符合 | 依实际研究对象填报伦理栏。 |
 | 用 CRediT 申报每位作者至少一项贡献，由作者商定；通讯作者在系统账户关联 ORCID。[作者及贡献](https://journals.plos.org/plosone/s/submission-guidelines#loc-author-contributions) · [作者政策](https://journals.plos.org/plosone/s/authorship) | 清单已列 Zhao 的 Methodology、Writing – original draft、Writing – review & editing，Liang 的 Conceptualization、Methodology。通讯作者 ORCID 无法从稿件核实。 | 需作者确认 | 两位作者核对贡献；通讯作者关联本人账户中的 ORCID 并录入每人角色。 |
-| 在 Methods、Acknowledgments 或相关图注中披露实质 AI 使用，给出工具名称、使用范围和验证方法。[AI 使用及披露](https://journals.plos.org/plosone/s/ethical-publishing-practice) | 致谢位置符合要求。正文与 S1 Text 写了编码、统计核验、起草及作者核验，但只称“coding and writing assistants”，缺具体工具名。 | 不符合 | Claude 汇总实际工具与所影响的代码、文字或图件，作者核实如何验证输出；如 AI 用于制作图件，在相应图注说明。 |
+| 在 Methods、Acknowledgments 或相关图注中披露实质 AI 使用，给出工具名称、使用范围和验证方法。[AI 使用及披露](https://journals.plos.org/plosone/s/ethical-publishing-practice) | Claude 已在正文致谢及 S1 Text 列出 Claude、Codex、Gemini 的用途、验证方式与作者责任。 | 需作者确认 | 工具实名披露已由 Claude 在任务 67 前完成；由作者确认实际使用是否还需在个别图注中注明。 |
 
 ### 投稿信与 Editorial Manager
 
@@ -88,9 +88,7 @@
 | 系统录入题名、摘要、作者与声明，选择稿件类型和分类，最后核准转换 PDF。[PLOS 投稿步骤](https://journals.plos.org/plosone/s/submit-now) | 本地已备主稿、投稿信、5 张主图及 9 个补充附件。投稿信含 DOI 和代码地址占位符。系统分类、最终日期、利益关系、版权来源、费用及编译 PDF 尚须本人确认。 | 需作者确认 | 通讯作者选择 Research Article 和学科分类，逐项填报，复核图片署名/许可、附件顺序及编译后稿件，再决定提交。 |
 | 根据稿件类型选择上传格式；LaTeX 源件规则适用于 LaTeX 投稿。[LaTeX 指南](https://journals.plos.org/plosone/s/latex) · [附件提交](https://journals.plos.org/plosone/s/submit-now) | 本稿交付可编辑 DOCX，公式也在 Word 中可编辑。 | 符合 | 投稿文件类型选 Manuscript；无需额外生成 TeX 稿。 |
 
-### 交 Claude 与作者处理
+### 审计后的处理
 
-1. **摘要、方法、致谢与图注。** 展开首现缩写并简化摘要中的方法细节。按实际记录补全 AI 工具名、用途、影响及作者的核验方式。涉及用 AI 制图的图注由作者确认并补充。
-2. **§2.3、§2.5、§3.1 与补表。** 核对 40 盒样本量依据、检验方向及 Holm 家族、缺测与异常处理、统计软件版本、确切统计量和主要结论的适用范围。证据以 K3 登记和归档结果为准。
-3. **参考文献。** 核实六条会议条目对应的正式版本以及 DINOv2 的实际引用版本。正文引文与文后列表已逐条对应。
-4. **投稿人与归档。** 作者确认单位标准地址、通讯作者 ORCID、与 PLOS 的沟通史及 2–5 位候选 Academic Editors。取得 DOI 后联动稿件、补充材料、投稿信与系统声明，分别核验审稿期间的访问方式和发表时的公开下载。
+- **任务 67 已处理。** 样本量、统计环境与检验家族见 §2.3、§2.5；七缝感知距离逐项校正值见 §3.1；折主导计数见 §3.3。摘要和首次出现的缩写已修订，六篇会议论文及 DINOv2 改为正式出版版本。
+- **作者确认。** 据实核准 AI 用途和相关图注、单位标准地址、通讯作者 ORCID、与 PLOS 的沟通史和学术编辑建议。DOI、投稿信的归档链接与审稿访问方式待任务 68 实际保存草稿后回填。
