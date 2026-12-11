@@ -4,10 +4,22 @@
 
 ## 当前状态
 
-目标期刊为 ***PLOS ONE***。PR #58（任务 62：`paper-figures-claude-v2` 与 `paper-figures-v4` `S3_Fig.tif`）与 PR #59（任务 61：围绕突破点压缩正文并定稿标题）已由 Claude 审查合并，cover letter 日期已定为 December 10, 2026。任务 64（Gemini，分支 `gemini/chinese-version`）已完成供作者阅读的论文中文版（`paper/zh/manuscript-zh.md`、`paper/zh/supporting-information-zh.md`、`paper/zh/manuscript-zh.docx`、`paper/zh/README.md`，未修改英文稿），待 Claude 审查；Codex 并行执行任务 63（Zenodo 草稿上传）与任务 65（PLOS ONE 投稿格式核对）。
-任务 65 已按 PLOS ONE 官方页面审计主稿、投稿信、5 张主图和 9 份补充附件。格式修正、实际渲染和待决内容见[逐项审计](../paper/submission/PLOS-FORMAT-AUDIT.md)。任务 63 的 DOI 待取得后复核。
+目标期刊为 ***PLOS ONE***。2026-12-11 Claude 审查并合并了三个 PR：
+- PR #61：任务 65，PLOS 格式审计，49 项；
+- PR #60：任务 64，中文版；
+- PR #62：任务 63，Zenodo 文件校验和上传脚本。
 
-任务 62 发布 8 pt 版 Fig 1、Fig 2，并按任务 61 将原 Fig 6 编为 S3 Fig。当前下载入口和 TIFF 自查见 [论文图件清单](../paper/figures/README.md)。
+Claude 已直接修改三处：
+- v1 的非劣效措辞统一为 "does not meet the non-inferiority margin"，涉及 3.3 节和 S1 Text；
+- AI 披露写明了 Claude、Codex、Gemini 三个工具及各自用途；
+- S4B 补了方向表注。
+
+接下来由 Codex 依次执行：
+1. 任务 67：查运行记录，补齐统计报告、舍入、参考文献正式版本、缩写首次出现时的全称；
+2. 任务 66：转为 LaTeX 版；
+3. 任务 68：在作者已登录的浏览器里通过网页上传到 Zenodo，不用令牌，只保存草稿。
+
+任务 62 发布了 8 pt 版的 Fig 1 和 Fig 2；原 Fig 6 已编为 S3 Fig。下载入口见 [论文图件清单](../paper/figures/README.md)。
 
 ## 待办
 
@@ -154,6 +166,19 @@
 ---
 
 ## 工作记录
+
+
+### 2026-12-11 · claude · main
+- **完成**：
+  - 审查并合并 PR #61、#60、#62，并解决了 PROGRESS 中的冲突。
+  - 统一 v1 非劣效的措辞。
+  - AI 披露写明工具名称。
+  - 给 S4B 补表注。
+  - 下达任务 67（内容事实核对）和任务 68（Zenodo 网页上传）。
+  - 修订任务 66：表 1 已转置；先做 67 再做 66。
+- **注意 / 坑**：
+  - AI 披露中各工具的用途是按协作分工写的，需作者确认。
+  - Zenodo 不接受匿名上传：改为在作者本人已登录的浏览器中走网页上传，Codex 不接触任何密码或令牌。
 
 ### 2026-12-10 · gemini · `gemini/chinese-version`（任务 64：论文中文版，供作者阅读）
 - **做了什么**：

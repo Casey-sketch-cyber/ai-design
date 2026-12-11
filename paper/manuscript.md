@@ -183,7 +183,7 @@ The ablation suite also identifies candidate additions that are counterproductiv
 
 ### 3.3 Native-fold strip index check
 
-On the one-sided native-fold crease strip index `v1`, DieLineDiff averages 1.455 (BCa 95% CI [1.376, 1.701]), exceeding the 1.343 non-inferiority threshold relative to `B2-regional-M` (1.119; paired shift +0.336, Holm $p = 2.1 \times 10^{-10}$; **Table 1**, **S2 Table**). This elevated score is most often set by mild near-crease texture concentration along the `B–R` fold (34.2% of box-seed runs; **S4 Table**). Because `v1` floors every faded fold side ($E \le R$) to 1.0, it does not capture near-crease texture attenuation in baselines. Full descriptive two-sided crease symmetry distributions, audited ablations, and controlled development-set sensitivity checks are archived in **S4 Table**, **S3 Fig**, and **S1 Text**.
+On the one-sided native-fold crease strip index `v1`, DieLineDiff averages 1.455 (BCa 95% CI [1.376, 1.701]), which does not meet the non-inferiority margin of 1.343 set relative to `B2-regional-M` (1.119; paired shift +0.336, Holm $p = 2.1 \times 10^{-10}$; **Table 1**, **S2 Table**). This elevated score is most often set by mild near-crease texture concentration along the `B–R` fold (34.2% of box-seed runs; **S4 Table**). Because `v1` floors every faded fold side ($E \le R$) to 1.0, it does not capture near-crease texture attenuation in baselines. Full descriptive two-sided crease symmetry distributions, audited ablations, and controlled development-set sensitivity checks are archived in **S4 Table**, **S3 Fig**, and **S1 Text**.
 
 ### 3.4 Out-of-domain stress testing preserves seam and bleed advantages while revealing cap-side damping under high-contrast prompts
 
@@ -228,7 +228,7 @@ We separate genuine methodological limitations of DieLineDiff from deliberate sc
 
 ## Acknowledgments
 
-**AI tool disclosure:** Large language model coding and writing assistants were used during software engineering, automated statistical verification, and manuscript drafting; all quantitative results derive directly from reproducible execution scripts and archived experiment logs verified by the authors.
+**AI tool disclosure:** The authors used three AI assistants: Claude (Anthropic) for study design review, code review, and figure drawing; Codex (OpenAI) for experiment code, statistical scripts, data archiving, and submission formatting; and Gemini (Google) for manuscript drafting and translation. All experiments were executed by scripts in the public repository, and every reported number was regenerated from archived outputs and checked against the experiment logs. The authors reviewed and edited all text and figures and take full responsibility for the content.
 
 ## References
 

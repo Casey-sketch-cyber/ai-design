@@ -15,7 +15,17 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Codex 的指令（任务 66 · LaTeX 版，直接复制）
+## 发给 Codex 的指令（任务 67 → 66 → 68，依次做，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，阅读 AGENTS.md，然后按顺序做三个任务，每个任务单独提 PR，都不要自己合并：
+1. tasks/67-codex-content-facts.md：查运行记录和原始 CSV，补齐 2.5 节的统计报告（软件版本、检验方向与 Holm 家族、缺测与异常值、样本量来源），核对三处 .5 舍入，核实 6 条会议文献的正式版本和 DINOv2 的引用版本，在首次出现处补全缩写。不改结论，每处改动注明依据。分支 codex/content-facts。
+2. tasks/66-codex-latex.md：等 67 合入后，按 PLOS ONE 官方 LaTeX 模板转成 LaTeX，出投稿版 main.pdf 和插图阅读版 main-reading.pdf。分支 codex/latex。
+3. tasks/68-codex-zenodo-web.md：不用令牌，在我已经登录 zenodo.org 的浏览器里通过网页 New upload 上传 30 个文件，预留 DOI，填写元数据，只点 Save，绝不点 Publish；如果没登录就停下来让我登录，不要碰我的密码。然后回填 DOI。分支 codex/zenodo-web。
+全程用中文沟通。
+```
+
+## 发给 Codex 的指令（任务 66，已并入上面的指令）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，阅读 AGENTS.md 和 tasks/66-codex-latex.md。
@@ -23,7 +33,7 @@
 在分支 codex/latex 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 
-## 发给 Codex 的指令（任务 63 与 65 · Zenodo 上传与 PLOS 格式核对，直接复制）
+## 发给 Codex 的指令（任务 63 与 65，已完成；63 的上传部分改由任务 68 执行）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，阅读 AGENTS.md、tasks/63-codex-zenodo-upload.md 和 tasks/65-codex-plos-format-audit.md。
@@ -32,7 +42,7 @@
 两个 PR 都不要自己合并。全程用中文沟通。
 ```
 
-## 发给 Gemini 的指令（任务 64 · 论文中文版，直接复制）
+## 发给 Gemini 的指令（任务 64，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
