@@ -146,6 +146,11 @@
 
 ## 工作记录
 
+### 2026-12-11 · claude · main
+- 审查并合并 PR #58（任务 62：Fig 1、Fig 2 的 ≥ 8 pt 版发布；原 Fig 6 改为 S3 Fig）和 PR #59（任务 61：围绕突破点压缩正文，标题改为 *DieLineDiff: Print-Constrained Diffusion for Seam and Bleed Continuity in Foldable Packaging*）。
+- Claude 合并前修订：摘要和 cover letter 中的 “exceeds the threshold” 改为 “does not meet the non-inferiority margin”；删去为凑全引用而加的 Lipton 文献（现 55 条）；写入通讯作者邮箱；重建 Word 稿。
+- **AI 侧工作已完成，剩下的由作者操作**：用本人账号上传 Zenodo 分卷（`docs/DATA_RELEASE_PLAN.md`），把 DOI 告诉 Claude 回填；cover letter 日期；用 PLOS PACE 检查图件；在 Editorial Manager 提交。
+
 ### 2026-12-10 · Codex · 任务 62 更新论文图件 Release
 
 - 发布 Fig 1、Fig 2 的 600 dpi TIFF 及可编辑 PPTX。六处图内文字均为 8 pt，旧 v1 在清单中标为已被取代。

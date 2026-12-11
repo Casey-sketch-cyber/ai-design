@@ -15,7 +15,7 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Gemini 的指令（任务 61 · 围绕突破点压缩正文，直接复制）
+## 发给 Gemini 的指令（任务 61，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
@@ -24,7 +24,7 @@
 在分支 gemini/focus-revision 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 
-## 发给 Codex 的指令（任务 62 · 图件 Release 更新，直接复制）
+## 发给 Codex 的指令（任务 62，已完成）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，并 fetch 分支 claude/fig-tiff-v2，
