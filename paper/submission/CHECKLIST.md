@@ -109,7 +109,7 @@
   - ¹ College of Arts and Media, Shenyang Institute of Technology, Fushun 113122, China;
   - ² Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences, Shenzhen 518055, China;
   - ³ Institute of Ultrasonic Technology, Shenzhen Polytechnic University, Shenzhen 518055, China.
-  - 通讯作者邮箱：**仍待作者提供**。
+  - 通讯作者邮箱：liangzhantu@szpu.edu.cn（2026-12-11 写入正文与 cover letter）。
 - **Funding Statement**: "The author(s) received no specific funding for this work."
 - **Competing Interests**: "The authors have declared that no competing interests exist."
 - **Author Contributions (CRediT)**：按作者的说明映射，作者可在系统中再调整。
