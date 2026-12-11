@@ -146,6 +146,10 @@
 
 ## 工作记录
 
+### 2026-12-10 · claude · main（作者新指示）
+- cover letter 日期定为 December 10, 2026。
+- 下达任务 63（Codex：用作者提供的 Zenodo 令牌建草稿、预留 DOI、上传并回填，不发布）、任务 64（Gemini：论文中文版，供作者阅读）、任务 65（Codex：逐项核对 PLOS ONE 投稿格式，纯格式问题直接修，内容问题交 Claude）。
+
 ### 2026-12-11 · claude · main
 - 审查并合并 PR #58（任务 62：Fig 1、Fig 2 的 ≥ 8 pt 版发布；原 Fig 6 改为 S3 Fig）和 PR #59（任务 61：围绕突破点压缩正文，标题改为 *DieLineDiff: Print-Constrained Diffusion for Seam and Bleed Continuity in Foldable Packaging*）。
 - Claude 合并前修订：摘要和 cover letter 中的 “exceeds the threshold” 改为 “does not meet the non-inferiority margin”；删去为凑全引用而加的 Lipton 文献（现 55 条）；写入通讯作者邮箱；重建 Word 稿。

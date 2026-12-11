@@ -15,6 +15,23 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
+## 发给 Codex 的指令（任务 63 与 65 · Zenodo 上传与 PLOS 格式核对，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，阅读 AGENTS.md、tasks/63-codex-zenodo-upload.md 和 tasks/65-codex-plos-format-audit.md。
+任务 63：从环境变量 ZENODO_TOKEN 读取作者的 Zenodo 令牌（令牌绝不写进仓库或日志），在正式 Zenodo 建一条 Dataset 草稿，预留 DOI，按 docs/DATA_RELEASE_PLAN.md 上传全部分卷并核对校验值，填好元数据，只保存草稿、不要 Publish；把 DOI 回填到论文、补充材料、cover letter 和投稿清单，并重建 Word 稿。在分支 codex/zenodo-upload 上提 PR。
+任务 65：以 PLOS ONE 官方投稿页面为准，逐项核对论文格式（每项附官方链接），纯格式问题直接修，内容问题列表交 Claude。在分支 codex/plos-format-audit 上提 PR。
+两个 PR 都不要自己合并。全程用中文沟通。
+```
+
+## 发给 Gemini 的指令（任务 64 · 论文中文版，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
+阅读 AGENTS.md、GEMINI.md、tasks/64-gemini-chinese-version.md。把 paper/manuscript.md 和 paper/supporting-information.md 忠实译成中文（不增删、不改数字，术语按 PAPER_STORY 术语表并在首次出现时括注英文），写入 paper/zh/，并生成 manuscript-zh.docx。不要修改英文稿；如发现英文稿有疑似错误，列在 PR 说明里。
+在分支 gemini/chinese-version 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
+```
+
 ## 发给 Gemini 的指令（任务 61，已完成）
 
 ```

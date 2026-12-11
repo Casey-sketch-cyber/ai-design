@@ -1,6 +1,6 @@
 # Cover Letter — PLOS ONE
 
-[AUTHOR: Date]
+December 10, 2026
 
 Dear Editors of *PLOS ONE*,
 
