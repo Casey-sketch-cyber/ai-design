@@ -8,6 +8,8 @@
 
 ## 待办
 
+- [ ] 任务 63：作者在可读取归档的执行环境设置生产 `ZENODO_TOKEN` 后续办。30 个分卷与顶层文件已完成本地双哈希核对；正式草稿、预留 DOI、远端校验和稿件回填待完成。[运行记录](DATA_RELEASE_PLAN.md#任务-63-运行记录2026-12-10)
+
 - [ ] Claude：审查任务 62 的图件清单、新版 TIFF 自查和 S3 Fig 编号。
 - [x] Claude：合并任务 60（PR #56），将 Fig 1、Fig 2 图内文字调整为 8 pt 并重新导出。
 - [x] Claude：审查并合并任务 58（PR #54）与任务 57（PR #55）。
@@ -149,6 +151,11 @@
 ### 2026-12-10 · claude · main（作者新指示）
 - cover letter 日期定为 December 10, 2026。
 - 下达任务 63（Codex：用作者提供的 Zenodo 令牌建草稿、预留 DOI、上传并回填，不发布）、任务 64（Gemini：论文中文版，供作者阅读）、任务 65（Codex：逐项核对 PLOS ONE 投稿格式，纯格式问题直接修，内容问题交 Claude）。
+
+### 2026-12-10 · Codex · 任务 63 核对 Zenodo 暂存文件
+
+- 脚本实读并核对全部 14,474,284,542 字节，记录 30 项大小、SHA-256 与 MD5。仓库清单、暂存目录和内部校验清单一致。
+- 正式站和 Sandbox 凭据均未设置。未创建草稿或分配 DOI；远端回读列留空。已准备仅草稿的上传及续传脚本，等待作者设置环境变量。
 
 ### 2026-12-11 · claude · main
 - 审查并合并 PR #58（任务 62：Fig 1、Fig 2 的 ≥ 8 pt 版发布；原 Fig 6 改为 S3 Fig）和 PR #59（任务 61：围绕突破点压缩正文，标题改为 *DieLineDiff: Print-Constrained Diffusion for Seam and Bleed Continuity in Foldable Packaging*）。
