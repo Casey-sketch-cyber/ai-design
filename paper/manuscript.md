@@ -212,7 +212,7 @@ For rural agricultural cooperatives and small studios, training-free generation 
 
 We separate genuine methodological limitations of DieLineDiff from deliberate scope boundaries of this study:
 
-1. **One-sided `v1` failure and `B–R` near-crease concentration (method limitation):** DieLineDiff fails non-inferiority on the one-sided strip index `v1`, with box maxima most often set on the `B–R` fold where mild near-crease texture concentration occurs. Because `v1` flags excess density while overlooking near-crease fading, supplementary two-sided and development-set checks (**S4 Table**, **S3 Fig**, **S1 Text**) indicate that suppressing `v1` in frozen latent space trades away fold symmetry and diversity. Future work should test gentle ring-phase regularization that reduces `B–R` concentration without inducing near-crease fading.
+1. **One-sided `v1` failure and `B–R` near-crease concentration (method limitation):** DieLineDiff fails non-inferiority on the one-sided strip index `v1`, with box maxima most often set on the `B–R` fold where mild near-crease texture concentration occurs. Because `v1` flags excess density while overlooking near-crease fading, supplementary two-sided checks and a post-hoc sensitivity sweep (**S4 Table**, **S3 Fig**, **S1 Text**) indicate that suppressing `v1` in frozen latent space trades away fold symmetry and diversity. Future work should test gentle ring-phase regularization that reduces `B–R` concentration without inducing near-crease fading.
 
 2. **Cap-side near-crease damping associated with the cap texture uplift protection band (method limitation):** DieLineDiff exhibits relative near-crease fading along cap folds, particularly under high-contrast stress prompts. Exploratory ablation comparisons (**S4 Table**) are consistent with a margin density step introduced when cap interiors are boosted outside a hard crease protection mask. Softening the uplift mask's spatial transition is a clear target for future work.
 
@@ -236,7 +236,7 @@ We separate genuine methodological limitations of DieLineDiff from deliberate sc
 
 ## Supporting information
 
-**S1 Text. Detailed implementation specifications, mathematical metric definitions, pinned model checksums, controlled development-set crease trade-off analysis, and AI-assisted workflow notes.**
+**S1 Text. Implementation details, metric definitions, crease diagnostics, and reproducibility record (pinned models, checksums, and source files).**
 
 **S1 Table. Full `raw` versus `preflight` metric summary across all 20 evaluated methods (`DieLineDiff`, six baselines, and `A1–A13`) on the held-out test set ($N = 40$ briefs).**
 
@@ -244,7 +244,7 @@ We separate genuine methodological limitations of DieLineDiff from deliberate sc
 
 **S3 Table. Complete 13-ablation (`A1–A13`) statistical comparisons and cap-to-ring texture energy ratios on the held-out test set.**
 
-**S4 Table. Consolidated one-sided `v1` and descriptive two-sided crease symmetry summary across the seven compared methods and three audited ablations, observation-level (O) and box-averaged (B) grouped energy ratios, exploratory box-level paired intervals, fold-dominance counts, stress-test per-fold medians, and eight-box development-set band-energy decomposition.**
+**S4 Table. Consolidated one-sided `v1` and descriptive two-sided crease symmetry summary across the seven compared methods and three audited ablations, observation-level (O) and box-averaged (B) grouped energy ratios, exploratory box-level paired intervals, fold-dominance counts, stress-test per-fold medians, and post-hoc eight-box band-energy decomposition.**
 
 **S1 Data. Minimal underlying dataset comprising the 60 structured packaging briefs, per-box and per-fold-side CSV/JSON evaluation tables, paired statistical outputs, and development-set band-energy decomposition tables archived in the public repository.**
 
@@ -252,4 +252,4 @@ We separate genuine methodological limitations of DieLineDiff from deliberate sc
 
 **S2 Fig. Additional original-pixel qualitative comparison boards covering additional held-out test briefs (`E01-015`, `E01-016`, and sparse-margin `E01-047`, seed 42) and out-of-domain stress briefs (`S2-001` and `S2-002`, seed 7777; frozen `preflight` outputs), enlarged strictly by integer nearest-neighbor replication (2× for 6.4 px/mm grids; 3× for 128/31 px/mm grids) with exterior seam, fold, and trim tick marks.**
 
-**S3 Fig. Descriptive two-sided crease symmetry and controlled development-set trade-off analysis.** (a) Natural-log energy ratios $\ln(E/R)$ across the five native folds for all seven compared methods ($N = 40$ held-out test briefs, 120 box-seed observations per fold side; dashed line marks $E/R = 1$), with vertical display range truncated to $[-4, 3]$ and marginal arrows annotating total out-of-range observations per fold side (508 below $-4$ and 3 above $3$ overall). (b) Descriptive eight-box development-set sensitivity sweep (8 boxes, seed 42, descriptive) plotting one-sided `v1` against side-ring median $E/R$, colored by inter-face repetition drift ($\Delta\text{M4}$).
+**S3 Fig. Descriptive two-sided crease symmetry and post-hoc `v1` sensitivity sweep.** (a) Natural-log energy ratios $\ln(E/R)$ across the five native folds for all seven compared methods ($N = 40$ held-out test briefs, 120 box-seed observations per fold side; dashed line marks $E/R = 1$), with vertical display range truncated to $[-4, 3]$ and marginal arrows annotating total out-of-range observations per fold side (508 below $-4$ and 3 above $3$ overall). (b) Post-hoc sensitivity sweep on eight held-out test briefs (seed 42, descriptive; no swept setting was adopted) plotting one-sided `v1` against side-ring median $E/R$, colored by inter-face repetition drift ($\Delta\text{M4}$).

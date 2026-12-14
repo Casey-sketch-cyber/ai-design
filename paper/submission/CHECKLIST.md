@@ -58,7 +58,7 @@ Upload one file per caption under Supporting Information. The held-out and stres
 
 | Manuscript caption | Upload filename | Source | Bytes | SHA-256 |
 | --- | --- | --- | ---: | --- |
-| S1 Text | `S1_Text.docx` | [Submission copy](S1_Text.docx) | 19,291 | `7bfd267e0695c8622ddc85af7b8f161992ee8c70e90301f8404cfff6219e8c9e` |
+| S1 Text | `S1_Text.docx` | [Submission copy](S1_Text.docx) | 26,561 | `831a47807b6b906af7d6be95f9960f513d9e9a7f33ac5b7e2b4b92686cb83251` |
 | S1 Table | `S1_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S1_Table.xlsx) | 11,578 | `f4988f203e21cc1f5899f56096ac2886ff233ff03f24f4815b96043ae44a5476` |
 | S2 Table | `S2_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S2_Table.xlsx) | 11,106 | `8645856154ab894a977154a78bc3428993c75438dcaff6d1a2c2aff641babc66` |
 | S3 Table | `S3_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S3_Table.xlsx) | 17,994 | `29ec225bfd1ef1bf9cda64dedfb62ac6ee2dba4e88f8cc43c02b3caf77988bc5` |

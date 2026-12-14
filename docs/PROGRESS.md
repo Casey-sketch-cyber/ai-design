@@ -21,10 +21,12 @@ Claude 已直接修改三处：
 
 任务 62 发布了 8 pt 版的 Fig 1 和 Fig 2；原 Fig 6 已编为 S3 Fig。下载入口见 [论文图件清单](../paper/figures/README.md)。
 
-补充材料中文阅读版已完成，入口见 [中文阅读目录](../paper/zh/README.md)。
+补充材料中文阅读版已完成，入口见 [中文阅读目录](../paper/zh/README.md)。2026-12-14 Claude 按 paperwrite 方法重写了 S1 Text（中英文），见 PR “按 paperwrite 方法重写 S1 Text”。
 
 ## 待办
 
+- [ ] Claude：合并 PR #63–#66 后，把剩余的 “development-set / 开发集” 改为事后敏感性扫描：正文 3.3 节（`paper/manuscript.md`、`paper/zh/manuscript-zh.md`）、S1 Data 图注及 SI 的 S1 Data 段落。这几处与 Codex 的 PR 改动同一行，所以没在 S1 Text 重写的 PR 里改。
+- [ ] Codex：`code/dielinediff/paper_supplement.py` 第 379 行生成的 `S4_Table.xlsx` E 节标题同步改为 post-hoc 表述并重新生成；LaTeX 版合并后重新渲染 S1 Text 标题和 S3 Fig 图注。
 - [ ] 任务 63：作者在可读取归档的执行环境设置生产 `ZENODO_TOKEN` 后续办。30 个分卷与顶层文件已完成本地双哈希核对；正式草稿、预留 DOI、远端校验和稿件回填待完成。[运行记录](DATA_RELEASE_PLAN.md#任务-63-运行记录2026-12-10)
 
 - [ ] Claude：审查任务 62 的图件清单、新版 TIFF 自查和 S3 Fig 编号。
@@ -168,6 +170,15 @@ Claude 已直接修改三处：
 ---
 
 ## 工作记录
+
+### 2026-12-14 · Claude · 按 paperwrite 方法重写 S1 Text
+
+- 作者反馈：补充材料原文难读，哈希值和代码路径夹在正文里，很多句子看不懂，没有按 paperwrite 方法写。
+- 按 paperwrite skill 重写 [S1 Text](../paper/supporting-information.md) 及[中文版](../paper/zh/supporting-information-zh.md)。全文分七节：用语、模块、指标、统计列、`v1` 诊断、复现记录、AI 披露。每个模块按“问题—做法—为什么有效”来写；新增 S1–S4 Table 统计列释义表。第 5 节改为先给结论再给证据，每段只留一个主数字，正文删去的数字都能在 S4 Table 查到。模型版本、SHA-256 和源文件路径集中到第 6 节，并说明校验和的用途。
+- 对照代码补准了三处原文含糊的定义：边缘稀疏度是相对侧面内部纹理的比值；`M3` 遇到纯色版面边缘时纯色出血直接判过；`Ring 8` / `Cap 2` 指位于侧面 / 盖面上的折线侧。
+- 更正：原文称八盒 `v1` 扫描用的是“开发集”，实际用的是留出测试简报 `E01-011`、`017`、`020`、`022`、`023`、`024`、`032`、`043`（种子 42）。扫描在 K3 冻结并完成测试评测之后进行，没有采用任何设置。S1 Text、S3 Fig 图注、S4E 标题、正文局限性第 1 条和 SI 图注列表已改为“事后敏感性扫描”。
+- S1 Fig 英文图注原写 Left / Center / Right，与发布图的 a–d 分图不符，已按 a–d 重写。
+- 重建 `paper/submission/S1_Text.docx`（26,561 B）和 `paper/zh/S1_Text-zh.docx`，投稿清单中的大小与 SHA-256 已同步。Word 渲染：英文 12 页、中文 8 页，各含 62 个公式和 2 个表格。补充表的数值没有改动。
 
 ### 2026-12-11 · Codex · 补充材料中文阅读版
 
