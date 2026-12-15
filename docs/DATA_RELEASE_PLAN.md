@@ -133,23 +133,27 @@ Git 文件体积取 `b6232a6a226d106156193b1a647145f89525ef6c` 的未压缩 blob
 
 **Description 建议文本**
 
-> This dataset accompanies the DieLineDiff study of print-constrained multi-face diffusion for foldable packaging design. It contains 60 structured packaging briefs, pinned evaluation settings, per-box and per-seed metrics, and raw and preflight atlases for the benchmark and the eight-box exploratory development screen. The 5,100 atlas PNGs are split by cohort and method. A pinned source snapshot, model checksum pointers, a file index, and SHA-256 manifests accompany the image volumes.
+> This dataset accompanies the DieLineDiff study of print-constrained multi-face diffusion for foldable packaging design. It contains 60 structured packaging briefs, pinned evaluation settings, per-box and per-seed metrics, and raw and preflight atlases for the benchmark and a post-hoc v1 sensitivity sweep on eight held-out test briefs. The 5,100 atlas PNGs are split by cohort and method. A pinned source snapshot, model checksum pointers, a file index, and SHA-256 manifests accompany the image volumes.
 
 ### 任务 68 续传核对（2026-12-15）
 
-继续使用[已有 Dataset 草稿](https://zenodo.org/uploads/25077557)，预留 DOI `10.5281/zenodo.25077557`。本次重新读取 26 个 ZIP 与 4 个顶层文件，合计 14,474,284,542 字节。30 项文件名、大小、SHA-256 和 MD5 均与[清单](zenodo-task63-checks.csv)一致，顶层 `SHA256SUMS.txt` 也涵盖其余 29 件。登录页尚未完成作者认证，本次未上传或发布，远端文件数待登录核实。
+继续使用[已有 Dataset 草稿](https://zenodo.org/uploads/25077557)，预留 DOI `10.5281/zenodo.25077557`。本地 26 个 ZIP 与 4 个顶层文件共 14,474,284,542 字节，文件名、字节数、SHA-256 和 MD5 均与冻结清单一致。`SHA256SUMS.txt` 涵盖其余 29 件。
+
+2026-12-15 通过作者已登录的 Chrome 上传。原草稿已保存，尚未发布。已核对 7/30 件，共 23,818,612 字节。还需完成 23 件的上传和核对。已完成项的文件名、网页显示大小和 MD5 均与本地相符。网页按十进制显示大小，保留两位小数，上述字节数来自本地清单。[逐件记录](zenodo-task63-checks.csv)中 `web-md5-verified` 表示网页核对通过。未从草稿重新下载，`download_sha256` 留空。[首个图像分卷上传截图](zenodo-task68-files.jpg)
+
+草稿的英文描述已说明，八盒实验是对八份留出测试简报进行的事后 v1 敏感性扫描。作者自有数据和图像采用 CC BY 4.0，自有代码采用 MIT，第三方资源保留原许可。
 
 `S1_Data.zip` 由[现行生成器](../code/dielinediff/paper_supplement_data.py)单独生成，随稿提交。原归档的代码卷对应既定快照，其中的旧版脚本和说明沿用当时的措辞。复核八盒事后扫描时采用本次[投稿附件及其说明](../paper/supplement/README.md#build-s1-data)。归档数据与代码卷均未改写。
 
 ### 任务 68 网页草稿（2026-12-10）
 
-正式 Zenodo 已保存一条 Dataset 草稿，版本 1.0.0，预留 DOI 为 `10.5281/zenodo.25077557`。记录已填写作者、单位、关键词、许可证与代码和图表链接。网页当前显示 0 个文件。30 个源文件的字节数和摘要见下方任务 63 记录；网页端校验须在文件传完后逐项补记。作者确认后在 Zenodo 执行最终发布。[草稿页面截图](zenodo-task68-draft.jpg)
+正式 Zenodo 已保存一条 Dataset 草稿，版本 1.0.0，预留 DOI 为 `10.5281/zenodo.25077557`。记录已填写作者、单位、关键词、许可证与代码和图表链接。12 月 10 日保存时网页显示 0 个文件。30 个源文件的字节数和摘要见下方任务 63 记录；网页端校验须在文件传完后逐项补记。作者确认后在 Zenodo 执行最终发布。[草稿页面截图](zenodo-task68-draft.jpg)
 
 ### 任务 63 运行记录（2026-12-10）
 
 已在 AutoDL 数据盘实读 26 个 ZIP 与 4 个顶层文件，共 14,474,284,542 字节。每个文件的大小和 SHA-256 均与仓库冻结清单相同，另逐项计算了 MD5。`SHA256SUMS.txt` 覆盖其余 29 项，自身 SHA-256 由仓库清单校验。[逐文件记录](zenodo-task63-checks.csv) · [冻结清单](zenodo-task58-volumes.csv)
 
-本轮执行环境没有读取到生产令牌或独立的 Sandbox 令牌。当前状态为**仅本地校验完成**。正式站及 Sandbox 均未建档，未预留 DOI，未上传或发布。记录中 `zenodo_md5` 和 `download_sha256` 两列留空。脚本的离线模拟覆盖中断续传、回读不一致、已发布状态及元数据不一致；这些检查不能替代 Zenodo 实际回执。
+本轮执行环境没有读取到生产令牌或独立的 Sandbox 令牌。任务 63 结束时**仅完成本地校验**。正式站及 Sandbox 均未建档，未预留 DOI，未上传或发布。12 月 10 日的记录中 `zenodo_md5` 和 `download_sha256` 两列留空。脚本的离线模拟覆盖中断续传、回读不一致、已发布状态及元数据不一致；这些检查不能替代 Zenodo 实际回执。
 
 **续办草稿。** 在能访问分卷的执行环境中使用 Python 3.9+ 和 requests。作者将正式站个人令牌设为环境变量 `ZENODO_TOKEN`，权限为 `deposit:write` 及 `deposit:actions`。另有 `ZENODO_SANDBOX_TOKEN` 时，先用 `--sandbox` 和单独的核对表路径完成同一流程。下例从仓库根目录运行；核对表与相邻的草稿 ID 文件均保存在分卷目录外。令牌不作为命令参数。[Zenodo API](https://developers.zenodo.org/)
 
