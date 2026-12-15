@@ -1,12 +1,12 @@
 # PLOS ONE 投稿格式审计
 
-## 任务 70 · LaTeX 主稿复核（2026-12-14）
+## LaTeX 主稿复核（2026-12-15）
 
 按任务 65 的 49 项检查重排后的英文稿。[主稿源文件](../latex/main.tex)和[文献库](../latex/references.bib)用于后续编辑。[构建说明](../latex/README.md)列出版本和校验值，[投稿清单](CHECKLIST.md)列出独立图件和补充材料。
 
-**初投使用 16 页无图 PDF**，另交投稿信、5 张主图和 9 份补充材料。19 页阅读版供作者通读。接收后提交同版单文件 TeX。三份构建产物见 [paper-latex-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-latex-v2)。[期刊初投说明](https://journals.plos.org/plosone/s/getting-started)对预接收前的格式要求给予豁免，[LaTeX 指南](https://journals.plos.org/plosone/s/latex)明确了初投与接收后的文件类型。
+**初投使用 16 页无图 PDF**，另交投稿信、5 张主图和 9 份补充材料。19 页阅读版供作者通读。接收后提交同版单文件 TeX。本次修订的三份构建产物见[构建说明](../latex/README.md)。[期刊初投说明](https://journals.plos.org/plosone/s/getting-started)对预接收前的格式要求给予豁免，[LaTeX 指南](https://journals.plos.org/plosone/s/latex)明确了初投与接收后的文件类型。
 
-**投稿前优先核对**第 35、38、45–46 项，涉及八盒扫描的旧归档措辞、Zenodo 上传进度和投稿信。此处记录内容差异，未改动研究结论、投稿信和已归档附件。Word 正文专属检查不再适用，以下各行的结论针对当前提交文件。
+**投稿前优先核对**第 38、45–46 项，涉及 Zenodo 上传进度和投稿信。此处记录内容差异，未改动研究结论、投稿信和已归档附件。Word 正文专属检查不再适用，以下各行的结论针对当前提交文件。
 
 ### 主稿版式、标题页、结构与表格
 
@@ -30,7 +30,7 @@
 | 11. [正文按首次出现顺序用方括号数字引用，摘要不引文](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) | 59 处方括号引文共引用 77 次，涉及 55 条不同文献。已核对原稿、TeX 引文键、`.bbl` 和两版编号。 | 符合 | 55 条书目按首次引用排序。Word 引文域、CSL 样式和段落编号检查不再适用。 |
 | 12. [Vancouver 作者列署，超过六人列前六人加 et al.](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) | 官方 `plos2025.bst` 生成的书目中有 9 条列出前六位作者后加 et al.。 | 符合 | 逐条核对 `.bbl`，作者顺序与源库一致。 |
 | 13. [期刊名使用 NCBI 所列缩写，完整 DOI 可替代卷页](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) | 20 篇期刊论文沿用已核短刊名。DINOv2 的正式出版版本现为第 47 条。 | 符合 | 编译时将 `shortjournal` 映射到 `journal`，不改源库。[NLM 刊名表](https://ftp.ncbi.nlm.nih.gov/pubmed/J_Entrez.txt) 可复查刊名，未收录的刊名沿用任务 65 的出版物缩写。 |
-| 14. [完整 DOI 和在线来源链接](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) | 55 条书目中 45 条含完整 DOI，其余 10 条有来源链接。23 条会议文献缺页码，均有 DOI。 | 符合 | 沿用官方样式的 `doi:` 标记，去除重复 DOI 网址。BibTeX 的 23 条空页码提醒保留，不补猜测页码。 |
+| 14. [完整 DOI 和在线来源链接](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) | 55 条书目中 45 条含完整 DOI，其余 10 条有来源链接。23 条会议文献的起止页已按所引 DOI 的出版记录补齐。 | 符合 | 沿用官方样式的 `doi:` 标记，去除重复 DOI 网址。[逐条核对记录](../latex/reference-pages.md)列出会议官网和出版方登记页码。BibTeX 的空页码提示已清零。 |
 | 15. [预印本列存档标识、来源类型、年份、访问日期和链接](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) | 第 16、21、23、42 条为预印本。四条均载 arXiv 标识、类型、年份、访问日期及链接。 | 符合 | 核对 `.bbl` 中的实际编号及来源字段。 |
 | 16. [资源库和在线来源的引用；可用性及复现用软件版本](https://journals.plos.org/plosone/s/submission-guidelines#loc-references) · [PLOS 代码政策](https://journals.plos.org/plosone/s/materials-and-software-sharing) | 第 45 条为 ICC 配置文件，第 48 条为固定版本的 VAE 模型。配置、校验值和运行命令见 [代码说明](../../code/README.md)。 | 符合 | 核对书目中的资源名称、时间和访问地址。S1 Text 只补充折痕诊断。 |
 
@@ -66,7 +66,7 @@
 | 32. [文末说明及文内引用](https://journals.plos.org/plosone/s/supporting-information) | 文献表后列出九项 `\paragraph*` 和相应 `\label`。正文直接引用其中八项，S3 Fig 由 S1 Text 引用。 | 符合 | 正文引用为期刊建议。核对九个编号及顺序，S1 Text 中的分图引用包含所属文件名。 |
 | 33. [文件类型、大小和原样发布](https://journals.plos.org/plosone/s/supporting-information) | 当前 [S1 Text](S1_Text.docx) 为 13,222 字节，含三节折痕诊断、总结及 12 个数学对象。 | 符合 | 核对成品及独立补充材料。正文改用 LaTeX 后，S1 Text 仍为单独的 Word 文件。 |
 | 34. 支持可编辑电子表格，同一编号下的所有子表须随同提交。[补充表](https://journals.plos.org/plosone/s/supporting-information) | 四份工作簿含标题及分隔行分别为 25×19、57×11、102×18、111×19。S4 含总览和 A–E 五节，S4E 为八盒事后分析。 | 符合 | S1 见 v1，S2–S4 见 v2。[清单](../supplement/release-assets.csv)与文件相符。五条更新表注已核对，三份新版表 2,148 个数值未变。 |
-| 35. S1 Data 可用 ZIP，建议 <10 MB；出版后读者应能访问支持材料。[补充数据](https://journals.plos.org/plosone/s/supporting-information) | S1_Data.zip 共 3,780,412 字节。19 项通过 CRC，内部清单的 18 项哈希吻合。数据字典列出 478 条字段记录。 | 需作者确认 | v1 数据包内 README 仍称八盒为开发子集。S1 Text 和 S4E 已说明是留出测试简报的事后扫描，正式归档前应统一术语。 |
+| 35. S1 Data 可用 ZIP，建议 <10 MB；出版后读者应能访问支持材料。[补充数据](https://journals.plos.org/plosone/s/supporting-information) | 重新生成的 S1_Data.zip 共 3,780,552 字节。19 项通过 CRC，内部清单的 18 项哈希吻合。数据字典列出 478 条字段记录。 | 符合 | [本次生成的附件](../supplement/README.md#build-s1-data)的 README 和字段字典与 S1 Text、S4E 一致，八份简报来自留出测试集，用于事后敏感性扫描。16 份数据文件与 v1 逐字节一致。 |
 | 36. 补充图按 SI 文件要求提交，不受主图单页 TIFF 限制。[补充图](https://journals.plos.org/plosone/s/supporting-information) | S1_Fig.tif 1,241,416 字节，S2_Fig.pdf 2,593,541 字节，S3_Fig.tif 1,368,376 字节。 | 符合 | 复核两份 TIFF 和 S2 Fig 的测试、压力两页。两页分别含 60 和 32 幅图像。 |
 | 37. 向 Editorial Manager 分别上传主图和 Supporting Information 文件，提交时检查系统生成的 PDF。[投稿入口](https://journals.plos.org/plosone/s/submit-now) | 主图五件、补充附件九件，均与清单对应。系统合成的审稿 PDF 尚未生成。 | 需作者确认 | 对应类型逐件上传，检查文件标签、页序和合成结果。 |
 

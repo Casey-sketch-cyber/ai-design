@@ -8,11 +8,11 @@
 
 ## 论文正文与投稿文件
 
-英文正文只维护 [paper/latex/main.tex](paper/latex/main.tex)，文献只维护 [paper/latex/references.bib](paper/latex/references.bib)。修改后在仓库根目录运行 `bash paper/latex/build.sh`，详见[编译说明](paper/latex/README.md)。
+英文正文只维护 [paper/latex/main.tex](paper/latex/main.tex)，文献只维护 [paper/latex/references.bib](paper/latex/references.bib)。修改后在仓库根目录运行 `bash paper/latex/build.sh`，详见[编译说明](paper/latex/README.md)。2026-12-15 的[页码补全记录](paper/latex/reference-pages.md)和[修订版 S1 Data](paper/supplement/README.md#build-s1-data)对应本次构建。
 
-- [投稿 PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main.pdf) 含表格、图注和参考文献。初投时五张主图与九项补充材料分别上传，文件见[投稿清单](paper/submission/README.md)。
-- [阅读 PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-reading.pdf) 含五张主图，供作者通读。另有[中文阅读稿](paper/zh/README.md)。
-- [接收后提交的 TeX](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-submission.tex) 已内联参考文献。定稿时重新编译，并提供同一版本的投稿 PDF。
+- `main.pdf` 含表格、图注和参考文献。初投时五张主图与九项补充材料分别上传，文件见[投稿清单](paper/submission/README.md)。
+- `main-reading.pdf` 含五张主图，供作者通读。另有[中文阅读稿](paper/zh/README.md)。
+- `main-submission.tex` 已内联参考文献。定稿时重新编译，并提供同一版本的投稿 PDF。
 - [补充材料](paper/supporting-information.md) 和[投稿信](paper/submission/cover-letter.md) 各自维护。[投稿前核对清单](paper/submission/CHECKLIST.md)列出需要作者确认的事项。
 
 ## 历次任务指令

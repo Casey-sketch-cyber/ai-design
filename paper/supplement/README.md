@@ -1,6 +1,10 @@
 # Supporting tables and data
 
-The four workbooks and `S1_Data.zip` are available with byte counts and SHA-256 digests. [S2–S4 Tables](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-supplement-v2) · [S1 Table and S1 Data](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-supplement-v1) · [Asset manifest](release-assets.csv) · [Supporting Information captions](../supporting-information.md)
+The [asset manifest](release-assets.csv) lists file sizes and SHA-256 digests for the four workbooks and `S1_Data.zip`. [S2–S4 Tables](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-supplement-v2) · [S1 Table](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-supplement-v1) · [Supporting Information captions](../supporting-information.md)
+
+## Build S1 Data
+
+Use the command below to generate the corrected `S1_Data.zip` for submission. The download field in the manifest is empty for this local build. The v1 download predates the correction. The README and field dictionary identify the post-hoc sweep on eight held-out test briefs. The field descriptions now match the archived implementation of [AlexNet LPIPS v0.1](../../code/dielinediff/metrics/learned.py) and the [flap edge percentage](../../code/dielinediff/metrics/__init__.py), which counts adjacent pixel pairs. All 16 files containing data match v1 byte for byte. The journal receives this ZIP separately from the 30 files staged for Zenodo.
 
 Install the workbook dependency in Python 3.10 or later.
 

@@ -26,13 +26,13 @@ SOURCES = {
         "metrics/step2-stats.json", "Frozen paired comparisons, permutation tests, intervals and analysis notes.",
     ),
     f"{E02}/route-b2-screen.csv": (
-        "metrics/route-b2-screen.csv", "Eight-box development screen, with raw RGB fold energies and diagnostics.",
+        "metrics/route-b2-screen.csv", "Post-hoc sweep on eight held-out test briefs, with raw RGB fold energies and diagnostics.",
     ),
     f"{E02}/route-b2-screen-quality.csv": (
-        "metrics/route-b2-screen-quality.csv", "Preflight quality scores for the eight-box development screen.",
+        "metrics/route-b2-screen-quality.csv", "Preflight quality scores for the post-hoc eight-box sweep.",
     ),
     f"{E02}/route-b2-screen-resources.csv": (
-        "metrics/route-b2-screen-resources.csv", "Resource measurements for the eight-box development screen.",
+        "metrics/route-b2-screen-resources.csv", "Resource measurements for the post-hoc eight-box sweep.",
     ),
     f"{E02}/paper-evidence/two-sided-summary.csv": (
         "metrics/paper-evidence/two-sided-summary.csv", "TEST observation-level and box-averaged crease metrics.",
@@ -44,7 +44,7 @@ SOURCES = {
         "metrics/paper-evidence/fold-dominance.csv", "TEST per-fold frozen v1 dominance and B–R ratio quantiles.",
     ),
     f"{E02}/paper-evidence/route-b2-band-decomposition.csv": (
-        "metrics/paper-evidence/route-b2-band-decomposition.csv", "Paired development-screen band-energy decomposition.",
+        "metrics/paper-evidence/route-b2-band-decomposition.csv", "Paired band-energy decomposition for the post-hoc sweep.",
     ),
     "data/briefs/E01_briefs.jsonl": (
         "briefs/E01_briefs.jsonl", "50 packaging briefs: 10 development and 40 held-out TEST.",
@@ -183,7 +183,7 @@ def _fold_boxes(rows):
 
 # Definitions shared across the archived score tables. Percent denotes the 0–100 scale.
 FIELDS = {
-    "cohort": ("category", "Study partition: test, dev, or stress. Route B2 retains its source cohort tag test for development-screen material."),
+    "cohort": ("category", "Study partition: test, dev, or stress. The post-hoc sweep used eight briefs from the test cohort."),
     "scope": ("category", "Study partition: test or out-of-domain stress."),
     "method": ("id", "Archived method or configuration key. See README.md for paper names."),
     "reference": ("id", "Archived comparison method key. See README.md for paper names."),
@@ -193,7 +193,7 @@ FIELDS = {
     "n_seeds": ("count", "Number of archived seeds in the box group."),
     "n_seeds_with_defined_d": ("count", "Seeds with a defined distance, including positive infinity."),
     "n_seeds_with_defined_blur": ("count", "Seeds with at least one classifiable fold side."),
-    "seam_lpips": ("score", "VGG LPIPS distance averaged over folded seams."),
+    "seam_lpips": ("score", "LPIPS v0.1 distance (AlexNet backbone) averaged over folded seams."),
     "upright_rate": ("proportion", "Share of faces where CLIP prefers the expected upright orientation."),
     "clip_score": ("score", "Mean CLIP image-to-assigned-prompt similarity."),
     "hps_v2": ("score", "Human Preference Score v2 on upright face images and prompts."),
@@ -201,7 +201,7 @@ FIELDS = {
     "ocr_upright_rate": ("proportion", "Share of valid OCR orientation predictions that are upright."),
     "seam_sdr": ("ratio", "Mean folded-seam CIEDE2000 distance divided by the SDR denominator."),
     "glue_ink_pct": ("percent", "Share of glue pixels below the frozen white threshold in at least one RGB channel."),
-    "flap_edge_pct": ("percent", "Share of flap pixels exceeding the frozen edge threshold."),
+    "flap_edge_pct": ("percent", "Percentage of horizontal or vertical neighbor pairs within the same flap label whose absolute L*/100 difference exceeds 0.10."),
     "bleed_fill_pct": ("percent", "Share of exterior bleed pixels passing the legacy D2 test."),
     "lighting_residual": ("score", "Mean low-frequency lightness-gradient score across faces."),
     "oog_pct": ("percent", "Share of printable pixels exceeding the frozen CMYK round-trip color difference threshold."),
@@ -267,13 +267,13 @@ FIELDS = {
     "mean_fold_v1": ("ratio", "Mean archived v1 across box-seeds for the named fold."),
     "max_count": ("count", "Number of sole maxima for this fold, or tied maxima for the tied_max row."),
     "max_share": ("proportion", "Maximum count divided by the number of box-seeds."),
-    "configuration": ("id", "Development-screen configuration key."),
+    "configuration": ("id", "Post-hoc sweep configuration key."),
     "n_ring_side_observations": ("count", "Number of paired box-by-ring-side observations."),
-    "v1_mean": ("ratio", "Mean preflight per-box frozen v1 across the eight development boxes."),
+    "v1_mean": ("ratio", "Mean preflight per-box frozen v1 across the eight held-out test boxes."),
     "mean_abs_log_energy_ratio": ("natural log distance", "Mean abs(ln(E/R)) across raw RGB ring-side observations."),
-    "m4_mean": ("score", "Mean preflight M4 repetition across the eight development boxes."),
+    "m4_mean": ("score", "Mean preflight M4 repetition across the eight held-out test boxes."),
     "delta_m4_mean": ("score", "Mean paired preflight M4 repetition difference from zero."),
-    "config": ("id", "Development-screen configuration key, including c1a source and zero reference."),
+    "config": ("id", "Post-hoc sweep configuration key, including c1a source and zero reference."),
     "kind": ("category", "Row kind: per-box, fold-side, denoising step, valley diagnostic, or pair identity check."),
     "E0_rms": ("normalized RGB RMS", "Source near-fold band RMS."),
     "R0_rms": ("normalized RGB RMS", "Source reference-band RMS."),
@@ -318,7 +318,7 @@ FIELDS = {
     "valley_realization_after": ("ratio", "Valley realization after endpoint correction."),
     "other_config": ("id", "Second configuration in an atlas identity check."),
     "identical": ("boolean", "Whether the paired atlas digests are identical."),
-    "protocol_revision": ("SHA-256", "Digest binding the score to the frozen development-screen protocol."),
+    "protocol_revision": ("SHA-256", "Digest binding the score to the archived post-hoc sweep protocol."),
     "initial_elapsed_seconds": ("s", "Separate initial timing, when present in the resource receipt."),
 }
 
@@ -351,7 +351,7 @@ def _field_definition(field):
     for prefix, group in seam_groups.items():
         definitions = {
             "_sdr": ("ratio", f"Mean seam discontinuity ratio over {group}."),
-            "_lpips": ("score", f"Mean VGG LPIPS distance over {group}."),
+            "_lpips": ("score", f"Mean LPIPS v0.1 distance (AlexNet backbone) over {group}."),
             "_delta_e00": ("Delta E00", f"Mean CIEDE2000 discontinuity over {group}."),
         }
         if field.startswith(prefix) and (suffix := field.removeprefix(prefix)) in definitions:
@@ -435,7 +435,7 @@ def _readme():
         "",
         "Repository method keys map to paper names as follows: full → DieLineDiff, b2 → B2,",
         "b2_post → B2-post, b2_regional → B2-regional, b2_regional_m → B2-regional-M,",
-        "b3 → SyncMVD, b4 → Paint3D, and a1–a13 → A1–A13. Development-screen configuration",
+        "b3 → SyncMVD, b4 → Paint3D, and a1–a13 → A1–A13. The original sweep configuration",
         "keys are retained for traceability. Each brief describes a product and region style,",
         "its main RGB hex color, Chinese product display name, face prompts, and a Boolean",
         "continuous design flag.",
@@ -451,8 +451,10 @@ def _readme():
         "come from the same archived atlas measurements. The raw atlas, score and run hashes",
         "identify source files. The fold-side ledger identifies the specific preflight PNG.",
         "",
-        "The eight-box screen uses a fixed development subset (seed 42). Its preflight quality",
-        "CSV retains the source cohort label test from the isolated run. The fold rows in",
+        "After fixing and evaluating DieLineDiff, we ran a post-hoc sensitivity sweep on",
+        "eight held-out test briefs (E01-011, E01-017, E01-020, E01-022, E01-023, E01-024,",
+        "E01-032 and E01-043) with seed 42. We adopted none of the settings tested in this",
+        "sweep. The preflight quality CSV retains the cohort label test. The fold rows in",
         "route-b2-screen.csv record raw RGB RMS for the near-fold, reference and interior",
         "bands. Squaring the ratio of band RMS values yields the corresponding energy ratio.",
         "",
