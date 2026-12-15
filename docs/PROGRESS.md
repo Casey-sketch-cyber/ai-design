@@ -21,18 +21,18 @@ Claude 已直接修改三处：
 
 任务 62 发布了 8 pt 版的 Fig 1 和 Fig 2；原 Fig 6 已编为 S3 Fig。下载入口见 [论文图件清单](../paper/figures/README.md)。
 
-补充材料中文阅读版已完成，入口见 [中文阅读目录](../paper/zh/README.md)。2026-12-14 Claude 按 paperwrite 方法重写了 S1 Text（中英文），见 PR “按 paperwrite 方法重写 S1 Text”。
+补充材料中文阅读版已完成，入口见 [中文阅读目录](../paper/zh/README.md)。2026-12-14 Claude 按作者意见重定 S1 Text 的范围：只保留折痕诊断，模型版本、校验和、配置、运行命令和代码位置移到 [code/README.md](../code/README.md)，见 PR #67。
 
 ## 待办
 
 - [ ] Claude：合并 PR #63–#66 后，把剩余的 “development-set / 开发集” 改为事后敏感性扫描：正文 3.3 节（`paper/manuscript.md`、`paper/zh/manuscript-zh.md`）、S1 Data 图注及 SI 的 S1 Data 段落。这几处与 Codex 的 PR 改动同一行，所以没在 S1 Text 重写的 PR 里改。
-- [ ] Codex：`code/dielinediff/paper_supplement.py` 第 379 行生成的 `S4_Table.xlsx` E 节标题同步改为 post-hoc 表述并重新生成；LaTeX 版合并后重新渲染 S1 Text 标题和 S3 Fig 图注。
+- [ ] Codex：`code/dielinediff/paper_supplement.py` 第 379 行生成的 `S4_Table.xlsx` E 节标题同步改为 post-hoc 表述，S3B 补上盖面相对侧环纹理比的定义（与 SI 表注一致），然后重新生成。LaTeX 版合并后同步 PR #67 的改动：S1 Text 标题与图注、S3 Fig 图注，以及正文 2.2、2.4、2.5 节原指向 S1 Text 的几处引用（已改为指向公开代码仓库或删去）。
 - [ ] 任务 63：作者在可读取归档的执行环境设置生产 `ZENODO_TOKEN` 后续办。30 个分卷与顶层文件已完成本地双哈希核对；正式草稿、预留 DOI、远端校验和稿件回填待完成。[运行记录](DATA_RELEASE_PLAN.md#任务-63-运行记录2026-12-10)
 
 - [ ] Claude：审查任务 62 的图件清单、新版 TIFF 自查和 S3 Fig 编号。
 - [x] Claude：合并任务 60（PR #56），将 Fig 1、Fig 2 图内文字调整为 8 pt 并重新导出。
 - [x] Claude：审查并合并任务 58（PR #54）与任务 57（PR #55）。
-- [ ] Gemini：正文定稿时核对 S1 Text 的 LPIPS 骨干。当前文字为 VGG，冻结计算使用 `lpips.LPIPS(net="alex", version="0.1")`。 [指标实现](../code/dielinediff/metrics/learned.py)
+- [x] Gemini：正文定稿时核对 S1 Text 的 LPIPS 骨干。（2026-12-14 Claude：S1 Text 已不再描述指标实现，AlexNet v0.1 记在 [code/README.md](../code/README.md)。）当前文字为 VGG，冻结计算使用 `lpips.LPIPS(net="alex", version="0.1")`。 [指标实现](../code/dielinediff/metrics/learned.py)
 - [ ] Claude：审查任务 64（分支 `gemini/chinese-version`）论文中文版及 PR 说明中记录的英文稿疑似格式/措辞小点，以及 Codex 任务 63、65。
 - [ ] Codex：执行任务 63（Zenodo 草稿建档、预留 DOI 与回填，不发布）与任务 65（PLOS ONE 投稿格式逐项核对）。
 - [x] Gemini：任务 64（忠实翻译 `paper/manuscript.md` 与 `paper/supporting-information.md` 至 `paper/zh/`，生成宋体单倍行距 `manuscript-zh.docx` 与 `README.md`，未修改英文稿，分支 `gemini/chinese-version`）。
@@ -170,6 +170,15 @@ Claude 已直接修改三处：
 ---
 
 ## 工作记录
+
+### 2026-12-14 · Claude · S1 Text 只留折痕诊断，复现记录移到 GitHub
+
+- 作者意见：补充材料不是把细节都放进去，能放 GitHub 的都放 GitHub，复现只需跑代码。作者给了一篇 ICLR 2026 论文（DT-CORL）作参考：它的附录只有 LLM 使用声明、理论推导、补充实验结果（完整结果表、可视化、模型规模消融、长延迟和额外任务）、一段实现说明和超参数表；代码链接放在正文的复现声明里，附录没有校验和与文件路径。每一项附录都由正文某句话指过去。
+- 据此把补充材料定位为“支撑正文结论、但正文放不下的证据”。[S1 Text](../paper/supporting-information.md) 从七节、12 页缩为一篇 2 页的折痕诊断，回答正文 3.3 节和局限性第 1 条留下的问题：哪条折线决定 `v1`、计入变淡后 DieLineDiff 的折痕是否更差、能否直接压低 `v1`。数字与上一版第 5 节相同。
+- 删去的内容去向：模块实现细节和指标阈值在代码里，关键设置汇总到 [code/README.md](../code/README.md) 的代码位置表；模型版本与 SHA-256、配置、运行命令也写进该文件；统计列释义移入 S2B、S3A、S3B、S4A、S4C 的表注；AI 披露与正文致谢重复，删去。根目录 README 加了指向 `code/README.md` 的一行。
+- 正文 2.2、2.4、2.5 节原有 6 处“详见 S1 Text”，改为指向公开代码仓库或直接删去；S1 Text 图注改为新标题。中文稿同步。
+- 顺带更正两处上一版的错误：S3A 的胜／平／负不是“消融得分更高”，而是配对差值符合预先指定的方向（多数指标即消融更差）；`E02_step2_k3.yaml` 里的 `3b25f9c5…` 是 `full` 配置内容的哈希，不是文件的 SHA-256，`code/README.md` 不再写它。
+- 重建 `paper/submission/S1_Text.docx`（13,214 B）和 `paper/zh/S1_Text-zh.docx`，投稿清单同步。Word 渲染：中英文各 2 页、12 个公式。补充表数值没有改动。`code/README.md` 中的命令取自现有脚本，未在 GPU 上重跑。
 
 ### 2026-12-14 · Claude · 按 paperwrite 方法重写 S1 Text
 

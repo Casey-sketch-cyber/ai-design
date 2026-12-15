@@ -4,6 +4,8 @@
 
 当前课题：**DieLineDiff：面向折叠包装设计的印刷约束多面扩散生成方法**（DieLineDiff: Print-Constrained Multi-Face Diffusion for Foldable Packaging Design），以乡村农产品包装为测试场景。方案见 `docs/METHOD_PLAN.md`。
 
+论文代码与复现说明（英文，供审稿人和读者）：[code/README.md](code/README.md)。
+
 ## 发给 Gemini 的指令（直接复制）
 
 ```

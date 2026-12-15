@@ -26,7 +26,7 @@ This directory contains the reproducible Pandoc build pipeline, locally adapted 
 | `Fig3.tif` | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig3.tif) | 813,072 | `3e487f8f9f68acbea7e7c57a610598c5d03350b4e6fa41dc1356fb474d99c773` |
 | `Fig4.tif` | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig4.tif) | 6,553,340 | `a21fce53d88af2e6dc2d461fbf8f055473f16663e976f4d08e3e381d063fd88d` |
 | `Fig5.tif` | [paper-figures-v3](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v3/Fig5.tif) | 1,429,554 | `3ad84329fb99ff9f763eb119636712ad66991561c6511a93caf74ce8343cbaf9` |
-| `S1_Text.docx` | [Submission copy](S1_Text.docx) | 26,561 | `831a47807b6b906af7d6be95f9960f513d9e9a7f33ac5b7e2b4b92686cb83251` |
+| `S1_Text.docx` | [Submission copy](S1_Text.docx) | 13,214 | `42b22d1296c105cdb801bab2412f8c83418763372e1754c6d2918a6058870d0e` |
 | `S1_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S1_Table.xlsx) | 11,578 | `f4988f203e21cc1f5899f56096ac2886ff233ff03f24f4815b96043ae44a5476` |
 | `S2_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S2_Table.xlsx) | 11,106 | `8645856154ab894a977154a78bc3428993c75438dcaff6d1a2c2aff641babc66` |
 | `S3_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S3_Table.xlsx) | 17,994 | `29ec225bfd1ef1bf9cda64dedfb62ac6ee2dba4e88f8cc43c02b3caf77988bc5` |

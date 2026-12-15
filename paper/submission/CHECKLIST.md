@@ -58,7 +58,7 @@ Upload one file per caption under Supporting Information. The held-out and stres
 
 | Manuscript caption | Upload filename | Source | Bytes | SHA-256 |
 | --- | --- | --- | ---: | --- |
-| S1 Text | `S1_Text.docx` | [Submission copy](S1_Text.docx) | 26,561 | `831a47807b6b906af7d6be95f9960f513d9e9a7f33ac5b7e2b4b92686cb83251` |
+| S1 Text | `S1_Text.docx` | [Submission copy](S1_Text.docx) | 13,214 | `42b22d1296c105cdb801bab2412f8c83418763372e1754c6d2918a6058870d0e` |
 | S1 Table | `S1_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S1_Table.xlsx) | 11,578 | `f4988f203e21cc1f5899f56096ac2886ff233ff03f24f4815b96043ae44a5476` |
 | S2 Table | `S2_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S2_Table.xlsx) | 11,106 | `8645856154ab894a977154a78bc3428993c75438dcaff6d1a2c2aff641babc66` |
 | S3 Table | `S3_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S3_Table.xlsx) | 17,994 | `29ec225bfd1ef1bf9cda64dedfb62ac6ee2dba4e88f8cc43c02b3caf77988bc5` |
@@ -75,7 +75,7 @@ Upload one file per caption under Supporting Information. The held-out and stres
 [PLOS 投稿表单说明](https://journals.plos.org/plosone/s/submit-now)和[逐项审计](PLOS-FORMAT-AUDIT.md)列出了实际输入栏及对应文件。
 
 1. **Ethics** — §2.4 已说明这项计算研究未涉及人体、个人资料或动物；在表单中按实际情况填写。
-2. **AI 使用** — 正文致谢和 S1 Text 已交代使用范围和核验方法。Claude 与作者需补具体工具名，核实影响范围与相关图注。
+2. **AI 使用** — 正文致谢已交代使用范围和核验方法。Claude 与作者需补具体工具名，核实影响范围与相关图注。
 3. **Data Availability** — 下文是公开后的声明模板。正式发布前按草稿和审稿访问的实际状态填写，取得预留 DOI 后与任务 63 的四份材料同步。
 
    > All minimal underlying data, packaging briefs, source code, statistical logs, and raw/preflight image archives required to reproduce the reported results are available via Zenodo (DOI: [AUTHOR: DOI]) and the archived code ([AUTHOR: GitHub release URL]).
