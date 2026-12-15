@@ -135,6 +135,10 @@ Git 文件体积取 `b6232a6a226d106156193b1a647145f89525ef6c` 的未压缩 blob
 
 > This dataset accompanies the DieLineDiff study of print-constrained multi-face diffusion for foldable packaging design. It contains 60 structured packaging briefs, pinned evaluation settings, per-box and per-seed metrics, and raw and preflight atlases for the benchmark and the eight-box exploratory development screen. The 5,100 atlas PNGs are split by cohort and method. A pinned source snapshot, model checksum pointers, a file index, and SHA-256 manifests accompany the image volumes.
 
+### 任务 68 网页草稿（2026-12-10）
+
+正式 Zenodo 已保存一条 Dataset 草稿，版本 1.0.0，预留 DOI 为 `10.5281/zenodo.25077557`。记录已填写作者、单位、关键词、许可证与代码和图表链接。网页当前显示 0 个文件。30 个源文件的字节数和摘要见下方任务 63 记录；网页端校验须在文件传完后逐项补记。作者确认后在 Zenodo 执行最终发布。[草稿页面截图](zenodo-task68-draft.jpg)
+
 ### 任务 63 运行记录（2026-12-10）
 
 已在 AutoDL 数据盘实读 26 个 ZIP 与 4 个顶层文件，共 14,474,284,542 字节。每个文件的大小和 SHA-256 均与仓库冻结清单相同，另逐项计算了 MD5。`SHA256SUMS.txt` 覆盖其余 29 项，自身 SHA-256 由仓库清单校验。[逐文件记录](zenodo-task63-checks.csv) · [冻结清单](zenodo-task58-volumes.csv)

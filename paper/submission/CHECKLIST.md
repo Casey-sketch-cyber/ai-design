@@ -76,9 +76,9 @@ Upload one file per caption under Supporting Information. The held-out and stres
 
 1. **Ethics** — §2.4 已说明这项计算研究未涉及人体、个人资料或动物；在表单中按实际情况填写。
 2. **AI 使用** — 正文致谢和 S1 Text 已交代使用范围和核验方法。Claude 与作者需补具体工具名，核实影响范围与相关图注。
-3. **Data Availability** — 下文是公开后的声明模板。正式发布前按草稿和审稿访问的实际状态填写，取得预留 DOI 后与任务 63 的四份材料同步。
+3. **Data Availability** — 正式站已保存草稿并预留版本 DOI。作者发布前在系统填下文，正式发布后再更新为实际公开状态。
 
-   > All minimal underlying data, packaging briefs, source code, statistical logs, and raw/preflight image archives required to reproduce the reported results are available via Zenodo (DOI: [AUTHOR: DOI]) and the archived code ([AUTHOR: GitHub release URL]).
+   > Zenodo has reserved DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557) for the benchmark data and reproduction code. The record will be made public upon publication. The [archived source code](https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff) identifies the exact revision used for the archive.
 
 4. **Funding** — 已确认在投稿系统填 “The author(s) received no specific funding for this work.” 正文致谢不含资助信息。
 5. **Competing interests** — 已确认在系统填 “The authors have declared that no competing interests exist.”
