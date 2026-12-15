@@ -7,6 +7,8 @@
 目标期刊为 *PLOS ONE*。PR #68 已重排为五章并增加 16 个公式。任务 69 在此基础上完成三张数据图、S2–S4 和中文稿链接更新，见[图件](../paper/figures/README.md)与[补充表](../paper/supplement/README.md)。
 下一项是任务 70，迁移至单一 LaTeX 正文。任务 68 的 Zenodo 正式草稿已有预留 DOI 10.5281/zenodo.25077557，网页上传仍待完成。
 
+任务 66 的首版模板和构建脚本已从 PR #65 取回，原核对记录保留在工作记录中。
+
 ## 待办
 
 - [ ] 任务 68：沿用任务 63 的 30 项校验记录，通过作者已登录的 Zenodo 网页保存 Dataset 草稿。30 个分卷与顶层文件已完成本地双哈希核对；正式草稿、预留 DOI、远端校验和稿件回填待完成。[运行记录](DATA_RELEASE_PLAN.md#任务-63-运行记录2026-12-10)
@@ -202,6 +204,12 @@
 - 按 LaTeX 投稿稿对应版本校订 [补充材料译稿](../paper/zh/supporting-information-zh.md)，同步未达非劣效界值的表述、两处舍入、S4B 表注和 S1 Data 预留 DOI，核对 S1 图 a–d 的位置说明。
 - 生成 [S1 Text 独立 Word 阅读件](../paper/zh/S1_Text-zh.docx)和 [S1 Data 随包中文说明](../paper/zh/s1-data-dictionary-zh.md)。中文 PDF 供作者本地阅读，含全部四组补充表和三张补图，其中 S2 图保留两页。
 - 核对 12 个分表、S1 Text 公式与四页补图。英文稿及投稿附件均保持原样，中文内容待 Claude 审查。
+
+### 2026-12-10 · Codex · 任务 66 转为 PLOS ONE LaTeX 并逐页核验两版 PDF
+
+- [可编辑投稿源文件](../paper/latex/main.tex)内含完整的 55 条参考文献；[投稿 PDF](../paper/latex/main.pdf)保留图注，阅读版在首次引用处放入正式主图 1–5。[阅读版下载](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v1/main-reading.pdf)
+- 已比对 122 个文本或表格区块、277 个表格单元和 74 处引文。两版均含正式预留 DOI，页码、行号、可编辑表格、主图与源数据的对应关系见[复核记录](../paper/latex/README.md)。
+- 作者指示直接开始，使用任务 67 核实的稿件及任务 68 已预留的 DOI；后续应先修改英文 Markdown，再运行已提交的构建脚本。
 
 ### 2026-12-10 · Codex · 任务 68 保存正式 Zenodo 草稿并回填预留 DOI
 
