@@ -16,7 +16,7 @@
 - [x] Codex：任务 69，Fig 3、Fig 5、S3 Fig 改画柱状图，同步 xlsx 表注和 S4E 标题（已并入原 `paper_supplement.py` 待办）。[任务书](../tasks/69-codex-bar-figures.md)
 - [x] Codex：任务 70，英文正文迁移到 LaTeX，核对通过，已移除旧稿和专用构建依赖。[任务书](../tasks/70-codex-latex-only.md)
 - [ ] Claude：投稿前按[格式审计](../paper/submission/PLOS-FORMAT-AUDIT.md)改三处文字，改完按 AGENTS 第 7 条交中英文 PDF：LPIPS、HPS v2 的全称移到首次出现处（第 9 项）；第 4.1.4 节说明消融检验族 56 项中 A9、A11、A12 三项缺失如何计入 Holm 校正（第 20 项）；投稿信中“AI 披露在 S1 Text”改为“在致谢”，并核对其余表述是否与重排后的正文一致（第 45 项）。
-- [ ] 作者：决定图注中是否注明 AI 制图（审计第 44 项）。Fig 1、Fig 2 由 Claude 用 PowerPoint 绘制，Fig 3–5 由 Codex 用脚本出图，致谢中已写明。
+- [x] 作者：决定图注中是否注明 AI 制图（审计第 44 项）。（2026-12-15：不注明，只在致谢中披露，审计第 44 项改为符合。）
 - [ ] Codex：随任务 68 的 Zenodo 上传一起，把 `S1_Data.zip` 内 README 中“开发子集”的说法改为“留出测试简报上的事后扫描”，重新打包并更新校验和（审计第 35 项）。
 - [ ] Codex：`references.bib` 中 23 条缺页码的文献，逐条打开官方页面核对能否补上；查不到的保持现状，不要猜。
 - [ ] 作者：逐条确认审计中标为“需作者确认”的项目，包括单位英文名、CRediT 与 ORCID、p 值是否列确值（第 6、22、43 项）。

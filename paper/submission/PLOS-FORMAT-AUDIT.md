@@ -6,7 +6,7 @@
 
 **初投使用 16 页无图 PDF**，另交投稿信、5 张主图和 9 份补充材料。19 页阅读版供作者通读。接收后提交同版单文件 TeX。三份构建产物见 [paper-latex-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-latex-v2)。[期刊初投说明](https://journals.plos.org/plosone/s/getting-started)对预接收前的格式要求给予豁免，[LaTeX 指南](https://journals.plos.org/plosone/s/latex)明确了初投与接收后的文件类型。
 
-**投稿前优先核对**第 35、38、44–46 项，涉及八盒扫描的旧归档措辞、Zenodo 上传进度、AI 制图披露和投稿信。此处记录内容差异，未改动研究结论、投稿信和已归档附件。Word 正文专属检查不再适用，以下各行的结论针对当前提交文件。
+**投稿前优先核对**第 35、38、45–46 项，涉及八盒扫描的旧归档措辞、Zenodo 上传进度和投稿信。此处记录内容差异，未改动研究结论、投稿信和已归档附件。Word 正文专属检查不再适用，以下各行的结论针对当前提交文件。
 
 ### 主稿版式、标题页、结构与表格
 
@@ -80,7 +80,7 @@
 | 41. 全体作者披露可能的利益冲突。[利益冲突政策](https://journals.plos.org/plosone/s/competing-interests) | 投稿信和清单均记录两位作者确认无利益冲突。 | 符合 | 在 Competing Interests 栏照录，署名作者核准。 |
 | 42. 涉及人、动物或组织样本的研究应给出相应伦理信息。[Editorial Manager 伦理栏](https://journals.plos.org/plosone/s/submit-now) | 本项计算研究不涉及人体、个人资料或动物。正文未设伦理小节，投稿信和清单说明了研究对象。 | 符合 | 在系统中依实际情况填写伦理栏。 |
 | 43. 按 CRediT 申报作者贡献，通讯作者关联 ORCID。[作者及贡献](https://journals.plos.org/plosone/s/submission-guidelines#loc-author-contributions) · [作者政策](https://journals.plos.org/plosone/s/authorship) | 清单列出 Zhao 的方法设计、初稿与审改，以及 Liang 的概念设计与方法设计。稿件无法证明账户认证状态。 | 需作者确认 | 逐人填写 CRediT。通讯作者在投稿时提供 ORCID，并在最终接收之前完成本人认证。 |
-| 44. 在 Methods、Acknowledgments 或相关图注中披露实质 AI 使用，给出工具名称、使用范围和验证方法。[AI 使用及披露](https://journals.plos.org/plosone/s/ethical-publishing-practice) | 致谢列出 Claude、Codex 和 Gemini 的用途、复核方式和作者责任，含 AI 制图。各图注未注明制图工具。 | 需作者确认 | [期刊 AI 政策及问答](https://journals.plos.org/plosone/s/ethical-publishing-practice)建议在涉及 AI 制图的图注中披露。请作者核准各图的使用范围和核验方式。 |
+| 44. 在 Methods、Acknowledgments 或相关图注中披露实质 AI 使用，给出工具名称、使用范围和验证方法。[AI 使用及披露](https://journals.plos.org/plosone/s/ethical-publishing-practice) | 致谢列出 Claude、Codex 和 Gemini 的用途、复核方式和作者责任，含 AI 制图。各图注未注明制图工具。 | 符合 | 期刊允许在 Methods、Acknowledgments 或图注任一处披露。2026-12-15 作者决定图注不再注明，统一在致谢中披露。 |
 
 ### 投稿信与 Editorial Manager
 
