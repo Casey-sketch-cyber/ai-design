@@ -12,17 +12,17 @@ Tianhua Zhao^1^, Zhantu Liang^2,3^\*
 
 ## 摘要
 
-折叠纸盒在印刷时采用平面二维刀版（flat two-dimensional die-line），其各个版面在三维折叠后必须对齐，同时画面需干净地延伸至印刷出血边（print-bleed margin）内。平面扩散模型会在折叠后才相邻的非邻接接缝处打断画面，并截断出血边缘。多视角三维网格纹理生成方法的推理耗时大约翻倍，同时会引入严重的近折痕模糊（near-crease blurring），且平面出血覆盖率较低。本文提出 DieLineDiff，一种基于冻结 Stable Diffusion XL（SDXL）的免训练（training-free）推理管线，将图像生成直接与纸盒折叠拓扑对齐。圆柱侧环阶段（cylindrical side-ring pass）将水平循环填充（horizontal circular padding）注入所有 UNet 与变分自编码器（variational autoencoder，VAE）卷积层，并配合分面区域交叉注意力（per-face regional cross-attention）与开放垂直出血缓冲区（open vertical bleed buffers）。随后，顶盖与底盖以只读侧环条带为条件进行顺序外绘（sequential outpainting），结合谐波加高频纹理初始化（harmonic-plus-high-pass texture initialization）、边缘稀疏度门控（margin-sparsity gate）、各向同性潜空间纹理增强（isotropic latent texture uplift）以及后期 CMYK 颜色投影（late-step CMYK color projection）。在单张消费级 GPU 上，基于 40 份留出乡村农产品包装设计简报开展客观评测（每盒耗时 54.7 s），DieLineDiff 将非原生七缝色阶比（non-native seven-seam color-step ratio）降至 1.84，并将双准则印刷出血填充率（dual-criterion print-bleed fill）提升至 52.0%。它在所有主要接缝与出血指标上均在统计意义上优于全部 6 个平面及多视角基线方法，13 组受控消融实验则分离出循环填充、顺序盖面外绘和出血缓冲区模块如何驱动这些提升。在单侧折痕条带指数（one-sided crease strip index）上，DieLineDiff（1.455）未达到非劣效界值（non-inferiority margin，1.343），反映出其中一条侧折线附近存在轻度的近折痕纹理集中——该局限性已在讨论部分及补充信息中说明。
+折叠纸盒在印刷时采用平面二维刀版（flat two-dimensional die-line），其各个版面在三维折叠后必须对齐，同时画面需干净地延伸至印刷出血边（print-bleed margin）内。平面扩散模型会在折叠后才相邻的非邻接接缝处打断画面，并截断出血边缘。多视角三维网格纹理生成方法的推理耗时大约翻倍，同时会引入严重的近折痕模糊（near-crease blurring），且平面出血覆盖率较低。本文提出 DieLineDiff，一种基于冻结 Stable Diffusion XL（SDXL）的免训练（training-free）推理管线，将图像生成直接与纸盒折叠拓扑对齐。该方法先将四个侧面生成为一个连续侧环，并为印刷出血留出空间，随后依次将侧环画面延展到顶盖和底盖，并调整颜色以适应印刷。在单张消费级图形处理器上，基于 40 份留出乡村农产品包装设计简报开展客观评测（每盒耗时 54.7 s），DieLineDiff 将非原生七缝色阶比（non-native seven-seam color-step ratio）降至 1.84，并将双准则印刷出血填充率（dual-criterion print-bleed fill）提升至 52.0%。它在所有主要接缝与出血指标上均在统计意义上优于全部 6 个平面及多视角基线方法，13 组受控消融实验则分离出循环填充、顺序盖面外绘和出血缓冲区模块如何驱动这些提升。在单侧折痕条带指数（one-sided crease strip index）上，DieLineDiff（1.455）未达到非劣效界值（non-inferiority margin，1.343），反映出其中一条侧折线附近存在轻度的近折痕纹理集中——该局限性已在讨论部分及补充信息中说明。
 
 ## 1. 引言
 
-折叠纸盒——尤其是反向插口盒（reverse-tuck-end，RTE）——是零售食品与乡村农产品供应链中的标准主包装容器。包装视觉图形对产品差异化与消费者识别具有重要影响 [1,2]。因此，近期研究探索利用生成式人工智能（AI）加速地域特色产品的包装创意构思 [3–7]。然而，商业胶版印刷无法直接使用透视效果图（perspective mockups）。实际生产需要一份精确配准的平面二维（2D）刀版图集（die-line atlas），包含六个可印刷版面、连续的外部印刷出血边、白色无印刷糊口（glue flap）、无图案的纯色插舌（tuck flap）与防尘翼（dust flap）、无光照纯漫反射表面色（flat lighting-free albedo）以及可印刷的 CMYK 色域颜色。正如近期设计审计研究所指出的，视觉上看似合理的生成结果在转向实际生产时，往往会违背操作规范与空间有效性规则 [8]。因此，打通生成式视觉图稿与印前就绪刀版之间的鸿沟，需要将折叠拓扑与印前约束直接嵌入图像合成过程。
+折叠纸盒——尤其是反向插口盒（reverse-tuck-end，RTE）——是零售食品与乡村农产品供应链中的标准主包装容器。包装视觉图形对产品差异化与消费者识别具有重要影响 [1,2]。因此，近期研究探索利用生成式人工智能（AI）加速地域特色产品的包装创意构思 [3–7]。然而，商业胶版印刷无法直接使用透视效果图（perspective mockups）。实际生产需要一份精确配准的平面二维（2D）刀版图集（die-line atlas），包含六个可印刷版面、连续的外部印刷出血边、白色无印刷糊口（glue flap）、无图案的纯色插舌（tuck flap）与防尘翼（dust flap）、无光照纯漫反射表面色（flat lighting-free albedo）以及青、品红、黄、黑（CMYK）四色油墨可印刷的颜色。正如近期设计审计研究所指出的，视觉上看似合理的生成结果在转向实际生产时，往往会违背操作规范与空间有效性规则 [8]。因此，打通生成式视觉图稿与印前就绪刀版之间的鸿沟，需要将折叠拓扑与印前约束直接嵌入图像合成过程。
 
 通用二维扩散模型与平面版式生成管线难以满足上述折叠约束，因为它们把展开后的印张当作普通平面图像处理。潜在扩散模型（如 Stable Diffusion XL，简称 SDXL）[9,10]、结构条件适配器（如 ControlNet）[11] 以及版式或文字渲染系统 [12–16] 都将每个版面边界视为孤立的平面边缘。因此，在平面刀版上彼此分离的版面，一旦折叠成三维（3D）纸盒就会在接缝处突然断裂，尤其是在水平环绕接缝（wraparound sleeve seam）和六条盖侧接缝（cap-to-side seams）上。多区域采样器——例如 MultiDiffusion [17]、Mixture of Diffusers [18] 与 DenseDiffusion [19]——可在平面画布上协调分区提示词，但重叠窗口加权平均会模糊接缝区域，且无法解决三维邻接关系。同样，扩散图像补全（diffusion inpainting）[20,21] 与全景或平铺扩散方法（panoramic or tiled diffusion）[22–27] 面向的是均匀球面或周期性纹理，而非带有外部印刷出血的非对称多面纸盒。
 
-多视角三维网格纹理生成管线在原理上能够约束三维表面邻接，但应用于折叠纸盒时会引入几何、耗时与评测上的不匹配。代表性框架——包括 TEXTure [28]、Text2Tex [29]、TexFusion [30]、Paint3D [31]、SyncMVD [32]、TexPainter [33] 与 MVPaint [34]——将环绕视角的扩散渲染图投影到三维网格上。对于正交折角纸盒，斜向相机视角很可能促成了我们在基准评测中观测到的严重近折痕纹理淡化（near-crease texture fading）。此外，三维网格投影缺乏在折叠表面之外合成平面外切出血延伸区的机制。这些多视角管线在同一张消费级 GPU 上的运行速度也大约是拓扑对齐二维生成方法的两倍慢（在 RTX 3090 上每盒约 106–110 s，而拓扑对齐方法约 55 s）。与此同时，常规视觉质量与设计审计指标 [35–39] 并不直接评测折叠接缝对齐度或外切印刷出血延续性，这促使我们需要建立专门的物理印前基准。
+多视角三维网格纹理生成管线在原理上能够约束三维表面邻接，但应用于折叠纸盒时会引入几何、耗时与评测上的不匹配。代表性框架——包括 TEXTure [28]、Text2Tex [29]、TexFusion [30]、Paint3D [31]、SyncMVD [32]、TexPainter [33] 与 MVPaint [34]——将环绕视角的扩散渲染图投影到三维网格上。对于正交折角纸盒，斜向相机视角很可能促成了我们在基准评测中观测到的严重近折痕纹理淡化（near-crease texture fading）。此外，三维网格投影缺乏在折叠表面之外合成平面外切出血延伸区的机制。这些多视角管线在同一张消费级图形处理器（GPU）上的运行速度也大约是拓扑对齐二维生成方法的两倍慢（在 RTX 3090 上每盒约 106–110 s，而拓扑对齐方法约 55 s）。与此同时，常规视觉质量与设计审计指标 [35–39] 并不直接评测折叠接缝对齐度或外切印刷出血延续性，这促使我们需要建立专门的物理印前基准。
 
-在本研究中，我们提出 **DieLineDiff**，一种基于冻结 SDXL 的免训练管线，在潜空间中直接编码三维纸盒折叠拓扑与二维印前出血边距（**图 1**）。我们的核心思路是将纸盒生成拆分为两个拓扑对齐的阶段，从而同时避免平面边界断裂与重叠窗口平均模糊。第一阶段将四个竖直侧版面作为一个整体圆柱侧环生成：它向全部 UNet 与变分自编码器（VAE）卷积层注入水平循环填充，通过分面区域交叉注意力为各版面路由专属提示词，并在裁切线外保留开放的垂直出血缓冲区。第二阶段将该侧环冻结为只读上下文，以两倍局部解析度且零光晕间隙（zero halo gap）的方式顺序外绘顶盖与底盖。每个盖面均融合了谐波加高频纹理初始化、边缘稀疏度门控、单侧各向同性潜空间纹理增强（single-sided isotropic latent texture uplift）以及后期 CMYK 查找表（lookup-table，LUT）投影。与平面基线不同，DieLineDiff 直接配准全部七条非原生三维接缝（non-native 3D seams）与外部出血边缘；与三维网格纹理生成不同，它原生运行在平面印前坐标系上，且耗时仅为前者的一半左右。
+在本研究中，我们提出 **DieLineDiff**，一种基于冻结 SDXL 的免训练管线，在潜空间中直接编码三维纸盒折叠拓扑与二维印前出血边距（**图 1**）。我们的核心思路是将纸盒生成拆分为两个拓扑对齐的阶段，从而同时避免平面边界断裂与重叠窗口平均模糊。第一阶段将四个竖直侧版面作为一个整体圆柱侧环生成：它将水平循环填充应用于 U 形去噪网络（UNet）及变分自编码器（VAE）的全部卷积层，通过分面区域交叉注意力为各版面路由专属提示词，并在裁切线外保留开放的垂直出血缓冲区。第二阶段将该侧环冻结为只读上下文，以两倍局部解析度且零光晕间隙（zero halo gap）的方式顺序外绘顶盖与底盖。每个盖面均融合了谐波加高频纹理初始化、边缘稀疏度门控、单侧各向同性潜空间纹理增强（single-sided isotropic latent texture uplift）以及后期 CMYK 查找表（lookup-table，LUT）投影。与平面基线不同，DieLineDiff 直接配准全部七条非原生三维接缝（non-native 3D seams）与外部出血边缘；与三维网格纹理生成不同，它原生运行在平面印前坐标系上，且耗时仅为前者的一半左右。
 
 【图 1：刀版折叠拓扑与真实失效模式对比。左：反向插口盒（RTE）刀版结构示意图，橙色标示七条非原生三维接缝，虚线标示五条原生平面折线，浅蓝色标示 3 mm 外部印刷出血边。中：DieLineDiff 在按规则选定的留出测试纸盒（`E01-012`，随机种子 42）上的归档 `preflight` 输出等轴测折叠渲染图。右：取自同一留出测试纸盒（`E01-012`，随机种子 42，冻结 `preflight` 输出）在两个相同物理观察窗口上的未修饰原像素裁块——`L–B` 水平环绕接缝（左列，橙色刻度线）与 3 mm 外部印刷出血边缘（右列，蓝色刻度线）——对比提示词匹配的平面区域基线（`B2-regional-M`，上行）、多视角三维纹理生成方法（`Paint3D`，中行）与 DieLineDiff（下行），并附通过/未通过标记。所有裁块严格采用整数倍最近邻像素复制放大，不做平滑插值，以对齐物理显示比例。】
 > 图件链接：[Release 高清 TIFF（paper-figures-claude-v2）](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig1.tif) · [可编辑 PPTX](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/fig1.pptx) · [仓库内 PNG 预览（注：该 Release 未单独上传 PNG）](https://github.com/Casey-sketch-cyber/ai-design/blob/main/paper/figures/claude/fig1/fig1-preview.png)
@@ -43,7 +43,7 @@ Tianhua Zhao^1^, Zhantu Liang^2,3^\*
 
 ### 2.2 DieLineDiff 免训练架构
 
-DieLineDiff 完全在推理阶段运行，使用冻结的预训练权重：SDXL 1.0 基础模型（`fp16`）[10]、9 通道 SDXL 1.0 图像补全 UNet（`diffusers/stable-diffusion-xl-1.0-inpainting-0.1`）以及 `fp16` 安全的 VAE（`madebyollin/sdxl-vae-fp16-fix`）[40]。每个去噪阶段均采用 30 步确定性 DDIM 采样 [41]，无分类器引导尺度（classifier-free guidance scale）设为 5.0。与单次生成整张平面刀版或对重叠分块取平均的做法不同，DieLineDiff 执行两阶段管线（**图 2**）。完整公式与 SHA-256 权重校验和归档于 **S1 Text**。
+DieLineDiff 完全在推理阶段运行，使用冻结的预训练权重：SDXL 1.0 基础模型（`fp16`）[10]、9 通道 SDXL 1.0 图像补全 UNet（`diffusers/stable-diffusion-xl-1.0-inpainting-0.1`）以及 `fp16` 安全的 VAE（`madebyollin/sdxl-vae-fp16-fix`）[40]。每个去噪阶段均采用 30 步确定性去噪扩散隐式模型（DDIM）采样 [41]，无分类器引导尺度（classifier-free guidance scale）设为 5.0。与单次生成整张平面刀版或对重叠分块取平均的做法不同，DieLineDiff 执行两阶段管线（**图 2**）。完整公式与 SHA-256 权重校验和归档于 **S1 Text**。
 
 【图 2：DieLineDiff 免训练管线架构。从左至右基于冻结 SDXL（雪花图标）：结构化包装设计简报（彩色色条代表 `F`、`L/R` 与 `B` 的分面提示词）进入第一阶段（圆柱侧环阶段），通过分面区域交叉注意力、浅蓝色开放垂直出血缓冲区以及水平循环填充（底部蓝色环绕箭头跨过虚线竖直原生折线，在内部连接橙色 `L–B` 边缘），将四个竖直侧版面合成为单一闭合环带。第二阶段将侧环冻结为只读上下文（挂锁图标），以零光晕间隙顺序外绘每个 2× 盖面核心区；内部虚线矩形标示 3.0 mm 近折痕保护带，底部模块图标依次示意谐波加高频纹理初始化、5.0 mm 边缘稀疏度门控与盖面纹理增强。最终输出拼接为平面 `preflight` 刀版图集（白色糊口及按简报主色纯色平涂的插舌与防尘翼），四个 CMYK 圆点代表后期 CMYK LUT 色域投影。】
 > 图件链接：[Release 高清 TIFF（paper-figures-claude-v2）](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig2.tif) · [可编辑 PPTX](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/fig2.pptx) · [仓库内 PNG 预览（注：该 Release 未单独上传 PNG）](https://github.com/Casey-sketch-cyber/ai-design/blob/main/paper/figures/claude/fig2/fig2-preview.png)
@@ -82,13 +82,13 @@ DieLineDiff 完全在推理阶段运行，使用冻结的预训练权重：SDXL 
 
 #### 2.2.5 后期 CMYK LUT 投影与统一印前规范化
 
-不受约束的 RGB 扩散可能生成超出胶版印刷 CMYK 色域的颜色，并在结构翼片上渗漏杂散图案。为在不扭曲早期构图的前提下促进可印刷性，我们依据标准胶印色彩配置文件 `ISOcoated_v2_eci.icc`（FOGRA39，相对色度意图并启用黑场补偿）[45]，构建了一个冻结的 33³ 三线性 RGB 至色域内 RGB 查找表（LUT）。在去噪最后 30% 的步骤中（步幅 3），将解码得到的干净潜变量图像以 0.20 的强度轻柔混合向该 LUT 投影（**S1 Text**）。
+不受约束的红、绿、蓝（RGB）色彩空间扩散可能生成超出胶版印刷 CMYK 色域的颜色，并在结构翼片上渗漏杂散图案。为在不扭曲早期构图的前提下促进可印刷性，我们依据胶印用国际色彩联盟（ICC）格式的配置文件 `ISOcoated_v2_eci.icc`（FOGRA39，相对色度意图并启用黑场补偿）[45]，构建了一个冻结的 33³ 三线性 RGB 至色域内 RGB 查找表（LUT）。在去噪最后 30% 的步骤中（步幅 3），将解码得到的干净潜变量图像以 0.20 的强度轻柔混合向该 LUT 投影（**S1 Text**）。
 
 在导出阶段，所有参评方法——包括 DieLineDiff、全部六个基线与全部 13 组消融——均接受完全相同的统一确定性印前规范化处理（unified deterministic prepress normalization，`preflight`）。该步骤将版面外部背景与糊口重置为纯白色，同时用简报指定的平面主色纯色填充插舌与防尘翼，而全部六个可印刷版面与出血像素保持完全不变。同时记录规范化前（`raw`）与规范化后（`preflight`）的输出，使所有方法的色域合规性与翼片洁净度完全透明。
 
 ### 2.3 基准数据集、基线方法与消融实验组
 
-我们在以乡村农产品为核心的结构化包装设计简报集上评测全部方法（归档于 **S1 Data** 与公开数据仓库）。每份简报规定产品类别、地域视觉风格、主色十六进制色值、分面提示词（`front`、`side`、`top`）以及二元的环绕连续性标志。其中 10 份简报（`E01-001` 至 `E01-010`）构成用于管线设计的开发集（development set）。40 份独立简报（`E01-011` 至 `E01-050`）构成留出测试集（held-out test set），涵盖 10 个乡村农产品品类、每类 4 份（茶叶、小米、大米、蜂蜜、香菇、果干、杂粮、花椒、荞麦与板栗），均匀分为 20 份连续环绕设计与 20 份非连续设计。每份测试简报在三个固定随机种子（42、1234 与 2026）下评测，每个方法共产生 120 次盒-种子运行。为进行描述性域外压力测试（out-of-domain stress testing），我们还在随机种子 7777 下评测了 10 份未见食品品类简报（`S2-001` 至 `S2-010`），涵盖冷链海鲜、米酒、陈醋、草本滋补品、酱油、山茶油、腐乳、藕粉、腊肉与干海带。
+我们在以乡村农产品为核心的结构化包装设计简报集上评测全部方法（归档于 **S1 Data** 与公开数据仓库）。每份简报规定产品类别、地域视觉风格、主色十六进制色值、分面提示词（`front`、`side`、`top`）以及二元的环绕连续性标志。其中 10 份简报（`E01-001` 至 `E01-010`）构成用于管线设计的开发集（development set）。按预登记的划分，其余 40 份简报（`E01-011` 至 `E01-050`）全部留作测试。样本量由这一固定基准确定，10 个乡村农产品品类各留出 4 份（茶叶、小米、大米、蜂蜜、香菇、果干、杂粮、花椒、荞麦与板栗），均匀分为 20 份连续环绕设计与 20 份非连续设计。每份测试简报在三个固定随机种子（42、1234 与 2026）下评测，每个方法共产生 120 次盒-种子运行。为进行描述性域外压力测试（out-of-domain stress testing），我们还在随机种子 7777 下评测了 10 份未见食品品类简报（`S2-001` 至 `S2-010`），涵盖冷链海鲜、米酒、陈醋、草本滋补品、酱油、山茶油、腐乳、藕粉、腊肉与干海带。
 
 我们在相同随机种子和统一 `preflight` 规范化条件下，将 DieLineDiff 与六个基线方法进行对比。其中三个为作用于平面刀版的主要平面基线：第一，`B2-post` 将平面 SDXL + Canny ControlNet [11] 与后处理 CMYK LUT 投影结合；第二，`B2-regional` 在平面 SDXL 中加入分面区域交叉注意力；第三，**提示词匹配的平面区域基线（`B2-regional-M`）** 接收与 DieLineDiff 完全一致的去重分面正负提示词，从而将几何与采样机制从提示词措辞中剥离出来。另外三个辅助基线进一步拓宽对比范围：不带后处理 LUT 的平面 SDXL + ControlNet（`B2`）、同步多视角三维纹理生成（`SyncMVD`）[32] 以及无光照三维纹理生成（`Paint3D`）[31]。
 
@@ -98,25 +98,27 @@ DieLineDiff 完全在推理阶段运行，使用冻结的预训练权重：SDXL 
 
 所有物理指标均在标准化的 4.0 px/mm 图集网格上计算（精确公式与代码模块映射见 **S1 Text**）。本评测严格客观，不涉及人类受试者、个人数据或动物实验对象；因此机构伦理审查与知情同意不适用。
 
-**接缝连续性（Seam continuity）。** 跨越七条非原生三维接缝（并同时核查全部 12 条棱边），我们计算接缝不连续比（Seam Discontinuity Ratio，`SDR`，越低越好）。`SDR` 将 0.5 mm 跨缝平均 CIEDE2000 色差阶跃 [48] 除以版面内部相邻像素色差变化（下限截断为 1.0 $\Delta E_{00}$）。我们将 `SDR` 与 5.0 mm 跨缝感知距离（基于 AlexNet 的 `LPIPS` v0.1，越低越好）[35] 配对报告，同时报告水平环绕缝色差（`L–B` $\Delta E_{00}$）、六条盖侧缝色差（`cap 6-seam` $\Delta E_{00}$）以及跨缝显著梯度连续性（`M2`，越高越好，在 4.0 mm 带宽内计算）。
+**接缝连续性（Seam continuity）。** 跨越七条非原生三维接缝（并同时核查全部 12 条棱边），我们计算接缝不连续比（Seam Discontinuity Ratio，`SDR`，越低越好）。`SDR` 将 0.5 mm 跨缝平均 CIEDE2000 色差阶跃 [48] 除以版面内部相邻像素色差变化（下限截断为 1.0 $\Delta E_{00}$）。我们将 `SDR` 与 5.0 mm 跨缝条带的学习感知图像块相似度（Learned Perceptual Image Patch Similarity，`LPIPS` v0.1，AlexNet 骨干；距离越低，相似度越高）[35] 配对报告，同时报告水平环绕缝色差（`L–B` $\Delta E_{00}$）、六条盖侧缝色差（`cap 6-seam` $\Delta E_{00}$）以及跨缝显著梯度连续性（`M2`，越高越好，在 4.0 mm 带宽内计算）。
 
 **印刷出血与可印刷性（Print bleed and printability）。** 双准则出血填充率（`M3`，越高越好）衡量 3.0 mm 外部出血像素中同时通过两项检查的比例：颜色连续性（$\Delta E_{00} \le 9.0$ 且无白边光晕）以及向外图案延续而非落入纯色平底陷阱。我们还记录单准则出血填充率、白边光晕率（white-halo rate）、`raw` 状态下 CMYK 超色域像素占比（`OOG%`）、`raw` ICC 往返色差 $\Delta E_{00}$ 以及 `preflight` 后的翼片图案边缘泄漏率（插舌与防尘翼内部相邻像素亮度阶跃超过 0.10 的比例）。
 
 **折痕保真度（单侧与双侧，Crease fidelity）。** 沿五条原生折线的每一侧（每盒共 10 个折线侧），令 $E$ 表示 0–3 mm 近折痕条带内沿折线方向的一阶差分纹理能量，令 $R$ 表示 9–12 mm 内部参考条带内对应的纹理能量。**单侧折痕条带指数（one-sided crease strip index，`v1`，越低越好）** 对每一侧计算 $1 + \max(0, E - R) / (R + (3/255)^2)$，对每条折线两侧取均值，再取全部五条折线的最大值。因此，`v1` 会惩罚近折痕纹理过密（$E > R$），但会把所有纹理淡化的一侧（$E \le R$）一律截断为下界 1.0。为对称检视两种现象，我们在同一批归档 `preflight` 输出上计算了两项**描述性双侧折痕指标（descriptive two-sided crease descriptors）**：盒级平均绝对对数能量比 $d = |\log(E/R)|$（越低表示对称性越紧密）与**近折痕模糊率（near-crease blur rate）**（满足 $E/R < 0.5$ 的折线侧占比）。针对分组能量比（八条侧环折线侧、两条盖面折线侧或全部 10 侧），我们报告两种聚合口径：**观测级聚合（observation-level aggregation，O）** 直接对所有“盒×种子×侧”观测行取中位数，而**盒均值聚合（box-averaged aggregation，B）** 先在每个盒-侧上对三个种子求算术平均再取中位数。
 
-**护栏与算力指标（Guardrail and compute metrics）。** 提示词遵循度由 `CLIPScore` 衡量（越高越好，非劣效界值 −0.05）[36]。学习型美学代理分数通过 `HPS v2` [37] 与 `ImageReward` [38] 记录，并严格视作自动化模型评分而非人类偏好。跨面视觉重复度（`M4`，越低越好）计算各版面之间的 DINOv2-small 余弦相似度 [49]。每盒挂钟耗时（秒/盒）与峰值显存占用（GiB）均在单张 NVIDIA RTX 3090（24 GB）上实测记录。
+**护栏与算力指标（Guardrail and compute metrics）。** 提示词遵循度由 `CLIPScore` 衡量（越高越好，非劣效界值 −0.05）[36]。学习型美学代理分数通过人类偏好评分第二版（Human Preference Score v2，`HPS v2`） [37] 与 `ImageReward` [38] 记录，并严格视作自动化模型评分而非人类偏好。跨面视觉重复度（`M4`，越低越好）计算各版面之间的 DINOv2-small 余弦相似度 [49]。每盒挂钟耗时（秒/盒）与显存（video random-access memory，VRAM）峰值占用（GiB）均在单张 NVIDIA RTX 3090（24 GB）上实测记录。
 
 ### 2.5 统计分析与可复现性
 
-每份独立的留出测试简报（$N = 40$ 盒）作为统计推断单元。检验前先在盒内对三个随机种子取均值，以避免种子层面的伪重复。方差分解证实，配对的接缝、出血与条带差值方差中有 84.3%–100.0% 来自盒内不同种子之间（**S2 Table**）。
+统计推断以简报为单位（$N = 40$ 盒）。我们先在每盒内对三个种子的测量取均值，再按同一份简报配对比较不同方法。20 种方法各自的 120 个预登记盒–种子组合均纳入数值分析。未剔除任何盒或种子，也未移除任何异常值。方差分解证实，配对的接缝、出血与条带差值方差中有 84.3%–100.0% 来自盒内不同种子之间（**S2 Table**）。
 
-主要接缝、出血、消融与 `CLIPScore` 检验采用成对 Wilcoxon 符号秩检验（paired Wilcoxon signed-rank test）[50] 结合 Holm 逐步多重校正（Holm step-down multiplicity correction）[51]，并辅以 10,000 次配对符号翻转置换检验（paired sign-flip permutation test）交叉印证 [52,53]。效应量以配对均值差和 Hodges–Lehmann 中位数位移 [54] 结合盒级偏差校正加速（BCa）95% 自助法置信区间 [55] 概括。`v1` 的非劣效检验以最低基线均值的 1.2 倍为阈值（相对 `B2-regional-M` 的 1.119，阈值为 1.343）。双侧折痕指标（`d`、模糊率、$E/R$ 与折线主导占比）以描述性方式报告；补充材料中关于 `d` 与模糊率的盒级配对比较（**S4 Table**、**S1 Data**）均明确标注为**探索性、非预先指定（exploratory, not pre-specified）**，报告未校正的双侧 Wilcoxon $p$ 值。所有模型权重、简报与代码版本均以 SHA-256 哈希值固定（**S1 Text**）。
+我们使用 Python 3.12.3、NumPy 2.1.3 和 SciPy 1.17.1，以预登记的 [`code/dielinediff/analysis/step2_k3_stats.py`](https://github.com/Casey-sketch-cyber/ai-design/blob/c90327c98be6a73d16955a8bc23dd82086066288/code/dielinediff/analysis/step2_k3_stats.py) 脚本进行分析。采用配对 Wilcoxon 符号秩检验 [50]，在预先指定的各比较家族内以 $\alpha = 0.05$ 进行 Holm 多重校正 [51]。针对三个主要基线（`B2-regional`、`B2-post` 和 `B2-regional-M`），12 项比较组成一个家族，其中对七缝 SDR 和 LPIPS 的降低、出血填充率的提高作单侧检验，对 `v1` 的差异作双侧检验。三项原窗口指标另成一个 9 项比较家族。针对三个辅助基线（`B2`、`SyncMVD` 和 `Paint3D`），四个主要终点和另外 13 个终点共同构成一个 51 项比较家族。`CLIPScore` 的非劣效检验以 −0.05 为界值，分别对相对于 `B2-regional`、`B2-post` 和 `B2` 的配对差值作单侧检验，三项同属一个家族。预登记的判定标准要求配对均值差的 95% 置信下限高于 −0.05。消融比较采用双侧检验。其 Holm 家族保留了全部 56 项预登记比较，其中 3 项缺少贴片判读标签，53 项可评估。
+
+配对差值为零时不计入秩和，并列时取平均秩。我们用 10,000 次配对符号翻转置换检验交叉核验符号秩检验的结果 [52,53]。报告配对均值差和 Hodges–Lehmann 位移估计 [54]，并以盒为重抽样单位计算偏差校正加速（bias-corrected and accelerated，BCa）95% 置信区间（confidence intervals，CIs）[55]。`v1` 的非劣效判据要求 DieLineDiff 的均值及其 95% 置信上限均不高于最低基线均值的 1.2 倍（`B2-regional-M` 均值为 1.119，对应界值为 1.343）。双侧折痕指标（`d`、模糊率、$E/R$ 与折线主导占比）作描述性报告。补充材料中关于 `d` 与模糊率的盒级配对比较（**S4 Table**、**S1 Data**）属于**未预先指定的探索性分析**，报告未校正的双侧 Wilcoxon $p$ 值。**S1 Data** 中的 `metrics/step2-stats.json` 给出符号秩统计量（`w_plus`、`w_minus`）和全精度的校正 $p$ 值。所有模型权重、简报与代码版本均以 SHA-256 哈希值固定（**S1 Text**）。
 
 ## 3. 结果
 
 ### 3.1 DieLineDiff 在全部六个基线上降低了非原生接缝不连续性并提升了印刷出血填充率
 
-在 40 份留出乡村农产品简报上，DieLineDiff 在每一项主要接缝与出血对比中均优于全部三个主要平面基线（`B2-regional-M`、`B2-regional` 与 `B2-post`，**表 1**、**图 3**）。DieLineDiff 的非原生七缝 `SDR` 降至 1.84，而提示词匹配的平面基线 `B2-regional-M` 为 4.93，DieLineDiff 在全部测试盒上胜出（均值差 −3.09，BCa 95% CI [−3.37, −2.84]，Holm $p = 1.1 \times 10^{-11}$）。跨缝感知距离（`7-seam LPIPS`）从 `B2-regional-M` 的 0.391 和 `B2-post` 的 0.458 降至 0.365（Holm $p \le 0.0016$）。双准则印刷出血填充率（`M3`）提高至 52.0%，超出 `B2-regional-M` 近 19 个百分点，超出 `B2-post` 逾 7 个百分点（Holm $p \le 2.4 \times 10^{-5}$）。在原始 12 缝与单准则出血定义下，全部九项对比依然显著（**S1 Table**）。因此，即使跨方法完全匹配提示词，将潜空间拓扑与纸盒折叠几何对齐仍能带来一致的连续性收益。
+在 40 份留出乡村农产品简报上，DieLineDiff 在每一项主要接缝与出血对比中均优于全部三个主要平面基线（`B2-regional-M`、`B2-regional` 与 `B2-post`，**表 1**、**图 3**）。DieLineDiff 的非原生七缝 `SDR` 降至 1.84，而提示词匹配的平面基线 `B2-regional-M` 为 4.93，DieLineDiff 在全部测试盒上胜出（均值差 −3.09，BCa 95% CI [−3.37, −2.84]，Holm $p = 1.1 \times 10^{-11}$）。DieLineDiff 的跨缝感知距离（`7-seam LPIPS`）为 0.365，三个基线依次为 `B2-regional-M` 的 0.391（Holm 校正 $p = 0.001597$）、`B2-regional` 的 0.395（$p = 0.0003959$）和 `B2-post` 的 0.458（$p = 4.457 \times 10^{-11}$）。双准则印刷出血填充率（`M3`）提高至 52.0%，超出 `B2-regional-M` 近 19 个百分点，超出 `B2-post` 逾 7 个百分点（Holm $p \le 2.4 \times 10^{-5}$）。在原始 12 缝与单准则出血定义下，全部九项对比依然显著（**S1 Table**）。因此，即使跨方法完全匹配提示词，将潜空间拓扑与纸盒折叠几何对齐仍能带来一致的连续性收益。
 
 **表 1. 留出测试基准对比：DieLineDiff 与六个二维平面及三维多视角基线方法（$N = 40$ 份独立简报，每盒对三个种子取均值，除 `Raw OOG (%)` 外均为 `preflight` 主结果）。**
 
@@ -155,13 +157,13 @@ DieLineDiff 内部究竟是哪些模块真正驱动了这些改进？覆盖全�
 | A3 | 侧环改用单一正面提示词（Single front prompt on side ring） | Side CLIPScore ↑ | 0.706 | 0.695 | +0.011 [−0.001, +0.023] | 1.000 | 中性（Neutral） |
 | A4 | 恢复白墙截断（Restore white-wall clamping） | M3 Bleed (%) ↑ | 29.4 | 52.0 | −22.7 [−23.9, −21.5] | $1.0 \times 10^{-10}$ | 保留（Retained） |
 | A5 | 关闭后期 CMYK LUT 投影（Disable late CMYK LUT projection） | Raw OOG (%) ↓ | 0.018 | 0.015 | +0.003 [+0.000, +0.010] | 1.000 | 中性（Neutral） |
-| A6 | 加入 StyleAligned K/V 共享（Add StyleAligned K/V sharing） | Cap 6 ΔE00 ↓ | 5.99 | 5.29 | +0.71 [+0.61, +0.81] | $1.0 \times 10^{-10}$ | 排除（Excluded） |
+| A6 | 加入 StyleAligned K/V 共享（Add StyleAligned K/V sharing） | Cap 6 ΔE00 ↓ | 5.99 | 5.29 | +0.70 [+0.61, +0.81] | $1.0 \times 10^{-10}$ | 排除（Excluded） |
 | A7 | 恢复 3 mm 盖面光晕间隙（Restore 3 mm cap halo gaps） | Cap 6 ΔE00 ↓ | 11.17 | 5.29 | +5.89 [+5.36, +6.43] | $1.0 \times 10^{-10}$ | 保留（Retained） |
 | A8 | 仅谐波填充、无高频注入（Harmonic fill only, no high-pass） | One-sided v1 ↓ | 1.834 | 1.455 | +0.379 [+0.297, +0.479] | $1.2 \times 10^{-10}$ | 保留（Retained） |
 | A9 | 移除去边框盖面提示词（Remove de-bordered cap prompts） | Cap 6 ΔE00 ↓ | 5.46 | 5.29 | +0.17 [+0.14, +0.20] | $2.9 \times 10^{-9}$ | 保留（Retained） |
 | A10 | 关闭盖面纹理增强（Disable cap texture uplift） | Top cap/ring ratio | 0.740 | 1.050 | −0.310 [−0.333, −0.288] | $1.0 \times 10^{-10}$ | 保留（Retained） |
 | A11 | 加入 SEGA 语义引导（Add SEGA semantic guidance） | Time (s/box) ↓ | 56.6 | 54.7 | +1.9 [+1.9, +2.0] | $1.0 \times 10^{-10}$ | 排除（Excluded） |
-| A12 | 关闭 5 mm 边缘稀疏度门控（Disable 5 mm margin-sparsity gate） | 7-seam LPIPS ↓ | 0.368 | 0.365 | +0.003 [+0.001, +0.007] | 0.297 | 局部生效（Localized） |
+| A12 | 关闭 5 mm 边缘稀疏度门控（Disable 5 mm margin-sparsity gate） | 7-seam LPIPS ↓ | 0.367 | 0.365 | +0.003 [+0.001, +0.007] | 0.297 | 局部生效（Localized） |
 | A13 | 对未触发门控盖面做词级清理（Word cleanup on un-gated caps） | One-sided v1 ↓ | 1.462 | 1.455 | +0.007 [+0.000, +0.032] | 1.000 | 中性（Neutral） |
 
 *注*：完整的多指标消融统计（含胜/平/负盒数、置换检验 $p$ 值与底盖纹理比）见 **S3 Table**。`A6` 与 `A11` 测试了被 DieLineDiff 排除的候选附加模块；`A11` 未产生显著的盖面贴折边缘能量变化（Holm $p = 1.000$）。原始逐盒数据记录归档于 **S1 Data** 与公开数据仓库。
@@ -175,7 +177,7 @@ DieLineDiff 内部究竟是哪些模块真正驱动了这些改进？覆盖全�
 
 ### 3.3 原生折线条带指数核查
 
-在单侧原生折线折痕条带指数 `v1` 上，DieLineDiff 均值为 1.455（BCa 95% CI [1.376, 1.701]），超过了相对 `B2-regional-M`（1.119）设定的 1.343 非劣效阈值（配对差值 +0.336，Holm $p = 2.1 \times 10^{-10}$；**表 1**、**S2 Table**）。该偏高得分最常由 `B–R` 折线沿线的轻度近折痕纹理集中触发（占盒-种子运行次数的 34.2%；**S4 Table**）。由于 `v1` 将每一条发生纹理淡化的折线侧（$E \le R$）一律截断为 1.0，它无法捕捉基线方法中普遍存在的近折痕纹理衰减。完整的描述性双侧折痕对称性分布、核查消融数据与受控开发集敏感性检验归档于 **S4 Table**、**S3 Fig** 与 **S1 Text**。
+在单侧原生折线折痕条带指数 `v1` 上，DieLineDiff 均值为 1.455（BCa 95% CI [1.376, 1.701]），未达到相对 `B2-regional-M`（1.119）设定的 1.343 非劣效界值（配对差值 +0.336，Holm $p = 2.1 \times 10^{-10}$；**表 1**、**S2 Table**）。在各折线中，`B–R` 最常取得最高分。120 次盒–种子运行中，该折线有 41 次（34.2%）达到最高分，表现为轻度近折痕纹理集中（**S4 Table**）。由于 `v1` 将每一条发生纹理淡化的折线侧（$E \le R$）一律截断为 1.0，它无法捕捉基线方法中普遍存在的近折痕纹理衰减。完整的描述性双侧折痕对称性分布、核查消融数据与受控开发集敏感性检验归档于 **S4 Table**、**S3 Fig** 与 **S1 Text**。
 
 ### 3.4 域外压力测试保持了接缝与出血优势，同时暴露出高对比提示词下的盖侧衰减
 
@@ -220,7 +222,7 @@ DieLineDiff 在全景二维扩散与多视角三维网格纹理生成之间占�
 
 ## 致谢
 
-**AI 工具使用披露：** 在软件工程开发、自动化统计核验与手稿起草过程中使用了大语言模型编程与写作助手；所有定量结果均直接来自可复现的执行脚本及经作者核验的归档实验日志。
+**AI 工具使用披露：** 作者使用了三种 AI 助手。Claude（Anthropic）用于审查研究设计与代码，并绘制图件。Codex（OpenAI）用于编写实验代码和统计脚本、归档数据及投稿排版。Gemini（Google）用于起草与翻译手稿。全部实验由公开仓库中的脚本执行，每个报告数值均根据归档输出重新生成，并与实验日志核对。作者审阅并编辑了全部文字与图件，对论文内容承担全部责任。
 
 ## 参考文献
 
@@ -233,14 +235,14 @@ DieLineDiff 在全景二维扩散与多视角三维网格纹理生成之间占�
 7. Zhao Z, Wang X, Wang M, Zhang X, Song W. Research on the application and evaluation of Mongolian saddle culture in kumis packaging design based on AIGC. Humanities and Social Sciences Communications. 2026. doi:10.1057/s41599-026-06948-z
 8. Jung S. Visually Sustainable but Spatially Broken? A Two-Level Assessment of How Generative AI Encodes Sustainable Urban Design Principles. Sustainability. 2026. doi:10.3390/su18062943
 9. Rombach R, Blattmann A, Lorenz D, Esser P, Ommer B. High-Resolution Image Synthesis with Latent Diffusion Models. IEEE/CVF conference on computer vision and pattern recognition (CVPR). 2022. doi:10.1109/cvpr52688.2022.01042
-10. Podell D, English Z, Lacey K, Blattmann A, Dockhorn T, Müller J, et al. SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis. International conference on learning representations (ICLR). 2024. doi:10.48550/arxiv.2307.01952
+10. Podell D, English Z, Lacey K, Blattmann A, Dockhorn T, Müller J, et al. SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis. Twelfth International Conference on Learning Representations (ICLR). 2024 pp. 22275–22287. Available from: https://proceedings.iclr.cc/paper_files/paper/2024/hash/081b08068e4733ae3e7ad019fe8d172f-Abstract-Conference.html
 11. Zhang L, Rao A, Agrawala M. Adding Conditional Control to Text-to-Image Diffusion Models. IEEE/CVF international conference on computer vision (ICCV). 2023. doi:10.1109/iccv51070.2023.00355
 12. Hsu H, He X, Peng Y, Kong H, Zhang Q. PosterLayout: A New Benchmark and Approach for Content-Aware Visual-Textual Presentation Layout. IEEE/CVF conference on computer vision and pattern recognition (CVPR). 2023. doi:10.1109/cvpr52729.2023.00583
-13. Tuo Y, Xiang W, He J-Y, Geng Y, Xie X. AnyText: Multilingual Visual Text Generation And Editing. International conference on learning representations (ICLR). 2024. doi:10.48550/arxiv.2311.03054
+13. Tuo Y, Xiang W, He J-Y, Geng Y, Xie X. AnyText: Multilingual Visual Text Generation and Editing. Twelfth International Conference on Learning Representations (ICLR). 2024 pp. 20307–20323. Available from: https://proceedings.iclr.cc/paper_files/paper/2024/hash/fb8e5f198c7a5dcd48860354e38c0edc-Abstract-Conference.html
 14. Tuo Y, Geng Y, Bo L. AnyText2: Visual Text Generation and Editing With Customizable Attributes. arXiv; 2024. doi:10.48550/arxiv.2411.15245
 15. Zhang L, Agrawala M. Transparent Image Layer Diffusion using Latent Transparency. ACM Transactions on Graphics (SIGGRAPH). 2024. doi:10.1145/3658150
 16. Gao Y, Lin Z, Liu C, Zhou M, Ge T, Zheng B. PosterMaker: Towards High-Quality Product Poster Generation with Accurate Text Rendering. IEEE/CVF conference on computer vision and pattern recognition (CVPR). 2025. doi:10.1109/cvpr52734.2025.00757
-17. Bar-Tal O, Yariv L, Lipman Y, Dekel T. MultiDiffusion: Fusing Diffusion Paths for Controlled Image Generation. International conference on machine learning (ICML). 2023. doi:10.48550/arxiv.2302.08113
+17. Bar-Tal O, Yariv L, Lipman Y, Dekel T. MultiDiffusion: Fusing Diffusion Paths for Controlled Image Generation. Proceedings of the 40th International Conference on Machine Learning. PMLR; 2023 pp. 1737–1752. Available from: https://proceedings.mlr.press/v202/bar-tal23a.html
 18. Jiménez ÁB. Mixture of Diffusers for scene composition and high resolution image generation. arXiv; 2023. doi:10.48550/arxiv.2302.02412
 19. Kim Y, Lee J, Kim J-H, Ha J-W, Zhu J-Y. Dense Text-to-Image Generation with Attention Modulation. IEEE/CVF international conference on computer vision (ICCV). 2023. doi:10.1109/iccv51070.2023.00708
 20. Lugmayr A, Danelljan M, Romero A, Yu F, Timofte R, Van Gool L. RePaint: Inpainting using Denoising Diffusion Probabilistic Models. IEEE/CVF conference on computer vision and pattern recognition (CVPR). 2022. doi:10.1109/cvpr52688.2022.01117
@@ -248,7 +250,7 @@ DieLineDiff 在全景二维扩散与多视角三维网格纹理生成之间占�
 22. Feng M, Liu J, Cui M, Xie X. Diffusion360: Seamless 360 Degree Panoramic Image Generation based on Diffusion Models. arXiv; 2023. doi:10.48550/arxiv.2311.13141
 23. Zhang C, Wu Q, Gambardella CC, Huang X, Phung D, Ouyang W, et al. Taming Stable Diffusion for Text to 360° Panorama Image Generation. IEEE/CVF conference on computer vision and pattern recognition (CVPR). 2024. doi:10.1109/cvpr52733.2024.00607
 24. Frolov S, Moser BB, Dengel A. SpotDiffusion: A Fast Approach for Seamless Panorama Generation Over Time. IEEE/CVF winter conference on applications of computer vision (WACV). 2025. doi:10.1109/wacv61041.2025.00208
-25. Kalischek N, Oechsle M, Manhardt F, Henzler P, Schindler K, Tombari F. CubeDiff: Repurposing Diffusion-Based Image Models for Panorama Generation. International conference on learning representations (ICLR). 2025. doi:10.48550/arxiv.2501.17162
+25. Kalischek N, Oechsle M, Manhardt F, Henzler P, Schindler K, Tombari F. CubeDiff: Repurposing Diffusion-Based Image Models for Panorama Generation. Thirteenth International Conference on Learning Representations (ICLR). 2025 pp. 57134–57146. Available from: https://proceedings.iclr.cc/paper_files/paper/2025/hash/c9ef471a579197c4ed99df2aa542ce97-Abstract-Conference.html
 26. Madar O, Fried O. Tiled Diffusion. IEEE/CVF conference on computer vision and pattern recognition (CVPR). 2025. doi:10.1109/cvpr52734.2025.00730
 27. Rodríguez-Pardo C, Casas D, Garcés E, López-Moreno J. TexTile: A Differentiable Metric for Texture Tileability. IEEE/CVF conference on computer vision and pattern recognition (CVPR). 2024. doi:10.1109/cvpr52733.2024.00425
 28. Richardson E, Metzer G, Alaluf Y, Giryes R, Cohen-Or D. TEXTure: Text-Guided Texturing of 3D Shapes. ACM SIGGRAPH. 2023. doi:10.1145/3588432.3591503
@@ -264,15 +266,15 @@ DieLineDiff 在全景二维扩散与多视角三维网格纹理生成之间占�
 38. Xu J, Liu X, Wu Y, Tong Y, Li Q, Ding M. ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation. Advances in neural information processing systems (NeurIPS). 2023. doi:10.52202/075280-0700
 39. Wu Z, Song J-S. DesignCritic: Confidence-Banded Calibration and Principle-Aware Auditing for AI-Generated Graphic Design Evaluation. IEEE Access. 2026. doi:10.1109/access.2026.3730226
 40. Bohan OB. sdxl-vae-fp16-fix: Modified SDXL Variational Autoencoder for FP16 Precision. Hugging Face Model Repository (madebyollin/sdxl-vae-fp16-fix); 2023. Available: https://huggingface.co/madebyollin/sdxl-vae-fp16-fix
-41. Song J, Meng C, Ermon S. Denoising Diffusion Implicit Models. International conference on learning representations (ICLR). 2021. doi:10.48550/arXiv.2010.02502
+41. Song J, Meng C, Ermon S. Denoising Diffusion Implicit Models. Ninth International Conference on Learning Representations (ICLR). 2021 pp. 14205–14224. Available from: https://iclr.cc/virtual/2021/poster/2804
 42. Pérez P, Gangnet M, Blake A. Poisson image editing. ACM Transactions on Graphics (SIGGRAPH). 2003. doi:10.1145/882262.882269
 43. Burt PJ, Adelson EH. A multiresolution spline with application to image mosaics. ACM Transactions on Graphics (TOG). 1983. doi:10.1145/245.247
-44. Meng C, He Y, Song Y, Song J, Wu J, Zhu J-Y, et al. SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations. International conference on learning representations (ICLR). 2022. doi:10.48550/arxiv.2108.01073
+44. Meng C, He Y, Song Y, Song J, Wu J, Zhu J-Y, et al. SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations. Tenth International Conference on Learning Representations (ICLR). 2022 pp. 13781–13813. Available from: https://iclr.cc/virtual/2022/poster/6268
 45. European Color Initiative (ECI). ISOcoated_v2_eci.icc (FOGRA39 Offset Coated CMYK ICC Profile). European Color Initiative standard ICC profile; 2007. Available: https://eci.org/
 46. Hertz A, Voynov A, Fruchter S, Cohen-Or D. Style Aligned Image Generation via Shared Attention. IEEE/CVF conference on computer vision and pattern recognition (CVPR). 2024. doi:10.1109/cvpr52733.2024.00457
 47. Brack M, Friedrich F, Hintersdorf D, Struppek L, Schramowski P, Kersting K. SEGA: Instructing Text-to-Image Models using Semantic Guidance. Advances in neural information processing systems (NeurIPS). 2023. doi:10.52202/075280-1102
 48. Sharma G, Wu W, Dalal EN. The CIEDE2000 color-difference formula: Implementation notes, supplementary test data, and mathematical observations. Color Research & Application. 2005;30: 21–30. doi:10.1002/col.20070
-49. Oquab M, Darcet T, Moutakanni T, Vo H, Szafraniec M, Khalidov V, et al. DINOv2: Learning Robust Visual Features without Supervision. arXiv preprint arXiv:2304.07193 (Transactions on Machine Learning Research, 2024); 2023. doi:10.48550/arXiv.2304.07193
+49. Oquab M, Darcet T, Moutakanni T, Vo HV, Szafraniec M, Khalidov V, et al. DINOv2: Learning Robust Visual Features without Supervision. Transactions on Machine Learning Research. 2024 [cited 10 Dec 2026]. Available from: https://openreview.net/forum?id=a68SUt6zFt
 50. Wilcoxon F. Individual Comparisons by Ranking Methods. Biometrics Bulletin. 1945;1: 80–83. doi:10.2307/3001968
 51. Holm S. A Simple Sequentially Rejective Multiple Test Procedure. Scandinavian Journal of Statistics. 1979. doi:10.2307/4615733
 52. Phipson B, Smyth GK. Permutation P-values Should Never Be Zero: Calculating Exact P-values When Permutations Are Randomly Drawn. Statistical Applications in Genetics and Molecular Biology. 2010. doi:10.2202/1544-6115.1585
