@@ -1,0 +1,54 @@
+% Only layout lives here. Text comes from the reviewed translation and the English build.
+\RequirePackage{fix-cm}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=10pt,footskip=27pt]{geometry}
+\usepackage{cite,amsmath,amssymb,fontspec,xeCJK,graphicx,booktabs,fancyhdr,xcolor,xurl}
+\usepackage{hyperref}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,Scale=.92]
+\IfFontExistsTF{Deng.ttf}{
+  \setCJKmainfont[BoldFont=Dengb.ttf,AutoFakeSlant=.15]{Deng.ttf}
+  \setCJKsansfont[BoldFont=Dengb.ttf]{Deng.ttf}
+}{
+  \setCJKmainfont[BoldFont=FandolSong-Bold.otf,AutoFakeSlant=.15]{FandolSong-Regular.otf}
+  \setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+}
+\definecolor{ink}{HTML}{162B3A}
+\definecolor{blue}{HTML}{006E9E}
+\definecolor{muted}{HTML}{486071}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+  pdftitle={DieLineDiff 中文核对稿},pdfauthor={Tianhua Zhao and Zhantu Liang},
+  bookmarksopen=true,bookmarksopenlevel=1}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\textcolor{blue}{\textbf{DieLineDiff}}}
+\fancyhead[R]{\sffamily\small\textcolor{muted}{中文核对稿}}
+\fancyfoot[R]{\sffamily\small\textcolor{muted}{\thepage\enspace/\enspace\pageref*{endpage}}}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\reviewsize}[2]{%
+  \fontsize{#1}{#2}\selectfont
+  \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+  \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}}
+\newcommand{\heading}[4]{%
+  \par\addvspace{7pt}\pdfbookmark[#1]{#4}{section.#2}%
+  {\sffamily\bfseries\color{ink}\fontsize{#3}{#3}\selectfont #4\par}\nobreak}
+\newcommand{\illustration}[3]{%
+  \par\addvspace{6pt}\phantomsection\label{fig#1}%
+  \centerline{\includegraphics[width=\linewidth,height=#2\textheight,keepaspectratio]{Fig#1.png}}%
+  \par\nobreak{\reviewsize{10}{13.4}\textcolor{blue}{\textbf{图 #1}}\enspace #3\par}\medskip}
+\newcommand{\tabletitle}[2]{%
+  \par\addvspace{6pt}\phantomsection\label{table#1}%
+  {\reviewsize{10}{13}\textcolor{blue}{\textbf{表 #1}}\enspace\textbf{#2}\par}\nobreak}
+\renewcommand{\refname}{\sffamily 参考文献}
+\newcommand{\reviewpage}[2]{\clearpage\reviewsize{#1}{#2}}
+\begin{document}
+\color{ink}
+% CONTENT
+\phantomsection\label{endpage}
+\end{document}

@@ -8,7 +8,19 @@
 | [main-reading.pdf](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-reading.pdf) | 作者通读，19 页，含五张主图 | 7,309,184 | `d011c10f896b7dcd14fe649c2c5b21a96c05086e08ae51baa2148d0debbd5ba0` |
 | [main-submission.tex](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-submission.tex) | 接收后提供的单文件，已内联完整书目 | 73,667 | `7c3cca0fd3f223cbf79e915235a93294d120a4f79c624ed52b897454e88b24e3` |
 
-## 编译
+## 作者核对稿
+
+每次交作者核对时，同步[中文译文](../zh/manuscript-zh.md)，在仓库根目录运行以下命令，将 `main-reading.pdf`（英文）和 `main-reading-zh.pdf`（中文）一起交付。两份都含五张原图。投稿仍用 `main.pdf`。
+
+```bash
+bash paper/latex/build.sh --bilingual
+```
+
+双语构建还需要 Pandoc 3、XeLaTeX、xeCJK、TeX Gyre Termes / Heros 和等线字体（无等线时用 Fandol 宋体与黑体）。可用 `PANDOC` 和 `XELATEX` 指定程序。中文稿由[排版脚本](../zh/prepare_review.py)和[模板](../zh/review-template.tex)生成，复用本次英文构建的图片、编号公式与 BibTeX 文献表。正文翻译仍需人工核对。
+
+脚本比对引文组、编号公式、三表数值及其强调标记，再检查总页数和图、表、公式的页码。英文稿改动引起分页变化时，按最新带图英文 PDF 调整脚本中的分页位置及图高，重新编译后逐页检查。核对通过才会更新输出目录。
+
+## 编译英文稿
 
 在仓库根目录运行以下命令。需要 Bash、配有 pdfLaTeX 和 BibTeX 的 TeX Live，以及 Python 3 和 Pillow。发布版使用 TeX Live 2026、Python 3.12.14 和 Pillow 13.0.0。
 

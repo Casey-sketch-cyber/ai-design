@@ -8,12 +8,16 @@
 
 ---
 
+## 双语核对
+
+作者核对时使用同次编译的英文 `main-reading.pdf` 和中文 `main-reading-zh.pdf`，两份均含原图，图内标注保留英文，中文稿配中文图注。按[构建说明](../latex/README.md#作者核对稿)运行 `bash paper/latex/build.sh --bilingual`。中文版只供作者核对，修改正文时以 [main.tex](../latex/main.tex) 为准，并同步更新译文。
+
 ## 目录文件
 
 | 文件 | 说明 |
 | --- | --- |
 | [manuscript-zh.md](manuscript-zh.md) | [英文正文](../latex/main.tex)的中文译本（含标题、作者与单位、摘要、正文 1–5 节（引言、相关工作、方法、实验、结论）、16 个编号公式、表 1–3、图 1–5 中文图注及图件预览链接、数据可用性、致谢与 AI 工具披露、英文原样参考文献 `[1]`–`[55]` 与补充信息目录） |
-| [manuscript-zh.docx](manuscript-zh.docx) | 由 `manuscript-zh.md` 经 `pandoc` 生成的中文 Word 阅读稿（宋体 / Times New Roman、单倍行距，非 PLOS ONE 排版格式） |
+| [manuscript-zh.docx](manuscript-zh.docx) | 旧版 Word 阅读稿。最新译文见上方双语核对 PDF |
 | [supporting-information-zh.md](supporting-information-zh.md) | 补充材料中文阅读稿，含 S1 Text、S1–S4 Table 的全部分表、S1 Data 说明、S1–S3 Fig 中文图注及原图链接。 |
 | [S1_Text-zh.docx](S1_Text-zh.docx) | 对应英文 S1 Text 的独立 Word 阅读件，内容为折痕诊断：DieLineDiff 为何未达到 `v1` 界值。 |
 | [s1-data-dictionary-zh.md](s1-data-dictionary-zh.md) | S1 Data 随包说明的中文译文，含文件索引、汇总口径与主要字段。 |
@@ -26,7 +30,7 @@
 
 1. **忠实与零改动**：对照英文定稿逐段翻译，不增删论点或段落，不改动任何数值、符号、统计量、置信区间与 $p$ 值。
 2. **术语与缩写规范**：核心术语严格对齐 [docs/PAPER_STORY.md](../../docs/PAPER_STORY.md) 第 6 节术语表，首次出现时括注英文原文；方法名与指标缩写（如 `DieLineDiff`、`SDR`、`LPIPS`、`M2`、`M3`、`M4`、`v1`、`CLIPScore`、`HPS v2`、`ImageReward`、`preflight`、`raw` 等）保留英文原貌。
-3. **参考文献与图件**：文末 55 条参考文献保留英文原样，编号 `[1]`–`[55]` 与[英文投稿 PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main.pdf)中的文献顺序一一对应；正文与补充信息中各图位置均标注 `【图 N：中文图注】` 并附 GitHub Release 预览链接（注：Fig 1–2 的 `paper-figures-claude-v2` Release 提供 TIFF/PPTX，同时附仓库内 PNG 预览链接）。
+3. **参考文献与图件**：文末 55 条参考文献保留英文原样，编号 `[1]`–`[55]` 与[英文投稿 PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main.pdf)中的文献顺序一一对应；Markdown 译稿中各图位置均标注 `【图 N：中文图注】` 并附 GitHub Release 预览链接（注：Fig 1–2 的 `paper-figures-claude-v2` Release 提供 TIFF/PPTX，同时附仓库内 PNG 预览链接）。
 
 ---
 

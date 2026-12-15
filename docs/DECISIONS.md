@@ -104,3 +104,4 @@
 | 2026-12-14 | 表 1、表 3 粗体标最佳值、下划线标次佳值；表 2 粗体标消融与 DieLineDiff 两个均值中较好者 | 作者意见：表中没有突出本文方法的关键数字 | 作者、Claude |
 | 2026-12-14 | Fig 3、Fig 5、S3 Fig 改为柱状图（任务 69，Codex），图注已按新图写好 | 作者意见：散点图、森林图、箱线图偏生物医学风格；数据图按约定由 Codex 出 | 作者、Claude |
 | 2026-12-14 | 正文只保留 LaTeX 稿（任务 70，Codex）：`paper/latex/main.tex` 为唯一来源，转换比对通过后删除 `paper/manuscript.md`、`manuscript.docx` 及只为 Word 正文服务的构建文件；以后改正文直接改 `main.tex`。S1 Text、cover letter 和中文阅读稿暂不变。取代任务 66 中“`manuscript.md` 仍是唯一来源、LaTeX 由脚本生成”的安排 | 作者决定只要 LaTeX 稿。只保留一份来源，避免 md、Word、LaTeX 三份不同步；公式和表格的粗体、下划线在 LaTeX 中可以直接写，不必再为 Word 加 `\qquad (n)` 之类的变通写法 | 作者、Claude |
+| 2026-12-14 | 正文每次交作者核对时，同时提供 LaTeX 编译的英文带图 PDF 和对应中文带图 PDF，投稿用无图版另列 | 作者希望直接按页核对中英文，英文定稿仍以 `paper/latex/main.tex` 为准 | 作者 |
