@@ -4,6 +4,7 @@
 
 ## 当前状态
 
+正文核对默认交付同一次编译的中英带图 PDF，见[双语构建说明](../paper/latex/README.md#作者核对稿)。
 目标期刊为 *PLOS ONE*。五章正文只维护 [main.tex](../paper/latex/main.tex) 和 [references.bib](../paper/latex/references.bib)，编译及逐段核对结果见[说明](../paper/latex/README.md)。[图件](../paper/figures/README.md)与[补充表](../paper/supplement/README.md)已更新。
 任务 69 和任务 70 依次基于 PR #68、#69，均等候 Claude 审查。任务 70 取代 #65，原任务 66 的核对记录已保留。
 投稿前按[审计](../paper/submission/PLOS-FORMAT-AUDIT.md)核实 AI 制图披露、投稿信和数据归档说明。Zenodo 正式草稿已预留 DOI 10.5281/zenodo.25077557，网页上传仍待完成。
@@ -156,6 +157,12 @@
 ---
 
 ## 工作记录
+
+### 2026-12-14 · Codex · 正文按同一版交付中英文带图 PDF
+
+- 新增 `bash paper/latex/build.sh --bilingual`，使用同一组图片、公式与文献表编译英文和中文核对稿。同步中文短题名、颜色投影频率及表 2 的均值差表述。
+- 两份核对稿均为 19 页。5 张主图、3 张表、16 个编号公式的页码一致。核对了 55 条文献的引文顺序、表中数值与强调标记。英文阅读稿和 16 页无图投稿版与任务 70 发布件一致。
+- PDF 保存在本机，不提交到 Git。后续英文修改需同步译文，再按新分页校对。文献库已有的 23 条页码字段缺失提示仍保留，所有引文均能解析。
 
 ### 2026-12-14 · Codex · 任务 70，英文正文仅保留 LaTeX
 

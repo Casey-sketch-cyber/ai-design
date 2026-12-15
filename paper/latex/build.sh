@@ -2,6 +2,11 @@
 # Build the PLOS manuscript, its standalone TeX file and an illustrated author copy.
 set -euo pipefail
 
+if [[ "$#" -gt 1 || ( "$#" == 1 && "$1" != --bilingual ) ]]; then
+    echo "Usage: bash paper/latex/build.sh [--bilingual]" >&2
+    exit 2
+fi
+
 src="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 parent="${LATEX_BUILD_ROOT:-$src}"
 mkdir -p "$parent"
@@ -14,14 +19,14 @@ if [[ -n "${FIGURE_SOURCE_DIR:-}" ]]; then
 fi
 
 python="${PYTHON:-python3}"
-pdftex="${PDFLATEX:-pdflatex}"
+engine="${PDFLATEX:-pdflatex}"
 bibtex="${BIBTEX:-bibtex}"
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-$(git -C "$src" log -1 --format=%ct -- main.tex references.bib plos2025.bst 2>/dev/null || true)}"
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-946684800}"
 export FORCE_SOURCE_DATE=1
 
 compile_pdf() {
-    if ! "$pdftex" -interaction=nonstopmode -halt-on-error -file-line-error "$1.tex" > "$1.stdout"; then
+    if ! "$engine" -interaction=nonstopmode -halt-on-error -file-line-error "$1.tex" > "$1.stdout"; then
         tail -n 35 "$1.stdout" >&2
         return 1
     fi
@@ -61,9 +66,19 @@ fi
 "$python" "$src/prepare_figures.py" "$work" "${figure_args[@]}"
 finish_pdf main-reading
 
-# Install outputs only when both versions have compiled successfully.
-cp main-submission.tex main.pdf main-reading.pdf "$src/"
-printf 'Built %s, %s and %s\n' "$src/main-submission.tex" "$src/main.pdf" "$src/main-reading.pdf"
+outputs=(main-submission.tex main.pdf main-reading.pdf)
+if [[ "${1:-}" == --bilingual ]]; then
+    review="$src/../zh/prepare_review.py"
+    "$python" "$review" "$work"
+    engine="${XELATEX:-xelatex}"
+    finish_pdf main-reading-zh
+    "$python" "$review" "$work" --check
+    outputs+=(main-reading-zh.pdf)
+fi
+
+# Install outputs only after all requested checks have passed.
+cp "${outputs[@]}" "$src/"
+printf 'Built %s in %s\n' "${outputs[*]}" "$src"
 if [[ "${KEEP_LATEX_BUILD:-0}" != "1" ]]; then
     cd "$src"
     rm -r -- "$work"
