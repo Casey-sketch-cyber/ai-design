@@ -1,6 +1,6 @@
 # Paper story and outline: DieLineDiff (Finalized)
 
-> 本文档为论文写作第 1 阶段**定稿**（已按任务 52 证据文件 `docs/experiments/E02/paper-evidence/`、PR #48 与 PR #49 审查意见、以及作者 2026-12-08 确认的 **PLOS ONE** 目标期刊与 Fig 1 方案完成全部数字回填与修正），作为 `paper/manuscript.md` 与 `paper/supporting-information.md` 的唯一蓝本。
+> 本文档为论文写作第 1 阶段**定稿**（已按任务 52 证据文件 `docs/experiments/E02/paper-evidence/`、PR #48 与 PR #49 审查意见、以及作者 2026-12-08 确认的 **PLOS ONE** 目标期刊与 Fig 1 方案完成全部数字回填与修正），记录了初稿的论证与数据依据。现行正文以 [paper/latex/main.tex](../paper/latex/main.tex) 为准，文献库见 [paper/latex/references.bib](../paper/latex/references.bib)，补充材料见 [paper/supporting-information.md](../paper/supporting-information.md)。下文的早期大纲和待办保留作写作记录。
 >
 > **Evidence rule:** every number in the paper comes from a committed result file listed in §8. Remaining non-numerical author/figure items are explicitly tracked in §9.
 
@@ -66,7 +66,9 @@
 
 ---
 
-## 4. Section outline (*PLOS ONE* IMRaD — finalized blueprint for `paper/manuscript.md`)
+## 4. Original section outline
+
+The current [manuscript](../paper/latex/main.tex) uses five sections (Introduction, Related work, Method, Experiments and Conclusion).
 
 ### Introduction (P1–P5, one message each)
 
@@ -157,7 +159,9 @@
 
 > **分工规则**：**Fig 1 与 Fig 2 由 Claude 用 PowerPoint 绘制**；**Fig 3–Fig 5 与 S1–S3 Fig 由 Codex 用脚本从归档数据与原图生成**。按任务 61 调整为 **5 张正文图（Fig 1–5）+ 3 张正文表（Table 1–3）+ 3 张补充图（S1–S3 Fig）+ 4 张补充表（S1–S4 Table）**。
 
-### Main Figures *(ordered strictly by first citation in `paper/manuscript.md` per PLOS ONE rules; synced with Tasks 61–62)*
+### Main figures
+
+See [the manuscript](../paper/latex/main.tex) for the current captions and [the figure manifest](../paper/figures/release-assets.csv) for the released files.
 
 | Figure | Role & Producer | Content | Source |
 |---|---|---|---|
@@ -232,10 +236,10 @@
 | Stress test generalization (`S2-001..010`, seed `7777`, descriptive) | DieLineDiff `SDR 1.5382`, `M3 51.18%`, `v1 1.6905`, `d 1.0278`, blur `31.00%` (`F–T(T) 90.00%`, `B–Btm(Btm) 70.00%`), `54.58 s` vs. `B2-regional-M` `SDR 6.0747`, `M3 9.82%`, `v1 1.0242`, `d 0.5663`, blur `30.00%` | `docs/experiments/E02/STEP2.md` (lines 493–502), `TWO-SIDED-TEST.md` (lines 45–61), `ROUTE-B2.md` (Table 6) |
 | Controlled development-set trade-off analysis (`8` briefs, `seed 42`, `64` ring sides, descriptive only) | `zero`: `v1 1.4736`, ring median `E/R 0.9667`, `d 0.2273`, `M4 0.8095`. 8 guided schedules: `v1 1.1209–1.2281`, `ΔR_rms` mean `+13.42%–+23.93%` (median `+11.94%–+21.21%`; energy mean `+29.26%–+55.69%`, median `+25.32%–+46.91%`) vs. `ΔE_rms` mean `+4.52%–+6.52%` (energy mean `+9.32%–+13.56%`), ring median `E/R 0.7619–0.8531`, `d 0.2533–0.3393`, `ΔM4 +0.0124–+0.0226`. Endpoint-only (`L2_only_e50`): `v1 1.3423`, `E/R 0.8830`, `d 0.2403`, `ΔR_rms +4.27%`, `ΔE_rms −1.16%`, `ΔM4 +0.0089`. | `docs/experiments/E02/ROUTE-B2.md`, `docs/experiments/E02/paper-evidence/route-b2-band-decomposition.csv`, `docs/experiments/E02/paper-evidence/README.md` |
 
-### 8.2 Verified References Map (`paper/references.bib` — 100% DOI / Official-Page Verified, Zero `[CITE: …]` Remaining)
+### 8.2 Verified References Map (`paper/latex/references.bib` — 100% DOI / Official-Page Verified, Zero `[CITE: …]` Remaining)
 
 - **50 core papers verified in `literature/papers.csv` (`verified=yes`)** covering Packaging AI (`#20, #22, #23, #30, #33, #59, #80, #81`), 2D Diffusion/Layout/Inpainting/Tiling (`#4, #5, #11, #64, #70, #73, #78, #103, #104, #107, #108, #110, #111, #112, #113, #114, #118, #119, #120, #121, #125, #128, #141, #143`), 3D Mesh Texturing (`#68, #76, #96, #97, #99, #102, #124`), and Metrics/Statistics (`#53, #84, #85, #87, #89, #144, #146, #147, #148, #150, #161`).
-- **4 foundational papers + 2 technical specifications newly verified on 2026-12-08 (recorded with verification notes in `paper/references.bib`):**
+- **4 foundational papers + 2 technical specifications newly verified on 2026-12-08 (recorded with verification notes in `paper/latex/references.bib`):**
   - Sharma, Wu & Dalal (2005), *Color Res. Appl.*, 30(1):21–30, `10.1002/col.20070` (Crossref API HTTP 200)
   - Wilcoxon (1945), *Biometrics Bulletin*, 1(6):80–83, `10.2307/3001968` (Crossref API HTTP 200)
   - Song, Meng & Ermon (2021), DDIM, ICLR 2021 / arXiv, `10.48550/arXiv.2010.02502` (DataCite API HTTP 200)
@@ -250,13 +254,13 @@
 ### 9.1 Author Confirmations Required Before Submission（需作者确认与填写事项）
 
 1. **Target journal:** Confirmed as ***PLOS ONE*** (2026-12-08).
-2. **Final title:** Option 1 adopted in `paper/manuscript.md`; confirm or select Option 2 / Option 3.
-3. **Manuscript front/back matter (`[AUTHOR: …]` placeholders in `paper/manuscript.md`):** Author names, affiliations, corresponding author email, Data Availability Zenodo DOI (after uploading Codex's archive package), Funding Statement (submission portal only), Competing Interests, Author Contributions (CRediT), and Acknowledgments (non-funding).
+2. **Final title.** See the title page of [the manuscript](../paper/latex/main.tex).
+3. **Author details and declarations.** Check the title page, Data availability and Acknowledgments in [the manuscript](../paper/latex/main.tex) against the [submission checklist](../paper/submission/CHECKLIST.md). The checklist also records funding, competing interests and CRediT roles for the portal.
 4. **Public data archive upload:** Review Codex's `docs/DATA_RELEASE_PLAN.md` (Task 54) and perform final GitHub Release / Zenodo DOI minting under the author's account.
 
 ### 9.2 Parallel & Downstream Tasks（并行与后续任务）
 
-- **[Done — Codex Task 52]** `docs/experiments/E02/paper-evidence/` committed and merged; all derived numbers integrated into `docs/PAPER_STORY.md` and `paper/manuscript.md`.
+- **[Done — Codex Task 52]** `docs/experiments/E02/paper-evidence/` committed and merged; all derived numbers integrated into `docs/PAPER_STORY.md` and the initial manuscript.
 - **[Done — Codex Task 54 & Gemini Task 53]** Initial manuscript draft (`PR #51`) and figure package + `docs/DATA_RELEASE_PLAN.md` (`PR #50`) merged.
 - **[In progress — Gemini Task 55 & Codex Task 56]** R2 revisions aligning PLOS ONE first-citation figure order (`Fig 3` main → `Fig 4` original-pixel → `Fig 5` ablation `r` → `Fig 6` two-sided), stripping internal artifacts from manuscript prose, retracting unsupported causal phrasing, and updating figure visuals (`paper-figures-v2`).
 - **[Pending — Claude]** Draw **Fig 1** (schematic + Codex's preflight-consistent 1:1 crops) and **Fig 2** (pipeline) in PowerPoint; review Tasks 55–56.

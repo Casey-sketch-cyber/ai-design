@@ -6,6 +6,19 @@
 
 论文代码与复现说明（英文，供审稿人和读者）：[code/README.md](code/README.md)。
 
+## 论文正文与投稿文件
+
+英文正文只维护 [paper/latex/main.tex](paper/latex/main.tex)，文献只维护 [paper/latex/references.bib](paper/latex/references.bib)。修改后在仓库根目录运行 `bash paper/latex/build.sh`，详见[编译说明](paper/latex/README.md)。
+
+- [投稿 PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main.pdf) 含表格、图注和参考文献。初投时五张主图与九项补充材料分别上传，文件见[投稿清单](paper/submission/README.md)。
+- [阅读 PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-reading.pdf) 含五张主图，供作者通读。另有[中文阅读稿](paper/zh/README.md)。
+- [接收后提交的 TeX](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-submission.tex) 已内联参考文献。定稿时重新编译，并提供同一版本的投稿 PDF。
+- [补充材料](paper/supporting-information.md) 和[投稿信](paper/submission/cover-letter.md) 各自维护。[投稿前核对清单](paper/submission/CHECKLIST.md)列出需要作者确认的事项。
+
+## 历次任务指令
+
+下文保留当时的任务背景，正文和数据图的最新任务见[任务 69 的图件更新](tasks/69-codex-bar-figures.md)和[任务 70 的 LaTeX 正文](tasks/70-codex-latex-only.md)。
+
 ## 发给 Gemini 的指令（直接复制）
 
 ```
@@ -17,7 +30,7 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Codex 的指令（任务 69 → 70，依次做，直接复制）
+## 发给 Codex 的指令（任务 69 → 70，执行记录）
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git ，阅读 AGENTS.md、tasks/69-codex-bar-figures.md 和 tasks/70-codex-latex-only.md。
@@ -30,7 +43,7 @@
 
 任务 70：任务 69 提交后，从 codex/bar-figures 拉出 codex/latex-only，合并 origin/codex/latex（PR #65）取回模板和编译脚本。
 把重排后的正文转成 PLOS 模板的 paper/latex/main.tex：16 个公式用 equation 环境自动编号，表格保留粗体和下划线，不改文字和数字。
-逐段比对通过后，main.tex 成为正文唯一来源：删除 paper/manuscript.md 和 manuscript.docx，去掉 Word 正文的构建文件和检查项。
+逐段比对通过后，main.tex 成为正文唯一来源：删除英文正文的 Markdown 和 Word 副本，去掉 Word 正文的构建文件和检查项。
 ```
 
 ## 发给 Codex 的指令（任务 67 → 66 → 68，依次做，直接复制）
@@ -47,7 +60,7 @@
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，阅读 AGENTS.md 和 tasks/66-codex-latex.md。
-按 PLOS ONE 官方 LaTeX 模板（从 https://journals.plos.org/plosone/s/latex 下载，不改模板版式）把 paper/manuscript.md 转成 LaTeX，生成投稿版 main.pdf 和插图阅读版 main-reading.pdf，放在 paper/latex/。不改任何文字和数字，转换后与 md 逐段比对并附上比对结果。任务 65 的格式核对改以 LaTeX 版为主。
+按 PLOS ONE 官方 LaTeX 模板（从 https://journals.plos.org/plosone/s/latex 下载，不改模板版式）把当时的 Markdown 正文转成 LaTeX，生成投稿版 main.pdf 和插图阅读版 main-reading.pdf，放在 paper/latex/。不改任何文字和数字，转换后与 md 逐段比对并附上比对结果。任务 65 的格式核对改以 LaTeX 版为主。
 在分支 codex/latex 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 
@@ -64,7 +77,7 @@
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
-阅读 AGENTS.md、GEMINI.md、tasks/64-gemini-chinese-version.md。把 paper/manuscript.md 和 paper/supporting-information.md 忠实译成中文（不增删、不改数字，术语按 PAPER_STORY 术语表并在首次出现时括注英文），写入 paper/zh/，并生成 manuscript-zh.docx。不要修改英文稿；如发现英文稿有疑似错误，列在 PR 说明里。
+阅读 AGENTS.md、GEMINI.md、tasks/64-gemini-chinese-version.md。把当时的英文正文和 paper/supporting-information.md 忠实译成中文（不增删、不改数字，术语按 PAPER_STORY 术语表并在首次出现时括注英文），写入 paper/zh/，并生成 manuscript-zh.docx。不要修改英文稿；如发现英文稿有疑似错误，列在 PR 说明里。
 在分支 gemini/chinese-version 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 
@@ -124,7 +137,7 @@
 
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
-阅读 AGENTS.md、GEMINI.md、tasks/55-gemini-manuscript-r2.md 和 PR #51 里 Claude 的审查留言，按 4 条意见修改 paper/manuscript.md 等文件（重排图号、删去内部代号与路径、收回无证据的因果判断），重新运行可读性脚本并更新自审报告。
+阅读 AGENTS.md、GEMINI.md、tasks/55-gemini-manuscript-r2.md 和 PR #51 里 Claude 的审查留言，按 4 条意见修改当时的正文等文件（重排图号、删去内部代号与路径、收回无证据的因果判断），重新运行可读性脚本并更新自审报告。
 在分支 gemini/manuscript-r2 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 
@@ -141,7 +154,7 @@
 ```
 请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git 的最新 main，
 阅读 AGENTS.md、GEMINI.md、tasks/53-gemini-manuscript-draft.md，以及 PR #48、#49 里 Claude 的审查留言，并遵循 https://github.com/Casey-sketch-cyber/paperwrite/blob/main/skills/research-paper-story-writing/SKILL.md 。
-先用 docs/experiments/E02/paper-evidence/ 的数字定稿 docs/PAPER_STORY.md，再按 PLOS ONE 格式写英文正文初稿 paper/manuscript.md，以及补充材料、references.bib（严禁编造文献）、逐数字核对表和自审报告。
+先用 docs/experiments/E02/paper-evidence/ 的数字定稿 docs/PAPER_STORY.md，再按 PLOS ONE 格式写英文正文初稿，以及补充材料、参考文献库（严禁编造文献）、逐数字核对表和自审报告。
 在分支 gemini/manuscript-draft 上提交，推送并创建 PR，不要自己合并。全程用中文沟通。
 ```
 

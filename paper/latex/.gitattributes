@@ -1,0 +1,4 @@
+# Preserve the official package bytes (CRLF template, LF bibliography style).
+plos_latex_template.tex -text
+plos2025.bst -text
+*.sh text eol=lf

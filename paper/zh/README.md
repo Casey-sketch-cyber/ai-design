@@ -1,8 +1,8 @@
 # 论文中文阅读版（仅供作者审阅，不用于投稿）
 
 > **重要说明**：本目录中的中文稿件与补充信息**仅供作者阅读和内容核对使用，不用于期刊投稿**。所有表述、数字、统计量、图表与格式规范均以英文投稿定稿为准：
-> - 英文投稿 Word 稿：[paper/submission/manuscript.docx](../submission/manuscript.docx)
-> - 英文手稿源文件：[paper/manuscript.md](../manuscript.md)
+> - [英文投稿 PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main.pdf) · [含五张主图的英文阅读 PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-reading.pdf)
+> - 英文正文唯一源文件 [paper/latex/main.tex](../latex/main.tex) 与文献库 [paper/latex/references.bib](../latex/references.bib)
 > - 英文补充信息源文件：[paper/supporting-information.md](../supporting-information.md)
 > - 投稿系统声明（资助、利益冲突、作者贡献 CRediT、数据可用性与投稿核对清单）：[paper/submission/CHECKLIST.md](../submission/CHECKLIST.md)
 
@@ -12,7 +12,7 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| [manuscript-zh.md](manuscript-zh.md) | `paper/manuscript.md` 的忠实中文译本（含标题、作者与单位、摘要、正文 1–5 节（引言、相关工作、方法、实验、结论）、16 个编号公式、表 1–3、图 1–5 中文图注及图件预览链接、数据可用性、致谢与 AI 工具披露、英文原样参考文献 `[1]`–`[55]` 与补充信息目录） |
+| [manuscript-zh.md](manuscript-zh.md) | [英文正文](../latex/main.tex)的中文译本（含标题、作者与单位、摘要、正文 1–5 节（引言、相关工作、方法、实验、结论）、16 个编号公式、表 1–3、图 1–5 中文图注及图件预览链接、数据可用性、致谢与 AI 工具披露、英文原样参考文献 `[1]`–`[55]` 与补充信息目录） |
 | [manuscript-zh.docx](manuscript-zh.docx) | 由 `manuscript-zh.md` 经 `pandoc` 生成的中文 Word 阅读稿（宋体 / Times New Roman、单倍行距，非 PLOS ONE 排版格式） |
 | [supporting-information-zh.md](supporting-information-zh.md) | 补充材料中文阅读稿，含 S1 Text、S1–S4 Table 的全部分表、S1 Data 说明、S1–S3 Fig 中文图注及原图链接。 |
 | [S1_Text-zh.docx](S1_Text-zh.docx) | 对应英文 S1 Text 的独立 Word 阅读件，内容为折痕诊断：DieLineDiff 为何未达到 `v1` 界值。 |
@@ -20,13 +20,13 @@
 
 ---
 
-补充材料中文阅读稿与 [LaTeX 投稿稿对应版本](https://github.com/Casey-sketch-cyber/ai-design/blob/67731a6/paper/supporting-information.md) 核对。它采用该版的 S3A、S4A 舍入和 S4B 表注，并记录 S1 Data 的 Zenodo 预留 DOI。S1 Fig 的中文图注按发布图中的 a–d 标注。S2 Fig 的两张预览按投稿 PDF 的页序排列。
+补充材料中文阅读稿对应[英文补充材料](../supporting-information.md)，保留 S3A、S4A 的舍入和 S4B 表注，并记录 S1 Data 的 Zenodo 预留 DOI。S1 Fig 的中文图注按发布图中的 a–d 标注。S2 Fig 的两张预览按投稿 PDF 的页序排列。
 
 ## 翻译口径说明
 
-1. **忠实与零改动**：严格对照最新 `main` 英文定稿逐段翻译，不增删论点或段落，不改动任何数值、符号、统计量、置信区间与 $p$ 值。
+1. **忠实与零改动**：对照英文定稿逐段翻译，不增删论点或段落，不改动任何数值、符号、统计量、置信区间与 $p$ 值。
 2. **术语与缩写规范**：核心术语严格对齐 [docs/PAPER_STORY.md](../../docs/PAPER_STORY.md) 第 6 节术语表，首次出现时括注英文原文；方法名与指标缩写（如 `DieLineDiff`、`SDR`、`LPIPS`、`M2`、`M3`、`M4`、`v1`、`CLIPScore`、`HPS v2`、`ImageReward`、`preflight`、`raw` 等）保留英文原貌。
-3. **参考文献与图件**：文末 55 条参考文献保留英文原样，编号 `[1]`–`[55]` 与英文定稿 `paper/submission/manuscript.docx` 一一对应；正文与补充信息中各图位置均标注 `【图 N：中文图注】` 并附 GitHub Release 预览链接（注：Fig 1–2 的 `paper-figures-claude-v2` Release 提供 TIFF/PPTX，同时附仓库内 PNG 预览链接）。
+3. **参考文献与图件**：文末 55 条参考文献保留英文原样，编号 `[1]`–`[55]` 与[英文投稿 PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main.pdf)中的文献顺序一一对应；正文与补充信息中各图位置均标注 `【图 N：中文图注】` 并附 GitHub Release 预览链接（注：Fig 1–2 的 `paper-figures-claude-v2` Release 提供 TIFF/PPTX，同时附仓库内 PNG 预览链接）。
 
 ---
 

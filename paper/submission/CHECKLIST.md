@@ -4,37 +4,36 @@
 
 ---
 
-## 1. Manuscript File & Typography (`paper/submission/manuscript.docx`)
+## 1. LaTeX manuscript
 
-| Requirement (PLOS ONE) | Status | Verification / Action |
+Use the [PLOS ONE LaTeX instructions](https://journals.plos.org/plosone/s/latex) and the [project build instructions](../latex/README.md). The [upload manifest](README.md#upload-manifest) identifies each submission file.
+
+| Check | Status | Verification or action |
 | --- | --- | --- |
-| File format: DOC, DOCX, or RTF (unlocked, single column) | **Ready** | Native editable DOCX rebuilt with Pandoc 3.8.3 and the project Word template. Word opens it without a password; the document has a single US Letter column and 1-inch margins. |
-| Double-spaced prose & standard black font | **Ready** | Verified in `reference.docx` (`Times New Roman`, 12 pt, `#000000`, line spacing `480` = double-spaced); inline Markdown code spans stripped to regular text via `plos_filter.lua`. |
-| Continuous line numbers (never restarting per page) & page numbers | **Ready** | `<w:lnNumType w:countBy="1" w:restart="continuous"/>` in `word/document.xml` and centered `PAGE` field in `word/footer1.xml`. |
-| Section heading depth ≤ 3 levels | **Ready** | Verified in `manuscript.docx`: Title (`Title` style) + strictly 3 heading levels (`Heading1`, `Heading2`, `Heading3`; zero `Heading4`+). |
-| No footnotes | **Ready** | Zero footnotes in `paper/manuscript.md` and `manuscript.docx`. |
-| Title page: full title (≤ 250 characters), short title (≤ 100), authors and affiliations | **Ready for author verification** | The separate first page gives the full title (92 characters), short title (60), authors, corresponding-author mark, and liangzhantu@szpu.edu.cn. Authors should confirm the province for each affiliation and mirror their details in Editorial Manager (preferred primary affiliation only per author). |
-| Abstract ≤ 300 words and free of citations | **Ready for length and citations** | 220 whitespace-delimited words and zero citations. Check first-use expansions and reducible abbreviations with Claude. |
+| Initial submission | **Ready** | Upload [main.pdf](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main.pdf) with text, tables, figure captions, references and nine supporting captions. Submit Fig 1–5 separately. The [illustrated reading PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-reading.pdf) is for author review only. |
+| Source after acceptance | **[AUTHOR]** | Rebuild the accepted revision with `bash paper/latex/build.sh`. Supply [main-submission.tex](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-submission.tex) with its bibliography included, plus the corresponding updated PDF. |
+| Source and layout | **Ready** | [main.tex](../latex/main.tex) is the only editable manuscript. It uses the PLOS template, continuous line numbering for the body and page numbers. The five numbered sections use up to three heading levels. The body has no footnotes. |
+| Equations and cross-references | **Ready** | Sixteen `equation` environments produce (1)–(16). Check the final logs after each build for unresolved references and overfull boxes. |
+| Title page | **[AUTHOR]** | Full title 92 characters, short title 60. Check authors, affiliations, provinces and the corresponding address liangzhantu@szpu.edu.cn against Editorial Manager. |
+| Abstract | **Ready** | 227 whitespace-delimited words, below the 300-word limit, with no citations. |
 
----
+## 2. References and citations
 
-## 2. References & Citations (Vancouver / ICMJE)
-
-| Requirement (PLOS ONE) | Status | Verification / Action |
+| Check | Status | Verification or action |
 | --- | --- | --- |
-| Numbered square-bracket citations in order of first appearance | **Ready** | Citeproc resolves all 74 citation-key occurrences to 55 distinct references. First appearances match the bibliography sequence, the abstract contains no citations, and the DOCX contains no raw citation keys. |
-| Numbering, author lists, journal names, and identifiers | **Ready** | The DOCX has references 1–55, including nine with six authors followed by “et al.”. Journal names use the NLM form where available. The list has 52 full DOIs and three entries with source URLs only. See the [reference audit](PLOS-FORMAT-AUDIT.md) for the remaining source-version decisions. |
-| Preprints and web resources | **[AUTHOR]** | The five explicitly cited arXiv preprints carry their identifiers, source type, access dates, and URLs. Check the intended version of the six conference entries that currently supply preprint DOIs, and whether to cite the published DINOv2 article. The model links to its pinned revision. |
-| CSL provenance | **Ready** | Local adaptation of the [CSL Project’s PLOS style](https://github.com/citation-style-language/styles/blob/master/plos.csl). The vendored upstream file had SHA-256 `9e4e46b754097ccc48377aeeeccf28e1d58c3fac169a46cbc7ef8a5fad97c35f` before this audit corrected DOI spacing, preprint and web-resource rendering. |
-| Position of the reference list | **Ready** | The 55 entries are in References, after Acknowledgments and before Supporting information. |
+| Vancouver numbering | **Ready** | The 77 citation-key occurrences refer to 55 distinct works. The bibliography is numbered by first citation and follows Acknowledgments, before Supporting information. |
+| Bibliography | **Ready** | [references.bib](../latex/references.bib) contains 55 entries. The build uses BibTeX with [plos2025.bst](../latex/plos2025.bst) and includes the resulting bibliography in the single-file submission source. |
+| Source versions | **Ready** | The database has 45 entries with DOI fields and 10 with source URLs in place of DOIs. The four preprints have arXiv identifiers. DINOv2 uses the journal version. See the [reference audit](PLOS-FORMAT-AUDIT.md). |
 
-## 3. Tables (Editable In-Text Word Objects — 3 Main Tables)
+## 3. Main tables
 
-| Requirement (PLOS ONE) | Status | Verification / Action |
+The [PLOS ONE table guidelines](https://journals.plos.org/plosone/s/tables) allow bold and underlined text. Each caption sits above its table, with the notes below.
+
+| Check | Status | Verification or action |
 | --- | --- | --- |
-| Tables placed directly in manuscript after first citation as editable cell-based Word tables | **Ready** | All 3 main tables (`Table 1` benchmark, `Table 2` ablations, `Table 3` out-of-domain stress test; former Table 3 merged into `S4 Table`) verified as native `<w:tbl>` objects in `manuscript.docx` (no images, no nested tables, no text boxes). |
-| Black text, unshaded cells, concise caption above table | **Ready** | `Table` style in `reference.docx` enforces black horizontal rules, `#000000` text, zero background shading, and compact single-spaced 9.5 pt cells. |
-| Main table layout | **Ready** | Table 1 places 14 metrics in rows and seven methods in columns. Table 2 reserves room for intervention names and confidence intervals. Headers repeat on subsequent pages. |
+| Editable tables | **Ready** | The manuscript contains three `tabular` tables near their first citations, in numerical order. Cells contain black text with no nested tables or manual line breaks. |
+| Emphasis | **Ready** | Tables 1 and 3 use bold for the best values and underlining for the second best. Table 2 uses bold for the better of each pair of means. |
+| Layout | **Ready** | Table 1 compares 14 metrics across seven methods, Table 2 lists 13 ablations, and Table 3 reports four methods on unseen categories. Check page boundaries when editing wide tables. |
 
 ---
 
@@ -50,7 +49,7 @@ Upload each single-page TIFF separately. All five archived files were decoded an
 | `Fig4.tif` | Sec 4.2 | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig4.tif) | 3218 × 4924 | 8.2–8.6 | 6,553,340 | `a21fce53d88af2e6dc2d461fbf8f055473f16663e976f4d08e3e381d063fd88d` |
 | `Fig5.tif` | Sec 4.3 | [paper-figures-v5](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/Fig5.tif) | 4470 × 4680 | 8–9 | 1,191,010 | `a2d1d93ba6eeb4263aab45b740377a00575cc4499928a8d9770537b18cdb04cd` |
 
-PLOS now links to NAAS for optional automated assessment. This audit used local file checks and source font measurements. Send only main figures if choosing to use NAAS. [PLOS figure assessment](https://journals.plos.org/plosone/s/figures#loc-automated-figure-assessment)
+The 9 pt axis label in Fig 5 uses 6.3 pt math subscripts for the two zeros in ΔE₀₀. Confirm the subscript size during figure assessment. PLOS now links to NAAS for optional automated assessment. This audit used local file checks and source font measurements. Send only main figures if choosing to use NAAS. [PLOS figure assessment](https://journals.plos.org/plosone/s/figures#loc-automated-figure-assessment)
 
 ## 5. Supporting information
 
@@ -75,7 +74,7 @@ Upload one file per caption under Supporting Information. The held-out and stres
 [PLOS 投稿表单说明](https://journals.plos.org/plosone/s/submit-now)和[逐项审计](PLOS-FORMAT-AUDIT.md)列出了实际输入栏及对应文件。
 
 1. **Ethics** — 正文不写伦理声明，由投稿表单收集。表单中填写：这项计算研究未涉及人体、个人资料或动物，因此不需要伦理审查和知情同意。
-2. **AI 使用** — 正文致谢已交代使用范围和核验方法。Claude 与作者需补具体工具名，核实影响范围与相关图注。
+2. **AI 使用** — 正文致谢已列出 Claude、Codex 和 Gemini 的用途及核验方法。作者定稿时核对使用范围与相关图注。
 3. **Data Availability** — 正式站已保存草稿并预留版本 DOI。作者发布前在系统填下文，正式发布后再更新为实际公开状态。
 
    > Zenodo has reserved DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557) for the benchmark data and reproduction code. The record will be made public upon publication. The [archived source code](https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff) identifies the exact revision used for the archive.
@@ -83,7 +82,7 @@ Upload one file per caption under Supporting Information. The held-out and stres
 4. **Funding** — 已确认在投稿系统填 “The author(s) received no specific funding for this work.” 正文致谢不含资助信息。
 5. **Competing interests** — 已确认在系统填 “The authors have declared that no competing interests exist.”
 6. **Author contributions** — 在表单录入下列已确认的 CRediT 角色；通讯作者在个人资料中关联其 ORCID。
-7. **Cover letter** — 独立文件 [cover-letter.docx](cover-letter.docx) 已由 Word 验证为一页。通讯作者邮箱已填。作者定稿时核对日期、既往沟通、建议的学术编辑和归档地址。
+7. **Cover letter** — 独立文件 [cover-letter.docx](cover-letter.docx) 已由 Word 验证为一页。通讯作者邮箱已填。作者定稿时核对日期、既往沟通、建议的学术编辑和归档地址。信件仍称 AI 披露也见 S1 Text，现版 S1 Text 只讨论折痕诊断。提交前请将披露位置改为正文致谢。
 
 ## 作者已确认的声明（2026-12-10）
 
