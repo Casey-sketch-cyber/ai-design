@@ -12,7 +12,7 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| [manuscript-zh.md](manuscript-zh.md) | `paper/manuscript.md` 的忠实中文译本（含标题、作者与单位、摘要、正文 1–4 节、表 1–3、图 1–5 中文图注及图件预览链接、局限性、致谢与 AI 工具披露、英文原样参考文献 `[1]`–`[55]` 与补充信息目录） |
+| [manuscript-zh.md](manuscript-zh.md) | `paper/manuscript.md` 的忠实中文译本（含标题、作者与单位、摘要、正文 1–5 节（引言、相关工作、方法、实验、结论）、16 个编号公式、表 1–3、图 1–5 中文图注及图件预览链接、数据可用性、致谢与 AI 工具披露、英文原样参考文献 `[1]`–`[55]` 与补充信息目录） |
 | [manuscript-zh.docx](manuscript-zh.docx) | 由 `manuscript-zh.md` 经 `pandoc` 生成的中文 Word 阅读稿（宋体 / Times New Roman、单倍行距，非 PLOS ONE 排版格式） |
 | [supporting-information-zh.md](supporting-information-zh.md) | 补充材料中文阅读稿，含 S1 Text、S1–S4 Table 的全部分表、S1 Data 说明、S1–S3 Fig 中文图注及原图链接。 |
 | [S1_Text-zh.docx](S1_Text-zh.docx) | 对应英文 S1 Text 的独立 Word 阅读件，内容为折痕诊断：DieLineDiff 为何未达到 `v1` 界值。 |

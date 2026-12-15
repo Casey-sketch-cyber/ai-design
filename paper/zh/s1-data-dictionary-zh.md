@@ -46,4 +46,4 @@ Step 2 中，两个处理版本所附的补充纹理与折线字段取自同一�
 - `near_energy` 与 `reference_energy` 分别对应 $E$ 与 $R$，单位为归一化 RGB 差分平方。`energy_ratio` 为 $E/R$，`d` 为其绝对自然对数。`energy_ratio_state` 与 `d_state` 取 `finite`（有限）、`positive_infinity`（正无穷）或 `undefined`（未定义）。`blurred` 是布尔值，空值代表未定义。
 - `elapsed_seconds` 是逐盒实际运行时间，单位为 s。`peak_memory_mib` 是记录的峰值显存，单位为 MiB。
 
-阅读时以正文第 2.4 节的指标定义为准。归档字段字典将部分 LPIPS 字段的骨干网络写为 VGG，论文报告的测量口径为冻结的 AlexNet LPIPS v0.1。字段字典对 `flap_edge_pct` 的描述为简写，论文按插舌和防尘翼内相邻像素对的亮度差计算。
+阅读时以正文第 4.1.3 节的指标定义为准。归档字段字典将部分 LPIPS 字段的骨干网络写为 VGG，论文报告的测量口径为冻结的 AlexNet LPIPS v0.1。字段字典对 `flap_edge_pct` 的描述为简写，论文按插舌和防尘翼内相邻像素对的亮度差计算。

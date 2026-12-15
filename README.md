@@ -17,6 +17,16 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
+## 发给 Codex 的指令（任务 69：数据图改柱状图，直接复制）
+
+```
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git ，阅读 AGENTS.md 和 tasks/69-codex-bar-figures.md。
+从分支 claude/paper-restructure 拉出 codex/bar-figures（若该分支已合入 main，就从 main 拉出）。
+按正文里 Fig 3、Fig 5 和 S3 Fig 的新图注，把这三张图改画成柱状图：DieLineDiff 用蓝色，其余方法用灰色，误差线为盒级 BCa 95% 置信区间。
+不改图注和任何数字；图中每根柱都要与表 1、表 2 和 S1/S3/S4 Table 对上，核对表附在 PR 里。
+发布 Release paper-figures-v5，更新 release-assets.csv、CHECKLIST 和中文稿里的图件链接。提 PR，不要自己合并。全程用中文。
+```
+
 ## 发给 Codex 的指令（任务 67 → 66 → 68，依次做，直接复制）
 
 ```

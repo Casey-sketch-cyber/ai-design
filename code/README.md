@@ -58,20 +58,21 @@ cd code && python -m dielinediff.paper_evidence                                #
 
 ## Where each part is implemented
 
-Section numbers refer to the Materials and methods of the paper. Metric thresholds are set in [`configs/E02_metrics.yaml`](configs/E02_metrics.yaml).
+Section numbers refer to the paper; equation numbers are given where a component has one. Metric thresholds are set in [`configs/E02_metrics.yaml`](configs/E02_metrics.yaml).
 
 | Component | Paper | Source file | Key settings |
 | --- | --- | --- | --- |
-| Carton geometry and fold topology | 2.1 | `dielinediff/dieline/geometry.py` | RTE carton 70 × 45 × 160 mm; 3.0 mm outer bleed |
-| Horizontal circular padding | 2.2.1 | `dielinediff/methods/v3_circular.py` | Ring canvas 1280 × 1024 px; patches `Conv2d` and `Downsample2D` in the UNet and VAE; VAE tiling off |
-| Cap canvas layout | 2.2.2 | `dielinediff/methods/v3_capgeom_geometry.py` | Cap canvas 1408 × 1152 px at 2×; cap core abuts the frozen ring strips |
-| Cap texture initialization | 2.2.3 | `dielinediff/methods/v3_ring_midscale_cap.py` | Harmonic fill plus high-pass detail (Gaussian σ = 28 px at 2×); SDEdit strength 0.85 |
-| Margin-sparsity gate and prompt cleanup | 2.2.3 | `dielinediff/methods/v3_step2_caps.py` | Sparse margin when edge-to-ring texture ratio < 0.15; ten negative layout terms |
-| Cap texture uplift | 2.2.4 | `dielinediff/methods/v3_joint_cap_guidance.py` | Steps 6–22, stride 2; γ = 0.40; 3.0 mm protected band; 9–12 mm ring reference |
-| CMYK lookup table and `preflight` | 2.2.5 | `dielinediff/color/__init__.py`; `dielinediff/metrics/e01b.py` | 33³ LUT from FOGRA39; last 30% of steps, stride 3, strength 0.20 |
-| Prompt-matched baseline `B2-regional-M` | 2.3 | `dielinediff/methods/v3_matched_baseline.py` | — |
-| Seam, bleed and crease metrics | 2.4 | `dielinediff/metrics/physical.py`; `dielinediff/metrics/e02_physical.py` | 4.0 px/mm evaluation grid |
-| Two-sided crease descriptors | 2.4 | `dielinediff/e02_ring_k1_diagnostic.py`; `dielinediff/e02_two_sided_report.py` | Near band 0–3 mm; reference band 9–12 mm |
-| `LPIPS` and repetition `M4` | 2.4 | `dielinediff/metrics/learned.py`; `dielinediff/metrics/e02_repetition.py` | — |
-| Paired statistics | 2.5 | `dielinediff/analysis/step2_stats.py`; `dielinediff/analysis/step2_k3_stats.py` | BCa bootstrap; Wilcoxon and sign-flip tests with Holm correction |
-| Briefs | 2.3 | `data/briefs/E01_briefs.jsonl`; `data/briefs/S2_stress_briefs.jsonl` | 10 development, 40 held-out test and 10 stress briefs |
+| Carton geometry and fold topology | 3.1 | `dielinediff/dieline/geometry.py` | RTE carton 70 × 45 × 160 mm; 3.0 mm outer bleed |
+| Horizontal circular padding | 3.3, Eq (2) | `dielinediff/methods/v3_circular.py` | Ring canvas 1280 × 1024 px; patches `Conv2d` and `Downsample2D` in the UNet and VAE; VAE tiling off |
+| Regional cross-attention | 3.3, Eq (3) | `dielinediff/methods/v3_attention.py`; `dielinediff/methods/sdxl.py` | Each latent cell attends only to the prompt of its face; `B` uses the side prompt plus a calm-background phrase |
+| Cap canvas layout | 3.4.1 | `dielinediff/methods/v3_capgeom_geometry.py` | Cap canvas 1408 × 1152 px at 2×; cap core abuts the frozen ring strips |
+| Cap texture initialization | 3.4.2, Eqs (4)–(7) | `dielinediff/methods/v3_ring_midscale_cap.py` | Harmonic fill plus high-pass detail (Gaussian σ = 28 px at 2×); SDEdit strength 0.85 |
+| Margin-sparsity gate and prompt cleanup | 3.4.2, Eqs (8)–(9) | `dielinediff/methods/v3_step2_caps.py` | Sparse margin when edge-to-ring texture ratio < 0.15; ten negative layout terms |
+| Cap texture uplift | 3.4.3, Eqs (10)–(12) | `dielinediff/methods/v3_joint_cap_guidance.py` | Steps 6–22, stride 2; γ = 0.40; 3.0 mm protected band; 9–12 mm ring reference |
+| CMYK lookup table and `preflight` | 3.5, Eq (13) | `dielinediff/color/__init__.py`; `dielinediff/metrics/e01b.py` | 33³ LUT from FOGRA39; last 30% of steps, stride 3, strength 0.20 |
+| Prompt-matched baseline `B2-regional-M` | 4.1.2 | `dielinediff/methods/v3_matched_baseline.py` | — |
+| Seam, bleed and crease metrics | 4.1.3, Eqs (14)–(15) | `dielinediff/metrics/physical.py`; `dielinediff/metrics/e02_physical.py` | 4.0 px/mm evaluation grid |
+| Two-sided crease descriptors | 4.1.3, Eq (16) | `dielinediff/e02_ring_k1_diagnostic.py`; `dielinediff/e02_two_sided_report.py` | Near band 0–3 mm; reference band 9–12 mm |
+| `LPIPS` and repetition `M4` | 4.1.3 | `dielinediff/metrics/learned.py`; `dielinediff/metrics/e02_repetition.py` | — |
+| Paired statistics | 4.1.4 | `dielinediff/analysis/step2_stats.py`; `dielinediff/analysis/step2_k3_stats.py` | BCa bootstrap; Wilcoxon and sign-flip tests with Holm correction |
+| Briefs | 4.1.1 | `data/briefs/E01_briefs.jsonl`; `data/briefs/S2_stress_briefs.jsonl` | 10 development, 40 held-out test and 10 stress briefs |

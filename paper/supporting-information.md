@@ -4,15 +4,15 @@
 
 ## S1 Text. Crease diagnostics: why DieLineDiff does not meet the one-sided `v1` margin
 
-This text supports Section 3.3 and Limitation 1 of the main paper. On the held-out test set, DieLineDiff averages a `v1` of 1.455, which does not meet the non-inferiority margin of 1.343. We ask three questions: which folds set `v1`, whether DieLineDiff creases are worse once fading is also counted, and whether `v1` can be lowered directly. The underlying values are in S4 Table and S3 Fig.
+This text supports Section 4.2 and the Conclusion of the main paper. On the held-out test set, DieLineDiff averages a `v1` of 1.455, which does not meet the non-inferiority margin of 1.343. We ask three questions: which folds set `v1`, whether DieLineDiff creases are worse once fading is also counted, and whether `v1` can be lowered directly. The underlying values are in S4 Table and S3 Fig.
 
-**Terms.** As defined in Section 2.4 of the main paper, each side of a native fold has a near-crease texture energy $E$, measured 0–3 mm from the fold, and a reference energy $R$, measured 9–12 mm from the fold. A balanced crease has $E/R \approx 1$. When $E/R > 1$, texture crowds the crease; a fold side with $E/R < 0.5$ counts as *blurred*, because texture fades toward the crease. `v1` penalizes only crowding, so a blurred side receives the best possible score. The eight *side-panel fold sides* lie on `L`, `F`, `R` and `B`; the two *cap-side fold sides* are `F–T(T)` and `B–Btm(Btm)`.
+**Terms.** As defined in Section 4.1.3 of the main paper, each side of a native fold has a near-crease texture energy $E$, measured 0–3 mm from the fold, and a reference energy $R$, measured 9–12 mm from the fold. A balanced crease has $E/R \approx 1$. When $E/R > 1$, texture crowds the crease; a fold side with $E/R < 0.5$ counts as *blurred*, because texture fades toward the crease. `v1` penalizes only crowding, so a blurred side receives the best possible score. The eight *side-panel fold sides* lie on `L`, `F`, `R` and `B`; the two *cap-side fold sides* are `F–T(T)` and `B–Btm(Btm)`.
 
 ### 1. One fold sets `v1`, while DieLineDiff blurs the fewest creases
 
 The `B–R` fold, between the back and right panels, sets the `v1` of a box more often than any other fold: in 41 of 120 box-seed runs (34%; S4 Table, section C). Along this fold, the near-crease band is slightly busier than the reference band on both sides (median $E/R$ of 1.10 on `B` and 1.14 on `R`). Across all eight side-panel fold sides, by contrast, texture stays balanced (median $E/R$ of 0.99).
 
-Because `v1` gives every blurred side the best score, it cannot register fading, which is the main crease failure of the baselines. Counting both directions, DieLineDiff blurs the fewest fold sides of the seven compared methods: 9.3%, against 15.8% for `B2-regional-M`, the baseline with the lowest `v1` (S4 Table, overview). The other baselines blur 18–68% of fold sides. In an exploratory paired comparison, DieLineDiff blurs 6.6 percentage points fewer fold sides than `B2-regional-M` (BCa 95% CI −10.6 to −3.7; S4 Table, section B). Its mean imbalance $d = \lvert\ln(E/R)\rvert$ is also the lowest of the seven methods.
+Because `v1` gives every blurred side the best score, it cannot register fading, which is the main crease failure of the baselines. Counting both directions, DieLineDiff blurs the fewest fold sides of the seven compared methods: 9.3%, against 15.8% for `B2-regional-M`, the baseline with the lowest `v1` (S4 Table, overview; S3 Fig, panel A). The other baselines blur 18–68% of fold sides. In an exploratory paired comparison, DieLineDiff blurs 6.6 percentage points fewer fold sides than `B2-regional-M` (BCa 95% CI −10.6 to −3.7; S4 Table, section B). Its mean imbalance $d = \lvert\ln(E/R)\rvert$ is also the lowest of the seven methods.
 
 ### 2. Cap-side creases fade slightly, partly because of the cap texture uplift
 
@@ -22,7 +22,7 @@ Switching the uplift off (ablation `A10`) supports this reading. Both cap-side r
 
 ### 3. Forcing `v1` down makes creases fade
 
-To test whether `v1` can be lowered directly, we ran a post-hoc sensitivity sweep after the DieLineDiff configuration had been fixed and evaluated. The sweep used eight held-out test briefs (`E01-011`, `E01-017`, `E01-020`, `E01-022`, `E01-023`, `E01-024`, `E01-032` and `E01-043`) with seed 42. No swept setting was adopted, so the sweep did not change any reported result (S4 Table, section E; S3 Fig, panel b). Eight guidance schedules adjusted the latent during denoising steps 8–29 to move near-crease texture on the side-panel folds toward the texture of the panel interior. Some schedules also corrected the final step. An endpoint-only control corrected the final step alone.
+To test whether `v1` can be lowered directly, we ran a post-hoc sensitivity sweep after the DieLineDiff configuration had been fixed and evaluated. The sweep used eight held-out test briefs (`E01-011`, `E01-017`, `E01-020`, `E01-022`, `E01-023`, `E01-024`, `E01-032` and `E01-043`) with seed 42. No swept setting was adopted, so the sweep did not change any reported result (S4 Table, section E; S3 Fig, panels B and C). Eight guidance schedules adjusted the latent during denoising steps 8–29 to move near-crease texture on the side-panel folds toward the texture of the panel interior. Some schedules also corrected the final step. An endpoint-only control corrected the final step alone.
 
 All eight schedules lowered the eight-box `v1`, from 1.474 to between 1.121 and 1.228, but largely for the wrong reason. Paired by box and fold side, the RMS texture amplitude of the reference band grew by 13–24%, about three to four times as fast as that of the near-crease band (4.5–6.5%). `v1` therefore fell mainly because $R$ rose, not because the creases became more balanced. The median $E/R$ on the side-panel folds dropped from 0.97 to between 0.76 and 0.85, and the panels repeated one another more (higher `M4`). The endpoint-only control lowered `v1` only to 1.342.
 
@@ -380,12 +380,12 @@ Zenodo has reserved DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo
 
 ---
 
-## S2 Fig. Additional Qualitative Original-Pixel Comparison Boards
+## S2 Fig. Additional Seam and Bleed Crops
 
-**S2 Fig.** **Supplementary original-pixel comparisons across additional held-out test briefs (`E01-015`, `E01-016`, and sparse-margin `E01-047`, seed 42) and out-of-domain stress briefs (`S2-001` and `S2-002`, seed 7777; frozen `preflight` outputs).** Crops are displayed at matched physical scale using integer nearest-neighbor pixel replication without smoothing interpolation (2× for 6.4 px/mm grids: DieLineDiff, `B2-regional-M`, `B2-regional`; 3× for 128/31 px/mm grids: `B2-post`, `Paint3D`, `SyncMVD`), with exterior tick marks marking seam, fold, and trim positions without occluding pixels, illustrating both seam/bleed continuity and high-contrast cap-side damping failure modes.
+**S2 Fig.** **Additional seam and bleed crops.** Held-out briefs `E01-015`, `E01-016` and the sparse-margin brief `E01-047` (seed 42), and stress briefs `S2-001` and `S2-002` (seed 7777), shown as in Fig 4. All crops are shown at the same physical scale without interpolation; tick marks indicate the seam, fold or trim line. The stress briefs show the cap-side crease fading described in Section 4.4 of the main paper.
 
 ---
 
-## S3 Fig. Descriptive Two-Sided Crease Symmetry and Post-Hoc v1 Sensitivity Sweep
+## S3 Fig. Crease Diagnostics
 
-**S3 Fig.** **Descriptive two-sided crease symmetry and post-hoc `v1` sensitivity sweep.** (a) Natural-log energy ratios $\ln(E/R)$ across the five native folds for all seven compared methods ($N = 40$ held-out test briefs, 120 box-seed observations per fold side; dashed line marks $E/R = 1$). Boxplots and whiskers are computed over all observations, while the vertical display range is truncated to $[-4, 3]$ so differences between DieLineDiff and `B2-regional-M` remain legible; marginal arrows annotate the total number of out-of-range observations per fold side across the seven methods (508 below $-4$ and 3 above $3$ overall). (b) Post-hoc sensitivity sweep on eight held-out test briefs (seed 42, descriptive; no swept setting was adopted) plotting one-sided `v1` against side-ring median $E/R$, colored by inter-face repetition drift ($\Delta\text{M4}$).
+**S3 Fig.** **Crease diagnostics.** (A) Share of blurred fold sides ($E/R < 0.5$) on the side panels and on the caps for the seven compared methods ($N = 40$ held-out briefs). (B, C) Post-hoc `v1` sensitivity sweep on eight held-out briefs (seed 42; no swept setting was adopted). (B) Mean `v1` of the unguided control, the eight guidance schedules and the endpoint-only control. (C) Paired change in the RMS texture amplitude of the reference band ($R$) and the near-crease band ($E$) for the eight schedules.
