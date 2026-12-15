@@ -2,57 +2,33 @@
 
 ---
 
-## S1 Text. Implementation Details, Mathematical Metric Definitions, Pinned Model Checksums, and Workflow Notes
+## S1 Text. Crease diagnostics: why DieLineDiff does not meet the one-sided `v1` margin
 
-### 1. Pinned Pretrained Checkpoints and Color Profile
+This text supports Section 3.3 and Limitation 1 of the main paper. On the held-out test set, DieLineDiff averages a `v1` of 1.455, which does not meet the non-inferiority margin of 1.343. We ask three questions: which folds set `v1`, whether DieLineDiff creases are worse once fading is also counted, and whether `v1` can be lowered directly. The underlying values are in S4 Table and S3 Fig.
 
-All generative and evaluation models are frozen and pinned by exact upstream commit revisions and SHA-256 checksums (`code/scripts/fetch_E01_models.py`, `code/dielinediff/methods/v3_inpainting.py`, `code/configs/E02_metrics.yaml`, `code/dielinediff/color/__init__.py`):
+**Terms.** As defined in Section 2.4 of the main paper, each side of a native fold has a near-crease texture energy $E$, measured 0–3 mm from the fold, and a reference energy $R$, measured 9–12 mm from the fold. A balanced crease has $E/R \approx 1$. When $E/R > 1$, texture crowds the crease; a fold side with $E/R < 0.5$ counts as *blurred*, because texture fades toward the crease. `v1` penalizes only crowding, so a blurred side receives the best possible score. The eight *side-panel fold sides* lie on `L`, `F`, `R` and `B`; the two *cap-side fold sides* are `F–T(T)` and `B–Btm(Btm)`.
 
-- **SDXL 1.0 Base (`fp16`):** `stabilityai/stable-diffusion-xl-base-1.0`, revision `462165984030d82259a11f4367a4eed129e94a7b` (UNet SHA-256 `83e012a805b84c7ca28e5646747c90a243c65c8ba4f070e2d7ddc9d74661e139`).
-- **SDXL 1.0 Inpainting UNet (9-channel `fp16`):** `diffusers/stable-diffusion-xl-1.0-inpainting-0.1`, revision `115134f363124c53c7d878647567d04daf26e41e` (UNet SHA-256 `6470840731e98cc16713ddf3ac7ee458c9fdbcb881a98c6727cd4a938f227d3f`).
-- **FP16-Safe VAE:** `madebyollin/sdxl-vae-fp16-fix`, revision `207b116dae70ace3637169f1ddd2434b91b3a8cd` (SHA-256 `1b909373b28f2137098b0fd9dbc6f97f8410854f31f84ddc9fa04b077b0ace2c`).
-- **Canny ControlNet (used by planar baselines `B2` / `B2-post`):** `diffusers/controlnet-canny-sdxl-1.0`, revision `eb115a19a10d14909256db740ed109532ab1483c` (SHA-256 `b2e7d3921058a442cc80430d1ec8847f42599c705e2451c95e77cf4dcf8d6c25`).
-- **DINOv2 Repetition Encoder (`M4`):** `facebook/dinov2-small`, revision `ed25f3a31f01632728cabb09d1542f84ab7b0056` (224 × 224 input, ImageNet normalization).
-- **Perceptual Seam Distance (`LPIPS`):** Frozen AlexNet-backbone LPIPS v0.1 (`lpips.LPIPS(net="alex", version="0.1")`, `code/dielinediff/metrics/learned.py`).
-- **CMYK ICC Profile:** European Color Initiative `ISOcoated_v2_eci.icc` (FOGRA39), SHA-256 `128dc02f7246cc3807af0323695379f64151a8f27a587736acc59f8b6ce894b8`.
+### 1. One fold sets `v1`, while DieLineDiff blurs the fewest creases
 
-In the source repository, the final DieLineDiff configuration reported in this paper corresponds to method code `full` (`k3`) in `code/configs/E02_step2_k3.yaml` (full configuration SHA-256 `3b25f9c57ac168213829f0bf385700ee0c0965d839c1ea8dac224b3b6199dd41`).
+The `B–R` fold, between the back and right panels, sets the `v1` of a box more often than any other fold: in 41 of 120 box-seed runs (34%; S4 Table, section C). Along this fold, the near-crease band is slightly busier than the reference band on both sides (median $E/R$ of 1.10 on `B` and 1.14 on `R`). Across all eight side-panel fold sides, by contrast, texture stays balanced (median $E/R$ of 0.99).
 
-### 2. Source Module Mapping and Stage 1–2 Formulations
+Because `v1` gives every blurred side the best score, it cannot register fading, which is the main crease failure of the baselines. Counting both directions, DieLineDiff blurs the fewest fold sides of the seven compared methods: 9.3%, against 15.8% for `B2-regional-M`, the baseline with the lowest `v1` (S4 Table, overview). The other baselines blur 18–68% of fold sides. In an exploratory paired comparison, DieLineDiff blurs 6.6 percentage points fewer fold sides than `B2-regional-M` (BCa 95% CI −10.6 to −3.7; S4 Table, section B). Its mean imbalance $d = \lvert\ln(E/R)\rvert$ is also the lowest of the seven methods.
 
-The main manuscript omits repository paths for readability; the exact module and brief file mappings in the released codebase are:
+### 2. Cap-side creases fade slightly, partly because of the cap texture uplift
 
-- **RTE die-line geometry & folding topology:** `code/dielinediff/dieline/geometry.py` (`70 × 45 × 160 mm`, `0.45 mm` board, `3.0 mm` bleed, `12.0 mm` glue/tuck, `20.0 mm` dust flaps).
-- **Tight frozen-ring 2× cap canvas geometry:** `code/dielinediff/methods/v3_capgeom_geometry.py`.
-- **Prompt-matched planar regional baseline (`B2-regional-M`):** `code/dielinediff/methods/v3_matched_baseline.py`.
-- **Structured packaging brief files:** `data/briefs/E01_briefs.jsonl` (`E01-001..010` development, `E01-011..050` held-out test) and `data/briefs/S2_stress_briefs.jsonl` (`S2-001..010` out-of-domain stress).
+The two cap-side fold sides are the exception. There, the near-crease band carries less texture than the reference band (median $E/R$ of 0.62 on `T` and 0.80 on `Btm`; S4 Table, overview). This pattern is consistent with how the cap texture uplift works. The uplift raises texture more than 3.0 mm from the cap edge, which includes the reference band, but leaves the 0–3 mm band unchanged, so a step in texture density forms at the boundary of the protected band.
 
-The five algorithmic modules of DieLineDiff are formulated as follows:
+Switching the uplift off (ablation `A10`) supports this reading. Both cap-side ratios move closer to 1 (0.80 and 1.03), and the blur rate falls in 17 boxes while rising in only one (exploratory; S4 Table, section B). The cost is plainer cap interiors (S3 Table, section B) and a higher `v1` of 1.502. Under the high-contrast stress prompts, cap-side fading becomes much stronger (median $E/R$ of 0.20 on `T` and 0.06 on `Btm`; S4 Table, section D). The main paper reports this as the main weakness of DieLineDiff outside the test domain.
 
-1. **Horizontal Circular Padding (`code/dielinediff/methods/v3_circular.py`):** For every `nn.Conv2d` module with non-zero horizontal padding $(p_l, p_r)$ and vertical padding $(p_t, p_b)$, input features $X$ are circularly padded along width via $\text{pad}(X, (p_l, p_r, 0, 0), \text{mode}=\text{circular})$ followed by standard zero padding along height; `Downsample2D` layers with zero explicit padding wrap the rightmost column from column 0 before strided convolution. VAE tiling is disabled throughout Stage 1.
-2. **Harmonic + Multi-Scale High-Pass Texture Seeding (`code/dielinediff/methods/v3_ring_midscale_cap.py`):** Given the harmonic fill $H$ across the cap core and the four rotated frozen ring strips $S_e$ ($e \in \{\text{top}, \text{right}, \text{bottom}, \text{left}\}$), each strip's high-pass residual $R_e = S_e - G_\sigma(S_e)$ ($\sigma = 14 \times \text{scale}$ px, i.e., 28 px at 2×) is phase-extended inward and blended across the cap core by inverse-distance weights $w_e(d) = 1 / (d + d_0)$ with squared-norm normalization, coarse-leakage subtraction outside a phase-lock border, and a cosine spatial envelope $E(x, y)$. The resulting RGB prior $P = \text{clip}(H + E \odot R_{\text{blend}}, 0, 1)$ initializes 9-channel SDXL inpainting via SDEdit at strength 0.85.
-3. **Margin-Sparsity Gate and Word-Boundary Deduplication (`code/dielinediff/methods/v3_step2_caps.py`):** Margin texture density $\rho_{\text{margin}}$ is computed within 5.0 mm of each cap perimeter on the frozen ring. If $\rho_{\text{margin}} < 0.15$, the cap routes to a sparse-border continuation prompt and disables cap texture uplift ($\gamma = 0$). On regular caps, any negative-prompt layout-removal term colliding with positive brief keywords at word boundaries (triggered on `E01-018` for `"border"` and `E01-047` for `"patchwork"`) is automatically stripped.
-4. **Single-Sided Isotropic Latent Cap Texture Uplift (`code/dielinediff/methods/v3_joint_cap_guidance.py`):** On cap denoising steps $t \in \{6, 8, \dots, 22\}$, the clean-latent estimate $\hat{x}_0 = (z_t - \sigma_t \epsilon_\theta) / \sqrt{\bar{\alpha}_t}$ is high-pass filtered with box radius 1.5 mm and evaluated for local standard deviation $\sigma_{\text{loc}}$ over radius 3.0 mm across editable cap interior cells strictly more than 3.0 mm from every cap edge. Comparing against target standard deviation $\tau$ from the 9–12 mm frozen ring band, cells with $\sigma_{\text{loc}} < \tau$ receive a zero-mean update $\Delta \hat{x}_0 = \gamma (\tau - \sigma_{\text{loc}}) (h - \bar{h}) / \max(\sigma_{\text{loc}}, 10^{-6})$ with $\gamma = 0.40$, mapped back via $\tilde{\epsilon} = \epsilon_\theta - (\sqrt{\bar{\alpha}_t} / \sigma_t) \Delta \hat{x}_0$.
-5. **Late-Step 33³ CMYK LUT Projection and Unified `preflight` Normalization (`code/dielinediff/color/__init__.py`, `code/dielinediff/metrics/e01b.py`):** A 33 × 33 × 33 RGB grid is transformed sRGB → CMYK (`ISOcoated_v2_eci.icc`) → sRGB via relative colorimetric intent with black-point compensation. During the final 30% of denoising steps (stride 3), decoded clean-latent RGB tensors are trilinearly projected onto this LUT and blended at strength 0.20 before re-encoding. At export, `preflight_atlas` applies identical fixed-region rules to every evaluated method: exterior sheet background (`label = 0`) and glue flap (`label = 7`) are set to pure white `(255, 255, 255)`, tuck flaps (`label = 8`) and dust flaps (`label = 9`) are filled with the solid flat RGB brief primary color (`main_color`, free of pattern), and all six printable panels (`labels 1–6`) plus the 3.0 mm bleed region (`label = 10`) remain completely unchanged.
+### 3. Forcing `v1` down makes creases fade
 
-### 3. Physical Evaluation Metric Definitions (`4.0 px/mm` Grid)
+To test whether `v1` can be lowered directly, we ran a post-hoc sensitivity sweep after the DieLineDiff configuration had been fixed and evaluated. The sweep used eight held-out test briefs (`E01-011`, `E01-017`, `E01-020`, `E01-022`, `E01-023`, `E01-024`, `E01-032` and `E01-043`) with seed 42. No swept setting was adopted, so the sweep did not change any reported result (S4 Table, section E; S3 Fig, panel b). Eight guidance schedules adjusted the latent during denoising steps 8–29 to move near-crease texture on the side-panel folds toward the texture of the panel interior. Some schedules also corrected the final step. An endpoint-only control corrected the final step alone.
 
-- **Seam Discontinuity Ratio (`SDR`):** On each folded edge, extract opposing 0.5 mm strips (2 px at 4 px/mm) and compute mean pixel-wise CIEDE2000 color difference $\Delta E_{00}^{\text{seam}}$. Divide by the mean within-face adjacent-pixel $\Delta E_{00}^{\text{in}}$ floored at 1.0 $\Delta E_{00}$: $\text{SDR} = \Delta E_{00}^{\text{seam}} / \max(\Delta E_{00}^{\text{in}}, 1.0)$. `7-seam SDR` averages over the seven non-native 3D seams (`L–B` plus six cap-to-side seams).
-- **Cross-Seam Perceptual Distance (`LPIPS`):** Pair 5.0 mm strips (20 px wide) across each seam and compute AlexNet-backbone LPIPS v0.1 distance (`lpips.LPIPS(net="alex", version="0.1")`; `code/dielinediff/metrics/physical.py`, `code/dielinediff/metrics/learned.py`).
-- **Cross-Seam Salient Edge Continuity (`M2`):** Within a 4.0 mm band smoothed at $\sigma = 0.25$ mm, compute Sobel luminance gradients on both sides of each seam (inverting inward normal sign on the opposing strip). At salient locations above the 75th percentile gradient magnitude (minimum 2.0 RGB units), compute $\text{clip}((\mathbf{g}_a \cdot \mathbf{g}_b) / \max(\|\mathbf{g}_a\|, \|\mathbf{g}_b\|)^2, 0, 1)$ (`code/dielinediff/metrics/e02_physical.py`).
-- **Dual-Criterion Bleed Fill (`M3`) and Flap Pattern-Edge Leakage (`flap_edge_pct`):** `M3` is the percentage of 3.0 mm exterior bleed pixels passing both (a) color continuity ($\Delta E_{00} \le 9.0$ to nearest boundary pixel and not flagged as white halo, RGB ≥ 250) and (b) outward non-flat continuation (guarding against flat-background traps via normal-versus-tangent gradient checks defined in `code/configs/E02_metrics.yaml`). Flap pattern-edge leakage (`flap_edge_pct`, `code/dielinediff/metrics/__init__.py`) measures the percentage of interior adjacent horizontal and vertical pixel pairs inside tuck (`label = 8`) and dust (`label = 9`) flaps whose luminance difference exceeds `0.10`; because `preflight_atlas` fills tuck and dust flaps with a solid flat color, post-preflight `flap_edge_pct` is `0.00%` for all evaluated methods.
-- **One-Sided Crease Strip Index (`v1`):** For each side of each native fold, compute along-fold first-difference squared energy $E$ in 0–3 mm and $R$ in 9–12 mm (`strip` normalized to $[0, 1]$). Side score is $s = 1 + \max(0, E - R) / (R + (3/255)^2)$; fold score averages both sides; box score is the maximum across the five native folds.
-- **Descriptive Two-Sided Crease Metrics (`d`, Blur Rate, O vs. B Aggregations):** On the exact same bands $E$ and $R$, each fold side yields $E/R$ and $|\log(E/R)|$. Box-level $d$ averages $|\log(E/R)|$ over all 10 native fold sides, and box-level blur rate measures the fraction of sides with $E/R < 0.5$ (averaged across three seeds per box). For grouped summaries (`Ring 8`, `Cap 2`, `All 10`), **Observation-level aggregation (O)** takes medians and quantiles directly over all box×seed×side rows ($n = 960, 240, 1200$), whereas **Box-averaged aggregation (B)** averages the three seeds per box-side first ($n = 320, 80, 400$) before computing medians and quantiles (**S1 Data**).
+All eight schedules lowered the eight-box `v1`, from 1.474 to between 1.121 and 1.228, but largely for the wrong reason. Paired by box and fold side, the RMS texture amplitude of the reference band grew by 13–24%, about three to four times as fast as that of the near-crease band (4.5–6.5%). `v1` therefore fell mainly because $R$ rose, not because the creases became more balanced. The median $E/R$ on the side-panel folds dropped from 0.97 to between 0.76 and 0.85, and the panels repeated one another more (higher `M4`). The endpoint-only control lowered `v1` only to 1.342.
 
-### 4. Descriptive Two-Sided Crease Diagnostics and Controlled Eight-Box Development-Set Trade-Off Analysis
+### Summary
 
-To interpret why DieLineDiff does not meet the non-inferiority margin on the one-sided crease strip index `v1` (`1.455` vs. threshold `1.343`), we evaluated descriptive two-sided crease symmetry across all seven compared methods and three audited ablations (`A1`, `A3`, `A10`) on the held-out test set (**S4 Table**, **panel a in S3 Fig**). Across the seven compared methods, DieLineDiff records the lowest overall near-crease blur rate (`9.3%` vs. `15.8%` for `B2-regional-M`, `43.6%` for `B2-post`, `56.3%` for `SyncMVD`, and `67.8%` for `Paint3D`) and smallest mean log-energy deviation ($d = 0.362$ vs. `0.415–2.138`). In exploratory box-level paired comparisons (*exploratory, not pre-specified*, **section B in S4 Table**), DieLineDiff lowers near-crease blur rate relative to `B2-regional-M` by `−6.6` percentage points (BCa 95% CI `[−10.6, −3.7]`, unadjusted Wilcoxon $p = 0.00024$), while the paired mean difference in $d$ is smaller and auxiliary (`−0.053`, BCa CI `[−0.103, +0.007]`; Hodges–Lehmann `−0.073`, $p = 0.022$). Across the eight side-ring fold sides, DieLineDiff stays near unity (median $E/R$ `0.992` under O and `1.020` under B; blur rate `4.3%`), whereas along `B–R` it shows mild near-crease density concentration (per-side medians `1.098` on `B` and `1.137` on `R`, setting the box-maximum `v1` in `41/120` = `34.2%` of box-seed runs, **section C in S4 Table**). Along the two cap-side folds, DieLineDiff displays relative fading (`F–T(T)` `0.615`, `B–Btm(Btm)` `0.804`); removing cap texture uplift (`A10`) reduces blur rate on 17 boxes versus 1 (exploratory $p = 0.00011$) and raises cap-side $E/R$ to `0.796` and `1.034` (**Overview in S4 Table**), consistent with a margin density step outside the 3.0 mm crease protection mask.
-
-To examine whether one-sided `v1` can be pushed down directly on the same frozen SDXL backbone without sacrificing fold symmetry, we ran a controlled sensitivity sweep on an eight-box development subset (8 briefs, seed 42, 64 side-ring fold sides, descriptive only; **panel b in S3 Fig**, **section E in S4 Table**). Applying trajectory-level latent energy guidance across denoising steps 8–29 (eight schedules, with or without a final-step update) lowered eight-box `v1` from `1.474` down to `1.121–1.228`, while an endpoint-only control reached `1.342`. Paired band-energy decomposition (**section E in S4 Table**), however, shows that reference-band RMS (`9–12 mm`) grew by `+13.4%` to `+23.9%` (squared energy `+29.3%` to `+55.7%`), outpacing near-crease RMS growth of `+4.5%` to `+6.5%` (squared energy `+9.3%` to `+13.6%`). Consequently, side-ring median $E/R$ dropped from `0.967` to `0.762–0.853`, mean $|\log(E/R)|$ worsened from `0.227` to `0.253–0.339`, and inter-face repetition `M4` rose by `+0.012` to `+0.023`. Aggressively suppressing one-sided `v1` in frozen latent space therefore tends to trade away fold symmetry and visual diversity for a lower one-sided score.
-
-### 5. AI Tool Usage Disclosure
-
-In accordance with *PLOS ONE* transparency guidelines, AI coding and writing assistants were utilized for software module implementation, automated verification script authoring, and English manuscript drafting and readability editing. All experimental configurations, statistical computations, and quantitative tables were executed deterministically from committed source code and independently audited against archived CSV and JSON logs.
+DieLineDiff misses the `v1` margin because of mild texture crowding along one side fold, not because it blurs creases. Within a frozen latent space, forcing `v1` down trades crease balance and visual variety for a lower one-sided score. The remaining weakness is fading on the cap-side creases, which grows under high-contrast prompts.
 
 ---
 
@@ -136,6 +112,8 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | B2-regional-M | CLIPScore | 0.0011 | 0.0016 | 0.5937 |
 | B2-regional-M | ImageReward | 0.0366 | 0.0934 | 0.7184 |
 
+*Note:* Within-Box Share is the share of the variance of paired box–seed differences that comes from changing the seed within a box rather than from differences between boxes.
+
 ### S2C. Continuity-Stratum Paired Mean Shifts (`DieLineDiff − Baseline`, `preflight`)
 
 | Stratum | Boxes | Reference | Δ 7-seam SDR ↓ | Δ 7-seam LPIPS ↓ | Δ M3 Bleed (pp) ↑ | Δ One-sided v1 ↓ | Δ CLIPScore ↑ | Δ ImageReward ↑ |
@@ -209,6 +187,8 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | A13 | F–T v1 | preflight | 1.1639 | 1.1575 | 0.0065 [0.0000, 0.0330] | 0.0000 | 2/38/0 | 1.0000 | 1.0000 |
 | A13 | Cap 6-seam LPIPS | preflight | 0.3854 | 0.3854 | 5.6e-05 [-0.0010, 0.0005] | 0.0000 | +6/30/−4 | 1.0000 | 1.0000 |
 
+*Notes:* Differences are `Ablation − DieLineDiff`. For endpoints with a pre-specified expected direction, Win/Tie/Loss counts boxes in which the paired difference has the expected sign, is zero, or has the opposite sign; for most endpoints, the expected sign means that the ablation performs worse than DieLineDiff. Endpoints without a pre-specified direction are two-sided; for them the column gives signed counts of positive, zero and negative differences. Wilcoxon and sign-flip permutation (10,000 draws) *p*-values are Holm-adjusted within the ablation family.
+
 ### S3B. Cap-to-Ring Interior Texture Energy Ratios Across All 20 Evaluated Methods (`preflight`)
 
 | Method | Cap Face | Mean Ratio | P25 | Median (P50) | P75 | P90 | Max |
@@ -253,6 +233,8 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | A12 | Bottom (Btm) | 1.0046 | 0.7011 | 0.9118 | 1.2041 | 1.4664 | 2.8809 |
 | A13 | Top (T) | 1.0062 | 0.7537 | 0.9618 | 1.2235 | 1.5607 | 2.2061 |
 | A13 | Bottom (Btm) | 0.9487 | 0.6752 | 0.8847 | 1.1674 | 1.3936 | 2.8809 |
+
+*Note:* The cap-to-ring texture ratio divides the interior texture energy of a cap by the mean interior texture energy of the four side panels. Interior energy is the mean squared difference between neighboring pixels, with RGB values scaled to [0, 1], measured more than 9 mm inside the face. A ratio of 1.0 means that the cap is as detailed as the sides. Each distribution covers 120 held-out box-seeds.
 
 ---
 
@@ -312,6 +294,8 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | A10 | Cap (2 sides) | 240 | 0.9214 | 0.2752 | 1.5749 | 19.17 | 80 | 0.9153 | 0.5742 | 1.3257 | 19.17 | 7.50 |
 | A10 | All (10 sides) | 1200 | 0.9872 | 0.5785 | 1.4938 | 7.25 | 400 | 1.0089 | 0.7853 | 1.3254 | 7.25 | 2.50 |
 
+*Note:* O takes every box × seed × fold side as one observation; B first averages the three seeds of each box and fold side. B: Box-Mean Blur applies the $E/R < 0.5$ test to each seed and then averages; B: Mean<0.5 Share applies the test once to the seed-averaged $E/R$.
+
 ### S4B. Exploratory Box-Level Paired Comparisons on $d$ and Near-Crease Blur Rate (**S1 Data**; *exploratory, not pre-specified*)
 
 | Metric | Reference | DieLineDiff Mean | Reference Mean | Mean Diff [BCa 95% CI] | HL Shift [BCa 95% CI] | Win/Tie/Loss | Unadjusted Wilcoxon $p$ |
@@ -354,6 +338,8 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | B2-regional-M | B-Btm | 120 | 1.1189 | 1.0605 | 36 | 30.00 | — | — |
 | B2-regional-M | tied_max | 120 | 1.1189 | — | 14 | 11.67 | — | — |
 
+*Note:* Sole-Max Count is the number of box-seed runs in which this fold alone sets the box `v1`. The `tied_max` row counts runs in which two or more folds tie for the maximum. Shares use all 120 box-seeds as the denominator.
+
 ### S4D. Out-of-Domain Stress Test Per-Fold Median Energy Ratios (`S2-001` through `S2-010`, Seed 7777, Descriptive; **S1 Data**)
 
 | Method | F–T (F / T) | B–Btm (B / Btm) | F–L (F / L) | F–R (F / R) | B–R (B / R) |
@@ -363,7 +349,7 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | B2-regional | 0.4052 / 0.9754 | 0.8644 / 0.6789 | 0.5950 / 0.6244 | 0.3999 / 0.5980 | 0.8487 / 0.4073 |
 | B2-regional-M | 0.4558 / 0.9939 | 0.9262 / 0.7256 | 0.5982 / 0.6815 | 0.4094 / 0.6068 | 0.7944 / 0.4476 |
 
-### S4E. Controlled Eight-Box Development-Set Band-Energy Decomposition (8 Briefs, Seed 42, 64 Side-Ring Fold Sides, Descriptive Only; **S1 Data**)
+### S4E. Post-Hoc Eight-Box Band-Energy Decomposition (8 Held-Out Test Briefs, Seed 42, 64 Side-Ring Fold Sides, Descriptive Only; **S1 Data**)
 
 | Configuration | 8-Box v1 ↓ | Ring E/R Med [P10, P90] | Mean \|log(E/R)\| ↓ | ΔE RMS Mean / Med (%) | ΔR RMS Mean / Med (%) | ΔE Energy Mean / Med (%) | ΔR Energy Mean / Med (%) | M4 Mean | ΔM4 |
 | --- | ---: | --- | ---: | --- | --- | --- | --- | ---: | ---: |
@@ -378,7 +364,7 @@ In accordance with *PLOS ONE* transparency guidelines, AI coding and writing ass
 | Guided schedule 8 (`L1_r75_vonly`) | 1.1666 | 0.8159 [0.5937, 1.1381] | 0.2863 | +5.44 / +5.45 | +18.05 / +14.80 | +11.25 / +11.20 | +40.58 / +31.80 | 0.8312 | +0.0218 |
 | Endpoint-only control (`L2_only_e50`) | 1.3423 | 0.8830 [0.6864, 1.2730] | 0.2403 | -1.16 / -0.85 | +4.27 / +3.30 | -2.27 / -1.70 | +8.85 / +6.71 | 0.8183 | +0.0089 |
 
-*Notes:* Configuration identifiers in parentheses match rows of the archived development-set band-decomposition table in **S1 Data** verbatim for audit traceability. All relative changes (`ΔE`, `ΔR`) are paired against `zero` per box and fold side before averaging/median aggregation across the 64 ring fold sides.
+*Notes:* Configuration identifiers in parentheses match rows of the archived band-decomposition table in **S1 Data** verbatim for audit traceability. All relative changes (`ΔE`, `ΔR`) are paired against `zero` per box and fold side before averaging/median aggregation across the 64 ring fold sides.
 
 ---
 
@@ -390,7 +376,7 @@ Zenodo has reserved DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo
 
 ## S1 Fig. Coordinate Registration Schematic
 
-**S1 Fig.** **Physical-to-latent coordinate registration for the 70 × 45 × 160 mm RTE carton.** Left: full flat die-line showing the six printable faces (`L`, `F`, `R`, `B`, `T`, `Btm`), 3.0 mm bleed boundary, and structural flaps. Center: 1280 × 1024 cylindrical side-ring latent layout with 10–12 mm open vertical bleed buffers. Right: 2× local cap canvas showing direct 16-latent frozen ring strip abutment (`0` halo cells) and native-resolution ring-to-cap bleed mapping.
+**S1 Fig.** **Physical-to-latent coordinate registration for the 70 × 45 × 160 mm RTE carton.** (a) Flat die-line with the six printable panels (`L`, `F`, `R`, `B`, `T`, `Btm`), the structural flaps and the 3.0 mm outer bleed (dashed). (b) Stage 1 side-ring canvas (1280 × 1024 px) with open bleed buffers (hatched) above and below the four side panels. (c, d) Stage 2 canvases for the top and bottom caps (1408 × 1152 px, 2× resolution): the cap core sits directly against four strips copied from the frozen ring, with no gap.
 
 ---
 
@@ -400,6 +386,6 @@ Zenodo has reserved DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo
 
 ---
 
-## S3 Fig. Descriptive Two-Sided Crease Symmetry and Controlled Development-Set Trade-Off Analysis
+## S3 Fig. Descriptive Two-Sided Crease Symmetry and Post-Hoc v1 Sensitivity Sweep
 
-**S3 Fig.** **Descriptive two-sided crease symmetry and controlled development-set trade-off analysis.** (a) Natural-log energy ratios $\ln(E/R)$ across the five native folds for all seven compared methods ($N = 40$ held-out test briefs, 120 box-seed observations per fold side; dashed line marks $E/R = 1$). Boxplots and whiskers are computed over all observations, while the vertical display range is truncated to $[-4, 3]$ so differences between DieLineDiff and `B2-regional-M` remain legible; marginal arrows annotate the total number of out-of-range observations per fold side across the seven methods (508 below $-4$ and 3 above $3$ overall). (b) Descriptive eight-box development-set sensitivity sweep (8 boxes, seed 42, descriptive) plotting one-sided `v1` against side-ring median $E/R$, colored by inter-face repetition drift ($\Delta\text{M4}$).
+**S3 Fig.** **Descriptive two-sided crease symmetry and post-hoc `v1` sensitivity sweep.** (a) Natural-log energy ratios $\ln(E/R)$ across the five native folds for all seven compared methods ($N = 40$ held-out test briefs, 120 box-seed observations per fold side; dashed line marks $E/R = 1$). Boxplots and whiskers are computed over all observations, while the vertical display range is truncated to $[-4, 3]$ so differences between DieLineDiff and `B2-regional-M` remain legible; marginal arrows annotate the total number of out-of-range observations per fold side across the seven methods (508 below $-4$ and 3 above $3$ overall). (b) Post-hoc sensitivity sweep on eight held-out test briefs (seed 42, descriptive; no swept setting was adopted) plotting one-sided `v1` against side-ring median $E/R$, colored by inter-face repetition drift ($\Delta\text{M4}$).

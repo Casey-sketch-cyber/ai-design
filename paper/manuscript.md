@@ -52,7 +52,7 @@ DieLineDiff runs purely at inference time using frozen pretrained weights: SDXL 
 
 Standard 2D convolutions zero-pad left and right canvas edges, severing the cylindrical `L–B` wraparound seam. Meanwhile, white-wall clamping outside the flat cut lines blocks artwork from entering the 3.0 mm bleed zone.
 
-To address these boundary failures, we lay out `L–F–R–B` proportionally on one latent-aligned ring canvas of 1280 × 1024 pixels (160 × 128 latents). Unconstrained vertical bleed buffers of 10–12 mm remain open above and below the body band without white-wall clamping. During this stage, we temporarily patch every `nn.Conv2d` and `Downsample2D` layer in the frozen UNet and VAE (implementation details in **S1 Text**). Each patched layer applies circular padding along the horizontal axis while retaining native zero padding vertically. We also disable VAE tiling so the entire sleeve decodes as a single cylindrical canvas, while spatial regional cross-attention routes face-specific prompts (`F`, shared `L/R`, and `B`) to their respective columns.
+To address these boundary failures, we lay out `L–F–R–B` proportionally on one latent-aligned ring canvas of 1280 × 1024 pixels (160 × 128 latents). Unconstrained vertical bleed buffers of 10–12 mm remain open above and below the body band without white-wall clamping. During this stage, we temporarily patch every `nn.Conv2d` and `Downsample2D` layer in the frozen UNet and VAE. Each patched layer applies circular padding along the horizontal axis while retaining native zero padding vertically. We also disable VAE tiling so the entire sleeve decodes as a single cylindrical canvas, while spatial regional cross-attention routes face-specific prompts (`F`, shared `L/R`, and `B`) to their respective columns.
 
 This circular ring pass enforces horizontal continuity across the `L–B` wraparound seam at zero parameter cost. At the same time, open vertical buffers allow patterns to flow naturally past the cut edges into the print-bleed region.
 
@@ -76,7 +76,7 @@ This initialization seeds high-frequency structure across the cap interior while
 
 Even after high-pass initialization, iterative inpainting tends to dampen fine texture energy toward the center of each cap relative to the surrounding side walls.
 
-During regular cap denoising steps 6–22 (stride 2), we apply single-sided isotropic latent texture uplift (referred to below as cap texture uplift; exact formulation in **S1 Text**). At each active step, we estimate the clean latent from the UNet noise prediction and compute its local high-pass standard deviation across the cap interior while masking out a 3.0 mm near-crease protection zone. We compare this local standard deviation against the high-pass standard deviation of the 9–12 mm frozen ring reference band. Wherever cap texture falls below the ring reference, we add a zero-mean uplift scaled by $\gamma = 0.40$ and map the guided latent back to the DDIM noise prediction.
+During regular cap denoising steps 6–22 (stride 2), we apply single-sided isotropic latent texture uplift (referred to below as cap texture uplift). At each active step, we estimate the clean latent from the UNet noise prediction and compute its local high-pass standard deviation across the cap interior while masking out a 3.0 mm near-crease protection zone. We compare this local standard deviation against the high-pass standard deviation of the 9–12 mm frozen ring reference band. Wherever cap texture falls below the ring reference, we add a zero-mean uplift scaled by $\gamma = 0.40$ and map the guided latent back to the DDIM noise prediction.
 
 This single-sided guidance restores balanced cap-to-ring interior texture density without altering the frozen ring or directly modifying the protected 3.0 mm fold strip.
 
@@ -96,7 +96,7 @@ To isolate individual design factors, we run 13 single-factor ablations (`A1–A
 
 ### 2.4 Objective evaluation metrics
 
-All physical metrics are evaluated on a standardized 4.0 px/mm atlas grid (exact equations and module mappings in **S1 Text**). Evaluation is strictly objective and involves no human participants, personal data, or animal subjects; institutional ethics review and informed consent are therefore not applicable.
+All physical metrics are evaluated on a standardized 4.0 px/mm atlas grid; exact thresholds and implementations are in the public code repository. Evaluation is strictly objective and involves no human participants, personal data, or animal subjects; institutional ethics review and informed consent are therefore not applicable.
 
 **Seam continuity.** Across the seven non-native 3D seams (and checked across all 12 edges), we compute the Seam Discontinuity Ratio (`SDR`, lower is better). `SDR` divides the mean 0.5 mm cross-seam CIEDE2000 step [@sharma2005ciede2000] by within-face variation (floored at 1.0 $\Delta E_{00}$). We pair `SDR` with Learned Perceptual Image Patch Similarity (`LPIPS` v0.1, AlexNet backbone) on 5.0 mm cross-seam strips [@zhang2018lpips]. Lower distances indicate greater similarity. We also report wraparound (`L–B` $\Delta E_{00}$) and six cap-seam (`cap 6-seam` $\Delta E_{00}$) steps, plus salient cross-seam gradient continuity (`M2`, higher is better, over 4.0 mm).
 
@@ -214,7 +214,7 @@ For rural agricultural cooperatives and small studios, training-free generation 
 
 We separate genuine methodological limitations of DieLineDiff from deliberate scope boundaries of this study:
 
-1. **One-sided `v1` failure and `B–R` near-crease concentration (method limitation):** DieLineDiff fails non-inferiority on the one-sided strip index `v1`, with box maxima most often set on the `B–R` fold where mild near-crease texture concentration occurs. Because `v1` flags excess density while overlooking near-crease fading, supplementary two-sided and development-set checks (**S4 Table**, **S3 Fig**, **S1 Text**) indicate that suppressing `v1` in frozen latent space trades away fold symmetry and diversity. Future work should test gentle ring-phase regularization that reduces `B–R` concentration without inducing near-crease fading.
+1. **One-sided `v1` failure and `B–R` near-crease concentration (method limitation):** DieLineDiff fails non-inferiority on the one-sided strip index `v1`, with box maxima most often set on the `B–R` fold where mild near-crease texture concentration occurs. Because `v1` flags excess density while overlooking near-crease fading, supplementary two-sided checks and a post-hoc sensitivity sweep (**S4 Table**, **S3 Fig**, **S1 Text**) indicate that suppressing `v1` in frozen latent space trades away fold symmetry and diversity. Future work should test gentle ring-phase regularization that reduces `B–R` concentration without inducing near-crease fading.
 
 2. **Cap-side near-crease damping associated with the cap texture uplift protection band (method limitation):** DieLineDiff exhibits relative near-crease fading along cap folds, particularly under high-contrast stress prompts. Exploratory ablation comparisons (**S4 Table**) are consistent with a margin density step introduced when cap interiors are boosted outside a hard crease protection mask. Softening the uplift mask's spatial transition is a clear target for future work.
 
@@ -242,7 +242,7 @@ Zenodo has reserved DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo
 
 ## Supporting information
 
-**S1 Text. Detailed implementation specifications, mathematical metric definitions, pinned model checksums, controlled development-set crease trade-off analysis, and AI-assisted workflow notes.**
+**S1 Text. Crease diagnostics: why DieLineDiff does not meet the one-sided `v1` margin.** Fold dominance, two-sided crease balance, cap-side fading, and a post-hoc `v1` sensitivity sweep.
 
 **S1 Table. Full `raw` versus `preflight` metric summary across all 20 evaluated methods (`DieLineDiff`, six baselines, and `A1–A13`) on the held-out test set ($N = 40$ briefs).**
 
@@ -250,7 +250,7 @@ Zenodo has reserved DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo
 
 **S3 Table. Complete 13-ablation (`A1–A13`) statistical comparisons and cap-to-ring texture energy ratios on the held-out test set.**
 
-**S4 Table. Consolidated one-sided `v1` and descriptive two-sided crease symmetry summary across the seven compared methods and three audited ablations, observation-level (O) and box-averaged (B) grouped energy ratios, exploratory box-level paired intervals, fold-dominance counts, stress-test per-fold medians, and eight-box development-set band-energy decomposition.**
+**S4 Table. Consolidated one-sided `v1` and descriptive two-sided crease symmetry summary across the seven compared methods and three audited ablations, observation-level (O) and box-averaged (B) grouped energy ratios, exploratory box-level paired intervals, fold-dominance counts, stress-test per-fold medians, and post-hoc eight-box band-energy decomposition.**
 
 **S1 Data. Minimal underlying dataset comprising the 60 structured packaging briefs, per-box and per-fold-side CSV/JSON evaluation tables, paired statistical outputs, and development-set band-energy decomposition tables.** The reserved dataset DOI is [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557).
 
@@ -258,4 +258,4 @@ Zenodo has reserved DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo
 
 **S2 Fig. Additional original-pixel qualitative comparison boards covering additional held-out test briefs (`E01-015`, `E01-016`, and sparse-margin `E01-047`, seed 42) and out-of-domain stress briefs (`S2-001` and `S2-002`, seed 7777; frozen `preflight` outputs), enlarged strictly by integer nearest-neighbor replication (2× for 6.4 px/mm grids; 3× for 128/31 px/mm grids) with exterior seam, fold, and trim tick marks.**
 
-**S3 Fig. Descriptive two-sided crease symmetry and controlled development-set trade-off analysis.** (a) Natural-log energy ratios $\ln(E/R)$ across the five native folds for all seven compared methods ($N = 40$ held-out test briefs, 120 box-seed observations per fold side; dashed line marks $E/R = 1$), with vertical display range truncated to $[-4, 3]$ and marginal arrows annotating total out-of-range observations per fold side (508 below $-4$ and 3 above $3$ overall). (b) Descriptive eight-box development-set sensitivity sweep (8 boxes, seed 42, descriptive) plotting one-sided `v1` against side-ring median $E/R$, colored by inter-face repetition drift ($\Delta\text{M4}$).
+**S3 Fig. Descriptive two-sided crease symmetry and post-hoc `v1` sensitivity sweep.** (a) Natural-log energy ratios $\ln(E/R)$ across the five native folds for all seven compared methods ($N = 40$ held-out test briefs, 120 box-seed observations per fold side; dashed line marks $E/R = 1$), with vertical display range truncated to $[-4, 3]$ and marginal arrows annotating total out-of-range observations per fold side (508 below $-4$ and 3 above $3$ overall). (b) Post-hoc sensitivity sweep on eight held-out test briefs (seed 42, descriptive; no swept setting was adopted) plotting one-sided `v1` against side-ring median $E/R$, colored by inter-face repetition drift ($\Delta\text{M4}$).
