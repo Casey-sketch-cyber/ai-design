@@ -55,7 +55,7 @@
 1. 新建 Release `paper-figures-v5`，上传三张图的 TIFF、PDF、PNG；更新 `paper/figures/release-assets.csv`（旧行状态改为 `superseded`）和 `paper/submission/CHECKLIST.md` 中的大小与 SHA-256。
 2. 把中文稿中三处“新版柱状图待任务 69 生成；当前链接为旧版图”替换为新 Release 的 PNG 链接：`paper/zh/manuscript-zh.md`（图 3、图 5、S3 Fig）和 `paper/zh/supporting-information-zh.md`（S3 Fig）。改完重建 `paper/zh/manuscript-zh.docx`。
 3. 把 PR #67 中加到 `paper/supporting-information.md` 的表注（S2B、S3A、S3B、S4A、S4C）同步进对应的 `S2_Table.xlsx`、`S3_Table.xlsx`、`S4_Table.xlsx`。`code/dielinediff/paper_supplement.py` 中 S4E 的标题 “Eight-box development-set band-energy decomposition” 改为与 SI 一致的 “Post-hoc eight-box band-energy decomposition”（这八盒是留出测试简报，不是开发集），然后重新生成三个 xlsx。
-4. 任务 66 的 LaTeX 稿基于旧结构，正文重排合入 main 后需要按新 `paper/manuscript.md` 重新转换，包括 16 个编号公式和表格中的粗体、下划线。这一步在本任务合入后另开 PR 做。
+4. LaTeX 稿的重新转换是[任务 70](70-codex-latex-only.md)，在本任务提交后另开分支和 PR 做，本任务不做。
 5. 更新 `docs/PROGRESS.md`。
 
 ## 验收

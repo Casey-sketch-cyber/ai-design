@@ -25,15 +25,17 @@ Claude 已直接修改三处：
 
 补充材料中文阅读版已完成，入口见 [中文阅读目录](../paper/zh/README.md)。2026-12-14 Claude 按作者意见重定 S1 Text 的范围：只保留折痕诊断，模型版本、校验和、配置、运行命令和代码位置移到 [code/README.md](../code/README.md)，见 PR #67。
 
-2026-12-14 Claude 按作者意见重排正文（分支 `claude/paper-restructure`，PR 待建）：改为引言、相关工作、方法、实验、结论五章，方法与指标写成 16 个编号公式；删去摘要中的 `v1` 句和局限性中的“范围边界”等防御性文字；表 1–3 粗体标最佳、下划线标次佳。三张数据图改柱状图交给 Codex，见任务 69。
+2026-12-14 Claude 按作者意见重排正文（分支 `claude/paper-restructure`，PR #68）：改为引言、相关工作、方法、实验、结论五章，方法与指标写成 16 个编号公式；删去摘要中的 `v1` 句和局限性中的“范围边界”等防御性文字；表 1–3 粗体标最佳、下划线标次佳。三张数据图改柱状图交给 Codex，见任务 69。作者随后决定正文只保留 LaTeX 稿，转换交给 Codex，见任务 70。
 
 ## 待办
 
 - [ ] 任务 68：沿用任务 63 的 30 项校验记录，通过作者已登录的 Zenodo 网页保存 Dataset 草稿。30 个分卷与顶层文件已完成本地双哈希核对；正式草稿、预留 DOI、远端校验和稿件回填待完成。[运行记录](DATA_RELEASE_PLAN.md#任务-63-运行记录2026-12-10)
 - [x] Claude：把剩余的 “development-set / 开发集” 改为事后敏感性扫描。（2026-12-14：正文重排时原 3.3 节已删，S1 Data 图注中英文均改为 post-hoc / 事后；`S4_Table.xlsx` 的 E 节标题并入任务 69。）
-- [ ] Codex：`code/dielinediff/paper_supplement.py` 第 379 行生- [ ] Codex：任务 69，Fig 3、Fig 5、S3 Fig 改画柱状图，同步 xlsx 表注和 S4E 标题（已并入原 `paper_supplement.py` 待办）。[任务书](../tasks/69-codex-bar-figures.md)
-- [ ] Codex：正文重排合入 main 后，按新 `paper/manuscript.md` 重新转换 LaTeX 稿（任务 66 的续作，含 16 个公式和表格粗体、下划线）。
-- [ ] Claude：审查合并顺序为 PR #63/#64（Zenodo DOI）→ #66（中文补充材料）→ #67（S1 Text）→ 正文重排 PR → 任务 69。正文重排分支已合并 #64 与 #67 的改动，#67 中对正文的六处 S1 Text 指向已被重写取代。laude：合并任务 60（PR #56），将 Fig 1、Fig 2 图内文字调整为 8 pt 并重新导出。
+- [ ] Codex：任务 69，Fig 3、Fig 5、S3 Fig 改画柱状图，同步 xlsx 表注和 S4E 标题（已并入原 `paper_supplement.py` 待办）。[任务书](../tasks/69-codex-bar-figures.md)
+- [ ] Codex：任务 70，正文只保留 LaTeX 稿：在 PR #65 的模板和脚本基础上把重排后的正文转成 `paper/latex/main.tex`（16 个公式自动编号，表格保留粗体、下划线），比对通过后删除 `paper/manuscript.md` 和 `manuscript.docx`，以后只改 `main.tex`。取代 PR #65。[任务书](../tasks/70-codex-latex-only.md)
+- [ ] Claude：审查合并顺序为 PR #63/#64（Zenodo DOI）→ #66（中文补充材料）→ #67（S1 Text）→ #68（正文重排）→ 任务 69 → 任务 70。#68 已合并 #64 与 #67 的改动，#67 中对正文的六处 S1 Text 指向已被重写取代。任务 70 的 PR 建好后关闭 PR #65。
+- [ ] Claude：审查任务 62 的图件清单、新版 TIFF 自查和 S3 Fig 编号。
+- [x] Claude：合并任务 60（PR #56），将 Fig 1、Fig 2 图内文字调整为 8 pt 并重新导出。
 - [x] Claude：审查并合并任务 58（PR #54）与任务 57（PR #55）。
 - [x] Gemini：正文定稿时核对 S1 Text 的 LPIPS 骨干。（2026-12-14 Claude：S1 Text 已不再描述指标实现，AlexNet v0.1 记在 [code/README.md](../code/README.md)。）当前文字为 VGG，冻结计算使用 `lpips.LPIPS(net="alex", version="0.1")`。 [指标实现](../code/dielinediff/metrics/learned.py)
 - [ ] Claude：审查任务 64（分支 `gemini/chinese-version`）论文中文版及 PR 说明中记录的英文稿疑似格式/措辞小点，以及 Codex 任务 63、65。
@@ -173,6 +175,11 @@ Claude 已直接修改三处：
 ---
 
 ## 工作记录
+
+### 2026-12-14 · Claude · 下达任务 70：正文只保留 LaTeX 稿
+
+- 作者决定正文只要 LaTeX 稿。写了[任务 70](../tasks/70-codex-latex-only.md)：Codex 合并 PR #65 的模板和脚本，把重排后的正文转成 `paper/latex/main.tex`，公式用 `equation` 自动编号，表格保留粗体和下划线。逐段比对通过后，`main.tex` 成为正文唯一来源，删除 `paper/manuscript.md`、`manuscript.docx` 和只为 Word 正文服务的构建文件。S1 Text、cover letter 和中文阅读稿不在范围内。README 的 Codex 指令改为任务 69 → 70 依次做，任务 69 第 4 条改为指向任务 70。
+- 修复：上一条记录提交时把 `docs/PROGRESS.md` 的两条待办拼坏了，丢了“审查任务 62 的图件清单”一条，这次已恢复。
 
 ### 2026-12-14 · Claude · 正文按人工智能论文结构重排，补公式，删防御性文字
 

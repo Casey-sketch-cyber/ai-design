@@ -17,14 +17,20 @@
 
 网页版 Gemini 不能执行命令时：把 `tasks/01-gemini-literature-tree-opc-packaging.md` 和 findInnovation 的 `SKILL.md`、两个模板的内容一起粘贴给它，产出再由你或其他 AI 提交到本仓库。
 
-## 发给 Codex 的指令（任务 69：数据图改柱状图，直接复制）
+## 发给 Codex 的指令（任务 69 → 70，依次做，直接复制）
 
 ```
-请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git ，阅读 AGENTS.md 和 tasks/69-codex-bar-figures.md。
-从分支 claude/paper-restructure 拉出 codex/bar-figures（若该分支已合入 main，就从 main 拉出）。
+请 pull 仓库 https://github.com/Casey-sketch-cyber/ai-design.git ，阅读 AGENTS.md、tasks/69-codex-bar-figures.md 和 tasks/70-codex-latex-only.md。
+按 69、70 的顺序做，每个任务一个分支、一个 PR，不要自己合并。全程用中文。
+
+任务 69：从分支 claude/paper-restructure 拉出 codex/bar-figures（若该分支已合入 main，就从 main 拉出）。
 按正文里 Fig 3、Fig 5 和 S3 Fig 的新图注，把这三张图改画成柱状图：DieLineDiff 用蓝色，其余方法用灰色，误差线为盒级 BCa 95% 置信区间。
 不改图注和任何数字；图中每根柱都要与表 1、表 2 和 S1/S3/S4 Table 对上，核对表附在 PR 里。
-发布 Release paper-figures-v5，更新 release-assets.csv、CHECKLIST 和中文稿里的图件链接。提 PR，不要自己合并。全程用中文。
+发布 Release paper-figures-v5，更新 release-assets.csv、CHECKLIST 和中文稿里的图件链接。
+
+任务 70：任务 69 提交后，从 codex/bar-figures 拉出 codex/latex-only，合并 origin/codex/latex（PR #65）取回模板和编译脚本。
+把重排后的正文转成 PLOS 模板的 paper/latex/main.tex：16 个公式用 equation 环境自动编号，表格保留粗体和下划线，不改文字和数字。
+逐段比对通过后，main.tex 成为正文唯一来源：删除 paper/manuscript.md 和 manuscript.docx，去掉 Word 正文的构建文件和检查项。
 ```
 
 ## 发给 Codex 的指令（任务 67 → 66 → 68，依次做，直接复制）
