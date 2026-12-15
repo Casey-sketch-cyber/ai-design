@@ -4,34 +4,14 @@
 
 ## 当前状态
 
-任务 67 已从原始记录核实统计环境、40 盒分析和主检验 p 值，修订英文稿、中文对应内容及 7 条正式出版来源。作者已指示任务 66 直接开始。任务 68 的正式 Zenodo 草稿已保存，预留 DOI 为 10.5281/zenodo.25077557；网页显示 0/30 个文件，等待浏览器允许选择本地分卷。
-
-目标期刊为 ***PLOS ONE***。2026-12-11 Claude 审查并合并了三个 PR：
-- PR #61：任务 65，PLOS 格式审计，49 项；
-- PR #60：任务 64，中文版；
-- PR #62：任务 63，Zenodo 文件校验和上传脚本。
-
-Claude 已直接修改三处：
-- v1 的非劣效措辞统一为 "does not meet the non-inferiority margin"，涉及 3.3 节和 S1 Text；
-- AI 披露写明了 Claude、Codex、Gemini 三个工具及各自用途；
-- S4B 补了方向表注。
-
-接下来由 Codex 依次执行：
-1. 任务 67：查运行记录，补齐统计报告、舍入、参考文献正式版本、缩写首次出现时的全称；
-2. 任务 66：转为 LaTeX 版；
-3. 任务 68：在作者已登录的浏览器里通过网页上传到 Zenodo，不用令牌，只保存草稿。
-
-任务 62 发布了 8 pt 版的 Fig 1 和 Fig 2；原 Fig 6 已编为 S3 Fig。下载入口见 [论文图件清单](../paper/figures/README.md)。
-
-补充材料中文阅读版已完成，入口见 [中文阅读目录](../paper/zh/README.md)。2026-12-14 Claude 按作者意见重定 S1 Text 的范围：只保留折痕诊断，模型版本、校验和、配置、运行命令和代码位置移到 [code/README.md](../code/README.md)，见 PR #67。
-
-2026-12-14 Claude 按作者意见重排正文（分支 `claude/paper-restructure`，PR #68）：改为引言、相关工作、方法、实验、结论五章，方法与指标写成 16 个编号公式；删去摘要中的 `v1` 句和局限性中的“范围边界”等防御性文字；表 1–3 粗体标最佳、下划线标次佳。三张数据图改柱状图交给 Codex，见任务 69。作者随后决定正文只保留 LaTeX 稿，转换交给 Codex，见任务 70。
+目标期刊为 *PLOS ONE*。PR #68 已重排为五章并增加 16 个公式。任务 69 在此基础上完成三张数据图、S2–S4 和中文稿链接更新，见[图件](../paper/figures/README.md)与[补充表](../paper/supplement/README.md)。
+下一项是任务 70，迁移至单一 LaTeX 正文。任务 68 的 Zenodo 正式草稿已有预留 DOI 10.5281/zenodo.25077557，网页上传仍待完成。
 
 ## 待办
 
 - [ ] 任务 68：沿用任务 63 的 30 项校验记录，通过作者已登录的 Zenodo 网页保存 Dataset 草稿。30 个分卷与顶层文件已完成本地双哈希核对；正式草稿、预留 DOI、远端校验和稿件回填待完成。[运行记录](DATA_RELEASE_PLAN.md#任务-63-运行记录2026-12-10)
 - [x] Claude：把剩余的 “development-set / 开发集” 改为事后敏感性扫描。（2026-12-14：正文重排时原 3.3 节已删，S1 Data 图注中英文均改为 post-hoc / 事后；`S4_Table.xlsx` 的 E 节标题并入任务 69。）
-- [ ] Codex：任务 69，Fig 3、Fig 5、S3 Fig 改画柱状图，同步 xlsx 表注和 S4E 标题（已并入原 `paper_supplement.py` 待办）。[任务书](../tasks/69-codex-bar-figures.md)
+- [x] Codex：任务 69，Fig 3、Fig 5、S3 Fig 改画柱状图，同步 xlsx 表注和 S4E 标题（已并入原 `paper_supplement.py` 待办）。[任务书](../tasks/69-codex-bar-figures.md)
 - [ ] Codex：任务 70，正文只保留 LaTeX 稿：在 PR #65 的模板和脚本基础上把重排后的正文转成 `paper/latex/main.tex`（16 个公式自动编号，表格保留粗体、下划线），比对通过后删除 `paper/manuscript.md` 和 `manuscript.docx`，以后只改 `main.tex`。取代 PR #65。[任务书](../tasks/70-codex-latex-only.md)
 - [ ] Claude：审查合并顺序为 PR #63/#64（Zenodo DOI）→ #66（中文补充材料）→ #67（S1 Text）→ #68（正文重排）→ 任务 69 → 任务 70。#68 已合并 #64 与 #67 的改动，#67 中对正文的六处 S1 Text 指向已被重写取代。任务 70 的 PR 建好后关闭 PR #65。
 - [ ] Claude：审查任务 62 的图件清单、新版 TIFF 自查和 S3 Fig 编号。
@@ -175,6 +155,12 @@ Claude 已直接修改三处：
 ---
 
 ## 工作记录
+
+### 2026-12-14 · Codex · 任务 69，按新图注重绘数据图并同步补充表
+
+- Fig 3、Fig 5、S3 Fig 的 110 根柱、220 个盒级 BCa 区间端点和 26 颗星已逐项核对。图件见 [paper-figures-v5](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v5)。图 5C 的盖面六缝色差依据 S1 Data 逐盒表，S1 Table 没有该列。
+- [S2–S4](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-supplement-v2) 同步五条表注，S4 保留总览，S4E 和 S1 Data 说明改正八盒样本归属。新旧表 2,148 个数值单元格相同。
+- 更新投稿清单和中文稿四个预览链接，重建中文 Word 并检查 15 页。英文正文、图注和实验数据保持不变。
 
 ### 2026-12-14 · Claude · 下达任务 70：正文只保留 LaTeX 稿
 

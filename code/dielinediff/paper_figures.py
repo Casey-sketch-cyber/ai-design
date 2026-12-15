@@ -4,7 +4,7 @@ import argparse
 import csv
 import json
 from itertools import product
-from math import isclose, isfinite
+from math import isclose
 from pathlib import Path
 from statistics import fmean
 
@@ -20,17 +20,13 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 from PIL import Image
 
-from .analysis import step2_stats as _main_frozen_stats
-from .paper_evidence import FOLD_FACES, METHODS, TEST_CASES, _test_index
+from . import paper_evidence as evidence
+from .analysis import step2_k3_stats as k3, step2_stats as stats
 
 
 REPO = Path(__file__).resolve().parents[2]
 ARCHIVE = REPO / "docs" / "experiments" / "E02"
 DIELINEDIFF_BLUE = "#006E9E"
-PLOT_METHODS = METHODS[:7]
-PLOT_LABELS = ("DieLineDiff", "B2", "B2-post", "B2-regional", "B2-regional-M", "SyncMVD", "Paint3D")
-PLOT_COLORS = (DIELINEDIFF_BLUE, "#616A70", "#727B86", "#887A62", "#4E6F62", "#858482", "#76677E")
-PLOT_MARKERS = ("o", "x", "s", "+", "D", "v", "^")
 FIGURE_STYLE = {
     "font.family": "Arial", "font.size": 8.5, "axes.labelsize": 9,
     "axes.titlesize": 9, "xtick.labelsize": 8, "ytick.labelsize": 8,
@@ -43,432 +39,256 @@ FIGURE_STYLE = {
 }
 
 
-_MAIN_INK = "#17252B"
-_MAIN_ACCENT = "#006E9E"
-_MAIN_GRAY = "#585F66"
-_MAIN_GRID = "#DEE5E8"
-_MAIN_STYLE = {
-    **FIGURE_STYLE,
-    "axes.titlesize": 10.5,
-    "axes.labelcolor": _MAIN_INK,
-    "axes.titlecolor": _MAIN_INK,
-    "axes.edgecolor": "#75848C",
-    "axes.linewidth": 0.65,
-    "xtick.labelsize": 8.5,
-    "ytick.labelsize": 8.5,
-    "xtick.color": _MAIN_INK,
-    "ytick.color": _MAIN_INK,
-    "text.color": _MAIN_INK,
-    "legend.fontsize": 8.5,
-}
 _MAIN_METHODS = {
-    "full": ("DieLineDiff", "o", 7.0, True),
-    "b2_regional_m": ("B2-regional-M", "D", 8.0, False),
-    "b2_regional": ("B2-regional", "+", 5.5, False),
-    "b2_post": ("B2-post", "s", 8.0, False),
-    "b2": ("B2", "x", 5.5, False),
-    "b4": ("Paint3D", "^", 6.5, False),
-    "b3": ("SyncMVD", "v", 6.5, False),
+    "full": "DieLineDiff", "b2_regional_m": "B2-regional-M", "b2_regional": "B2-regional",
+    "b2_post": "B2-post", "b2": "B2", "b4": "Paint3D", "b3": "SyncMVD",
 }
-_MAIN_METRICS = (
-    ("non_native_7_sdr", "7-seam SDR ↓"),
-    ("non_native_7_lpips", "7-seam LPIPS ↓"),
-    ("bleed_fill_v2_pct", "M3 bleed fill (%) ↑"),
+_ABLATION_CHANGES = (
+    "Remove circular padding",
+    "MultiDiffusion windows",
+    "One front prompt on the ring",
+    "Clamp bleed buffers to white",
+    "Remove late CMYK projection",
+    "Add StyleAligned sharing",
+    "Restore 3 mm cap gaps",
+    "Harmonic fill only",
+    "No layout terms in cap prompts",
+    "Remove cap texture uplift",
+    "Add SEGA guidance",
+    "Remove margin-sparsity gate",
+    "Word cleanup on un-gated caps",
 )
-_MAIN_RUNTIME = "elapsed_seconds"
+_SDR = ("non_native_7_sdr", "7-seam SDR\n(lower is better)")
+_BLEED = ("bleed_fill_v2_pct", "M3 bleed fill (%)\n(higher is better)")
+_BASELINE_PANELS = (
+    _SDR, ("non_native_7_lpips", "7-seam LPIPS\n(lower is better)"),
+    _BLEED, ("elapsed_seconds", "Runtime (s/box)\n(lower is better)"),
+)
+_ABLATION_PANELS = (_SDR, _BLEED, ("cap_6_delta_e00", "Cap 6-seam ΔE$_{00}$\n(lower is better)"))
+_GRAY = "#91979B"
+_INK = "#232B30"
+_GRID = "#DCE2E5"
 
 
-def _main_stats(archive):
-    return json.loads((archive / "step2-stats.json").read_text(encoding="utf-8"))
+def _estimate(box_values, *, expected=None):
+    """Keep seeds and paired fold sides together when resampling boxes."""
+    mean = fmean(box_values)
+    if expected is not None and not isclose(mean, expected, abs_tol=1e-12):
+        raise ValueError(f"Box mean {mean} disagrees with archived mean {expected}")
+    ci = stats.bca_intervals(box_values, with_hl=False)["mean"]
+    if ci["low"] is None or ci["high"] is None:
+        raise ValueError("Undefined BCa interval")
+    return mean, ci["low"], ci["high"]
 
 
-def _main_absolute_estimates(archive):
-    expected = set(product(_main_frozen_stats.BRIEFS, _main_frozen_stats.SEEDS))
-    metrics = (*[key for key, _ in _MAIN_METRICS], _MAIN_RUNTIME)
-    seen = {method: {} for method in _MAIN_METHODS}
+def _test_estimates(archive, methods, panels):
     with (archive / "results-step2.csv").open(encoding="utf-8", newline="") as stream:
-        for row in csv.DictReader(stream):
-            method = row["method"]
-            if row["cohort"] != "test" or row["variant"] != "preflight" or method not in seen:
-                continue
-            case = row["brief_id"], int(row["seed"])
-            if case not in expected or case in seen[method]:
-                raise ValueError(f"Unexpected or duplicate Step 2 test row: {method}/{case}")
-            numbers = tuple(float(row[metric]) for metric in metrics)
-            if not all(isfinite(number) for number in numbers):
-                raise ValueError(f"Non-finite Step 2 result for {method}/{case}")
-            seen[method][case] = numbers
-
+        index = k3._index(csv.DictReader(stream))
     estimates = {}
-    for method, cases in seen.items():
-        if cases.keys() != expected:
-            raise ValueError(f"Step 2 needs all 40 boxes × 3 seeds for {method}")
-        for i, metric in enumerate(metrics):
-            box_means = [fmean(cases[brief, seed][i] for seed in _main_frozen_stats.SEEDS)
-                         for brief in _main_frozen_stats.BRIEFS]
-            interval = _main_frozen_stats.bca_intervals(box_means, with_hl=False)["mean"]
-            estimates[method, metric] = (fmean(box_means), interval["low"], interval["high"])
+    for method in methods:
+        for metric, _ in panels:
+            values, missing = stats._extract(index, method, metric, "preflight")
+            if missing:
+                raise ValueError(f"Incomplete preflight data for {method}/{metric}: {missing}")
+            estimates[method, metric] = _estimate(values.mean(axis=1))
     return estimates
 
 
-def _main_holm_results(stats, estimates):
-    tests = [*stats["primary"]["tests"], *stats["auxiliary"]["tests"]]
-    holm = {}
-    for metric, _ in _MAIN_METRICS:
-        for method in _MAIN_METHODS:
-            if method == "full":
-                continue
-            matches = [row for row in tests if (row["method"], row["reference"], row["metric"], row["variant"])
-                       == ("full", method, metric, "preflight")]
-            if len(matches) != 1:
-                raise ValueError(f"Expected one archived Holm result for {method}/{metric}")
-            row = matches[0]
-            if row["status"] != "complete" or row["n"] != len(_main_frozen_stats.BRIEFS):
-                raise ValueError(f"Incomplete archived Holm result for {method}/{metric}")
-            if (not isclose(row["method_mean"], estimates["full", metric][0], rel_tol=1e-9)
-                    or not isclose(row["reference_mean"], estimates[method, metric][0], rel_tol=1e-9)):
-                raise ValueError(f"CSV and archived inference disagree for {method}/{metric}")
-            holm[method, metric] = row["wilcoxon_p_holm"]
-    return holm
-
-
-def _main_symbol(method):
-    _, shape, size, highlight = _MAIN_METHODS[method]
-    color = _MAIN_ACCENT if highlight else _MAIN_GRAY
-    return {
-        "marker": shape, "markersize": size, "markeredgewidth": 1.15,
-        "markerfacecolor": color if highlight else "none", "markeredgecolor": color,
-        "color": color, "linestyle": "none",
-    }
-
-
-def _main_interval(axis, low, high, position, *, color, horizontal=True, cap=0.10):
-    if low is None or high is None:
-        return
-    if horizontal:
-        axis.hlines(position, low, high, color=color, linewidth=1.0)
-        axis.vlines((low, high), position - cap, position + cap, color=color, linewidth=0.78)
+def _stars(archive, estimates, *, ablations):
+    """Read adjusted tests for the exact panel endpoint, without refitting a family."""
+    frozen = json.loads((archive / "step2-stats.json").read_text(encoding="utf-8"))
+    if ablations:
+        tests = frozen["ablations"]["tests"]
+        if len(tests) != sum(map(len, k3.ABLATIONS.values())):
+            raise ValueError("Incomplete prespecified ablation family")
     else:
-        axis.vlines(position, low, high, color=color, linewidth=1.0)
-        axis.hlines((low, high), position - cap, position + cap, color=color, linewidth=0.78)
+        tests = [*frozen["primary"]["tests"], *frozen["auxiliary"]["tests"]]
+    stars = set()
+    for method, metric in estimates:
+        if method == "full" or metric == "elapsed_seconds":
+            continue
+        if ablations and metric not in k3.ABLATIONS[method]:
+            continue
+        first, second = (method, "full") if ablations else ("full", method)
+        matches = [row for row in tests if (row["method"], row["reference"], row["metric"], row["variant"])
+                   == (first, second, metric, "preflight")]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one archived comparison for {method}/{metric}")
+        row = matches[0]
+        if (row["status"] != "complete" or row["n"] != len(stats.BRIEFS)
+                or not isclose(row["method_mean"], estimates[first, metric][0])
+                or not isclose(row["reference_mean"], estimates[second, metric][0])):
+            raise ValueError(f"Archived comparison disagrees with plotted boxes: {method}/{metric}")
+        if row["wilcoxon_p_holm"] >= stats.ALPHA:
+            continue
+        if not ablations:
+            direction = 1 if stats.PHYSICAL[metric] == "greater" else -1
+            if direction * row["mean_difference"] <= 0:
+                continue
+        stars.add((method, metric))
+    return stars
+
+
+def _axes(ax, letter, labels, ylabel, ymax, *, rotation=0, heading=""):
+    ax.set_title(f"{letter}   {heading}".rstrip(), loc="left", pad=6, fontweight="bold")
+    ax.set_ylabel(ylabel, labelpad=5)
+    ax.set_xlim(-0.56, len(labels) - 0.44)
+    ax.set_ylim(0, ymax)
+    ax.set_xticks(range(len(labels)), labels, rotation=rotation, rotation_mode="anchor",
+                  ha="right" if rotation else "center")
+    ax.tick_params(axis="x", length=0, pad=5)
+    ax.tick_params(axis="y", length=2.5)
+    ax.yaxis.set_major_locator(MaxNLocator(nbins=5))
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color=_GRID, linewidth=0.55)
+    if labels[0] == "DieLineDiff":
+        ax.get_xticklabels()[0].set(color=DIELINEDIFF_BLUE, weight="bold")
+
+
+def _bars(ax, values, colors, *, offset=0, width=0.66, hatch=None):
+    means, lows, highs = np.asarray(values).T
+    x = np.arange(len(means)) + offset
+    ax.bar(x, means, width, color=colors, hatch=hatch, edgecolor="white", linewidth=0)
+    ax.errorbar(x, means, yerr=[means - lows, highs - means], fmt="none",
+                ecolor=_INK, elinewidth=0.85, capthick=0.85, capsize=2.7, zorder=4)
+
+
+def _comparison(archive, axes, methods, panels, *, ablations):
+    estimates = _test_estimates(archive, methods, panels)
+    stars = _stars(archive, estimates, ablations=ablations)
+    colors = [DIELINEDIFF_BLUE] + [_GRAY] * (len(methods) - 1)
+    for ax, letter, (metric, ylabel) in zip(axes, "ABC" if ablations else "ABCD", panels, strict=True):
+        values = [estimates[method, metric] for method in methods]
+        _axes(ax, letter, list(methods.values()), ylabel, max(v[2] for v in values) * 1.16,
+              rotation=0 if ablations else 30)
+        _bars(ax, values, colors)
+        if ablations:
+            ax.axhline(values[0][0], color=DIELINEDIFF_BLUE, linewidth=1, linestyle=(0, (4, 2)))
+        for i, method in enumerate(methods):
+            if (method, metric) in stars:
+                ax.annotate("*", (i, values[i][2]), xytext=(0, 1), textcoords="offset points",
+                            ha="center", va="bottom", weight="bold", fontsize=9)
 
 
 def figure3(archive):
-    """Plot the archived primary outcomes and per-box runtime."""
-    estimates = _main_absolute_estimates(archive)
-    holm = _main_holm_results(_main_stats(archive), estimates)
-    methods = tuple(_MAIN_METHODS)
-    with mpl.rc_context(_MAIN_STYLE):
-        fig, panels = plt.subplots(2, 2, figsize=(7.42, 5.66))
-        fig.subplots_adjust(left=0.185, right=0.970, top=0.933, bottom=0.169,
-                            wspace=0.36, hspace=0.40)
-        for panel, (metric, title), letter in zip(panels.flat[:3], _MAIN_METRICS, "ABC", strict=True):
-            limits = [estimates[method, metric][bound] for method in methods for bound in (1, 2)]
-            span = max(limits) - min(limits)
-            panel.set_xlim(min(limits) - 0.10 * span, max(limits) + 0.17 * span)
-            panel.set_ylim(len(methods) - 0.45, -0.58)
-            panel.set_yticks(range(len(methods)),
-                             [_MAIN_METHODS[method][0] if letter != "B" else "" for method in methods])
-            panel.tick_params(axis="y", length=0, pad=5)
-            panel.xaxis.set_major_locator(MaxNLocator(nbins=5))
-            panel.set_axisbelow(True)
-            panel.grid(axis="x", color=_MAIN_GRID, linewidth=0.65)
-            panel.set_title(f"{letter}  {title}", loc="left", pad=9, fontweight="bold")
-            for index, method in enumerate(methods):
-                average, low, high = estimates[method, metric]
-                symbol = _main_symbol(method)
-                _main_interval(panel, low, high, index, color=symbol["color"])
-                panel.plot(average, index, **symbol)
-                if holm.get((method, metric), 1.0) < 0.05:
-                    panel.annotate("*", (high, index), xytext=(5, 0), textcoords="offset points",
-                                   va="center_baseline", fontsize=10, color=_MAIN_INK)
-            if letter != "B":
-                tick = panel.get_yticklabels()[0]
-                tick.set_color(_MAIN_ACCENT)
-                tick.set_weight("bold")
-
-        tradeoff = panels[1, 1]
-        tradeoff.set_title("D  Runtime and 7-seam SDR", loc="left", pad=9, fontweight="bold")
-        tradeoff.set_xlabel("Runtime (s/box)")
-        tradeoff.set_ylabel("7-seam SDR")
-        tradeoff.set_axisbelow(True)
-        tradeoff.grid(color=_MAIN_GRID, linewidth=0.65)
-        tradeoff.xaxis.set_major_locator(MaxNLocator(nbins=5))
-        tradeoff.yaxis.set_major_locator(MaxNLocator(nbins=5))
-        x_limits = [estimates[method, _MAIN_RUNTIME][bound] for method in methods for bound in (1, 2)]
-        y_limits = [estimates[method, "non_native_7_sdr"][bound] for method in methods for bound in (1, 2)]
-        x_span, y_span = max(x_limits) - min(x_limits), max(y_limits) - min(y_limits)
-        tradeoff.set_xlim(min(x_limits) - 0.08 * x_span, max(x_limits) + 0.08 * x_span)
-        tradeoff.set_ylim(min(y_limits) - 0.08 * y_span, max(y_limits) + 0.08 * y_span)
-        for method in methods:
-            x, x_low, x_high = estimates[method, _MAIN_RUNTIME]
-            y, y_low, y_high = estimates[method, "non_native_7_sdr"]
-            symbol = _main_symbol(method)
-            _main_interval(tradeoff, x_low, x_high, y, color=symbol["color"], cap=0.18)
-            _main_interval(tradeoff, y_low, y_high, x, color=symbol["color"], horizontal=False, cap=0.9)
-            tradeoff.plot(x, y, **symbol)
-        handles = [Line2D([], [], label=_MAIN_METHODS[method][0], **_main_symbol(method))
-                   for method in methods]
-        handles.append(Line2D([], [], color=_MAIN_INK, marker="$*$", linestyle="none",
-                              label="Holm p < 0.05"))
-        fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.51, 0.02), ncols=4,
-                   frameon=False, handletextpad=0.5, columnspacing=1.4)
+    """Four baseline comparisons in Table 1 column order."""
+    with mpl.rc_context(FIGURE_STYLE):
+        fig, axes = plt.subplots(2, 2, figsize=(7.45, 5.86))
+        fig.subplots_adjust(left=0.104, right=0.985, top=0.945, bottom=0.115,
+                            wspace=0.30, hspace=0.51)
+        _comparison(archive, axes.flat, _MAIN_METHODS, _BASELINE_PANELS, ablations=False)
         return fig
-
-
-_MAIN_ABLATIONS = (
-    ("Ring topology & schedule", (
-        ("a1", "wrap_lb_delta_e00", "L–B ΔE00"),
-        ("a2", "non_native_7_sdr", "7-seam SDR"),
-        ("a2", "elapsed_seconds", "Runtime (s)"),
-        ("a3", "side_clip_score", "Side CLIPScore"),
-    )),
-    ("Bleed continuation", (
-        ("a4", "bleed_fill_v2_pct", "M3 bleed fill (pp)"),
-        ("a4", "d2_white_halo_pct", "White halo (pp)"),
-    )),
-    ("Cap geometry & init.", (
-        ("a7", "cap_6_delta_e00", "Cap 6-seam ΔE00"),
-        ("a8", "top_interior_texture_energy", "Top interior energy"),
-        ("a8", "bottom_interior_texture_energy", "Bottom interior energy"),
-        ("a8", "stripe_index", "v1"),
-    )),
-    ("Prompts & texture uplift", (
-        ("a9", "cap_6_delta_e00", "Cap 6-seam ΔE00"),
-        ("a10", "top_cap_to_ring_texture_ratio", "Top cap-to-ring ratio"),
-        ("a10", "bottom_cap_to_ring_texture_ratio", "Bottom cap-to-ring ratio"),
-        ("a10", "stripe_index", "v1"),
-    )),
-    ("Other components", (
-        ("a5", "oog_pct", "Raw OOG (pp)"),
-        ("a6", "cap_6_delta_e00", "Cap 6-seam ΔE00"),
-        ("a6", "elapsed_seconds", "Runtime (s)"),
-        ("a11", "top_native_edge_energy_0_3", "Top near-fold energy"),
-        ("a11", "elapsed_seconds", "Runtime (s)"),
-        ("a12", "cap_6_lpips", "Cap 6-seam LPIPS"),
-        ("a13", "stripe_index", "v1"),
-    )),
-)
-
-
-def _main_ablation_estimate(index, method, metric):
-    variant = "raw" if metric == "oog_pct" else "preflight"
-    row = index.get((method, metric, variant))
-    if row is None or row["status"] != "complete" or row["n"] != len(_main_frozen_stats.BRIEFS):
-        return None
-    center = row["mean_difference"]
-    low = row["bca_95"]["mean"]["low"]
-    high = row["bca_95"]["mean"]["high"]
-    if None in (center, low, high):
-        return None
-    direction = row["expected_ablation_minus_full"]
-    rank = row["rank_biserial_at_zero"]
-    sign = {None: 1, "increase": 1, "decrease": -1}[direction]
-    if rank is not None and not -1.0 <= rank <= 1.0:
-        raise ValueError(f"Invalid archived rank-biserial correlation: {method}/{metric}")
-    effect = sign * rank if rank is not None else None
-    return (center, low, high), effect, row["wilcoxon_p_holm"], direction
-
-
-def _main_number(value, *, signed=False):
-    formatted = f"{value:+.3g}" if signed else f"{value:.3g}"
-    return formatted.replace("-", "−")
 
 
 def figure5(archive):
-    """Align directed effects to worsening and retain the raw sign for two-sided endpoints."""
-    index = {(row["method"], row["metric"], row["variant"]): row
-             for row in _main_stats(archive)["ablations"]["tests"]
-             if row["reference"] == "full"}
-    positions = []
-    offset = 0
-    for label, rows in _MAIN_ABLATIONS:
-        positions.append((offset, label, True, None))
-        offset += 1.00
-        for method, metric, name in rows:
-            positions.append((offset, f"{method.upper()}  {name}", False,
-                              _main_ablation_estimate(index, method, metric)))
-            offset += 1.00
-        offset += 0.27
-    with mpl.rc_context(_MAIN_STYLE):
-        fig = plt.figure(figsize=(7.42, 8.55))
-        grid = fig.add_gridspec(1, 3, width_ratios=(2.20, 2.98, 2.17), wspace=0.045,
-                               left=0.044, right=0.974, top=0.930, bottom=0.125)
-        labels = fig.add_subplot(grid[0, 0])
-        forest = fig.add_subplot(grid[0, 1], sharey=labels)
-        values = fig.add_subplot(grid[0, 2], sharey=labels)
-        labels.set_axis_off()
-        values.set_axis_off()
-        forest.spines["left"].set_visible(False)
-        forest.tick_params(left=False, labelleft=False, axis="y")
-        forest.set_ylim(offset - 0.30, -0.6)
-        forest.set_xlim(-1, 1)
-        forest.set_xticks((-1, -0.5, 0, 0.5, 1), ("−1", "−0.5", "0", "0.5", "1"))
-        forest.set_xlabel("Rank-biserial r", labelpad=7)
-        forest.set_axisbelow(True)
-        forest.grid(axis="x", color=_MAIN_GRID, linewidth=0.65)
-        forest.axvline(0, color="#697881", linewidth=0.85)
-        labels.set_title("Ablation and endpoint", loc="left", pad=12, fontweight="bold")
-        values.set_title("Original Δ [95% BCa CI]", loc="left", pad=12, fontweight="bold")
-
-        for position, label, heading, result in positions:
-            if heading:
-                for axis in (labels, forest, values):
-                    axis.axhspan(position - 0.42, position + 0.42, color="#EFF3F4", linewidth=0, zorder=-2)
-                labels.text(0.018, position, label, ha="left", va="center", fontsize=9, fontweight="bold")
-                continue
-            labels.text(0.024, position, label, ha="left", va="center")
-            if result is None:
-                values.text(0.030, position, "Unavailable", ha="left", va="center")
-                continue
-            native, effect, p, direction = result
-            significant = p is not None and p < 0.05
-            if effect is None:
-                forest.text(0, position, "Undefined r",
-                            ha="center", va="center", fontsize=8, color=_MAIN_GRAY,
-                            bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0})
-            else:
-                marker = "D" if direction is None else "o"
-                color = "#75496E" if direction is None else _MAIN_ACCENT
-                forest.plot(effect, position, marker=marker, linestyle="none",
-                            clip_on=False, markersize=4.6, markeredgecolor=color, markeredgewidth=1.0,
-                            markerfacecolor=color if significant else "white")
-            values.text(0.025, position,
-                        f"{_main_number(native[0], signed=True)} [{_main_number(native[1])}, {_main_number(native[2])}]",
-                        ha="left", va="center", fontsize=8.25)
-        legend = (
-            Line2D([], [], color=_MAIN_ACCENT, marker="o", markersize=5, linestyle="none",
-                   label="Directed endpoint (+ = worse)"),
-            Line2D([], [], color="#75496E", marker="D", markersize=5, linestyle="none",
-                   label="two-sided endpoint (raw sign)"),
-        )
-        fig.legend(handles=legend, loc="lower center", bbox_to_anchor=(0.51, 0.035),
-                   ncols=2, frameon=False, handletextpad=0.5, columnspacing=1.5)
-        fig.text(0.51, 0.022, "Filled: Holm p < 0.05    Open: Holm p ≥ 0.05",
-                 ha="center", va="center", fontsize=8)
+    """Plot absolute outcomes, with a DieLineDiff reference for each endpoint."""
+    methods = {"full": "DieLineDiff", **{key: key.upper() for key in k3.ABLATIONS}}
+    with mpl.rc_context(FIGURE_STYLE):
+        fig, axes = plt.subplots(3, 1, figsize=(7.45, 7.80))
+        fig.subplots_adjust(left=0.103, right=0.985, top=0.963, bottom=0.205, hspace=0.44)
+        _comparison(archive, axes, methods, _ABLATION_PANELS, ablations=True)
+        fig.add_artist(Line2D([0.036, 0.975], [0.153, 0.153], color=_GRID, linewidth=0.8))
+        for i, change in enumerate(_ABLATION_CHANGES):
+            column, row = divmod(i, 7)
+            x, y = 0.107 + 0.45 * column, 0.128 - 0.018 * row
+            fig.text(x, y, f"A{i + 1}", weight="bold", va="center")
+            fig.text(x + 0.043, y, change, va="center")
         return fig
 
 
-def _read_crease_rows(path):
-    with path.open(encoding="utf-8", newline="") as stream:
-        return list(csv.DictReader(stream))
+def _blur_estimates(archive):
+    index = evidence._test_index(evidence._read_csv(archive / "two-sided-test.csv"))
+    summary = evidence._read_csv(archive / "paper-evidence" / "two-sided-summary.csv")
+    means = {(row["method"], row["group"]): float(row["b_box_mean_blur_rate"]) * 100
+             for row in summary if row["group"] in ("ring_8", "cap_2")}
+    estimates = {}
+    for group, sides in (("ring_8", evidence.RING_SIDES), ("cap_2", evidence.CAP_SIDES)):
+        estimates[group] = []
+        for method in _MAIN_METHODS:
+            # S4A aggregation B thresholds each seed before averaging within a box.
+            boxes = []
+            for brief in stats.BRIEFS:
+                flags = [index[method][brief, seed, *side]["blurred"]
+                         for side in sides for seed in stats.SEEDS]
+                if "" in flags:
+                    raise ValueError(f"Undefined blur indicator: {method}/{brief}/{group}")
+                boxes.append(100 * fmean(flag == "True" for flag in flags))
+            estimates[group].append(_estimate(boxes, expected=means[method, group]))
+    return estimates
 
 
-def _fold_boxes(fig, spec, archive):
-    source = _test_index(_read_crease_rows(archive / "two-sided-test.csv"))
-    values = {}
-    for method in PLOT_METHODS:
-        for fold, faces in FOLD_FACES.items():
-            for face in faces:
-                rows = [source[method][(*case, fold, face)] for case in TEST_CASES]
-                energy = np.asarray([float(row["energy_ratio"]) for row in rows])
-                if not np.all(np.isfinite(energy) & (energy > 0)):
-                    raise ValueError(f"S3 Fig requires finite positive archived E/R: {method}/{fold}/{face}")
-                values[method, fold, face] = np.log(energy)
-    offsets = np.linspace(-0.54, 0.54, len(PLOT_METHODS))
-    faces_at = np.array([0.0, 1.46])
-    bound_low, bound_high = -4.0, 3.0
-    previous = None
-    for column, (fold, faces) in enumerate(FOLD_FACES.items()):
-        ax = fig.add_subplot(spec[0, column], sharey=previous)
-        if previous is None:
-            previous = ax
-        ax.set_axisbelow(True)
-        ax.grid(axis="y", color="#DFE3E6", linewidth=0.55)
-        ax.axhline(0, ls=(0, (3, 2)), color="#222B30", lw=0.85, zorder=1)
-        for method, color, marker, offset in zip(PLOT_METHODS, PLOT_COLORS, PLOT_MARKERS, offsets, strict=True):
-            series = [values[method, fold, face] for face in faces]
-            ax.boxplot(
-                series, positions=faces_at + offset, widths=0.135, manage_ticks=False,
-                patch_artist=True, whis=1.5, showcaps=False,
-                boxprops={"facecolor": mpl.colors.to_rgba(color, 0.21), "edgecolor": color, "linewidth": 0.68},
-                medianprops={"color": color, "linewidth": 0.85},
-                whiskerprops={"color": color, "linewidth": 0.6},
-                flierprops={"marker": ".", "markersize": 1.2, "markeredgecolor": color, "alpha": 0.40},
-            )
-            ax.scatter(faces_at + offset, [np.median(a) for a in series], marker=marker,
-                       color=color, s=7 if method != "full" else 10, linewidths=0.6, zorder=4)
-        ax.set_title(fold.replace("-", "–"), fontweight="bold", pad=17)
-        ax.set_xticks(faces_at, faces)
-        ax.set_xlim(-0.70, 2.16)
-        ax.set_ylim(bound_low, bound_high)
-        ax.set_yticks((-4, -3, -2, -1, 0, 1, 2, 3))
-        ax.tick_params(axis="x", length=0, pad=14)
-        for position, face in zip(faces_at, faces, strict=True):
-            side_values = np.concatenate([values[method, fold, face] for method in PLOT_METHODS])
-            for count, y, symbol, alignment in (
-                (np.count_nonzero(side_values < bound_low), -0.022, "↓", "top"),
-                (np.count_nonzero(side_values > bound_high), 1.022, "↑", "bottom"),
-            ):
-                if count:
-                    ax.text(position, y, f"{symbol}{count}", transform=ax.get_xaxis_transform(),
-                            ha="center", va=alignment, fontsize=8, color="#3F494F")
-        if column:
-            ax.tick_params(axis="y", left=False, labelleft=False)
-            ax.spines["left"].set_visible(False)
-        else:
-            ax.set_ylabel("ln(E/R)")
-    legend = [Line2D([], [], ls="none", marker=marker, ms=5, color=color, label=label)
-              for label, color, marker in zip(PLOT_LABELS, PLOT_COLORS, PLOT_MARKERS, strict=True)]
-    fig.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.54, 0.995), ncol=7,
-               borderaxespad=0.0, handletextpad=0.32, columnspacing=0.82, frameon=False)
+def _sweep_estimates(archive):
+    """Reconstruct the eight box values for each published S4E mean and its BCa interval."""
+    configs = evidence.B2_CONFIGS
+    summary = evidence._read_csv(archive / "paper-evidence" / "route-b2-band-decomposition.csv")
+    if (tuple(row["configuration"] for row in summary) != configs or
+            any((row["analysis"], row["seed"], row["n_boxes"], row["n_ring_side_observations"])
+                != ("descriptive", "42", "8", "64") for row in summary)):
+        raise ValueError("S3 Fig requires the archived eight-box sweep")
+    boxes = tuple(product(evidence.B2_BRIEFS, ("42",)))
+    scores = evidence._b2_index(
+        (r for r in evidence._read_csv(archive / "route-b2-screen-quality.csv")
+         if (r["cohort"], r["variant"]) == ("test", "preflight")),
+        ("method", "brief_id", "seed"), set(product(configs, evidence.B2_BRIEFS, ("42",))),
+        "route-b2-screen-quality.csv",
+    )
+    folds = evidence._b2_index(
+        (r for r in evidence._read_csv(archive / "route-b2-screen.csv")
+         if r["kind"] == "fold" and r["config"] != "c1a"),
+        ("config", "brief_id", "seed", "fold", "face"),
+        {(config, *box, *side) for config in configs for box in boxes for side in evidence.RING_SIDES},
+        "route-b2-screen.csv",
+    )
+    v1, changes = [], {"R": [], "E": []}
+    for row in summary:
+        config = row["configuration"]
+        scores_by_box = [float(scores[config, *box]["stripe_index"]) for box in boxes]
+        v1.append(_estimate(scores_by_box, expected=float(row["v1_mean"])))
+        if config in ("zero", "L2_only_e50"):
+            continue
+        for band in changes:
+            field = f"{band}_rms"
+            paired = [100 * fmean(float(folds[config, *box, *side][field]) /
+                                  float(folds["zero", *box, *side][field]) - 1
+                                  for side in evidence.RING_SIDES) for box in boxes]
+            changes[band].append(_estimate(paired, expected=100 * float(row[f"delta_{band.lower()}_rms_mean"])))
+    return v1, changes
 
 
-def _tradeoff(fig, box, archive):
-    rows = _read_crease_rows(archive / "paper-evidence" / "route-b2-band-decomposition.csv")
-    if (len(rows) != 10 or len({row["configuration"] for row in rows}) != 10
-            or any((row["analysis"], row["seed"], row["n_boxes"], row["n_ring_side_observations"])
-                   != ("descriptive", "42", "8", "64") for row in rows)):
-        raise ValueError("S3 Fig panel b needs the archived Task 49 eight-box descriptive results")
-    shape = {"zero": "o", "L1": "D", "L3": "^", "L2": "s"}
-    labels = {"zero": "Unguided", "L1": "Steps 8–29", "L3": "8–29 + endpoint", "L2": "Endpoint only"}
-    band = box.subgridspec(1, 3, width_ratios=(5.7, 0.17, 1.85), wspace=0.42)
-    ax = fig.add_subplot(band[0])
-    scale = mpl.colors.Normalize(vmin=0, vmax=max(float(row["delta_m4_mean"]) for row in rows))
-    colormap = mpl.colormaps["cividis"]
-    points = [tuple(float(row[field]) for field in ("v1_mean", "energy_ratio_median", "delta_m4_mean"))
-              for row in rows]
-    if not np.isfinite(points).all():
-        raise ValueError("Non-finite archived values in S3 Fig panel b")
-    for row, (v1, ratio, drift) in zip(rows, points, strict=True):
-        key = row["configuration"].split("_", 1)[0]
-        ax.scatter(v1, ratio, s=37, marker=shape[key], color=colormap(scale(drift)), edgecolors="#21272A",
-                   linewidths=0.7, zorder=3)
-    v1_values, ratios, _ = zip(*points, strict=True)
-    xpad = (max(v1_values) - min(v1_values)) * 0.075
-    ypad = (max(1.0, max(ratios)) - min(ratios)) * 0.11
-    ax.set_xlim(min(v1_values) - xpad, max(v1_values) + xpad)
-    ax.set_ylim(min(ratios) - ypad, max(1.0, max(ratios)) + ypad)
-    ax.set_xlabel("One-sided strip v1")
-    ax.set_ylabel("Median ring E/R")
-    ax.set_title("8 boxes, seed 42, descriptive", loc="left", pad=6)
-    ax.grid(color="#DFE3E6", linewidth=0.55)
-    ax.set_axisbelow(True)
-    ax.axhline(1.0, ls=(0, (3, 2)), color="#434C50", lw=0.75)
-    colorbar = fig.colorbar(mpl.cm.ScalarMappable(norm=scale, cmap=colormap), cax=fig.add_subplot(band[1]),
-                           ticks=(0.00, 0.01, 0.02), format="%.2f")
-    colorbar.solids.set_rasterized(False)
-    colorbar.solids.set_edgecolor("face")
-    colorbar.set_label("ΔM4", labelpad=4)
-    colorbar.outline.set_linewidth(0.6)
-    legend = fig.add_subplot(band[2])
-    legend.set_axis_off()
-    legend.legend(handles=[
-        Line2D([], [], ls="none", marker=shape[key], ms=5, markerfacecolor="#E3E8EA",
-               markeredgecolor="#222B30", label=label) for key, label in labels.items()
-    ], loc="center left", bbox_to_anchor=(0.04, 0.5), frameon=False, borderaxespad=0, handletextpad=0.45)
-    return ax
+def _paired_bars(ax, first, second, labels, colors):
+    _bars(ax, first, colors, offset=-0.18, width=0.33)
+    _bars(ax, second, colors, offset=0.18, width=0.33, hatch="////")
+    handles = [Patch(facecolor=_GRAY, edgecolor="white", hatch=hatch, label=label)
+               for label, hatch in zip(labels, (None, "////"), strict=True)]
+    ax.legend(handles=handles, loc="lower right", bbox_to_anchor=(1, 1.017), frameon=False,
+              borderaxespad=0, ncol=2, handletextpad=0.45, columnspacing=1.3)
 
 
 def figure6(archive):
-    fig = plt.figure(figsize=(7.45, 5.42))
-    grid = fig.add_gridspec(2, 5, left=0.10, right=0.97, bottom=0.12, top=0.85,
-                           hspace=0.57, wspace=0.14, height_ratios=(1.25, 1.0))
-    _fold_boxes(fig, grid, archive)
-    tradeoff = _tradeoff(fig, grid[1, :], archive)
-    fig.text(0.018, 0.890, "a", fontweight="bold", fontsize=11)
-    fig.text(0.018, tradeoff.get_position().y1 + 0.018, "b", fontweight="bold", fontsize=11)
-    return fig
+    """S3 Fig: compare fold sides, then show the separate post-hoc sweep."""
+    blur = _blur_estimates(archive)
+    v1, changes = _sweep_estimates(archive)
+    configs = evidence.B2_CONFIGS
+    with mpl.rc_context(FIGURE_STYLE):
+        fig, (a, b, c) = plt.subplots(3, 1, figsize=(7.45, 8.55))
+        fig.subplots_adjust(left=0.107, right=0.982, top=0.960, bottom=0.171, hspace=0.51)
+        _axes(a, "A", list(_MAIN_METHODS.values()), "Blur rate (%)\n(lower is better)", 100,
+              heading="Blur across 40 held-out boxes")
+        _paired_bars(a, blur["ring_8"], blur["cap_2"], ("Side panels (8 fold sides)", "Caps (2 fold sides)"),
+                     [DIELINEDIFF_BLUE] + [_GRAY] * 6)
+        _axes(b, "B", configs, "Mean v1\n(lower is better)", 1.08 * max(v[2] for v in v1),
+              heading="Sensitivity sweep on eight held-out boxes (seed 42)", rotation=27)
+        _bars(b, v1, _GRAY)
+        _axes(c, "C", configs[1:-1], "RMS change (%)\n(increase vs. control)",
+              1.08 * max(v[2] for series in changes.values() for v in series),
+              heading="Paired changes on the same eight boxes", rotation=27)
+        _paired_bars(c, changes["R"], changes["E"], ("Reference band (R)", "Near-crease band (E)"), _GRAY)
+        fig.text(0.5, 0.068, "Error bars show box-level BCa 95% confidence intervals.", ha="center", fontsize=8)
+        fig.text(0.5, 0.044, "zero = no guidance. L1 applies guidance at steps 8–29, L2 at the endpoint and L3 at both.",
+                 ha="center", fontsize=8)
+        fig.text(0.5, 0.023, "c = constant, r = ramp, p = peak, e = endpoint, vonly = valley only (gains in hundredths).",
+                 ha="center", fontsize=8)
+        return fig
 
 
 def _layout_rect(ax, coords, color, label=None, **kwargs):

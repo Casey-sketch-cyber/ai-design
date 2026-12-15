@@ -5,7 +5,6 @@ import csv
 import hashlib
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -18,19 +17,8 @@ sys.path.insert(0, str(PAPER.parent / "code"))
 from dielinediff import paper_supplement
 
 
-def markdown_section(source, heading, next_heading):
-    start = re.search(rf"^{re.escape(heading)}\b", source, re.MULTILINE)
-    if not start:
-        raise ValueError(f"Missing section: {heading}")
-    content = source[start.start():]
-    end = re.search(rf"^{re.escape(next_heading)}\b", content, re.MULTILINE)
-    if not end:
-        raise ValueError(f"Missing section after {heading}: {next_heading}")
-    return content[:end.start()].strip().removesuffix("---").rstrip()
-
-
 def write_text(source, destination, pandoc):
-    section = markdown_section(source, "## S1 Text", "## S1 Table")
+    section = paper_supplement.markdown_section(source, "## S1 Text", "## S1 Table")
     subprocess.run(
         [pandoc, "--from=markdown", "--to=docx", "--shift-heading-level-by=-1",
          "--output", str(destination)],
@@ -39,32 +27,10 @@ def write_text(source, destination, pandoc):
     )
 
 
-def spreadsheet_text(value):
-    # The overview uses only inline code, emphasis, math variables and powers of ten.
-    value = re.sub(r"10\^\{(-?\d+)\}", r"10^\1", value)
-    return value.replace(r"\times", "×").translate(str.maketrans("", "", "$*`"))
-
-
 def write_table(source, destination):
-    overview = markdown_section(source, "### S4 Overview", "### S4A")
-    title, *lines = overview.splitlines()
-    header, divider, *rows = [
-        [spreadsheet_text(cell.strip()) for cell in line.strip("|").split("|")]
-        for line in lines if line.startswith("|")
-    ]
-    if not all(re.fullmatch(r":?-+:?", cell) for cell in divider):
-        raise ValueError("Missing S4 Overview table header")
-    for row in rows:
-        # These three printed estimates are scalar numbers. The other cells carry
-        # paired medians or intervals and retain their printed precision.
-        for column in (1, 2, 3):
-            if row[column]:
-                row[column] = float(row[column])
-    note, = [spreadsheet_text(line) for line in lines if line.startswith("*Notes:*")]
-    sections = [paper_supplement.Section(spreadsheet_text(title[4:]), header, rows, note)]
-    sections.extend(paper_supplement._s4(PAPER.parent / paper_supplement.ARCHIVE))
+    sections = paper_supplement._s4(PAPER.parent / paper_supplement.ARCHIVE, source)
     paper_supplement._write_workbook(
-        destination, "S4 Table. One-sided and two-sided crease measures and band-energy decomposition", sections
+        destination, paper_supplement.S4_TITLE, sections
     )
 
 
