@@ -1,18 +1,18 @@
 # DieLineDiff 论文图件
 
-图号按正文首次引用的顺序排列。图件下载地址、字节数和 SHA-256 见 [发布清单](release-assets.csv)，选盒、裁块、缝位坐标与源图哈希见 [素材回执](native-figures-manifest.json)。 [Fig 1–2 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-claude-v2) · [Fig 5 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v3) · [S3 Fig Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v4) · [其余图件 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v2)
+图号按正文首次引用的顺序排列。图件下载地址、字节数和 SHA-256 见 [发布清单](release-assets.csv)，选盒、裁块、缝位坐标与源图哈希见 [素材回执](native-figures-manifest.json)。 [Fig 1–2 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-claude-v2) · [Fig 3、Fig 5、S3 Fig Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v5) · [其余图件 Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v2)
 
 | 图件 | 内容 | 下载 |
 | --- | --- | --- |
 | Fig 1 | 刀版结构、折叠效果和原像素对比 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig1.tif) · [可编辑 PPTX](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/fig1.pptx) |
 | Fig 2 | DieLineDiff 方法流程 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig2.tif) · [可编辑 PPTX](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/fig2.pptx) |
 | Fig 1 素材 | 同盒预检整版、白翼展示版、同位裁块与折叠渲染 | [素材说明](fig1-assets/README.md) · [ZIP](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig1-assets.zip) |
-| Fig 3 | 七方法主结果与耗时 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig3.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig3.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig3.png) |
+| Fig 3 | 七方法主结果与耗时 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/Fig3.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/Fig3.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/Fig3.png) |
 | Fig 4 | 四盒五方法原像素比较 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig4.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig4.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig4.png) |
-| Fig 5 | A1–A13 配对效应量 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v3/Fig5.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v3/Fig5.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v3/Fig5.png) |
+| Fig 5 | 单因素消融对接缝和出血的影响 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/Fig5.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/Fig5.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/Fig5.png) |
 | S1 Fig | 刀版与环带、盖面坐标配准 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S1_Fig.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S1_Fig.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S1_Fig.png) |
 | S2 Fig | TEST 扩展案例与压力测试原像素比较 | TEST [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_TEST.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_TEST.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_TEST.png) · 压力 [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_Stress.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_Stress.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_Stress.png) |
-| S3 Fig | 双侧折线分布与 8 盒带能量权衡 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v4/S3_Fig.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v4/S3_Fig.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v4/S3_Fig.png) |
+| S3 Fig | 折线侧模糊率与八盒事后敏感性分析 | [TIFF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/S3_Fig.tif) · [PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/S3_Fig.pdf) · [PNG](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/S3_Fig.png) |
 
 ## Fig 1–2 的 TIFF 投稿自查
 
@@ -27,9 +27,9 @@
 
 ## 数据图口径
 
-- Fig 3 使用 TEST preflight 的 40 盒 × 三个种子。先在盒内平均种子，点为 40 盒均值，线为按盒重采样的 95% BCa 区间。前三个面板的星号来自 STEP2 对应方法的归档 Holm 校正结果，耗时散点同时展示两个轴的盒级区间。 [逐盒结果](../../docs/experiments/E02/results-step2.csv) · [统计归档](../../docs/experiments/E02/step2-stats.json)
-- Fig 5 的横轴为 STEP2 归档的配对秩双列相关 `r ∈ [−1, 1]`。圆点按预设的恶化方向对齐，正值表示消融后变差。菱形为 A6 盖缝 ΔE00、A10 两个盖环能量比和 A11 贴折能量，采用 Ablation 减 DieLineDiff 的原始符号，图例标为 “two-sided endpoint”。两类标记均以实心表示 Wilcoxon 的 Holm `p < 0.05`，空心表示 `p ≥ 0.05`。右列给出 Ablation 减 DieLineDiff 的原单位均值差及其 95% BCa 区间。A5 的 OOG 用 raw，其余用 preflight。 [统计归档](../../docs/experiments/E02/step2-stats.json)
-- S3 Fig 原为 Fig 6。图内仅使用面板标记，v4 的 TIFF、PDF、PNG 与 v2 的三个原文件逐字节一致。面板 a 使用七个主方法的 TEST 折侧数据，每方法×折线×侧各 120 个盒×种子。ln(E/R) 的箱体、须和离群值仍从完整观测计算，显示范围为 [−4, 3]。边缘箭头的数字合计该折侧七个方法落在相应界外的观测，共 508 个低于 −4、3 个高于 3。面板 b 展示原八盒描述性散点，横轴 v1、纵轴环带八侧 E/R 中位数、色阶 ΔM4。 [TEST 折侧归档](../../docs/experiments/E02/two-sided-test.csv) · [八盒带能量分解](../../docs/experiments/E02/paper-evidence/route-b2-band-decomposition.csv)
+- Fig 3 对比七种方法的七缝 SDR、七缝 LPIPS、双准则出血填充率和每盒耗时。Fig 5 对比完整方法与 13 个单因素变体，虚线标出完整方法的均值。两图均以 40 份留出简报为单位，先平均每盒的三个种子，再计算均值和盒级 BCa 95% 区间。[逐盒结果](../../docs/experiments/E02/results-step2.csv)
+- 星号取自[已归档的 Holm 校正结果](../../docs/experiments/E02/step2-stats.json)。Fig 3 只标出前三项指标显著较差的基线。Fig 5 只标预设检验中对应指标的显著差异，盖面六缝色差取自逐盒数据的 `cap_6_delta_e00` 列。
+- S3 Fig A 在每次观测上判断 `E/R < 0.5`，再按盒平均，分别报告八个侧面折线侧和两个盖面折线侧的比例（S4A 的 B 口径）。B、C 只使用八份留出简报和种子 42，比较引导方案的 `v1` 与配对纹理幅度变化。[折线侧观测](../../docs/experiments/E02/two-sided-test.csv) · [事后扫描](../../docs/experiments/E02/paper-evidence/route-b2-band-decomposition.csv)
 - S1 Fig 用冻结 RTE 几何绘制 1280 × 1024 环带及 2× 紧贴盖面画布。条纹代表环带缓冲或贴合盖面的冻结侧条，四个侧面共享配色和标签。 [坐标配准来源](../../docs/experiments/E02/REPORT.md) · [盖面几何来源](../../docs/experiments/E02/CAPGEOM.md)
 
 ## 原像素比较与 Fig 1 素材

@@ -216,7 +216,7 @@ $$d = \left\lvert \ln \frac{E}{R} \right\rvert, \qquad (16)$$
 *注*：粗体为每项指标的最佳值，下划线为次佳值。星号表示该基线显著劣于 DieLineDiff（Holm 校正的配对 Wilcoxon 检验，$p < 0.05$，$N = 40$）；`B2-regional-M` 的次要指标未做检验。经 `preflight` 后，所有方法的翼片图案边缘泄漏均为 0.0%（**S1 Table**）。
 
 【图 3：**留出测试集上的接缝、出血与耗时比较（$N = 40$ 份简报）。** （A）七缝 SDR（越低越好）。（B）七缝 LPIPS（越低越好）。（C）双准则出血填充率 `M3`（越高越好）。（D）在一张 RTX 3090 上的每盒耗时（越低越好）。柱高为 40 个纸盒的均值（每盒先对三个种子取平均），DieLineDiff 为彩色，基线为灰色；误差线为盒级 BCa 95% CI。星号表示该基线显著劣于 DieLineDiff（Holm 校正的 Wilcoxon 检验，$p < 0.05$）。】
-> 图件链接：新版柱状图待任务 69 生成；当前链接为旧版散点图 [Release PNG 预览（paper-figures-v2）](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig3.png)
+> 图件链接：[Release PNG 预览（paper-figures-v5）](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/Fig3.png)
 
 多视角三维纹理生成会破坏纸盒接缝，也无法填充平面出血。`Paint3D` 与 `SyncMVD` 的七缝 SDR 分别为 8.06 与 17.19，约为 DieLineDiff 的四倍和九倍（**图 4**、**S2 Fig**）。由于三维投影没有平面出血区域，它们的出血填充率降到 33.2% 和 6.5%。跨接缝边缘连续性呈现同样的规律：DieLineDiff 的 `M2` 为 0.310，任何基线都不超过 0.115。DieLineDiff 的速度也约为两个三维方法的两倍（每盒 54.7 s，对比 105.7 s 与 110.2 s）。
 
@@ -252,7 +252,7 @@ DieLineDiff 在一个指标上表现较差，即单侧折痕指数 `v1`：它的
 *注*：粗体为两个均值中较好者。位移为消融减 DieLineDiff。顶盖/侧环纹理比是顶盖纹理能量除以侧面纹理能量，接近 1 表示盖面与侧面同样细致。结论：*保留*，该组件属于 DieLineDiff，去掉它会损害目标指标；*排除*，该候选附加模块有害或无益，不予采用；*中性*，无显著效应；*局部*，效应仅出现在该组件起作用的纸盒上。**S3 Table** 给出每组消融的全部检验指标。
 
 【图 5：**留出测试集上的消融结果（$N = 40$ 份简报）。** （A）七缝 SDR（越低越好）。（B）双准则出血填充率 `M3`（越高越好）。（C）盖面六缝 $\Delta E_{00}$（越低越好）。每根柱为 DieLineDiff（彩色）或某一单因素消融 `A1`–`A13`（灰色）在 40 个纸盒上的均值；误差线为 BCa 95% CI，虚线标示 DieLineDiff 的数值。星号表示在预设消融检验中经 Holm 校正后与 DieLineDiff 差异显著（**S3 Table**）。】
-> 图件链接：新版柱状图待任务 69 生成；当前链接为旧版森林图 [Release PNG 预览（paper-figures-v3）](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v3/Fig5.png)
+> 图件链接：[Release PNG 预览（paper-figures-v5）](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/Fig5.png)
 
 在盖面阶段内部，紧贴冻结侧环、高频初始化与纹理增强各有作用。在盖面周围恢复 3 mm 间隙（`A7`）使盖面接缝色阶增加一倍以上，从 5.29 升至 11.17 $\Delta E_{00}$。只用谐波填充初始化盖面（`A8`）使盖面内部纹理损失约五分之四，`v1` 从 1.455 升至 1.834。去掉纹理增强（`A10`）后，顶盖只保留侧面纹理的 74%，而完整方法为 105%。不含版式词的盖面提示词（`A9`）对盖面接缝的影响较小但一致（+0.17 $\Delta E_{00}$）。
 
@@ -366,4 +366,4 @@ Zenodo 已为基准数据与复现代码预留 DOI [10.5281/zenodo.25077557](htt
 > 图件链接：[TEST 板 Release PNG 预览（paper-figures-v2）](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_TEST.png) · [压力测试板 Release PNG 预览（paper-figures-v2）](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S2_Fig_Stress.png)
 
 【S3 Fig：**折痕诊断。** （A）七个对比方法在侧面折线侧与盖面折线侧上的模糊折线侧比例（$E/R < 0.5$；$N = 40$ 份留出简报）。（B、C）在八份留出简报上的事后 `v1` 敏感性扫描（种子 42；未采用任何扫描设置）。（B）无引导对照、八种引导方案与仅端点对照的平均 `v1`。（C）八种方案下参考带（$R$）与近折痕带（$E$）纹理幅度均方根的配对变化。】
-> 图件链接：新版柱状图待任务 69 生成；当前链接为旧版图 [Release PNG 预览（paper-figures-v4）](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v4/S3_Fig.png)
+> 图件链接：[Release PNG 预览（paper-figures-v5）](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/S3_Fig.png)

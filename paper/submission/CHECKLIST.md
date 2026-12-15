@@ -45,10 +45,10 @@ Upload each single-page TIFF separately. All five archived files were decoded an
 | File | First citation | Source | Dimensions (px) | Arial (pt) | Bytes | SHA-256 |
 | --- | --- | --- | --- | --- | ---: | --- |
 | `Fig1.tif` | Sec 1 | [paper-figures-claude-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig1.tif) | 4200 × 1967 | 8 | 5,856,728 | `03733144a6cbc54b8aa7601d96594460f4167dc280b833271b080c94fb6e4bfb` |
-| `Fig2.tif` | Sec 2.2 | [paper-figures-claude-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig2.tif) | 4200 × 1717 | 8 | 6,408,188 | `10a40348431d88a2c1f2f117f9e5db7c8fd29d5d4f1cb0ffdf557c68eacf5d2f` |
-| `Fig3.tif` | Sec 3.1 | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig3.tif) | 4452 × 3396 | 8.5–10.5 | 813,072 | `3e487f8f9f68acbea7e7c57a610598c5d03350b4e6fa41dc1356fb474d99c773` |
-| `Fig4.tif` | Sec 3.1 | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig4.tif) | 3218 × 4924 | 8.2–8.6 | 6,553,340 | `a21fce53d88af2e6dc2d461fbf8f055473f16663e976f4d08e3e381d063fd88d` |
-| `Fig5.tif` | Sec 3.2 | [paper-figures-v3](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v3/Fig5.tif) | 4452 × 5130 | 8–10.5 | 1,429,554 | `3ad84329fb99ff9f763eb119636712ad66991561c6511a93caf74ce8343cbaf9` |
+| `Fig2.tif` | Sec 1 | [paper-figures-claude-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig2.tif) | 4200 × 1717 | 8 | 6,408,188 | `10a40348431d88a2c1f2f117f9e5db7c8fd29d5d4f1cb0ffdf557c68eacf5d2f` |
+| `Fig3.tif` | Sec 4.2 | [paper-figures-v5](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/Fig3.tif) | 4470 × 3516 | 8–9 | 1,024,176 | `fd4c70305cf14505eb7b30d6b7f78490427823cd536b18451c2e4bfa78dabc80` |
+| `Fig4.tif` | Sec 4.2 | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/Fig4.tif) | 3218 × 4924 | 8.2–8.6 | 6,553,340 | `a21fce53d88af2e6dc2d461fbf8f055473f16663e976f4d08e3e381d063fd88d` |
+| `Fig5.tif` | Sec 4.3 | [paper-figures-v5](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/Fig5.tif) | 4470 × 4680 | 8–9 | 1,191,010 | `a2d1d93ba6eeb4263aab45b740377a00575cc4499928a8d9770537b18cdb04cd` |
 
 PLOS now links to NAAS for optional automated assessment. This audit used local file checks and source font measurements. Send only main figures if choosing to use NAAS. [PLOS figure assessment](https://journals.plos.org/plosone/s/figures#loc-automated-figure-assessment)
 
@@ -60,13 +60,13 @@ Upload one file per caption under Supporting Information. The held-out and stres
 | --- | --- | --- | ---: | --- |
 | S1 Text | `S1_Text.docx` | [Submission copy](S1_Text.docx) | 13,222 | `65dfc21e01adfefe8692b389c83a1abbad44534277d8a0060aac752c2ef20740` |
 | S1 Table | `S1_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S1_Table.xlsx) | 11,578 | `f4988f203e21cc1f5899f56096ac2886ff233ff03f24f4815b96043ae44a5476` |
-| S2 Table | `S2_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S2_Table.xlsx) | 11,106 | `8645856154ab894a977154a78bc3428993c75438dcaff6d1a2c2aff641babc66` |
-| S3 Table | `S3_Table.xlsx` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S3_Table.xlsx) | 17,994 | `29ec225bfd1ef1bf9cda64dedfb62ac6ee2dba4e88f8cc43c02b3caf77988bc5` |
-| S4 Table | `S4_Table.xlsx` | [Submission copy with Overview and S4A–E](S4_Table.xlsx) | 19,338 | `212cc5cdc66e0a1deccbe3ba39eb8cf936c023d1c25bd65af0203005fe959168` |
+| S2 Table | `S2_Table.xlsx` | [paper-supplement-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v2/S2_Table.xlsx) | 11,152 | `26bac63754f83c36cd87527ec5a69f4c6c967170b965abf91fb3a094e0f26b7b` |
+| S3 Table | `S3_Table.xlsx` | [paper-supplement-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v2/S3_Table.xlsx) | 18,494 | `8a2e7d589c2150385c6878de1cb4e6065d5014328e2cca7d77d776cb5099434c` |
+| S4 Table | `S4_Table.xlsx` | [paper-supplement-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v2/S4_Table.xlsx) | 19,523 | `80d7505aa3290643bec000180d98ab9dbd4cece7f6d9b9758a564182f8577c01` |
 | S1 Data | `S1_Data.zip` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S1_Data.zip) | 3,780,412 | `72531876b3b8f11c56aa32edaf7d813637a38d3caaa909918b18c556c5c1ff67` |
 | S1 Fig | `S1_Fig.tif` | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S1_Fig.tif) | 1,241,416 | `d80940a32b17dc6ff9a2c5deb749410493db58513800032b3dd3bc3387c9ee9e` |
 | S2 Fig | `S2_Fig.pdf` | [Build from the two release PDFs](README.md#preparing-the-supporting-files) | 2,593,541 | `a7ba39d5891835147870d1e87379204ad00bc5a29845d1b1618bf2908d3f8ea2` |
-| S3 Fig | `S3_Fig.tif` | [paper-figures-v4](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v4/S3_Fig.tif) | 1,024,572 | `60db04d3b3157796617af224cb9e235cd23a51f57497163163bde69eadbd55a4` |
+| S3 Fig | `S3_Fig.tif` | [paper-figures-v5](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/S3_Fig.tif) | 1,368,376 | `a0a1e1d113e9f20b1e42656ba48bee9572f65989e2e678cacaa81076f05fdd47` |
 
 ---
 

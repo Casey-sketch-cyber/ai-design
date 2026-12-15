@@ -402,4 +402,4 @@ Zenodo 已为基准数据和复现代码预留 DOI [10.5281/zenodo.25077557](htt
 
 【S3 Fig：**折痕诊断。** （A）七个对比方法在侧面折线侧与盖面折线侧上的模糊折线侧比例（$E/R < 0.5$；$N = 40$ 份留出简报）。（B、C）在八份留出简报上的事后 `v1` 敏感性扫描（种子 42；未采用任何扫描设置）。（B）无引导对照、八种引导方案与仅端点对照的平均 `v1`。（C）八种方案下参考带（$R$）与近折痕带（$E$）纹理幅度均方根的配对变化。】
 
-> 图件链接：新版柱状图待任务 69 生成；当前链接为旧版图 [Release PNG 预览（paper-figures-v4）](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v4/S3_Fig.png)
+> 图件链接：[Release PNG 预览（paper-figures-v5）](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/S3_Fig.png)

@@ -10,13 +10,16 @@ from datetime import datetime
 from itertools import product
 import json
 from pathlib import Path
+import re
 from statistics import fmean, median
+from textwrap import fill
 from typing import Sequence
 
 from xlsxwriter import Workbook
 
 REPO = Path(__file__).resolve().parents[2]
 ARCHIVE = Path("docs/experiments/E02")
+S4_TITLE = "S4 Table. One-sided and two-sided crease measures and band-energy decomposition"
 SEEDS = (42, 1234, 2026)
 TEST_BOXES = tuple(f"E01-{number:03d}" for number in range(11, 51))
 STRESS_BOXES = tuple(f"S2-{number:03d}" for number in range(1, 11))
@@ -111,6 +114,34 @@ class Section:
     note: str = ""
 
 
+def markdown_section(source: str, heading: str, next_heading: str | None = None) -> str:
+    start = re.search(rf"^{re.escape(heading)}\b", source, re.MULTILINE)
+    if not start:
+        raise ValueError(f"Missing section: {heading}")
+    content = source[start.start():]
+    boundary = rf"^{re.escape(next_heading)}\b" if next_heading else r"\n#{2,3} "
+    end = re.search(boundary, content, re.MULTILINE)
+    if not end:
+        raise ValueError(f"Missing section after {heading}: {next_heading}")
+    return content[:end.start()].strip().removesuffix("---").rstrip()
+
+
+def _spreadsheet_text(value: str) -> str:
+    # The overview and notes use inline code, emphasis, math variables and powers of ten.
+    value = re.sub(r"10\^\{(-?\d+)\}", r"10^\1", value)
+    return value.replace(r"\times", "×").translate(str.maketrans("", "", "$*`"))
+
+
+def _table_note(source: str, section: str, columns: str = "") -> str:
+    """Keep the published note and identify any split or renamed spreadsheet columns."""
+    block = markdown_section(source, f"### {section}")
+    notes = re.findall(r"^\*Notes?:\* .*?(?=\n\s*\n|\Z)", block, re.MULTILINE | re.DOTALL)
+    if len(notes) != 1:
+        raise ValueError(f"Expected one note in {section}, found {len(notes)}.")
+    note = _spreadsheet_text(notes[0])
+    return "\n".join(fill(line, 135, break_on_hyphens=False) for line in (note, columns) if line)
+
+
 def _read_csv(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
@@ -154,7 +185,7 @@ def _s1(scores) -> list[Section]:
     )]
 
 
-def _s2(scores, strata) -> list[Section]:
+def _s2(scores, strata, source: str) -> list[Section]:
     seed_rows = []
     for method, label in MAIN_METHODS.items():
         for seed in SEEDS:
@@ -193,7 +224,7 @@ def _s2(scores, strata) -> list[Section]:
             "S2B. Variance decomposition of paired box–seed differences",
             ["Baseline reference", "Metric", "Between-box variance", "Within-box seed variance",
              "Within-box share"], variance_rows,
-            "Within-box share is a fraction. Variances and strata are descriptive.",
+            _table_note(source, "S2B"),
         ),
         Section(
             "S2C. Continuity-stratum paired mean shifts",
@@ -204,7 +235,7 @@ def _s2(scores, strata) -> list[Section]:
     ]
 
 
-def _s3(stats) -> list[Section]:
+def _s3(stats, source: str) -> list[Section]:
     ablation_rows = []
     for row in stats["ablations"]["tests"]:
         if row["metric"] == "blind_collage_flag":
@@ -237,18 +268,38 @@ def _s3(stats) -> list[Section]:
              "Mean difference", "Mean BCa 95% lower", "Mean BCa 95% upper", "Hodges–Lehmann shift",
              "Expected ablation change", "Wins", "Ties", "Losses", "Positive pairs",
              "Negative pairs", "Wilcoxon Holm p", "Sign-flip Holm p"], ablation_rows,
-            "Differences are ablation minus DieLineDiff. Two-sided endpoints give signed pair counts "
-            "with blank wins and losses.",
+            _table_note(
+                source, "S3A",
+                "For two-sided endpoints, read Positive pairs, Ties and Negative pairs. Wins and Losses are blank.",
+            ),
         ),
         Section(
             "S3B. Preflight cap-to-ring interior texture energy ratios",
             ["Method", "Cap face", "Mean ratio", "P25", "Median (P50)", "P75", "P90", "Max"],
-            ratio_rows,
+            ratio_rows, _table_note(source, "S3B"),
         ),
     ]
 
 
-def _s4_groups(rows) -> Section:
+def _s4_overview(source: str) -> Section:
+    overview = markdown_section(source, "### S4 Overview", "### S4A")
+    title, *lines = overview.splitlines()
+    header, divider, *rows = [
+        [_spreadsheet_text(cell.strip()) for cell in line.strip("|").split("|")]
+        for line in lines if line.startswith("|")
+    ]
+    if not all(re.fullmatch(r":?-+:?", cell) for cell in divider):
+        raise ValueError("Missing S4 Overview table header")
+    for row in rows:
+        # The other cells contain paired medians or intervals at their printed precision.
+        for column in (1, 2, 3):
+            if row[column]:
+                row[column] = float(row[column])
+    note, = [_spreadsheet_text(line) for line in lines if line.startswith("*Notes:*")]
+    return Section(_spreadsheet_text(title[4:]), header, rows, note)
+
+
+def _s4_groups(rows, source: str) -> Section:
     groups = {"ring_8": "Ring (8 sides)", "cap_2": "Cap (2 sides)", "all_10": "All (10 sides)"}
     out = []
     for row in rows:
@@ -275,7 +326,7 @@ def _s4_groups(rows) -> Section:
         ["Method", "Group", "O: N", "O: Median E/R", "O: P10", "O: P90", "O: Blur (%)",
          "B: N", "B: Median E/R", "B: P10", "B: P90", "B: Box-mean blur (%)",
          "B: Mean ratio below 0.5 (%)"], out,
-        "O summarizes box × seed × side observations. B first averages seeds within each box-side.",
+        _table_note(source, "S4A", "The Mean<0.5 Share column is labeled B: Mean ratio below 0.5 (%) here."),
     )
 
 
@@ -307,7 +358,7 @@ def _s4_paired(rows) -> Section:
     )
 
 
-def _s4_dominance(rows) -> Section:
+def _s4_dominance(rows, source: str) -> Section:
     numeric_keys = (
         "o_b_e_over_r_median", "o_b_e_over_r_p90", "o_r_e_over_r_median", "o_r_e_over_r_p90",
     )
@@ -326,7 +377,7 @@ def _s4_dominance(rows) -> Section:
         ["Method", "Fold", "Box-seeds", "Mean box v1", "Mean fold v1", "Maximum count",
          "Maximum share (%)", "B-side E/R median (O)", "B-side E/R P90 (O)",
          "R-side E/R median (O)", "R-side E/R P90 (O)"], out,
-        "Each fold row counts sole maxima. The tied-maximum row counts ties between two or more folds.",
+        _table_note(source, "S4C", "This sheet labels Sole-Max Count as Maximum count and tied_max as Tied maximum."),
     )
 
 
@@ -376,7 +427,7 @@ def _s4_decomposition(rows) -> Section:
         for row in rows
     ]
     return Section(
-        "S4E. Eight-box development-set band-energy decomposition",
+        "S4E. Post-hoc eight-box band-energy decomposition",
         ["Configuration", "Seed", "Boxes", "Ring side observations",
          "Mean v1", "Ring median E/R", "Ring E/R P10", "Ring E/R P90", "Mean |log(E/R)|",
          "ΔE RMS mean (%)", "ΔE RMS median (%)", "ΔR RMS mean (%)", "ΔR RMS median (%)",
@@ -387,12 +438,13 @@ def _s4_decomposition(rows) -> Section:
     )
 
 
-def _s4(archive: Path) -> list[Section]:
+def _s4(archive: Path, source: str) -> list[Section]:
     evidence = archive / "paper-evidence"
     return [
-        _s4_groups(_read_csv(evidence / "two-sided-summary.csv")),
+        _s4_overview(source),
+        _s4_groups(_read_csv(evidence / "two-sided-summary.csv"), source),
         _s4_paired(_read_csv(evidence / "two-sided-paired.csv")),
-        _s4_dominance(_read_csv(evidence / "fold-dominance.csv")),
+        _s4_dominance(_read_csv(evidence / "fold-dominance.csv"), source),
         _s4_stress(_read_csv(archive / "two-sided-test.csv")),
         _s4_decomposition(_read_csv(evidence / "route-b2-band-decomposition.csv")),
     ]
@@ -438,7 +490,7 @@ def _write_workbook(path: Path, title: str, sections: list[Section]) -> None:
             y += 1
             if section.note:
                 sheet.merge_range(y, 0, y, ncols - 1, section.note, note_format)
-                sheet.set_row(y, 24)
+                sheet.set_row(y, max(24, 16 * len(section.note.splitlines()) + 4))
                 y += 1
             sheet.write_row(y, 0, section.headers, header_format)
             sheet.set_row(y, 32)
@@ -467,13 +519,14 @@ def _write_workbook(path: Path, title: str, sections: list[Section]) -> None:
 def write_workbooks(repo: Path, output: Path) -> list[Path]:
     """Write one worksheet per PLOS supporting table from the committed archive."""
     archive = repo / ARCHIVE
+    source = (repo / "paper/supporting-information.md").read_text(encoding="utf-8")
     scores = _test_scores(archive)
     stats = json.loads((archive / "step2-stats.json").read_text(encoding="utf-8"))
     tables = [
         ("S1 Table. Complete held-out test summary", _s1(scores)),
-        ("S2 Table. Seed-level means, variance decomposition and continuity strata", _s2(scores, stats["strata"])),
-        ("S3 Table. Single-factor ablations and cap-to-ring texture energy ratios", _s3(stats)),
-        ("S4 Table. Two-sided crease measures and band-energy decomposition", _s4(archive)),
+        ("S2 Table. Seed-level means, variance decomposition and continuity strata", _s2(scores, stats["strata"], source)),
+        ("S3 Table. Single-factor ablations and cap-to-ring texture energy ratios", _s3(stats, source)),
+        (S4_TITLE, _s4(archive, source)),
     ]
     output.mkdir(parents=True, exist_ok=True)
     paths = []
