@@ -23,14 +23,21 @@ Claude 已直接修改三处：
 
 任务 62 发布了 8 pt 版的 Fig 1 和 Fig 2；原 Fig 6 已编为 S3 Fig。下载入口见 [论文图件清单](../paper/figures/README.md)。
 
+补充材料中文阅读版已完成，入口见 [中文阅读目录](../paper/zh/README.md)。2026-12-14 Claude 按作者意见重定 S1 Text 的范围：只保留折痕诊断，模型版本、校验和、配置、运行命令和代码位置移到 [code/README.md](../code/README.md)，见 PR #67。
+
+2026-12-14 Claude 按作者意见重排正文（分支 `claude/paper-restructure`，PR #68）：改为引言、相关工作、方法、实验、结论五章，方法与指标写成 16 个编号公式；删去摘要中的 `v1` 句和局限性中的“范围边界”等防御性文字；表 1–3 粗体标最佳、下划线标次佳。三张数据图改柱状图交给 Codex，见任务 69。作者随后决定正文只保留 LaTeX 稿，转换交给 Codex，见任务 70。
+
 ## 待办
 
 - [ ] 任务 68：沿用任务 63 的 30 项校验记录，通过作者已登录的 Zenodo 网页保存 Dataset 草稿。30 个分卷与顶层文件已完成本地双哈希核对；正式草稿、预留 DOI、远端校验和稿件回填待完成。[运行记录](DATA_RELEASE_PLAN.md#任务-63-运行记录2026-12-10)
-
+- [x] Claude：把剩余的 “development-set / 开发集” 改为事后敏感性扫描。（2026-12-14：正文重排时原 3.3 节已删，S1 Data 图注中英文均改为 post-hoc / 事后；`S4_Table.xlsx` 的 E 节标题并入任务 69。）
+- [ ] Codex：任务 69，Fig 3、Fig 5、S3 Fig 改画柱状图，同步 xlsx 表注和 S4E 标题（已并入原 `paper_supplement.py` 待办）。[任务书](../tasks/69-codex-bar-figures.md)
+- [ ] Codex：任务 70，正文只保留 LaTeX 稿：在 PR #65 的模板和脚本基础上把重排后的正文转成 `paper/latex/main.tex`（16 个公式自动编号，表格保留粗体、下划线），比对通过后删除 `paper/manuscript.md` 和 `manuscript.docx`，以后只改 `main.tex`。取代 PR #65。[任务书](../tasks/70-codex-latex-only.md)
+- [ ] Claude：审查合并顺序为 PR #63/#64（Zenodo DOI）→ #66（中文补充材料）→ #67（S1 Text）→ #68（正文重排）→ 任务 69 → 任务 70。#68 已合并 #64 与 #67 的改动，#67 中对正文的六处 S1 Text 指向已被重写取代。任务 70 的 PR 建好后关闭 PR #65。
 - [ ] Claude：审查任务 62 的图件清单、新版 TIFF 自查和 S3 Fig 编号。
 - [x] Claude：合并任务 60（PR #56），将 Fig 1、Fig 2 图内文字调整为 8 pt 并重新导出。
 - [x] Claude：审查并合并任务 58（PR #54）与任务 57（PR #55）。
-- [ ] Gemini：正文定稿时核对 S1 Text 的 LPIPS 骨干。当前文字为 VGG，冻结计算使用 `lpips.LPIPS(net="alex", version="0.1")`。 [指标实现](../code/dielinediff/metrics/learned.py)
+- [x] Gemini：正文定稿时核对 S1 Text 的 LPIPS 骨干。（2026-12-14 Claude：S1 Text 已不再描述指标实现，AlexNet v0.1 记在 [code/README.md](../code/README.md)。）当前文字为 VGG，冻结计算使用 `lpips.LPIPS(net="alex", version="0.1")`。 [指标实现](../code/dielinediff/metrics/learned.py)
 - [ ] Claude：审查任务 64（分支 `gemini/chinese-version`）论文中文版及 PR 说明中记录的英文稿疑似格式/措辞小点，以及 Codex 任务 63、65。
 - [ ] Codex：执行任务 63（Zenodo 草稿建档、预留 DOI 与回填，不发布）与任务 65（PLOS ONE 投稿格式逐项核对）。
 - [x] Gemini：任务 64（忠实翻译 `paper/manuscript.md` 与 `paper/supporting-information.md` 至 `paper/zh/`，生成宋体单倍行距 `manuscript-zh.docx` 与 `README.md`，未修改英文稿，分支 `gemini/chinese-version`）。
@@ -168,6 +175,47 @@ Claude 已直接修改三处：
 ---
 
 ## 工作记录
+
+### 2026-12-14 · Claude · 下达任务 70：正文只保留 LaTeX 稿
+
+- 作者决定正文只要 LaTeX 稿。写了[任务 70](../tasks/70-codex-latex-only.md)：Codex 合并 PR #65 的模板和脚本，把重排后的正文转成 `paper/latex/main.tex`，公式用 `equation` 自动编号，表格保留粗体和下划线。逐段比对通过后，`main.tex` 成为正文唯一来源，删除 `paper/manuscript.md`、`manuscript.docx` 和只为 Word 正文服务的构建文件。S1 Text、cover letter 和中文阅读稿不在范围内。README 的 Codex 指令改为任务 69 → 70 依次做，任务 69 第 4 条改为指向任务 70。
+- 修复：上一条记录提交时把 `docs/PROGRESS.md` 的两条待办拼坏了，丢了“审查任务 62 的图件清单”一条，这次已恢复。
+
+### 2026-12-14 · Claude · 正文按人工智能论文结构重排，补公式，删防御性文字
+
+- 作者意见五条：缺相关工作等章节；没有公式；数据图偏生物医学风格，应改为柱状图或折线图；文字防御性强（如摘要的 `v1` 句、局限性中的四条“范围边界”）；表格没有突出本文方法的关键数字。
+- 先核实 PLOS ONE 官方投稿指南：只规定标题页、摘要、引言的顺序，其余各节可按需要命名和排序，引言需含文献简述，标题不超过三级。据此把[英文正文](../paper/manuscript.md)改为：1 引言（任务、难点、根因、方法、三项贡献）；2 相关工作（包装与平面设计生成、区域控制与无缝扩散、补绘与免训练引导、三维纹理与评测）；3 方法（问题定义、概览、侧环、盖面、颜色）；4 实验（设置、与基线比较、消融、泛化）；5 结论。55 条参考文献全部保留，没有新增。
+- 公式 16 个，每个都对照代码核过：循环填充与下采样补列（`v3_circular.py`）、区域交叉注意力（`v3_attention.py`）、谐波加高频初始化与权重、余弦平方包络、低频去除（`v3_ring_midscale_cap.py`、`v3_uniform_texture.py`）、边缘稀疏度（`v3_cap_seam_prompts.py`）、纹理增强及其按通道去均值（`v3_joint_cap_guidance.py`）、LUT 投影在潜空间混合（`ours_tf.py`）、SDR 分母取六个版面的相邻像素色差（`metrics/__init__.py`）、`M3` 判定（`e02_physical.py`）、`v1` 与 $d$。核对中改正了原稿两处不准：背面板提示词是侧面提示词加“信息面安静背景”，不是单独的背面提示词；`A9` 是退回不含版式词的早期盖面提示词模板。另发现 `jung2026twolevel` 讲的是城市设计，不是包装，相关工作中已按原文改写。
+- 删去的防御性文字：摘要的 `v1` 句；“Evaluated objectively”“verifiable contributions”“treated strictly as automated model scores”；表注中重复的“底层记录已归档于 S1 Data 和公开仓库”；图注中的“unretouched”“rule-selected”“strictly by integer nearest-neighbor replication”“without occluding pixels”；正文伦理句（改由投稿表单填写，CHECKLIST 已改）；局限性七条整节删去。`v1` 结果在 4.2 节用一段中性文字说明，并给出 DieLineDiff 模糊折线侧最少（9.3%）的数据；两个折痕问题写进结论的后续工作。
+- 表 1、表 3 粗体标最佳、下划线标次佳；表 2 粗体标两个均值中较好者，表注补了“结论”列四个取值的含义。
+- Fig 3、Fig 5、S3 Fig 的图注按柱状图重写，作图交给 Codex（[任务 69](../tasks/69-codex-bar-figures.md)），README 已加指令。
+- 同步：[中文稿](../paper/zh/manuscript-zh.md)按新结构重译，文献编号用脚本按英文稿引用顺序生成，55 条与英文 Word 稿逐条核对标题；中文表 1 改为与英文相同的方向（原转置表在 Word 中方法名被挤断）。S1 Text 中英文的章节交叉引用改为 4.2 节、结论和 4.1.3 节，S3 Fig 分图改为 A–C；S2/S3 Fig 图注同步；`code/README.md` 的代码位置表改为新节号并标出公式号，补了区域交叉注意力一行；S1 Data 字典的节号同步。
+- 重建 `paper/submission/manuscript.docx`、`S1_Text.docx`（13,222 B，SHA-256 已更新到 CHECKLIST 和 README）、`paper/zh/manuscript-zh.docx`、`paper/zh/S1_Text-zh.docx`。Word 渲染：英文 33 页、3 张表、公式全部为原生公式对象，标题三级以内；中文 16 页。
+- 没做：三张数据图本身（任务 69）；LaTeX 稿需在合并后重新转换。
+
+### 2026-12-14 · Claude · S1 Text 只留折痕诊断，复现记录移到 GitHub
+
+- 作者意见：补充材料不是把细节都放进去，能放 GitHub 的都放 GitHub，复现只需跑代码。作者给了一篇 ICLR 2026 论文（DT-CORL）作参考：它的附录只有 LLM 使用声明、理论推导、补充实验结果（完整结果表、可视化、模型规模消融、长延迟和额外任务）、一段实现说明和超参数表；代码链接放在正文的复现声明里，附录没有校验和与文件路径。每一项附录都由正文某句话指过去。
+- 据此把补充材料定位为“支撑正文结论、但正文放不下的证据”。[S1 Text](../paper/supporting-information.md) 从七节、12 页缩为一篇 2 页的折痕诊断，回答正文 3.3 节和局限性第 1 条留下的问题：哪条折线决定 `v1`、计入变淡后 DieLineDiff 的折痕是否更差、能否直接压低 `v1`。数字与上一版第 5 节相同。
+- 删去的内容去向：模块实现细节和指标阈值在代码里，关键设置汇总到 [code/README.md](../code/README.md) 的代码位置表；模型版本与 SHA-256、配置、运行命令也写进该文件；统计列释义移入 S2B、S3A、S3B、S4A、S4C 的表注；AI 披露与正文致谢重复，删去。根目录 README 加了指向 `code/README.md` 的一行。
+- 正文 2.2、2.4、2.5 节原有 6 处“详见 S1 Text”，改为指向公开代码仓库或直接删去；S1 Text 图注改为新标题。中文稿同步。
+- 顺带更正两处上一版的错误：S3A 的胜／平／负不是“消融得分更高”，而是配对差值符合预先指定的方向（多数指标即消融更差）；`E02_step2_k3.yaml` 里的 `3b25f9c5…` 是 `full` 配置内容的哈希，不是文件的 SHA-256，`code/README.md` 不再写它。
+- 重建 `paper/submission/S1_Text.docx`（13,214 B）和 `paper/zh/S1_Text-zh.docx`，投稿清单同步。Word 渲染：中英文各 2 页、12 个公式。补充表数值没有改动。`code/README.md` 中的命令取自现有脚本，未在 GPU 上重跑。
+
+### 2026-12-14 · Claude · 按 paperwrite 方法重写 S1 Text
+
+- 作者反馈：补充材料原文难读，哈希值和代码路径夹在正文里，很多句子看不懂，没有按 paperwrite 方法写。
+- 按 paperwrite skill 重写 [S1 Text](../paper/supporting-information.md) 及[中文版](../paper/zh/supporting-information-zh.md)。全文分七节：用语、模块、指标、统计列、`v1` 诊断、复现记录、AI 披露。每个模块按“问题—做法—为什么有效”来写；新增 S1–S4 Table 统计列释义表。第 5 节改为先给结论再给证据，每段只留一个主数字，正文删去的数字都能在 S4 Table 查到。模型版本、SHA-256 和源文件路径集中到第 6 节，并说明校验和的用途。
+- 对照代码补准了三处原文含糊的定义：边缘稀疏度是相对侧面内部纹理的比值；`M3` 遇到纯色版面边缘时纯色出血直接判过；`Ring 8` / `Cap 2` 指位于侧面 / 盖面上的折线侧。
+- 更正：原文称八盒 `v1` 扫描用的是“开发集”，实际用的是留出测试简报 `E01-011`、`017`、`020`、`022`、`023`、`024`、`032`、`043`（种子 42）。扫描在 K3 冻结并完成测试评测之后进行，没有采用任何设置。S1 Text、S3 Fig 图注、S4E 标题、正文局限性第 1 条和 SI 图注列表已改为“事后敏感性扫描”。
+- S1 Fig 英文图注原写 Left / Center / Right，与发布图的 a–d 分图不符，已按 a–d 重写。
+- 重建 `paper/submission/S1_Text.docx`（26,561 B）和 `paper/zh/S1_Text-zh.docx`，投稿清单中的大小与 SHA-256 已同步。Word 渲染：英文 12 页、中文 8 页，各含 62 个公式和 2 个表格。补充表的数值没有改动。
+
+### 2026-12-11 · Codex · 补充材料中文阅读版
+
+- 按 LaTeX 投稿稿对应版本校订 [补充材料译稿](../paper/zh/supporting-information-zh.md)，同步未达非劣效界值的表述、两处舍入、S4B 表注和 S1 Data 预留 DOI，核对 S1 图 a–d 的位置说明。
+- 生成 [S1 Text 独立 Word 阅读件](../paper/zh/S1_Text-zh.docx)和 [S1 Data 随包中文说明](../paper/zh/s1-data-dictionary-zh.md)。中文 PDF 供作者本地阅读，含全部四组补充表和三张补图，其中 S2 图保留两页。
+- 核对 12 个分表、S1 Text 公式与四页补图。英文稿及投稿附件均保持原样，中文内容待 Claude 审查。
 
 ### 2026-12-10 · Codex · 任务 68 保存正式 Zenodo 草稿并回填预留 DOI
 
