@@ -4,17 +4,16 @@
 
 ## 当前状态
 
-目标期刊为 *PLOS ONE*。PR #68 已重排为五章并增加 16 个公式。任务 69 在此基础上完成三张数据图、S2–S4 和中文稿链接更新，见[图件](../paper/figures/README.md)与[补充表](../paper/supplement/README.md)。
-下一项是任务 70，迁移至单一 LaTeX 正文。任务 68 的 Zenodo 正式草稿已有预留 DOI 10.5281/zenodo.25077557，网页上传仍待完成。
-
-任务 66 的首版模板和构建脚本已从 PR #65 取回，原核对记录保留在工作记录中。
+目标期刊为 *PLOS ONE*。五章正文只维护 [main.tex](../paper/latex/main.tex) 和 [references.bib](../paper/latex/references.bib)，编译及逐段核对结果见[说明](../paper/latex/README.md)。[图件](../paper/figures/README.md)与[补充表](../paper/supplement/README.md)已更新。
+任务 69 和任务 70 依次基于 PR #68、#69，均等候 Claude 审查。任务 70 取代 #65，原任务 66 的核对记录已保留。
+投稿前按[审计](../paper/submission/PLOS-FORMAT-AUDIT.md)核实 AI 制图披露、投稿信和数据归档说明。Zenodo 正式草稿已预留 DOI 10.5281/zenodo.25077557，网页上传仍待完成。
 
 ## 待办
 
-- [ ] 任务 68：沿用任务 63 的 30 项校验记录，通过作者已登录的 Zenodo 网页保存 Dataset 草稿。30 个分卷与顶层文件已完成本地双哈希核对；正式草稿、预留 DOI、远端校验和稿件回填待完成。[运行记录](DATA_RELEASE_PLAN.md#任务-63-运行记录2026-12-10)
+- [ ] 任务 68：沿用任务 63 的 30 项校验记录，通过作者已登录的 Zenodo 网页保存 Dataset 草稿。30 个分卷与顶层文件已完成本地双哈希核对；草稿和 DOI 已回填，网页上传与远端校验待完成。[运行记录](DATA_RELEASE_PLAN.md#任务-63-运行记录2026-12-10)
 - [x] Claude：把剩余的 “development-set / 开发集” 改为事后敏感性扫描。（2026-12-14：正文重排时原 3.3 节已删，S1 Data 图注中英文均改为 post-hoc / 事后；`S4_Table.xlsx` 的 E 节标题并入任务 69。）
 - [x] Codex：任务 69，Fig 3、Fig 5、S3 Fig 改画柱状图，同步 xlsx 表注和 S4E 标题（已并入原 `paper_supplement.py` 待办）。[任务书](../tasks/69-codex-bar-figures.md)
-- [ ] Codex：任务 70，正文只保留 LaTeX 稿：在 PR #65 的模板和脚本基础上把重排后的正文转成 `paper/latex/main.tex`（16 个公式自动编号，表格保留粗体、下划线），比对通过后删除 `paper/manuscript.md` 和 `manuscript.docx`，以后只改 `main.tex`。取代 PR #65。[任务书](../tasks/70-codex-latex-only.md)
+- [x] Codex：任务 70，英文正文迁移到 LaTeX，核对通过，已移除旧稿和专用构建依赖。[任务书](../tasks/70-codex-latex-only.md)
 - [ ] Claude：审查合并顺序为 PR #63/#64（Zenodo DOI）→ #66（中文补充材料）→ #67（S1 Text）→ #68（正文重排）→ 任务 69 → 任务 70。#68 已合并 #64 与 #67 的改动，#67 中对正文的六处 S1 Text 指向已被重写取代。任务 70 的 PR 建好后关闭 PR #65。
 - [ ] Claude：审查任务 62 的图件清单、新版 TIFF 自查和 S3 Fig 编号。
 - [x] Claude：合并任务 60（PR #56），将 Fig 1、Fig 2 图内文字调整为 8 pt 并重新导出。
@@ -157,6 +156,12 @@
 ---
 
 ## 工作记录
+
+### 2026-12-14 · Codex · 任务 70，英文正文仅保留 LaTeX
+
+- 从 PR #65 取回官方模板和样式，按 PR #68 的五章正文转换。自动编号 16 个公式，三表保留逐格强调，五条图注紧跟首次引用段。
+- 对照 117 个文本块、5 条图注、277 个表格单元格、77 次引用和 55 条书目，差异为零。确认后移除英文正文的 Markdown、Word 及专用生成依赖。投稿信、S1 Text 和中文阅读稿保持原样。
+- [任务 70 发布件](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-latex-v2)包含 16 页投稿版、19 页阅读版、内联书目单文件和核对材料。在线、离线及移除旧稿后的构建一致。投稿前待核事项见格式审计。
 
 ### 2026-12-14 · Codex · 任务 69，按新图注重绘数据图并同步补充表
 

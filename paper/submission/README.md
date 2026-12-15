@@ -1,26 +1,22 @@
-# PLOS ONE Submission Build Package (`paper/submission/`)
+# DieLineDiff submission files for PLOS ONE
 
-This directory contains the reproducible Pandoc build pipeline, locally adapted CSL Project PLOS style, Word reference template, compiled submission manuscript, cover letter, and pre-submission checklist for *PLOS ONE*.
+## Which manuscript to use
 
-## Local Files in `paper/submission/`
+- **Initial submission.** Upload [main.pdf](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main.pdf) as the manuscript. It includes the text, tables, figure captions, references and supporting information captions. Upload the five main figures separately, along with the cover letter and nine supporting files.
+- **Author review.** Use [main-reading.pdf](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-reading.pdf) to read the text with all five figures in place. Keep this version out of the upload set.
+- **After acceptance.** Rebuild the final revision. Supply [main-submission.tex](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-submission.tex), which includes the formatted references, with the matching updated PDF. See the [PLOS ONE LaTeX guidelines](https://journals.plos.org/plosone/s/latex).
 
-- `manuscript.docx` — Word manuscript compiled from `../manuscript.md` and `../references.bib` using `pandoc 3.8.3` + `plos.csl` + `reference.docx` + `plos_filter.lua` (single-column, double-spaced Times New Roman 12 pt, continuous line numbers, centered page numbers, ≤ 3 heading levels, author affiliation superscripts, Vancouver numbered square-bracket citations `[1]`, 55 numbered references ordered by first citation, 3 editable black-text tables, and `Fig 1.`–`Fig 5.` captions placed immediately after first citation; `S1–S3 Fig` captions at end).
-- `cover-letter.md` is the English source for [cover-letter.docx](cover-letter.docx). The build uses `cover-letter-reference.docx` for the separate, signed one-page letter. Replace the DOI and repository placeholders when Task 63 has a reserved DOI.
-- `plos.csl` — Locally adapted CSL Project PLOS stylesheet (Vancouver / ICMJE numbered square-bracket style; `et-al-min="7"`, `et-al-use-first="6"`).
-  - **Source URL:** https://raw.githubusercontent.com/citation-style-language/styles/master/plos.csl
-  - Upstream source SHA-256 (before local changes) `9e4e46b754097ccc48377aeeeccf28e1d58c3fac169a46cbc7ef8a5fad97c35f`.
-  - Adapted file SHA-256 (repository bytes, LF line endings) `b1be8d5acb1bfb2594eaae500176af055a5dc8b99dcfd31dc774127dde39701e`.
-- `reference.docx` — Custom *PLOS ONE* Word reference template (US Letter, 1 in margins, continuous line numbers, centered footer page numbers, double-spaced Times New Roman 12 pt black prose, ≤ 3 heading levels, unshaded black horizontal-rule table styling).
-- `plos_filter.lua` — Pandoc Lua filter promoting H1 to Word `Title` style and shifting H2–H4 to `Heading 1`–`Heading 3`, converting inline Markdown code spans to regular body font, and normalizing `**Figure N.**` captions to PLOS ONE `**Fig N.**`.
-- `build.sh` — One-command reproducible build script (`bash paper/submission/build.sh`).
-- `CHECKLIST.md` — Item-by-item *PLOS ONE* submission compliance checklist with remaining `[AUTHOR]` items flagged and author-confirmed declarations preserved. See the [itemized PLOS format audit](PLOS-FORMAT-AUDIT.md) for tested artifacts and open editorial questions.
+Edit only [main.tex](../latex/main.tex) for the manuscript and [references.bib](../latex/references.bib) for the bibliography. Run `bash paper/latex/build.sh` from the repository root to regenerate all three files. The [build instructions](../latex/README.md) describe the toolchain, original template and figure sources.
 
-## Complete Submission Upload Asset Manifest
+See the [submission checklist](CHECKLIST.md) for author confirmations and the [format audit](PLOS-FORMAT-AUDIT.md) for verification details.
 
-| Submission Item | Source / Release | Bytes | SHA-256 |
+## Upload manifest
+
+| File | Source | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
-| `manuscript.docx` | [Compiled manuscript](manuscript.docx) | Rebuilt per commit | Verify the regenerated copy after editorial or DOI edits. |
-| `cover-letter.docx` | [Compiled letter](cover-letter.docx) | Rebuilt per commit | Replace the outstanding archive placeholders and rebuild before submitting. |
+| `main.pdf` | [Initial submission](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main.pdf) | 380,777 | `2428ef1045369c9b2814ff84cfca7ca64fb6ca16d998f8d88ff7ab14394bc09f` |
+| `main-submission.tex` | [After acceptance](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-submission.tex) | 73,667 | `7c3cca0fd3f223cbf79e915235a93294d120a4f79c624ed52b897454e88b24e3` |
+| `cover-letter.docx` | [Compiled letter](cover-letter.docx) | 24,492 | `4fea30bdac0c19a89def9dabbd986d7df37a7f9df17aaf554659c2634fda75e3` |
 | `Fig1.tif` | [paper-figures-claude-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig1.tif) | 5,856,728 | `03733144a6cbc54b8aa7601d96594460f4167dc280b833271b080c94fb6e4bfb` |
 | `Fig2.tif` | [paper-figures-claude-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig2.tif) | 6,408,188 | `10a40348431d88a2c1f2f117f9e5db7c8fd29d5d4f1cb0ffdf557c68eacf5d2f` |
 | `Fig3.tif` | [paper-figures-v5](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/Fig3.tif) | 1,024,176 | `fd4c70305cf14505eb7b30d6b7f78490427823cd536b18451c2e4bfa78dabc80` |
@@ -48,12 +44,12 @@ python paper/submission/prepare_supporting.py --boards "$INPUT_DIR" --output "$U
 
 Set `INPUT_DIR` and `UPLOAD_DIR` to local directories. The build verifies both source PDF hashes before combining the pages without re-rendering. The table records the verified output hashes with Pandoc 3.8.3. Set `PANDOC` to use a specific Pandoc executable.
 
-## Rebuilding the manuscript and cover letter
+## Rebuilding the cover letter
 
-After editing the manuscript, references, or cover letter, run from the repository root:
+After editing [cover-letter.md](cover-letter.md), run the following command at the repository root.
 
 ```bash
 bash paper/submission/build.sh
 ```
 
-Requires `pandoc >= 2.11` (built-in `--citeproc`; tested with `pandoc 3.8.3`). To point to a specific binary, run `PANDOC=/path/to/pandoc bash paper/submission/build.sh`.
+The script uses [cover-letter-reference.docx](cover-letter-reference.docx) to rebuild only [cover-letter.docx](cover-letter.docx). It requires Pandoc 2.11 or later and was tested with 3.8.3. Set `PANDOC` to the executable path if needed. The digest above identifies the committed letter. A fresh export can change document timestamps.
