@@ -4,9 +4,9 @@
 
 ## 当前状态
 
-正文核对默认交付同一次编译的中英带图 PDF，见[双语构建说明](../paper/latex/README.md#作者核对稿)。
+正文核对默认交付同一次编译的中英带图 PDF，见[双语构建说明](../paper/latex/README.md#作者核对稿)；中文 PDF 只在对话中交付，不公开。
 目标期刊为 *PLOS ONE*。五章正文只维护 [main.tex](../paper/latex/main.tex) 和 [references.bib](../paper/latex/references.bib)，编译及逐段核对结果见[说明](../paper/latex/README.md)。[图件](../paper/figures/README.md)与[补充表](../paper/supplement/README.md)已更新。
-任务 69 和任务 70 依次基于 PR #68、#69，均等候 Claude 审查。任务 70 取代 #65，原任务 66 的核对记录已保留。
+2026-12-15 Claude 审查并合并 PR #63、#64、#68、#69、#70、#71；#66、#67 随 #68 合入，#65 由 #70 取代后关闭。目前没有待合并的 PR。
 投稿前按[审计](../paper/submission/PLOS-FORMAT-AUDIT.md)核实 AI 制图披露、投稿信和数据归档说明。Zenodo 正式草稿已预留 DOI 10.5281/zenodo.25077557，网页上传仍待完成。
 
 ## 待办
@@ -15,13 +15,18 @@
 - [x] Claude：把剩余的 “development-set / 开发集” 改为事后敏感性扫描。（2026-12-14：正文重排时原 3.3 节已删，S1 Data 图注中英文均改为 post-hoc / 事后；`S4_Table.xlsx` 的 E 节标题并入任务 69。）
 - [x] Codex：任务 69，Fig 3、Fig 5、S3 Fig 改画柱状图，同步 xlsx 表注和 S4E 标题（已并入原 `paper_supplement.py` 待办）。[任务书](../tasks/69-codex-bar-figures.md)
 - [x] Codex：任务 70，英文正文迁移到 LaTeX，核对通过，已移除旧稿和专用构建依赖。[任务书](../tasks/70-codex-latex-only.md)
-- [ ] Claude：审查合并顺序为 PR #63/#64（Zenodo DOI）→ #66（中文补充材料）→ #67（S1 Text）→ #68（正文重排）→ 任务 69 → 任务 70。#68 已合并 #64 与 #67 的改动，#67 中对正文的六处 S1 Text 指向已被重写取代。任务 70 的 PR 建好后关闭 PR #65。
-- [ ] Claude：审查任务 62 的图件清单、新版 TIFF 自查和 S3 Fig 编号。
+- [ ] Claude：投稿前按[格式审计](../paper/submission/PLOS-FORMAT-AUDIT.md)改三处文字，改完按 AGENTS 第 7 条交中英文 PDF：LPIPS、HPS v2 的全称移到首次出现处（第 9 项）；第 4.1.4 节说明消融检验族 56 项中 A9、A11、A12 三项缺失如何计入 Holm 校正（第 20 项）；投稿信中“AI 披露在 S1 Text”改为“在致谢”，并核对其余表述是否与重排后的正文一致（第 45 项）。
+- [ ] 作者：决定图注中是否注明 AI 制图（审计第 44 项）。Fig 1、Fig 2 由 Claude 用 PowerPoint 绘制，Fig 3–5 由 Codex 用脚本出图，致谢中已写明。
+- [ ] Codex：随任务 68 的 Zenodo 上传一起，把 `S1_Data.zip` 内 README 中“开发子集”的说法改为“留出测试简报上的事后扫描”，重新打包并更新校验和（审计第 35 项）。
+- [ ] Codex：`references.bib` 中 23 条缺页码的文献，逐条打开官方页面核对能否补上；查不到的保持现状，不要猜。
+- [ ] 作者：逐条确认审计中标为“需作者确认”的项目，包括单位英文名、CRediT 与 ORCID、p 值是否列确值（第 6、22、43 项）。
+- [x] Claude：审查并合并 PR #63、#64、#68、#69、#70、#71（2026-12-15）。#66 单独合并会在 `docs/PROGRESS.md` 冲突，故经 #68 合入，#66、#67 由 GitHub 自动标为已合并；PR #65 由 #70 取代后关闭。
+- [x] Claude：审查任务 62 的图件清单、新版 TIFF 自查和 S3 Fig 编号。（2026-12-15：S3 Fig 已由任务 69 重画为 v5，`release-assets.csv` 的当前版本与图注编号一致。）
 - [x] Claude：合并任务 60（PR #56），将 Fig 1、Fig 2 图内文字调整为 8 pt 并重新导出。
 - [x] Claude：审查并合并任务 58（PR #54）与任务 57（PR #55）。
 - [x] Gemini：正文定稿时核对 S1 Text 的 LPIPS 骨干。（2026-12-14 Claude：S1 Text 已不再描述指标实现，AlexNet v0.1 记在 [code/README.md](../code/README.md)。）当前文字为 VGG，冻结计算使用 `lpips.LPIPS(net="alex", version="0.1")`。 [指标实现](../code/dielinediff/metrics/learned.py)
-- [ ] Claude：审查任务 64（分支 `gemini/chinese-version`）论文中文版及 PR 说明中记录的英文稿疑似格式/措辞小点，以及 Codex 任务 63、65。
-- [ ] Codex：执行任务 63（Zenodo 草稿建档、预留 DOI 与回填，不发布）与任务 65（PLOS ONE 投稿格式逐项核对）。
+- [x] Claude：审查任务 64（分支 `gemini/chinese-version`）论文中文版及 PR 说明中记录的英文稿疑似格式/措辞小点，以及 Codex 任务 63、65。（已于 PR #60–#62 合并时完成。）
+- [x] Codex：执行任务 63（Zenodo 草稿建档、预留 DOI 与回填，不发布）与任务 65（PLOS ONE 投稿格式逐项核对）。
 - [x] Gemini：任务 64（忠实翻译 `paper/manuscript.md` 与 `paper/supporting-information.md` 至 `paper/zh/`，生成宋体单倍行距 `manuscript-zh.docx` 与 `README.md`，未修改英文稿，分支 `gemini/chinese-version`）。
 - [x] Claude：审查合并 PR #58（任务 62）与 PR #59（任务 61），写入通讯作者邮箱与 cover letter 日期，下达任务 63、64、65。
 目标期刊为 ***PLOS ONE***。PR #56（任务 60：`paper-figures-claude-v1`）与 PR #57（任务 59：投稿前收尾与 cover letter）已由 Claude 审查合并，且 Claude 已将 Fig 1、Fig 2 图内文字调整至 ≥ 8 pt 并暂存至 `claude/fig-tiff-v2`。任务 61（Gemini，分支 `gemini/focus-revision`）已按作者“围绕突破点、弱点只在局限性中简要提及”的原则完成正文聚焦压缩（标题去 `Two-Sided`、贡献留 2 条、摘要 218 词、3.3 节压成一段、原表 3 并入 `S4 Table`、原表 4 改为 `Table 3`、原 Fig 6 改为 `S3 Fig`、删去讨论 4.1–4.2、清除内部词 `hooks`、cover letter 与补充材料/核对表/投稿清单同步、重建 `manuscript.docx` 并完成可读性与 OOXML 核验），待 Claude 审查；Codex 并行执行任务 62（发布 `paper-figures-claude-v2` 与 `paper-figures-v4`）。
@@ -157,6 +162,13 @@
 ---
 
 ## 工作记录
+
+### 2026-12-15 · Claude · 审查合并 PR #63–#71
+
+- 作者看过中英文 PDF，认为正文写得可以，决定数值保持按指标取位，不统一为两位小数，理由见 DECISIONS。
+- 审查：栈的祖先关系逐层核对无误。#63 的正式文献与统计措辞、#64 的 DOI 回填与 Zenodo 截图（无个人信息）没有问题。#69 的三张柱状图逐项对照表 1、表 2 与 S1 Text：Fig 3 的柱高和星号与表 1 一致；S3 Fig A 按 8 个侧面折线侧加 2 个盖面折线侧合并后，DieLineDiff 为 9.3%，Paint3D 为 67.8%，SyncMVD 约 56%；B、C 两图与 S1 Text 的范围一致；三条图注与图对得上。#70 的 `main.tex` 有 16 个 `equation`，没有强制编号、`\nonumber` 或图形命令，PDF 不进仓库。
+- 合并：#63、#64 由草稿转为可合并，#64、#67、#69、#70、#71 的目标分支改为 main，然后依次合并 #63 → #64 → #68 → #69 → #70 → #71。#66 单独合并会在 `docs/PROGRESS.md` 冲突，而 #68 已包含该冲突的解决结果，所以经 #68 合入，GitHub 自动把 #66、#67 标为已合并。合并后 main 的文件树与 `codex/bilingual-review` 完全相同。PR #65 由 #70 取代，已留言关闭。
+- AGENTS 第 7 条补上“中文 PDF 只在对话中交付，不公开”。投稿前的遗留事项从格式审计中摘出，登记在待办。
 
 ### 2026-12-14 · Codex · 正文按同一版交付中英文带图 PDF
 
