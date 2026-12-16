@@ -2,9 +2,11 @@
 
 ## Which manuscript to use
 
-- **Initial submission.** Upload [main.pdf](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main.pdf) as the manuscript. It includes the text, tables, figure captions, references and supporting information captions. Upload the five main figures separately, along with the cover letter and nine supporting files.
-- **Author review.** Use [main-reading.pdf](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-reading.pdf) to read the text with all five figures in place. Keep this version out of the upload set.
-- **After acceptance.** Rebuild the final revision. Supply [main-submission.tex](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-submission.tex), which includes the formatted references, with the matching updated PDF. See the [PLOS ONE LaTeX guidelines](https://journals.plos.org/plosone/s/latex).
+Use the [current LaTeX build](../latex/README.md) for the revised references. The archived `paper-latex-v2` files predate the page-range corrections.
+
+- **Initial submission.** Upload `main.pdf` as the manuscript. It includes the text, tables, figure captions, references and supporting information captions. Upload the five main figures separately, along with the cover letter and nine supporting files.
+- **Author review.** Use `main-reading.pdf` to read the text with all five figures in place. Keep this version out of the upload set.
+- **After acceptance.** Rebuild the final revision. Supply `main-submission.tex`, which includes the formatted references, with the matching updated PDF. See the [PLOS ONE LaTeX guidelines](https://journals.plos.org/plosone/s/latex).
 
 Edit only [main.tex](../latex/main.tex) for the manuscript and [references.bib](../latex/references.bib) for the bibliography. Run `bash paper/latex/build.sh` from the repository root to regenerate all three files. The [build instructions](../latex/README.md) describe the toolchain, original template and figure sources.
 
@@ -14,8 +16,8 @@ See the [submission checklist](CHECKLIST.md) for author confirmations and the [f
 
 | File | Source | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
-| `main.pdf` | [Initial submission](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main.pdf) | 380,777 | `2428ef1045369c9b2814ff84cfca7ca64fb6ca16d998f8d88ff7ab14394bc09f` |
-| `main-submission.tex` | [After acceptance](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-submission.tex) | 73,667 | `7c3cca0fd3f223cbf79e915235a93294d120a4f79c624ed52b897454e88b24e3` |
+| `main.pdf` | [Build from LaTeX](../latex/README.md) | 381,088 | `b6c25346265efb978804987c0decc6481dc31223a8ed5280194211c3e731d077` |
+| `main-submission.tex` | [Build from LaTeX](../latex/README.md) | 74,191 | `813fbebe18e303a4a932b326667f70903f8622ad37ba6d51bfc9fb1a2c45f160` |
 | `cover-letter.docx` | [Compiled letter](cover-letter.docx) | 24,492 | `4fea30bdac0c19a89def9dabbd986d7df37a7f9df17aaf554659c2634fda75e3` |
 | `Fig1.tif` | [paper-figures-claude-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig1.tif) | 5,856,728 | `03733144a6cbc54b8aa7601d96594460f4167dc280b833271b080c94fb6e4bfb` |
 | `Fig2.tif` | [paper-figures-claude-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig2.tif) | 6,408,188 | `10a40348431d88a2c1f2f117f9e5db7c8fd29d5d4f1cb0ffdf557c68eacf5d2f` |
@@ -27,7 +29,7 @@ See the [submission checklist](CHECKLIST.md) for author confirmations and the [f
 | `S2_Table.xlsx` | [paper-supplement-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v2/S2_Table.xlsx) | 11,152 | `26bac63754f83c36cd87527ec5a69f4c6c967170b965abf91fb3a094e0f26b7b` |
 | `S3_Table.xlsx` | [paper-supplement-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v2/S3_Table.xlsx) | 18,494 | `8a2e7d589c2150385c6878de1cb4e6065d5014328e2cca7d77d776cb5099434c` |
 | `S4_Table.xlsx` | [paper-supplement-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v2/S4_Table.xlsx) | 19,523 | `80d7505aa3290643bec000180d98ab9dbd4cece7f6d9b9758a564182f8577c01` |
-| `S1_Data.zip` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S1_Data.zip) | 3,780,412 | `72531876b3b8f11c56aa32edaf7d813637a38d3caaa909918b18c556c5c1ff67` |
+| `S1_Data.zip` | [Build S1 Data](../supplement/README.md#build-s1-data) | 3,780,552 | `8b28b9843b0061f15b7e4832e8f9ad90317abedb3e03384e8d522735d70296f8` |
 | `S1_Fig.tif` | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S1_Fig.tif) | 1,241,416 | `d80940a32b17dc6ff9a2c5deb749410493db58513800032b3dd3bc3387c9ee9e` |
 | `S2_Fig.pdf` | [Build from the two release PDFs](#preparing-the-supporting-files) | 2,593,541 | `a7ba39d5891835147870d1e87379204ad00bc5a29845d1b1618bf2908d3f8ea2` |
 | `S3_Fig.tif` | [paper-figures-v5](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/S3_Fig.tif) | 1,368,376 | `a0a1e1d113e9f20b1e42656ba48bee9572f65989e2e678cacaa81076f05fdd47` |

@@ -1,7 +1,7 @@
 # 论文中文阅读版（仅供作者审阅，不用于投稿）
 
 > **重要说明**：本目录中的中文稿件与补充信息**仅供作者阅读和内容核对使用，不用于期刊投稿**。所有表述、数字、统计量、图表与格式规范均以英文投稿定稿为准：
-> - [英文投稿 PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main.pdf) · [含五张主图的英文阅读 PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-reading.pdf)
+> - [最新构建说明](../latex/README.md)提供英文投稿版 `main.pdf` 和带图核对稿 `main-reading.pdf` 的生成方式。
 > - 英文正文唯一源文件 [paper/latex/main.tex](../latex/main.tex) 与文献库 [paper/latex/references.bib](../latex/references.bib)
 > - 英文补充信息源文件：[paper/supporting-information.md](../supporting-information.md)
 > - 投稿系统声明（资助、利益冲突、作者贡献 CRediT、数据可用性与投稿核对清单）：[paper/submission/CHECKLIST.md](../submission/CHECKLIST.md)
@@ -30,7 +30,7 @@
 
 1. **忠实与零改动**：对照英文定稿逐段翻译，不增删论点或段落，不改动任何数值、符号、统计量、置信区间与 $p$ 值。
 2. **术语与缩写规范**：核心术语严格对齐 [docs/PAPER_STORY.md](../../docs/PAPER_STORY.md) 第 6 节术语表，首次出现时括注英文原文；方法名与指标缩写（如 `DieLineDiff`、`SDR`、`LPIPS`、`M2`、`M3`、`M4`、`v1`、`CLIPScore`、`HPS v2`、`ImageReward`、`preflight`、`raw` 等）保留英文原貌。
-3. **参考文献与图件**：文末 55 条参考文献保留英文原样，编号 `[1]`–`[55]` 与[英文投稿 PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main.pdf)中的文献顺序一一对应；Markdown 译稿中各图位置均标注 `【图 N：中文图注】` 并附 GitHub Release 预览链接（注：Fig 1–2 的 `paper-figures-claude-v2` Release 提供 TIFF/PPTX，同时附仓库内 PNG 预览链接）。
+3. **参考文献与图件**：文末 55 条参考文献保留英文原样，编号 `[1]`–`[55]` 与 `main.pdf` 中的文献顺序一一对应；Markdown 译稿中各图位置均标注 `【图 N：中文图注】` 并附 GitHub Release 预览链接（注：Fig 1–2 的 `paper-figures-claude-v2` Release 提供 TIFF/PPTX，同时附仓库内 PNG 预览链接）。
 
 ---
 

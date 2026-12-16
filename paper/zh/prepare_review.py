@@ -101,7 +101,7 @@ def bibliography(bbl):
     out = [r"\pdfbookmark[0]{参考文献}{refs}\begingroup\reviewsize{10.5}{13}\raggedright",
            chunks[0], r"\setlength{\itemsep}{5pt}"]
     for n, item in enumerate(chunks[1:], 1):
-        if n in (7, 21, 37, 53):
+        if n in (7, 21, 37, 52):
             out.append(r"\clearpage")
         out.append(r"\bibitem" + item)
     out.append(r"\endgroup\bigskip\reviewsize{12}{19}")

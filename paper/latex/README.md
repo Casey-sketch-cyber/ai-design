@@ -2,11 +2,13 @@
 
 **以后直接编辑 [main.tex](main.tex)。** [references.bib](references.bib) 是唯一文献库。[补充材料](../supporting-information.md)和[投稿信](../submission/cover-letter.md)分别维护。初投时上传无图 PDF，另附五张主图和九份补充材料。接收后，在最终修改完成时重新编译，提交同一次构建的单文件 TeX 和无图 PDF。[期刊指南](https://journals.plos.org/plosone/s/latex) · [上传清单](../submission/README.md)
 
+2026-12-15 已按[会议论文核对记录](reference-pages.md)补全 23 条页码。下表为本次本地编译结果。[英文历史版本](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-latex-v2)早于此次修订。
+
 | 成品 | 用途 | 字节 | SHA-256 |
 | --- | --- | ---: | --- |
-| [main.pdf](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main.pdf) | 初次投稿，16 页，含图注、表格与参考文献 | 380,777 | `2428ef1045369c9b2814ff84cfca7ca64fb6ca16d998f8d88ff7ab14394bc09f` |
-| [main-reading.pdf](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-reading.pdf) | 作者通读，19 页，含五张主图 | 7,309,184 | `d011c10f896b7dcd14fe649c2c5b21a96c05086e08ae51baa2148d0debbd5ba0` |
-| [main-submission.tex](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-submission.tex) | 接收后提供的单文件，已内联完整书目 | 73,667 | `7c3cca0fd3f223cbf79e915235a93294d120a4f79c624ed52b897454e88b24e3` |
+| `main.pdf` | 初次投稿，16 页，含图注、表格与参考文献 | 381,088 | `b6c25346265efb978804987c0decc6481dc31223a8ed5280194211c3e731d077` |
+| `main-reading.pdf` | 作者通读，19 页，含五张主图 | 7,309,527 | `297da58a28a98b46ebe0c958374764926be8fe4e79a674b15b17147c71291f9e` |
+| `main-submission.tex` | 接收后提供的单文件，已内联完整书目 | 74,191 | `813fbebe18e303a4a932b326667f70903f8622ad37ba6d51bfc9fb1a2c45f160` |
 
 ## 作者核对稿
 
@@ -28,12 +30,12 @@ bash paper/latex/build.sh --bilingual
 bash paper/latex/build.sh
 ```
 
-脚本在临时目录调用 BibTeX 和原版 `plos2025.bst`，将生成的 `main.bbl` 嵌入单文件并编译。阅读版从同一份内容派生，只在各图注旁加入对应图片。交叉引用稳定、无越界框或缺字后，脚本将三份成品写入 `paper/latex/`。成品由 [Release](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-latex-v2) 提供，均不纳入源文件管理。
+脚本在临时目录调用 BibTeX 和原版 `plos2025.bst`，将生成的 `main.bbl` 嵌入单文件并编译。阅读版从同一份内容派生，只在各图注旁加入对应图片。交叉引用稳定、无越界框或缺字后，脚本将三份成品写入 `paper/latex/`。编译产物不纳入源文件管理。
 
 - 维护正文时保留 `\bibliography{references}`、五个带 `\label{fig1}` 至 `\label{fig5}` 的图注环境和公式标签。初稿中的三处公式引用已改为 `\ref`。图表和公式由 LaTeX 编号。
 - 文献库保留原始核验记录。构建时只在临时副本里去掉内部核验备注和重复的 DOI 网址，采用已核短刊名，并将访问日期、网页和预印本字段映射至官方样式。新增条目沿用现有的每行一个花括号字段的写法。
 - 程序从[图件清单](../figures/release-assets.csv)读取 `current` 行，按文件大小和 SHA-256 逐一核验。[图 1、2](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-claude-v2)来自 TIFF，构建时无损转为 PNG。[图 3、5](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v5) 和 [图 4](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-figures-v2) 使用发布的 PNG。
-- 离线编译时可用 `FIGURE_SOURCE_DIR` 指向已下载的 `Fig1.tif`、`Fig2.tif`、`Fig3.png`、`Fig4.png`、`Fig5.png` 所在目录。`PYTHON`、`PDFLATEX` 和 `BIBTEX` 可指定程序路径。`LATEX_BUILD_ROOT` 可指定临时目录，`KEEP_LATEX_BUILD=1` 保留日志。页脚日期默认取自最近一次改动稿件、文献库或样式的提交，复核本次发布文件可设 `SOURCE_DATE_EPOCH=1797292800`。
+- 离线编译时可用 `FIGURE_SOURCE_DIR` 指向已下载的 `Fig1.tif`、`Fig2.tif`、`Fig3.png`、`Fig4.png`、`Fig5.png` 所在目录。`PYTHON`、`PDFLATEX` 和 `BIBTEX` 可指定程序路径。`LATEX_BUILD_ROOT` 可指定临时目录，`KEEP_LATEX_BUILD=1` 保留日志。页脚日期默认取自最近一次改动稿件、文献库或样式的提交，复核本次编译可设 `SOURCE_DATE_EPOCH=1797336000`。
 
 ## 模板来源
 
@@ -69,4 +71,4 @@ bash paper/latex/build.sh
 
 - 逐页核对两份 PDF。投稿版第 4–8 页有 16 个编号公式，第 9–11 页各有一张可编辑表，列和误差区间均在页面内。两版行号连续为 1–365，去掉页脚和行号后，8,673 个文本项完全一致。沿用模板原有版式，从引言起左页脚的编译日期移出纸面，正文和右下页码完整。
 - 投稿版无嵌图。阅读版第 2、3、10、12、13 页依次为图 1–5，解码为 RGB 后逐像素匹配发布图源。分别通过在线下载和离线图源重建，三份交付件逐字节相同。移除旧稿后再次重建，结果不变。单独复制投稿 TeX 至空目录后可独立编译，16 页文字与投稿 PDF 相同。
-- 23 条原始文献未列页码，BibTeX 保留相应提示。文献数据及文中报告的实验结果均未补写。其他投稿待核事项见[格式审计](../submission/PLOS-FORMAT-AUDIT.md)。
+- 2026-12-15 复核时，补全 23 条会议论文的起止页，BibTeX 不再报告空页码。中英文带图版均为 19 页，55 条文献按相同顺序排在第 15–19 页。其他投稿待核事项见[格式审计](../submission/PLOS-FORMAT-AUDIT.md)。

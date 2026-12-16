@@ -10,8 +10,8 @@ Use the [PLOS ONE LaTeX instructions](https://journals.plos.org/plosone/s/latex)
 
 | Check | Status | Verification or action |
 | --- | --- | --- |
-| Initial submission | **Ready** | Upload [main.pdf](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main.pdf) with text, tables, figure captions, references and nine supporting captions. Submit Fig 1–5 separately. The [illustrated reading PDF](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-reading.pdf) is for author review only. |
-| Source after acceptance | **[AUTHOR]** | Rebuild the accepted revision with `bash paper/latex/build.sh`. Supply [main-submission.tex](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-latex-v2/main-submission.tex) with its bibliography included, plus the corresponding updated PDF. |
+| Initial submission | **Ready** | [Build](../latex/README.md) and upload `main.pdf` with text, tables, figure captions, references and nine supporting captions. Submit Fig 1–5 separately. The `main-reading.pdf` is for author review only. |
+| Source after acceptance | **[AUTHOR]** | Rebuild the accepted revision with `bash paper/latex/build.sh`. Supply `main-submission.tex` with its bibliography included, plus the corresponding updated PDF. |
 | Source and layout | **Ready** | [main.tex](../latex/main.tex) is the only editable manuscript. It uses the PLOS template, continuous line numbering for the body and page numbers. The five numbered sections use up to three heading levels. The body has no footnotes. |
 | Equations and cross-references | **Ready** | Sixteen `equation` environments produce (1)–(16). Check the final logs after each build for unresolved references and overfull boxes. |
 | Title page | **[AUTHOR]** | Full title 92 characters, short title 60. Check authors, affiliations, provinces and the corresponding address liangzhantu@szpu.edu.cn against Editorial Manager. |
@@ -62,7 +62,7 @@ Upload one file per caption under Supporting Information. The held-out and stres
 | S2 Table | `S2_Table.xlsx` | [paper-supplement-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v2/S2_Table.xlsx) | 11,152 | `26bac63754f83c36cd87527ec5a69f4c6c967170b965abf91fb3a094e0f26b7b` |
 | S3 Table | `S3_Table.xlsx` | [paper-supplement-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v2/S3_Table.xlsx) | 18,494 | `8a2e7d589c2150385c6878de1cb4e6065d5014328e2cca7d77d776cb5099434c` |
 | S4 Table | `S4_Table.xlsx` | [paper-supplement-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v2/S4_Table.xlsx) | 19,523 | `80d7505aa3290643bec000180d98ab9dbd4cece7f6d9b9758a564182f8577c01` |
-| S1 Data | `S1_Data.zip` | [paper-supplement-v1](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S1_Data.zip) | 3,780,412 | `72531876b3b8f11c56aa32edaf7d813637a38d3caaa909918b18c556c5c1ff67` |
+| S1 Data | `S1_Data.zip` | [Build S1 Data](../supplement/README.md#build-s1-data) | 3,780,552 | `8b28b9843b0061f15b7e4832e8f9ad90317abedb3e03384e8d522735d70296f8` |
 | S1 Fig | `S1_Fig.tif` | [paper-figures-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S1_Fig.tif) | 1,241,416 | `d80940a32b17dc6ff9a2c5deb749410493db58513800032b3dd3bc3387c9ee9e` |
 | S2 Fig | `S2_Fig.pdf` | [Build from the two release PDFs](README.md#preparing-the-supporting-files) | 2,593,541 | `a7ba39d5891835147870d1e87379204ad00bc5a29845d1b1618bf2908d3f8ea2` |
 | S3 Fig | `S3_Fig.tif` | [paper-figures-v5](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/S3_Fig.tif) | 1,368,376 | `a0a1e1d113e9f20b1e42656ba48bee9572f65989e2e678cacaa81076f05fdd47` |

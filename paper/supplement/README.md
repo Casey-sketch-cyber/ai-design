@@ -1,6 +1,25 @@
 # Supporting tables and data
 
-The four workbooks and `S1_Data.zip` are available with byte counts and SHA-256 digests. [S2–S4 Tables](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-supplement-v2) · [S1 Table and S1 Data](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-supplement-v1) · [Asset manifest](release-assets.csv) · [Supporting Information captions](../supporting-information.md)
+The [asset manifest](release-assets.csv) lists file sizes and SHA-256 digests for the four workbooks and `S1_Data.zip`. [S2–S4 Tables](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-supplement-v2) · [S1 Table](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-supplement-v1) · [Supporting Information captions](../supporting-information.md)
+
+## Recompute four statistical tables without downloading images
+
+Use the journal supplement `S1_Data.zip` and the archived `dielinediff-code.zip` (4.78 MB combined). These files let you recompute the two-sided summaries, paired comparisons, fold dominance and band-energy decomposition from the measured values. To check the measurements directly on the original pixels, use `manifest.csv` to select the relevant image volumes by method, brief and seed.
+
+In a fresh directory with both ZIPs, use Python 3.10 or later with NumPy and SciPy installed.
+
+```sh
+unzip dielinediff-code.zip 'code/*'
+mkdir -p docs/experiments/E02
+unzip -j S1_Data.zip metrics/two-sided-test.csv metrics/route-b2-screen.csv metrics/route-b2-screen-quality.csv -d docs/experiments/E02
+PYTHONPATH=code python -m dielinediff.paper_evidence
+```
+
+Compare the four CSVs in `docs/experiments/E02/paper-evidence/` with the corresponding entries in `S1_Data.zip` under `metrics/paper-evidence/`.
+
+## Build S1 Data
+
+Use the command below to generate the corrected `S1_Data.zip` for submission. The download field in the manifest is empty for this local build. The v1 download predates the correction. The README and field dictionary identify the post-hoc sweep on eight held-out test briefs. The field descriptions now match the archived implementation of [AlexNet LPIPS v0.1](../../code/dielinediff/metrics/learned.py) and the [flap edge percentage](../../code/dielinediff/metrics/__init__.py), which counts adjacent pixel pairs. All 16 files containing data match v1 byte for byte. The journal receives this ZIP separately from the 30 files staged for Zenodo.
 
 Install the workbook dependency in Python 3.10 or later.
 
