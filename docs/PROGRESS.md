@@ -6,7 +6,7 @@
 
 正文核对默认交付同一次编译的中英带图 PDF，见[双语构建说明](../paper/latex/README.md#作者核对稿)；中文 PDF 只在对话中交付，不公开。
 目标期刊为 *PLOS ONE*。五章正文只维护 [main.tex](../paper/latex/main.tex) 和 [references.bib](../paper/latex/references.bib)，编译及逐段核对结果见[说明](../paper/latex/README.md)。[图件](../paper/figures/README.md)与[补充表](../paper/supplement/README.md)已更新。
-2026-12-15 Claude 审查并合并 PR #63、#64、#68、#69、#70、#71；#66、#67 随 #68 合入，#65 由 #70 取代后关闭。
+2026-12-15 Claude 审查并合并 PR #63、#64、#68、#69、#70、#71、#72 和 paperwrite PR #1；#66、#67 随 #68 合入，#65 由 #70 取代后关闭。目前没有待合并的 PR。
 [23 条页码](../paper/latex/reference-pages.md)已核实，S1 Data 已重建。Zenodo 已保存草稿，预留 DOI `10.5281/zenodo.25077557`，尚未发布。已核对 30/30 件，共 14,474,284,542 字节。待作者确认后发布。投稿信和归档说明见[审计](../paper/submission/PLOS-FORMAT-AUDIT.md)。
 
 ## 待办
@@ -19,6 +19,8 @@
 - [x] 作者：决定图注中是否注明 AI 制图（审计第 44 项）。（2026-12-15：不注明，只在致谢中披露，审计第 44 项改为符合。）
 - [x] Codex：S1 Data 的 README、字段字典与中文说明已同步，重新生成的 ZIP 及其校验和见[清单](../paper/supplement/release-assets.csv)。
 - [x] Codex：逐篇核对并补全 `references.bib` 中 23 条会议论文的出版页码。
+- [ ] 作者：决定页码修订后的英文 PDF（`main.pdf`、`main-reading.pdf`、`main-submission.tex`）和新版 `S1_Data.zip` 是否发布到公开 Release。PR #72 只在本地构建并记下校验和，`paper-latex-v2`、`paper-supplement-v1` 中的旧件早于本次修订。
+- [ ] 作者：论文接收后在 Zenodo 发布草稿 25077557；审稿期间如需让审稿人访问，用草稿的预览链接私下提供。
 - [ ] 作者：逐条确认审计中标为“需作者确认”的项目，包括单位英文名、CRediT 与 ORCID、p 值是否列确值（第 6、22、43 项）。
 - [x] Claude：审查并合并 PR #63、#64、#68、#69、#70、#71（2026-12-15）。#66 单独合并会在 `docs/PROGRESS.md` 冲突，故经 #68 合入，#66、#67 由 GitHub 自动标为已合并；PR #65 由 #70 取代后关闭。
 - [x] Claude：审查任务 62 的图件清单、新版 TIFF 自查和 S3 Fig 编号。（2026-12-15：S3 Fig 已由任务 69 重画为 v5，`release-assets.csv` 的当前版本与图注编号一致。）
@@ -162,6 +164,11 @@
 ---
 
 ## 工作记录
+
+### 2026-12-15 · Claude · 审查合并 PR #72 与 paperwrite PR #1
+
+- PR #72：用 Crossref 逐条复核 23 条补全的页码，与 `references.bib` 全部一致；S1 Data 的改动只涉及说明文字和字段释义；Zenodo 文件列表截图只有文件名、大小和 MD5，没有个人信息；中文稿只补了页码。已合并。
+- paperwrite PR #1（Codex 把这次改稿经验写进写作技能）：内容通用，不含本项目信息。Claude 在合并前补了三处：恢复模板中“只引用已核实的文献，未核实的写 `[CITE: …]`”一条；森林图限定为实证研究，AI 方法论文改用每个方法一根柱或沿有序变量的折线；更正 PLOS ONE 表格规则（禁止彩色文字和图形，模板允许单元格底色，允许粗体和下划线并在表注说明）。已合并。
 
 ### 2026-12-15 · Codex · 任务 68 核对 Zenodo 网页草稿
 
