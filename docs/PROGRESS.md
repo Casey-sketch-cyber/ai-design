@@ -6,7 +6,7 @@
 
 正文核对默认交付同一次编译的中英带图 PDF，见[双语构建说明](../paper/latex/README.md#作者核对稿)；中文 PDF 只在对话中交付，不公开。
 目标期刊为 *PLOS ONE*。五章正文只维护 [main.tex](../paper/latex/main.tex) 和 [references.bib](../paper/latex/references.bib)，编译及逐段核对结果见[说明](../paper/latex/README.md)。[图件](../paper/figures/README.md)与[补充表](../paper/supplement/README.md)已更新。
-2026-12-15 Claude 审查并合并 PR #63、#64、#68、#69、#70、#71、#72 和 paperwrite PR #1；#66、#67 随 #68 合入，#65 由 #70 取代后关闭。本次初投稿与附件核对见[投稿清单](../paper/submission/README.md)。
+2026-12-15 Claude 审查并合并 PR #63、#64、#68、#69、#70、#71、#72 和 paperwrite PR #1；#66、#67 随 #68 合入，#65 由 #70 取代后关闭。2026-12-16 按作者要求仅保留 GPT-6 声明，重新打包。文件见[投稿清单](../paper/submission/README.md)。
 [23 条页码](../paper/latex/reference-pages.md)已核实，S1 Data 已重建。Zenodo 已保存草稿，预留 DOI `10.5281/zenodo.25077557`，尚未发布。已核对 30/30 件，共 14,474,284,542 字节。待作者确认后发布。投稿信和归档说明见[审计](../paper/submission/PLOS-FORMAT-AUDIT.md)。
 
 ## 待办
@@ -15,13 +15,13 @@
 - [x] Claude：把剩余的 “development-set / 开发集” 改为事后敏感性扫描。（2026-12-14：正文重排时原 3.3 节已删，S1 Data 图注中英文均改为 post-hoc / 事后；`S4_Table.xlsx` 的 E 节标题并入任务 69。）
 - [x] Codex：任务 69，Fig 3、Fig 5、S3 Fig 改画柱状图，同步 xlsx 表注和 S4E 标题（已并入原 `paper_supplement.py` 待办）。[任务书](../tasks/69-codex-bar-figures.md)
 - [x] Codex：任务 70，英文正文迁移到 LaTeX，核对通过，已移除旧稿和专用构建依赖。[任务书](../tasks/70-codex-latex-only.md)
-- [x] Codex：第 2.4 节展开 LPIPS 和 HPS v2，第 4.1.4 节说明 53 个有效检验与 56 项预设检验族，投稿信改指致谢，已生成双语核对稿及 16 件初投文件。
-- [x] 作者：决定图注中是否注明 AI 制图（审计第 44 项）。（2026-12-15：不注明，只在致谢中披露，审计第 44 项改为符合。）
+- [x] Codex：第 2.4 节展开 LPIPS 和 HPS v2，第 4.1.4 节说明 53 个有效检验与 56 项预设检验族，投稿信已同步更新，已生成双语核对稿及 16 件初投文件。
+- [x] 作者：图注不另加 AI 说明。2026-12-16 修订后，披露范围见[格式审计第 44 项](../paper/submission/PLOS-FORMAT-AUDIT.md)。
 - [x] Codex：S1 Data 的 README、字段字典与中文说明已同步，重新生成的 ZIP 及其校验和见[清单](../paper/supplement/release-assets.csv)。
 - [x] Codex：逐篇核对并补全 `references.bib` 中 23 条会议论文的出版页码。
 - [ ] 作者：决定页码修订后的英文 PDF（`main.pdf`、`main-reading.pdf`、`main-submission.tex`）和新版 `S1_Data.zip` 是否发布到公开 Release。PR #72 只在本地构建并记下校验和，`paper-latex-v2`、`paper-supplement-v1` 中的旧件早于本次修订。
 - [ ] 作者：论文接收后在 Zenodo 发布草稿 25077557；审稿期间如需让审稿人访问，用草稿的预览链接私下提供。
-- [ ] 作者：逐条确认审计中标为“需作者确认”的项目，包括单位英文名、CRediT 与 ORCID、p 值是否列确值（第 6、22、43 项）。
+- [ ] 作者：逐条确认审计中标为“需作者确认”的项目，包括单位英文名、CRediT 与 ORCID、p 值是否列确值（第 6、22、43、44 项）。
 - [x] Claude：审查并合并 PR #63、#64、#68、#69、#70、#71（2026-12-15）。#66 单独合并会在 `docs/PROGRESS.md` 冲突，故经 #68 合入，#66、#67 由 GitHub 自动标为已合并；PR #65 由 #70 取代后关闭。
 - [x] Claude：审查任务 62 的图件清单、新版 TIFF 自查和 S3 Fig 编号。（2026-12-15：S3 Fig 已由任务 69 重画为 v5，`release-assets.csv` 的当前版本与图注编号一致。）
 - [x] Claude：合并任务 60（PR #56），将 Fig 1、Fig 2 图内文字调整为 8 pt 并重新导出。
@@ -164,6 +164,11 @@
 ---
 
 ## 工作记录
+
+### 2026-12-16 · Codex · 按作者要求将致谢改为单段
+
+- 中英文稿只保留 GPT-6 翻译与润色声明。投稿信同步删除指向其他工具及核验方法的句子，仍为一页。
+- 重新编译 16 页无图稿及两份 19 页带图核对稿，更新初投文件清单。五张主图与九份补充材料不变，未向期刊提交。
 
 ### 2026-12-15 · Codex · 同步 AI 声明、投稿信和初投文件
 

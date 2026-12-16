@@ -2,13 +2,13 @@
 
 **以后直接编辑 [main.tex](main.tex)。** [references.bib](references.bib) 是唯一文献库。[补充材料](../supporting-information.md)和[投稿信](../submission/cover-letter.md)分别维护。初投时上传无图 PDF，另附五张主图和九份补充材料。接收后，在最终修改完成时重新编译，提交同一次构建的单文件 TeX 和无图 PDF。[期刊指南](https://journals.plos.org/plosone/s/latex) · [上传清单](../submission/README.md)
 
-2026-12-15 已按[会议论文核对记录](reference-pages.md)补全 23 条页码。本次构建同步更新了致谢、指标首现全称和消融检验族说明。下表为本地编译结果。[英文历史版本](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-latex-v2)早于此次修订。
+2026-12-15 已按[会议论文核对记录](reference-pages.md)补全 23 条页码。2026-12-16 按作者要求将致谢精简为一段。下表为本地编译结果。[英文历史版本](https://github.com/Casey-sketch-cyber/ai-design/releases/tag/paper-latex-v2)早于此次修订。
 
 | 成品 | 用途 | 字节 | SHA-256 |
 | --- | --- | ---: | --- |
-| `main.pdf` | 初次投稿，16 页，含图注、表格与参考文献 | 381,230 | `0edec41a0e88dd1c1788c0540e4219e88dd137b1ce0db4cf464d3c29fbe52a49` |
-| `main-reading.pdf` | 作者通读，19 页，含五张主图 | 7,309,638 | `926ddef84fcf5af33412ddbaafeda296f0287eb82b24b7be3b5b071cec2b16dc` |
-| `main-submission.tex` | 接收后提供的单文件，已内联完整书目 | 74,487 | `e9bd07fec3fe52983da53de89ec7968240c810725104d1e3c62af80c1c83cb0b` |
+| `main.pdf` | 初次投稿，16 页，含图注、表格与参考文献 | 380,981 | `8af7d5c91479714ce4d8cd843a84686ba790dbf904a2de22979ef318d6aeeb8d` |
+| `main-reading.pdf` | 作者通读，19 页，含五张主图 | 7,309,340 | `df190b312b5c1795e5deaa2e5639537bb6a0331a60bfa2e701e04b5f22fa6877` |
+| `main-submission.tex` | 接收后提供的单文件，已内联完整书目 | 74,075 | `915c07650bad4e484b7c1e112317942104eb2238274f20b11526c9ba024c4677` |
 
 ## 作者核对稿
 
@@ -73,7 +73,7 @@ bash paper/latex/build.sh
 - 投稿版无嵌图。阅读版第 2、3、10、12、13 页依次为图 1–5，解码为 RGB 后逐像素匹配发布图源。分别通过在线下载和离线图源重建，三份交付件逐字节相同。移除旧稿后再次重建，结果不变。单独复制投稿 TeX 至空目录后可独立编译，16 页文字与投稿 PDF 相同。
 - 2026-12-15 复核时，补全 23 条会议论文的起止页，BibTeX 不再报告空页码。中英文带图版均为 19 页，55 条文献按相同顺序排在第 15–19 页。其他投稿待核事项见[格式审计](../submission/PLOS-FORMAT-AUDIT.md)。
 
-### 投稿包复核（2026-12-15）
+### 投稿包复核（2026-12-16）
 
-- 无图投稿稿第 12 页和英文带图核对稿第 15 页的 GPT-6 段落已与作者提供的文字逐字核对，排除复制时混入的页边行号。中文版第 15 页同步更新。其他工具的研究用途和验证方法在致谢中另列。
+- 无图投稿稿第 12 页和英文带图核对稿第 15 页的 GPT-6 段落已与作者提供的文字逐字核对，排除复制时混入的页边行号。中文版第 15 页同步更新。两种语言的致谢均只含这一段。
 - 英文投稿版共 16 页。两份核对稿各 19 页，5 图、3 表和 16 个编号公式逐项同页。三份最终日志均无未解析引用、缺字及越界。

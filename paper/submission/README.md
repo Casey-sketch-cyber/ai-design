@@ -18,9 +18,9 @@ The initial submission consists of 16 files. Exclude `main-submission.tex`, list
 
 | File | Source | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
-| `main.pdf` | [Build from LaTeX](../latex/README.md) | 381,230 | `0edec41a0e88dd1c1788c0540e4219e88dd137b1ce0db4cf464d3c29fbe52a49` |
-| `main-submission.tex` | [Build from LaTeX](../latex/README.md) | 74,487 | `e9bd07fec3fe52983da53de89ec7968240c810725104d1e3c62af80c1c83cb0b` |
-| `cover-letter.docx` | [Compiled letter](cover-letter.docx) | 24,003 | `a7661f1aa84c994c90290cdb40904447a91925f15d1c2b6dd0143f407075728b` |
+| `main.pdf` | [Build from LaTeX](../latex/README.md) | 380,981 | `8af7d5c91479714ce4d8cd843a84686ba790dbf904a2de22979ef318d6aeeb8d` |
+| `main-submission.tex` | [Build from LaTeX](../latex/README.md) | 74,075 | `915c07650bad4e484b7c1e112317942104eb2238274f20b11526c9ba024c4677` |
+| `cover-letter.docx` | [Compiled letter](cover-letter.docx) | 23,956 | `561da095ee86a87e76790c9927fc7a143a6a358d749cbcf89277c03e2bad375c` |
 | `Fig1.tif` | [paper-figures-claude-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig1.tif) | 5,856,728 | `03733144a6cbc54b8aa7601d96594460f4167dc280b833271b080c94fb6e4bfb` |
 | `Fig2.tif` | [paper-figures-claude-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig2.tif) | 6,408,188 | `10a40348431d88a2c1f2f117f9e5db7c8fd29d5d4f1cb0ffdf557c68eacf5d2f` |
 | `Fig3.tif` | [paper-figures-v5](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/Fig3.tif) | 1,024,176 | `fd4c70305cf14505eb7b30d6b7f78490427823cd536b18451c2e4bfa78dabc80` |

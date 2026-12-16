@@ -111,3 +111,4 @@
 | 2026-12-15 | 23 条会议文献采用所引 DOI 的出版方登记页码，六条与 CVF 开放版不同的记录保留两种分页的核对链接 | 保持页码和稿中 DOI 指向的版本一致，见[核对记录](../paper/latex/reference-pages.md) | Codex |
 | 2026-12-15 | 单独重建期刊附件 S1 Data，保留 Zenodo 的 30 件归档和现有预留 DOI | 投稿附件的说明改为八份留出简报的事后扫描，归档代码仍对应既定快照和校验记录 | Codex |
 | 2026-12-15 | 在致谢中单列作者提供的 GPT-6 翻译润色声明，移除原文混入的页边行号。其他研究用途与核验方法另段说明，图注不重复 | 按[期刊 AI 披露要求](https://journals.plos.org/plosone/s/ethical-publishing-practice#loc-ai-use-disclosures)保留已记录的研究和制图用途。初投只交 16 件文件，阅读稿与生产用 TeX 不随包上传 | 作者（GPT-6 声明）与 Codex（编排） |
+| 2026-12-16 | 致谢只保留作者指定的 GPT-6 英文声明及其对应译文，投稿信不再重复说明 | 作者明确修订上一版的双段安排。披露范围列入[投稿前核对](../paper/submission/PLOS-FORMAT-AUDIT.md)，第 44 项 | 作者 |

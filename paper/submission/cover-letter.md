@@ -12,7 +12,7 @@ Across 40 held-out agricultural packaging briefs, DieLineDiff reduced the seam d
 
 The supporting files include the briefs, measurements and statistical results. The full benchmark, image archive and reproduction code will be publicly available through Zenodo (reserved DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557)) upon publication. The [source code](https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff) is already available on GitHub.
 
-We confirm that this manuscript is original, unpublished, and not under consideration elsewhere, and that both authors approve its submission to *PLOS ONE*. We received no specific funding for this work and declare no competing interests. Because this computational study involves no human participants or animal subjects, institutional ethics approval is not applicable. The Acknowledgments describe the AI tools used and how we checked their outputs.
+We confirm that this manuscript is original, unpublished, and not under consideration elsewhere, and that both authors approve its submission to *PLOS ONE*. We received no specific funding for this work and declare no competing interests. Because this computational study involves no human participants or animal subjects, institutional ethics approval is not applicable.
 
 Thank you for your consideration.
 
