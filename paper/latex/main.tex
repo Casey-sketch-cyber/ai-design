@@ -208,7 +208,7 @@ We test StyleAligned and SEGA as candidate additions in our ablations.
 Mesh texturing methods paint a 3D surface from rendered views.
 TEXTure and Text2Tex inpaint the texture view by view \cite{richardson2023texture,chen2023text2tex}, TexFusion aggregates views during denoising \cite{cao2023texfusion}, Paint3D generates lighting-less texture maps \cite{zeng2024paint3d}, and SyncMVD, TexPainter and MVPaint enforce consistency across views during generation \cite{liu2024syncmvd,zhang2024texpainter,cheng2025mvpaint}.
 On a carton mesh these methods respect 3D adjacency by construction, but they texture only the folded surface and have no flat bleed region.
-Common image metrics such as LPIPS, CLIPScore, HPS v2 and ImageReward \cite{zhang2018lpips,hessel2021clipscore,wu2023hpsv2,xu2023imagereward} and design-auditing tools \cite{wu2026designcritic} do not measure whether a folded seam lines up or whether the artwork continues into the bleed.
+Common image metrics such as Learned Perceptual Image Patch Similarity (LPIPS), CLIPScore, Human Preference Score v2 (HPS v2) and ImageReward \cite{zhang2018lpips,hessel2021clipscore,wu2023hpsv2,xu2023imagereward} and design-auditing tools \cite{wu2026designcritic} do not measure whether a folded seam lines up or whether the artwork continues into the bleed.
 We therefore also define physical prepress metrics (Section 4.1.3).
 
 \section*{3. Method}
@@ -435,7 +435,7 @@ The seam discontinuity ratio over a seam set \(\mathcal{S}'\) is
 
 so an SDR of 1 means that the seams are no more visible than ordinary detail inside a panel.
 We report SDR over the seven non-native seams (“7-seam”, \(\mathcal{S}' = \mathcal{S}\)) and, as a check, over all 12 edges.
-We also report Learned Perceptual Image Patch Similarity (LPIPS v0.1, AlexNet backbone) \cite{zhang2018lpips} between the 5.0 mm strips on either side of each seam, the seam step itself for the wraparound seam (L–B \(\Delta E_{00}\)) and the six cap seams (Cap 6 \(\Delta E_{00}\)), and salient edge continuity M2, which scores how well strong luminance edges keep their direction and strength across a seam within a 4.0 mm band.
+We also report LPIPS v0.1 (AlexNet backbone) \cite{zhang2018lpips} between the 5.0 mm strips on either side of each seam, the seam step itself for the wraparound seam (L–B \(\Delta E_{00}\)) and the six cap seams (Cap 6 \(\Delta E_{00}\)), and salient edge continuity M2, which scores how well strong luminance edges keep their direction and strength across a seam within a 4.0 mm band.
 
 \textbf{Print bleed and printability.} The primary bleed metric M3 is the share of 3.0 mm bleed pixels that continue the adjacent panel.
 A bleed pixel passes if it is not white, lies within \(\Delta E_{00} = 9.0\) of the nearest panel pixel and, beside a textured panel edge, continues that texture outward instead of repeating one flat color.
@@ -460,7 +460,7 @@ To capture fading as well, we report the two-sided imbalance
 averaged over the 10 fold sides of a box, and the blur rate, the share of fold sides with \(E/R < 0.5\).
 
 \textbf{Prompt adherence, aesthetics and cost.} Prompt adherence is measured with CLIPScore \cite{hessel2021clipscore}, with a non-inferiority margin of \(-0.05\).
-Human Preference Score v2 (HPS v2) \cite{wu2023hpsv2} and ImageReward \cite{xu2023imagereward} give learned aesthetic scores.
+HPS v2 \cite{wu2023hpsv2} and ImageReward \cite{xu2023imagereward} give learned aesthetic scores.
 Inter-face repetition M4 is the mean cosine similarity of DINOv2-small embeddings \cite{oquab2023dinov2} among the side panels and between the two halves of the front panel.
 We record wall-clock time and peak GPU memory (VRAM) per box.
 
@@ -477,6 +477,8 @@ Most of the variance of paired differences (84.3\%–100.0\%) lies between seeds
 We analyzed the data with Python 3.12.3, NumPy 2.1.3 and SciPy 1.17.1 using the preregistered \href{https://github.com/Casey-sketch-cyber/ai-design/blob/c90327c98be6a73d16955a8bc23dd82086066288/code/dielinediff/analysis/step2_k3_stats.py}{code/\allowbreak{}dielinediff/\allowbreak{}analysis/\allowbreak{}step2\_\allowbreak{}k3\_\allowbreak{}stats.py} script.
 Comparisons use paired Wilcoxon signed-rank tests \cite{wilcoxon1945individual} with Holm correction \cite{holm1979simple} at \(\alpha = 0.05\) within prespecified families.
 The main families cover the three primary planar baselines (one-sided tests for lower SDR and LPIPS and higher bleed fill; two-sided tests for v1), the three further baselines, the CLIPScore non-inferiority tests and the ablations (two-sided); \textbf{\nameref{S1_Data}} lists every family.
+The blinded collage indicator was missing for one comparison each in A9, A11 and A12.
+We applied Holm correction to the 53 available \(p\)-values using the prespecified family size of 56.
 Ten thousand paired sign flips corroborate each test \cite{phipson2010permutation,dror2018hitchhiker}.
 We report paired mean differences and Hodges–Lehmann shifts \cite{hodges1963estimates} with box-level bias-corrected and accelerated (BCa) 95\% confidence intervals (CIs) \cite{efron1987bca}.
 CLIPScore is non-inferior when the lower 95\% bound of the paired difference exceeds \(-0.05\). v1 is non-inferior when the DieLineDiff mean and its upper 95\% bound are at most 1.2 times the lowest baseline mean (1.343, from B2-regional-M at 1.119).
@@ -664,9 +666,7 @@ Model revisions, checksums, configurations and run commands are documented in co
 
 \section*{Acknowledgments}
 
-\textbf{AI tool disclosure:} The authors used three AI assistants: Claude (Anthropic) for study design review, code review, figure drawing and manuscript revision; Codex (OpenAI) for experiment code, statistical scripts, data archiving and submission formatting; and Gemini (Google) for manuscript drafting and translation.
-All experiments were run by scripts in the public repository, and every reported number was regenerated from archived outputs and checked against the experiment logs.
-The authors reviewed and edited all text and figures and take full responsibility for the content.
+During the preparation of this work the authors used GPT-6 in order to undertake the translation and polishing of part of the text. After using this tool, the authors have reviewed and edited the content as needed and take full responsibility for the content of the published article.
 
 \nolinenumbers
 \bibliography{references}

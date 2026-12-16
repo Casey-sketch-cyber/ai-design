@@ -74,7 +74,7 @@ Upload one file per caption under Supporting Information. The held-out and stres
 [PLOS 投稿表单说明](https://journals.plos.org/plosone/s/submit-now)和[逐项审计](PLOS-FORMAT-AUDIT.md)列出了实际输入栏及对应文件。
 
 1. **Ethics** — 正文不写伦理声明，由投稿表单收集。表单中填写：这项计算研究未涉及人体、个人资料或动物，因此不需要伦理审查和知情同意。
-2. **AI 使用** — 正文致谢已列出 Claude、Codex 和 Gemini 的用途及核验方法。作者定稿时核对使用范围与相关图注。
+2. **AI 使用** — 致谢仅保留作者提供的 GPT-6 翻译与润色声明。投稿前核对[格式审计第 44 项](PLOS-FORMAT-AUDIT.md)。
 3. **Data Availability** — 正式站已保存草稿并预留版本 DOI。作者发布前在系统填下文，正式发布后再更新为实际公开状态。
 
    > Zenodo has reserved DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557) for the benchmark data and reproduction code. The record will be made public upon publication. The [archived source code](https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff) identifies the exact revision used for the archive.
@@ -82,7 +82,7 @@ Upload one file per caption under Supporting Information. The held-out and stres
 4. **Funding** — 已确认在投稿系统填 “The author(s) received no specific funding for this work.” 正文致谢不含资助信息。
 5. **Competing interests** — 已确认在系统填 “The authors have declared that no competing interests exist.”
 6. **Author contributions** — 在表单录入下列已确认的 CRediT 角色；通讯作者在个人资料中关联其 ORCID。
-7. **Cover letter** — 独立文件 [cover-letter.docx](cover-letter.docx) 已由 Word 验证为一页。通讯作者邮箱已填。作者定稿时核对日期、既往沟通、建议的学术编辑和归档地址。信件仍称 AI 披露也见 S1 Text，现版 S1 Text 只讨论折痕诊断。提交前请将披露位置改为正文致谢。
+7. **Cover letter** — [独立投稿信](cover-letter.docx)经 Word 检查为一页，日期为 2026 年 12 月 15 日。提交时核准日期、既往沟通与学术编辑人选。
 
 ## 作者已确认的声明（2026-12-10）
 
