@@ -6,7 +6,7 @@
 
 正文核对默认交付同一次编译的中英带图 PDF，见[双语构建说明](../paper/latex/README.md#作者核对稿)；中文 PDF 只在对话中交付，不公开。
 目标期刊为 *PLOS ONE*。五章正文只维护 [main.tex](../paper/latex/main.tex) 和 [references.bib](../paper/latex/references.bib)，编译及逐段核对结果见[说明](../paper/latex/README.md)。[图件](../paper/figures/README.md)与[补充表](../paper/supplement/README.md)已更新。
-2026-12-15 Claude 审查并合并 PR #63、#64、#68、#69、#70、#71、#72 和 paperwrite PR #1；#66、#67 随 #68 合入，#65 由 #70 取代后关闭。目前没有待合并的 PR。
+2026-12-15 Claude 审查并合并 PR #63、#64、#68、#69、#70、#71、#72 和 paperwrite PR #1；#66、#67 随 #68 合入，#65 由 #70 取代后关闭。本次初投稿与附件核对见[投稿清单](../paper/submission/README.md)。
 [23 条页码](../paper/latex/reference-pages.md)已核实，S1 Data 已重建。Zenodo 已保存草稿，预留 DOI `10.5281/zenodo.25077557`，尚未发布。已核对 30/30 件，共 14,474,284,542 字节。待作者确认后发布。投稿信和归档说明见[审计](../paper/submission/PLOS-FORMAT-AUDIT.md)。
 
 ## 待办
@@ -15,7 +15,7 @@
 - [x] Claude：把剩余的 “development-set / 开发集” 改为事后敏感性扫描。（2026-12-14：正文重排时原 3.3 节已删，S1 Data 图注中英文均改为 post-hoc / 事后；`S4_Table.xlsx` 的 E 节标题并入任务 69。）
 - [x] Codex：任务 69，Fig 3、Fig 5、S3 Fig 改画柱状图，同步 xlsx 表注和 S4E 标题（已并入原 `paper_supplement.py` 待办）。[任务书](../tasks/69-codex-bar-figures.md)
 - [x] Codex：任务 70，英文正文迁移到 LaTeX，核对通过，已移除旧稿和专用构建依赖。[任务书](../tasks/70-codex-latex-only.md)
-- [ ] Claude：投稿前按[格式审计](../paper/submission/PLOS-FORMAT-AUDIT.md)改三处文字，改完按 AGENTS 第 7 条交中英文 PDF：LPIPS、HPS v2 的全称移到首次出现处（第 9 项）；第 4.1.4 节说明消融检验族 56 项中 A9、A11、A12 三项缺失如何计入 Holm 校正（第 20 项）；投稿信中“AI 披露在 S1 Text”改为“在致谢”，并核对其余表述是否与重排后的正文一致（第 45 项）。
+- [x] Codex：第 2.4 节展开 LPIPS 和 HPS v2，第 4.1.4 节说明 53 个有效检验与 56 项预设检验族，投稿信改指致谢，已生成双语核对稿及 16 件初投文件。
 - [x] 作者：决定图注中是否注明 AI 制图（审计第 44 项）。（2026-12-15：不注明，只在致谢中披露，审计第 44 项改为符合。）
 - [x] Codex：S1 Data 的 README、字段字典与中文说明已同步，重新生成的 ZIP 及其校验和见[清单](../paper/supplement/release-assets.csv)。
 - [x] Codex：逐篇核对并补全 `references.bib` 中 23 条会议论文的出版页码。
@@ -164,6 +164,12 @@
 ---
 
 ## 工作记录
+
+### 2026-12-15 · Codex · 同步 AI 声明、投稿信和初投文件
+
+- 按作者提供的 GPT-6 段落更新英文 LaTeX 及中文译文，移除复制的行号。致谢另段保留其他工具用途与核验方法，图注不变。投稿信已重新编译并验证为一页。
+- 对照冻结结果，A9、A11、A12 各有一项拼贴盲评指标缺失。对 53 个有效 p 值按预设的 56 项检验族做 Holm 校正。实验数值未改。
+- 初投包仅含无图 PDF、投稿信、5 张主图和 9 件补充材料，逐件核对校验和与 ZIP 内容。另交 19 页双语带图核对稿。未公开发布、未向期刊提交。
 
 ### 2026-12-15 · Claude · 审查合并 PR #72 与 paperwrite PR #1
 

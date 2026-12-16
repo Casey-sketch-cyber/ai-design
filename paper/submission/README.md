@@ -12,13 +12,15 @@ Edit only [main.tex](../latex/main.tex) for the manuscript and [references.bib](
 
 See the [submission checklist](CHECKLIST.md) for author confirmations and the [format audit](PLOS-FORMAT-AUDIT.md) for verification details.
 
-## Upload manifest
+## File manifest
+
+The initial submission consists of 16 files. Exclude `main-submission.tex`, listed here for production after acceptance. Upload the files separately and keep `S1_Data.zip` intact.
 
 | File | Source | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
-| `main.pdf` | [Build from LaTeX](../latex/README.md) | 381,088 | `b6c25346265efb978804987c0decc6481dc31223a8ed5280194211c3e731d077` |
-| `main-submission.tex` | [Build from LaTeX](../latex/README.md) | 74,191 | `813fbebe18e303a4a932b326667f70903f8622ad37ba6d51bfc9fb1a2c45f160` |
-| `cover-letter.docx` | [Compiled letter](cover-letter.docx) | 24,492 | `4fea30bdac0c19a89def9dabbd986d7df37a7f9df17aaf554659c2634fda75e3` |
+| `main.pdf` | [Build from LaTeX](../latex/README.md) | 381,230 | `0edec41a0e88dd1c1788c0540e4219e88dd137b1ce0db4cf464d3c29fbe52a49` |
+| `main-submission.tex` | [Build from LaTeX](../latex/README.md) | 74,487 | `e9bd07fec3fe52983da53de89ec7968240c810725104d1e3c62af80c1c83cb0b` |
+| `cover-letter.docx` | [Compiled letter](cover-letter.docx) | 24,003 | `a7661f1aa84c994c90290cdb40904447a91925f15d1c2b6dd0143f407075728b` |
 | `Fig1.tif` | [paper-figures-claude-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig1.tif) | 5,856,728 | `03733144a6cbc54b8aa7601d96594460f4167dc280b833271b080c94fb6e4bfb` |
 | `Fig2.tif` | [paper-figures-claude-v2](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-claude-v2/Fig2.tif) | 6,408,188 | `10a40348431d88a2c1f2f117f9e5db7c8fd29d5d4f1cb0ffdf557c68eacf5d2f` |
 | `Fig3.tif` | [paper-figures-v5](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v5/Fig3.tif) | 1,024,176 | `fd4c70305cf14505eb7b30d6b7f78490427823cd536b18451c2e4bfa78dabc80` |

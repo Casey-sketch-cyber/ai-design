@@ -6,7 +6,7 @@
 
 **初投使用 16 页无图 PDF**，另交投稿信、5 张主图和 9 份补充材料。19 页阅读版供作者通读。接收后提交同版单文件 TeX。本次修订的三份构建产物见[构建说明](../latex/README.md)。[期刊初投说明](https://journals.plos.org/plosone/s/getting-started)对预接收前的格式要求给予豁免，[LaTeX 指南](https://journals.plos.org/plosone/s/latex)明确了初投与接收后的文件类型。
 
-**投稿前优先核对**第 38、45–46 项，涉及 Zenodo 上传进度和投稿信。此处记录内容差异，未改动研究结论、投稿信和已归档附件。Word 正文专属检查不再适用，以下各行的结论针对当前提交文件。
+**投稿前优先核对**第 38、46 项，涉及数据公开时点、既往沟通与学术编辑。图表、研究结果和归档附件未改动。
 
 ### 主稿版式、标题页、结构与表格
 
@@ -20,7 +20,7 @@
 | 6. [作者姓名与单位](https://journals.plos.org/plosone/s/submission-guidelines#loc-author-list)、[通讯作者](https://journals.plos.org/plosone/s/submission-guidelines#loc-corresponding-author) | Tianhua Zhao 上标 1，Zhantu Liang 上标 2、3 和通讯星号。邮箱为 liangzhantu@szpu.edu.cn。三处地址含机构、城市、邮编及国家，未列省名。 | 需作者确认 | 核实三处单位的正式英文名，按适用情况补省名。投稿系统仅录每位作者的首选单位。 |
 | 7. [组织顺序](https://journals.plos.org/plosone/s/submission-guidelines#loc-manuscript-organization)、[Results、Discussion 与 Conclusions](https://journals.plos.org/plosone/s/submission-guidelines#loc-results-discussion-conclusions) | 首页后为引言、相关工作、方法、实验和结论。第 4、5 章合并呈现结果、讨论及局限。其后为数据声明、致谢、参考文献、补充说明。 | 符合 | 依指南核对开头和结尾顺序。中间各节可重命名或合写。 |
 | 8. [摘要](https://journals.plos.org/plosone/s/submission-guidelines#loc-abstract) | 英文摘要按空白分词为 227 词，无引文，低于 300 词上限。 | 符合 | 已核对目标、方法、主要结果和意义。录入系统时使用同版摘要。 |
-| 9. [缩写首现及用量](https://journals.plos.org/plosone/s/submission-guidelines#loc-abbreviations)、[摘要尽量少用缩写](https://journals.plos.org/plosone/s/submission-guidelines#loc-abstract) | 摘要保留 CMYK、GPU。CMYK 在引言展开，LPIPS 和 HPS v2 在第 2.4 节出现，到第 4.1.3 节才给出全称。 | 需作者确认 | 原稿对照通过。后续内容修订可将 LPIPS、HPS v2 的全称移至首次出现处，检查 GPU 和 UNet 是否需展开。 |
+| 9. [缩写首现及用量](https://journals.plos.org/plosone/s/submission-guidelines#loc-abbreviations)、[摘要尽量少用缩写](https://journals.plos.org/plosone/s/submission-guidelines#loc-abstract) | 第 2.4 节首次出现 LPIPS 和 HPS v2 时已给出全称。第 4.1.3 节保留 LPIPS 版本和骨干模型。 | 需作者确认 | 摘要保留 CMYK 和 GPU。核对 CMYK、GPU 和 UNet 的使用是否适合目标读者。 |
 | 10. [表的位置与表注](https://journals.plos.org/plosone/s/tables#loc-organization)、[表格格式](https://journals.plos.org/plosone/s/tables#loc-formatting-rules-and-constraints) | 三表均为黑色、可编辑、无嵌套的 `tabular`。表题居上、注释居下。宽表用 `adjustwidth`，未用单元格内换行对齐。 | 符合 | Word 表格对象及续页表头检查不再适用。表 1 与图 3、表 2 与图 5 各共用一个首引段，图注和表均在该段后。三张表在投稿版第 9、10、11 页。期刊允许粗体和下划线。 |
 
 ### 引用与参考文献
@@ -41,7 +41,7 @@
 | 17. [分析软件、版本、复现步骤和代码库标识](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 第 4.1.4 节列出 Python 3.12.3、NumPy 2.1.3、SciPy 1.17.1，并链接到指定版本的统计脚本。 | 符合 | 核对 [统计脚本](https://github.com/Casey-sketch-cyber/ai-design/blob/c90327c98be6a73d16955a8bc23dd82086066288/code/dielinediff/analysis/step2_k3_stats.py) 和数据声明中的归档标识。 |
 | 18. [说明研究设计、分析单位、样本量及其确定方式](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 第 4.1.1、4.1.4 节交代固定划分。10 个品类各 4 盒，每盒先对三种子取均值，再按简报配对。另有 10 份开发简报和 10 份域外简报。 | 符合 | 推断样本为 40 盒，每种方法对应 120 次盒与种子组合。域外及事后八盒分析均为描述性结果。 |
 | 19. [检验方向、独立性/对称性等适用条件、数据变换和多重比较](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 第 4.1.4 节给出配对 Wilcoxon 检验、方向、α = 0.05、Holm 校正、10,000 次符号翻转和 BCa 区间。折痕探索分析未校正。 | 需作者确认 | [统计记录](../../docs/experiments/E02/step2-stats.json) 的主要、原口径、CLIP 非劣、辅助和消融五族规模依次为 12、9、3、51、56。重排稿精简了假设检查及并列秩处理，作者核实是否需补充适用条件。 |
-| 20. [缺失值、排除和异常值处理](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 正文明确没有排除盒或种子。消融家族 56 项中有 3 项缺失，S3A 只列 53 项可评估的比较。 | 需作者确认 | 核对归档的 A9、A11、A12 三项缺失记录。建议说明它们如何计入多重比较，避免误读为所有端点都有观测值。 |
+| 20. [缺失值、排除和异常值处理](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 第 4.1.4 节说明未排除任何盒或种子。A9、A11 和 A12 各有一项比较缺少拼贴盲评指标。 | 符合 | 按预设的 56 项检验族对 53 个有效 p 值做 Holm 校正。已核对[冻结结果](../../docs/experiments/E02/step2-stats.json)和[实现](../../code/dielinediff/analysis/step2_stats.py)。 |
 | 21. [效应量、置信区间、检验统计量和比例的分子分母](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 第 4.2 节和表 2 报告配对均值差及 BCa 95% 区间。S1 Text 和 S4C 给出 B–R 折主导的计数 41/120，逐项检验统计量见 S1 Data。 | 需作者确认 | 正文只显示部分比例的百分数。核准逐项计数的出处，特别是先按盒聚合的模糊率和像素占比。 |
 | 22. [p≥0.001 报确值；较小 p 的可选表示](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 第 4.2 节给出一个 SDR 校正值，表 2 给出 13 个消融校正值。表 1 用星号标显著性，S1 Data 保存完整精度。 | 需作者确认 | 例如与 B2-regional-M 比较的七缝 LPIPS 校正 p 为 0.0015968。作者核实是否需在正文或表注明列，勿沿用旧稿已逐项列值的结论。 |
 | 23. [绘图显示分布，底层个体数据、图与摘要统计可供核验](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 图 3、5 给出 40 盒均值和盒级 BCa 95% 区间。S3 Fig 区分 40 盒诊断与 8 盒事后扫描。逐盒数据、汇总及统计输出在 S1 Data。 | 需作者确认 | 柱形图概括均值与不确定性，不能直接读取个体分布。投稿前确认审稿可访问性，发表时核实底层记录可下载。 |
@@ -80,15 +80,15 @@
 | 41. 全体作者披露可能的利益冲突。[利益冲突政策](https://journals.plos.org/plosone/s/competing-interests) | 投稿信和清单均记录两位作者确认无利益冲突。 | 符合 | 在 Competing Interests 栏照录，署名作者核准。 |
 | 42. 涉及人、动物或组织样本的研究应给出相应伦理信息。[Editorial Manager 伦理栏](https://journals.plos.org/plosone/s/submit-now) | 本项计算研究不涉及人体、个人资料或动物。正文未设伦理小节，投稿信和清单说明了研究对象。 | 符合 | 在系统中依实际情况填写伦理栏。 |
 | 43. 按 CRediT 申报作者贡献，通讯作者关联 ORCID。[作者及贡献](https://journals.plos.org/plosone/s/submission-guidelines#loc-author-contributions) · [作者政策](https://journals.plos.org/plosone/s/authorship) | 清单列出 Zhao 的方法设计、初稿与审改，以及 Liang 的概念设计与方法设计。稿件无法证明账户认证状态。 | 需作者确认 | 逐人填写 CRediT。通讯作者在投稿时提供 ORCID，并在最终接收之前完成本人认证。 |
-| 44. 在 Methods、Acknowledgments 或相关图注中披露实质 AI 使用，给出工具名称、使用范围和验证方法。[AI 使用及披露](https://journals.plos.org/plosone/s/ethical-publishing-practice) | 致谢列出 Claude、Codex 和 Gemini 的用途、复核方式和作者责任，含 AI 制图。各图注未注明制图工具。 | 符合 | 期刊允许在 Methods、Acknowledgments 或图注任一处披露。2026-12-15 作者决定图注不再注明，统一在致谢中披露。 |
+| 44. 在 Methods、Acknowledgments 或相关图注中披露实质 AI 使用，给出工具名称、使用范围和验证方法。[AI 使用及披露](https://journals.plos.org/plosone/s/ethical-publishing-practice) | 致谢单列 GPT-6 的翻译和润色用途及作者责任。另段列出 Claude、Codex、Gemini 的用途以及图文和统计结果的核验方式。 | 符合 | 指向正文致谢，投稿信同步更新，图注不重复披露。 |
 
 ### 投稿信与 Editorial Manager
 
 | 要求（附官方链接） | 现状 | 结论 | 处理方式 |
 | --- | --- | --- | --- |
-| 45. 单独上传一页以内的投稿信，简述贡献、与既有工作的关系和文章类型。[Cover letter](https://journals.plos.org/plosone/s/submission-guidelines#loc-cover-letter) | [投稿信](cover-letter.docx)作为独立的一页文件，列出研究类型、与已有方法的关系、主要贡献、通讯邮箱及署名，保留 2026 年 12 月 10 日日期。 | 需作者确认 | 投稿信仍称 S1 Text 包含 AI 披露，现版只在正文致谢列出。投稿前更正这一指向并核准日期。`paper/submission/build.sh` 仅构建投稿信。 |
+| 45. 单独上传一页以内的投稿信，简述贡献、与既有工作的关系和文章类型。[Cover letter](https://journals.plos.org/plosone/s/submission-guidelines#loc-cover-letter) | [独立投稿信](cover-letter.docx)已由 Word 确认为一页，包含研究类型、与已有方法的关系、主要发现和通讯信息。 | 符合 | 署期 2026 年 12 月 15 日。如实际提交日期变化，请同步信件日期。 |
 | 46. [投稿信要求](https://journals.plos.org/plosone/s/submission-guidelines#loc-cover-letter)及[编辑建议](https://journals.plos.org/plosone/s/submit-now) | 投稿信未提出费用请求，作者决定不列建议或回避的审稿人。尚未列出学术编辑或此前就稿件与期刊的沟通。 | 需作者确认 | 核实既往沟通，并按系统提示推荐 2–5 位合适的学术编辑。学术编辑与审稿人为不同角色。 |
-| 47. 论文摘要、投稿信应准确表述对照和统计依据。[结果报告](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 摘要与投稿信概括六种对照。七缝 SDR、LPIPS 和 M3 的 18 项 Wilcoxon 比较经各自检验族 Holm 校正后均显著。 | 符合 | 核对 S1 Data 中主检验族和辅助检验族各九项。第 4.2 节单列三种主要平面对照的九项检验。 |
+| 47. 论文摘要、投稿信应准确表述对照和统计依据。[结果报告](https://journals.plos.org/plosone/s/submission-guidelines#loc-statistical-reporting) | 摘要概括六个基线。投稿信列出提示词匹配的平面基线与 DieLineDiff 的七缝 SDR 和出血填充率，并说明单侧折痕纹理指标未达预设标准。 | 符合 | 已对照正文第 4.2 节与表 1。 |
 | 48. 系统录入题名、摘要、作者与声明，选择稿件类型和分类，最后核准转换 PDF。[PLOS 投稿步骤](https://journals.plos.org/plosone/s/submit-now) | 已备无图主稿、投稿信、五张主图及九件补充材料。作者尚未核准系统元数据和合成 PDF。 | 需作者确认 | 选择 Research Article 和学科分类，核对摘要、单位、图件权利、声明及费用。正式提交由通讯作者核准。 |
 | 49. [初投 PDF 及接收后源文件](https://journals.plos.org/plosone/s/latex)和[附件提交](https://journals.plos.org/plosone/s/submit-now) | 唯一本地编辑源为 `main.tex` 和配套 `references.bib`。`main-submission.tex` 内联 `.bbl` 的 55 条文献，可独立编译。 | 符合 | Word 正文上传及其重建检查不再适用。初投只用 `main.pdf` 作主稿，接收后按要求提供同版单文件 TeX。`main-reading.pdf` 供作者阅读。 |
 
