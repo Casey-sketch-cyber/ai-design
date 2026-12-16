@@ -7,11 +7,11 @@
 正文核对默认交付同一次编译的中英带图 PDF，见[双语构建说明](../paper/latex/README.md#作者核对稿)；中文 PDF 只在对话中交付，不公开。
 目标期刊为 *PLOS ONE*。五章正文只维护 [main.tex](../paper/latex/main.tex) 和 [references.bib](../paper/latex/references.bib)，编译及逐段核对结果见[说明](../paper/latex/README.md)。[图件](../paper/figures/README.md)与[补充表](../paper/supplement/README.md)已更新。
 2026-12-15 Claude 审查并合并 PR #63、#64、#68、#69、#70、#71；#66、#67 随 #68 合入，#65 由 #70 取代后关闭。
-[23 条页码](../paper/latex/reference-pages.md)已核实，S1 Data 已重建。Zenodo 已保存草稿，预留 DOI `10.5281/zenodo.25077557`，尚未发布。已核对 7/30 件，共 23,818,612 字节。还需完成 23 件的上传和核对。投稿信和归档说明见[审计](../paper/submission/PLOS-FORMAT-AUDIT.md)。
+[23 条页码](../paper/latex/reference-pages.md)已核实，S1 Data 已重建。Zenodo 已保存草稿，预留 DOI `10.5281/zenodo.25077557`，尚未发布。已核对 30/30 件，共 14,474,284,542 字节。待作者确认后发布。投稿信和归档说明见[审计](../paper/submission/PLOS-FORMAT-AUDIT.md)。
 
 ## 待办
 
-- [ ] 任务 68：网页已核对 7/30 件的文件名、显示大小和 MD5。还需完成 23 件的上传和核对。[运行记录](DATA_RELEASE_PLAN.md#任务-68-续传核对2026-12-15)
+- [x] 任务 68：网页已核对 30/30 件的文件名、显示大小和 MD5。待作者确认后发布。[运行记录](DATA_RELEASE_PLAN.md#任务-68-续传核对2026-12-15)
 - [x] Claude：把剩余的 “development-set / 开发集” 改为事后敏感性扫描。（2026-12-14：正文重排时原 3.3 节已删，S1 Data 图注中英文均改为 post-hoc / 事后；`S4_Table.xlsx` 的 E 节标题并入任务 69。）
 - [x] Codex：任务 69，Fig 3、Fig 5、S3 Fig 改画柱状图，同步 xlsx 表注和 S4E 标题（已并入原 `paper_supplement.py` 待办）。[任务书](../tasks/69-codex-bar-figures.md)
 - [x] Codex：任务 70，英文正文迁移到 LaTeX，核对通过，已移除旧稿和专用构建依赖。[任务书](../tasks/70-codex-latex-only.md)
@@ -165,8 +165,10 @@
 
 ### 2026-12-15 · Codex · 任务 68 核对 Zenodo 网页草稿
 
-- 沿用原 Dataset 和预留 DOI，未新建记录。原草稿已保存，尚未发布。已核对 7/30 件，共 23,818,612 字节。还需完成 23 件的上传和核对。
+- 沿用原 Dataset 和预留 DOI，未新建记录。原草稿已保存，尚未发布。已核对 30/30 件，共 14,474,284,542 字节。待作者确认后发布。
 - [网页回执](zenodo-task63-checks.csv)按实际显示的大小、文件名与 MD5 核对，未回读的 SHA-256 留空。八份留出测试简报的说明与 S1 Data 一致。冻结分卷未改动。
+- 重新打开草稿后复核 30 个文件和英文说明。在无 PNG 的目录里，只用当前投稿包和归档代码（合计 4.78 MB）就能逐字节复现 4 张统计表共 170 行。[复算说明](../paper/supplement/README.md#recompute-four-statistical-tables-without-downloading-images)区分复算统计表和从像素重新测量。
+- 将方法论文结构、公式、图表、负面结果、补充材料分工与校样核对经验同步到 [paperwrite PR #1](https://github.com/Casey-sketch-cyber/paperwrite/pull/1)，等待审查。
 
 ### 2026-12-15 · Codex · 核实会议论文页码，重建 S1 Data，复核 Zenodo 分卷
 

@@ -74,7 +74,7 @@
 
 | 要求（附官方链接） | 现状 | 结论 | 处理方式 |
 | --- | --- | --- | --- |
-| 38. 在投稿系统填写能定位最小数据集的声明，发表时数据及复现所需元数据应可访问。[数据可用性](https://journals.plos.org/plosone/s/data-availability) | 正文数据声明、S1 Data 说明和投稿信均含预留 DOI `10.5281/zenodo.25077557`。[已保存的草稿](../../docs/DATA_RELEASE_PLAN.md#任务-68-续传核对2026-12-15)已核对 7/30 件，尚未发布。 | 需作者确认 | 还需完成 23 件的上传和核对。按需私下提供审稿访问方式。正式发布后验证公开下载和 DOI 解析。 |
+| 38. 在投稿系统填写能定位最小数据集的声明，发表时数据及复现所需元数据应可访问。[数据可用性](https://journals.plos.org/plosone/s/data-availability) | 正文数据声明、S1 Data 说明和投稿信均含预留 DOI `10.5281/zenodo.25077557`。[已保存的草稿](../../docs/DATA_RELEASE_PLAN.md#任务-68-续传核对2026-12-15)已核对 30/30 件，尚未发布。 | 需作者确认 | 待作者确认后发布。按需私下提供审稿访问方式。正式发布后验证公开下载和 DOI 解析。 |
 | 39. 提供支撑结果的可复用自编代码、依赖和访问途径，建议明确开源许可并长期归档。[代码共享](https://journals.plos.org/plosone/s/materials-and-software-sharing) | 数据声明给出[归档代码版本](https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff)，[当前代码说明](../../code/README.md)列出运行环境、模型和配置。 | 需作者确认 | 发布前检查实际归档是否含与文中对应的复现说明、许可与第三方归属。留意固定快照和后续整理的文档版本不同。 |
 | 40. 如实申报资助，把资助与致谢分列。[资助政策](https://journals.plos.org/plosone/s/disclosure-of-funding-sources) · [致谢](https://journals.plos.org/plosone/s/submission-guidelines#loc-acknowledgments) | 投稿信与清单均记录无专项资助，正文致谢没有资助声明。 | 符合 | 在 Financial Disclosure 栏使用作者确认的原句。 |
 | 41. 全体作者披露可能的利益冲突。[利益冲突政策](https://journals.plos.org/plosone/s/competing-interests) | 投稿信和清单均记录两位作者确认无利益冲突。 | 符合 | 在 Competing Interests 栏照录，署名作者核准。 |

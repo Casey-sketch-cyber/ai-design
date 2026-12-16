@@ -139,7 +139,7 @@ Git 文件体积取 `b6232a6a226d106156193b1a647145f89525ef6c` 的未压缩 blob
 
 继续使用[已有 Dataset 草稿](https://zenodo.org/uploads/25077557)，预留 DOI `10.5281/zenodo.25077557`。本地 26 个 ZIP 与 4 个顶层文件共 14,474,284,542 字节，文件名、字节数、SHA-256 和 MD5 均与冻结清单一致。`SHA256SUMS.txt` 涵盖其余 29 件。
 
-2026-12-15 通过作者已登录的 Chrome 上传。原草稿已保存，尚未发布。已核对 7/30 件，共 23,818,612 字节。还需完成 23 件的上传和核对。已完成项的文件名、网页显示大小和 MD5 均与本地相符。网页按十进制显示大小，保留两位小数，上述字节数来自本地清单。[逐件记录](zenodo-task63-checks.csv)中 `web-md5-verified` 表示网页核对通过。未从草稿重新下载，`download_sha256` 留空。[首个图像分卷上传截图](zenodo-task68-files.jpg)
+2026-12-15 通过作者已登录的 Chrome 上传。原草稿已保存，尚未发布。已核对 30/30 件，共 14,474,284,542 字节。待作者确认后发布。已完成项的文件名、网页显示大小和 MD5 均与本地相符。网页按十进制显示大小，保留两位小数，上述字节数来自本地清单。[逐件记录](zenodo-task63-checks.csv)中 `web-md5-verified` 表示网页核对通过。未从草稿重新下载，`download_sha256` 留空。[文件列表截图](zenodo-task68-files.jpg)
 
 草稿的英文描述已说明，八盒实验是对八份留出测试简报进行的事后 v1 敏感性扫描。作者自有数据和图像采用 CC BY 4.0，自有代码采用 MIT，第三方资源保留原许可。
 
@@ -168,6 +168,11 @@ python3 code/scripts/zenodo_upload.py "$staged" --receipt "$receipts/production-
 任务 63 的题名使用 *DieLineDiff: Benchmark Data and Reproduction Code for Print-Constrained Diffusion for Seam and Bleed Continuity in Foldable Packaging*。脚本为未经发布的 Dataset 草稿预留 DOI、核对版本与作者信息，说明自有数据和图像 CC BY 4.0、自有代码 MIT、第三方资源保留原许可。上传后逐件对照 Zenodo 的 MD5，并流式读回文件核对 SHA-256。中断后用同一个核对表路径重跑；建档请求结果不明时先查明原草稿 ID，使用 `--draft-id` 续办。保持单个上传进程。脚本仅保存草稿；定稿的公开日期及最终发布由作者确认。
 
 取得正式站预留 DOI 后，回填论文、补充材料、投稿信和投稿清单，再重新生成 Word 文件。预留 DOI 在发布前不解析，审稿所需的私密链接只通过合适的私密渠道提供。核对表只有带 `verified-draft` 状态及双方摘要的行才证明上传与回读完成。
+
+### 按核对目标选择下载内容
+
+- **复算四张统计表。** 随稿的 `S1_Data.zip` 和归档中的 `dielinediff-code.zip` 合计 4.78 MB。按[复算步骤](../paper/supplement/README.md#recompute-four-statistical-tables-without-downloading-images)，在没有 PNG 的独立目录中用 3 份 CSV 重算双侧指标汇总、配对比较、折侧主导性和频带能量分解。4 张结果表共 170 行，与投稿包中对应 CSV 逐字节一致。
+- **从像素复核测量结果。** 在 `manifest.csv` 按方法、简报、种子和处理阶段筛选，再下载 `volume` 列指定的图像卷。完整归档保留 2,550 次生成的原图和印前处理图，合计 5,100 张。只核对其中一种方法时可以单独下载对应分卷。
 
 ### 从分卷复算
 
