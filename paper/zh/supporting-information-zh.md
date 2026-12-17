@@ -374,7 +374,7 @@ DieLineDiff 未达到 `v1` 界值，是因为一条侧面折线处有轻度的�
 
 ## S1 Data. 最小底层数据集
 
-Zenodo 已为基准数据和复现代码预留 DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557)。归档记录将在论文发表时公开。[归档源代码](https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff)指向数据归档使用的确切版本。该归档包含复现全部表格、统计检验和图件所需的数据：（1）60 份结构化包装简报（10 份开发集、40 份留出测试集与 10 份域外压力测试简报）；（2）逐盒 `raw` 与 `preflight` 指标 CSV 表格以及配对 Wilcoxon / 置换检验 / BCa JSON 统计日志；（3）逐折线侧双侧能量比表格（`O` 与 `B` 口径汇总、探索性配对置信区间、折线主导计数以及事后八盒带能量分解表）；（4）固定的刀版拓扑与模型 SHA-256 清单；以及（5）归档的 `raw` 与 `preflight` 刀版图集 PNG 数据集。
+基准数据、图像与复现代码已在 [Zenodo](https://zenodo.org/records/25077557) 公开（DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557)）。[归档源代码](https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff)指向数据归档使用的确切版本。该归档包含复现全部表格、统计检验和图件所需的数据：（1）60 份结构化包装简报（10 份开发集、40 份留出测试集与 10 份域外压力测试简报）；（2）逐盒 `raw` 与 `preflight` 指标 CSV 表格以及配对 Wilcoxon / 置换检验 / BCa JSON 统计日志；（3）逐折线侧双侧能量比表格（`O` 与 `B` 口径汇总、探索性配对置信区间、折线主导计数以及事后八盒带能量分解表）；（4）固定的刀版拓扑与模型 SHA-256 清单；以及（5）归档的 `raw` 与 `preflight` 刀版图集 PNG 数据集。
 
 可下载 [S1 Data 原始数据包](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-supplement-v1/S1_Data.zip)，并对照[随包中文说明和主要字段](s1-data-dictionary-zh.md)。
 
