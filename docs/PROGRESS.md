@@ -6,7 +6,13 @@
 
 拟投期刊为 *Symmetry*。[英文主稿](../paper/latex/main.tex)采用官方 MDPI ACS 模板，正文、公式、数据和作者指定的 GPT-6 声明均沿用 12 月 16 日定稿。
 [编译说明](../paper/latex/README.md)提供双语带图核对稿。中文 PDF 只在对话中交付，不公开。英文投稿文件见[清单](../paper/submission/README.md)。
-Zenodo 草稿保留 30/30 件和预留 DOI `10.5281/zenodo.25077557`。尚未向期刊提交或公开数据，提交前核对[作者确认项](../paper/submission/CHECKLIST.md)。
+[Zenodo 数据集 1.0.0](https://zenodo.org/records/25077557) 已于 2026-12-17 公开。版本 DOI 为 `10.5281/zenodo.25077557`，核验时解析器仍返回 404，保留记录页直链。论文尚未向期刊提交。
+
+### 2026-12-17 · Codex · 发布 Zenodo 数据集并同步数据可用性声明
+
+- 作者明确委托公开原有 Dataset。核对题名、作者、许可和 30 个上传文件，发布日期改为实际公开日。公开页显示 Open，全部 30 个 MD5 与本地清单一致。
+- 同步英文稿、中文核对稿、投稿信和补充材料说明。第 15、16 页均可直达 Zenodo 记录，也保留版本 DOI。中文 PDF 仅本地交付，未变更资助和 GPT-6 声明。
+- 投稿信用作者修订过的 Word 文件为底稿。中英文各 18 页，正文图表及公式位置一致。投稿 ZIP 共 12 件，九件附件未改，解包后重编译逐页一致。
 
 ### 2026-12-17 · Codex · Symmetry 模板迁移及投稿包
 
@@ -16,7 +22,7 @@ Zenodo 草稿保留 30/30 件和预留 DOI `10.5281/zenodo.25077557`。尚未向
 
 ## 待办
 
-- [x] 任务 68：网页已核对 30/30 件的文件名、显示大小和 MD5。待作者确认后发布。[运行记录](DATA_RELEASE_PLAN.md#任务-68-续传核对2026-12-15)
+- [x] 任务 68：网页已核对 30/30 件的文件名、显示大小和 MD5。[原草稿已公开](https://zenodo.org/records/25077557)。[运行记录](DATA_RELEASE_PLAN.md#任务-68-续传核对2026-12-15)
 - [x] Claude：把剩余的 “development-set / 开发集” 改为事后敏感性扫描。（2026-12-14：正文重排时原 3.3 节已删，S1 Data 图注中英文均改为 post-hoc / 事后；`S4_Table.xlsx` 的 E 节标题并入任务 69。）
 - [x] Codex：任务 69，Fig 3、Fig 5、S3 Fig 改画柱状图，同步 xlsx 表注和 S4E 标题（已并入原 `paper_supplement.py` 待办）。[任务书](../tasks/69-codex-bar-figures.md)
 - [x] Codex：任务 70，英文正文迁移到 LaTeX，核对通过，已移除旧稿和专用构建依赖。[任务书](../tasks/70-codex-latex-only.md)

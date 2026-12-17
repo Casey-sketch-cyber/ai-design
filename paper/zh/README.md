@@ -24,7 +24,7 @@
 
 ---
 
-补充材料中文阅读稿对应[英文补充材料](../supporting-information.md)，保留 S3A、S4A 的舍入和 S4B 表注，并记录 S1 Data 的 Zenodo 预留 DOI。S1 Fig 的中文图注按发布图中的 a–d 标注。S2 Fig 的两张预览按投稿 PDF 的页序排列。
+补充材料中文阅读稿对应[英文补充材料](../supporting-information.md)，保留 S3A、S4A 的舍入和 S4B 表注，并记录 S1 Data 的 Zenodo 公开记录与 DOI。S1 Fig 的中文图注按发布图中的 a–d 标注。S2 Fig 的两张预览按投稿 PDF 的页序排列。
 
 ## 翻译口径说明
 
