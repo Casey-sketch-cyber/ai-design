@@ -1,92 +1,91 @@
-"""Prepare only temporary build inputs. Run from the isolated build directory."""
+"""Render the verified DieLineDiff bibliography using the official MDPI ACS style.
 
-import re
-import sys
+Usage: python prepare_sources.py references.bib main.tex references.tex
+The source uses one braced field per line. Only the temporary BibTeX input is
+normalized; the original references.bib retains the verification notes.
+"""
+
 from datetime import date
+import os
 from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 
-SOURCE = Path(__file__).resolve().parent
-MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
-
-def publication_bib(text):
-    """Project the canonical, verified fields into the 2025 PLOS BibTeX schema."""
-    records = []
+def entries(text):
     for entry in re.split(r"(?m)(?=^@)", text)[1:]:
-        match = re.fullmatch(r"@(\w+)\{([^,]+),\s*\n(.*?)\n\}\s*", entry, re.S)
-        if not match:
-            raise ValueError("Unexpected BibTeX entry syntax")
-        kind, key, field_text = match.groups()
+        m = re.fullmatch(r"@(\w+)\{([^,]+),\s*\n(.*?)\n\}\s*", entry, re.S)
+        if not m:
+            raise ValueError(f"Unexpected BibTeX entry: {entry[:50]}")
+        kind, key, body = m.groups()
         fields = {}
-        for line in field_text.splitlines():
+        for line in body.splitlines():
             match = re.fullmatch(r"\s*(\w+)\s*=\s*\{(.*)\},?\s*", line)
-            if not match:
+            if not match or match[1] in fields:
                 raise ValueError(f"Unexpected field in {key}: {line}")
             fields[match[1]] = match[2]
-        note = fields.get("note", "")
-        if note.startswith(("Verified in ", "Verified via ")) or (
-            note.startswith("Official ") and "verified HTTP" in note
-        ):
-            del fields["note"]
-        resolver = re.fullmatch(r"https?://(?:dx\.)?doi\.org/(.+)", fields.get("url", ""), re.I)
-        if resolver and resolver[1].casefold() == fields.get("doi", "").casefold():
-            del fields["url"]
-        if "shortjournal" in fields:
-            fields["journal"] = fields.pop("shortjournal")
-        if "urldate" in fields:
-            day = date.fromisoformat(fields.pop("urldate"))
-            fields["lastchecked"] = f"{day.year} {MONTHS[day.month - 1]} {day.day}"
-        if kind == "unpublished":
-            fields["note"] = fields["howpublished"] + " [" + fields["type"] + "]"
-        if kind == "misc" and "url" in fields and "howpublished" in fields:
-            kind = "webpage"
-            fields["type"] = fields.pop("howpublished")
-        records.append("@" + kind + "{" + key + ",\n" +
-                       ",\n".join("  " + k + " = {" + v + "}" for k, v in fields.items()) + "\n}")
-    return "% Derived from the verified bibliography for the official PLOS bibliography style.\n\n" + "\n\n".join(records) + "\n"
+        yield kind, key, fields
 
 
-def reading_copy(tex):
-    """Insert each verified figure in the caption block with the matching label."""
-    pattern = r"\\begin\{figure\}\[H\](.*?)\\end\{figure\}"
-    labels = []
+def for_mdpi(kind, key, fields):
+    f = fields.copy()
+    note = f.pop("note", "")
+    if note and not (note.startswith(("Verified in ", "Verified via ")) or
+                     (note.startswith("Official ") and "verified HTTP" in note)):
+        raise ValueError(f"Check unrecognized publication note in {key}")
+    # The ACS template accepts full journal names. Remove legacy abbreviations.
+    f.pop("shortjournal", None)
+    if "booktitle" in f:
+        f["booktitle"] = f["booktitle"].replace("{Proceedings of the ", "{", 1)
+    if kind == "unpublished":
+        f["note"] = rf"\emph{{arXiv}} \textbf{{{f['year']}}}, {f['howpublished']}"
+    # mdpi.bst suppresses URL fields in articles, proceedings and misc.
+    url = f.pop("url", "")
+    if url and url.lower() != ("https://doi.org/" + f.get("doi", "")).lower():
+        link = r"Available online: \url{" + url + "}"
+        if "urldate" in f:
+            dt = date.fromisoformat(f.pop("urldate"))
+            link += f" (accessed on {dt.day} {dt:%B %Y})"
+        f["note"] = (f["note"] + ". " if f.get("note") else "") + link
+    # BibTeX abbreviates first names byte by byte, so protect accented initials.
+    f["author"] = f["author"].replace("Álvaro", r"{\'A}lvaro")
+    return f"@{kind}{{{key},\n" + ",\n".join(f"  {k} = {{{v}}}" for k, v in f.items()) + "\n}"
 
-    def illustrate(match):
-        label, = re.findall(r"\\label\{fig(\d+)\}", match[1])
-        labels.append(int(label))
-        return (
-            r"\begin{figure}[H]" + "\n"
-            r"\centering" + "\n"
-            r"\includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]"
-            + "{Fig" + label + r".png}\par" + match[1] + r"\end{figure}"
-        )
 
-    result = re.sub(pattern, illustrate, tex, flags=re.S)
-    if labels != list(range(1, 6)):
-        raise ValueError(f"Expected five ordered caption blocks, found {labels}")
-    return result
-
-
-def main():
-    if Path.cwd().resolve() == SOURCE:
-        raise ValueError("Run via build.sh in a temporary directory")
-    if sys.argv[1:] == ["bib"]:
-        text = (SOURCE / "references.bib").read_text(encoding="utf-8-sig")
-        Path("references.bib").write_text(publication_bib(text), encoding="utf-8")
-    elif sys.argv[1:] == ["tex"]:
-        source = (SOURCE / "main.tex").read_text(encoding="utf-8")
-        marker = r"\bibliography{references}"
-        if source.count(marker) != 1 or r"\includegraphics" in source:
-            raise ValueError("Expected one bibliography and no embedded graphics in main.tex")
-        bbl = Path("main.bbl").read_text(encoding="utf-8").strip()
-        if r"\bibitem" not in bbl:
-            raise ValueError("BibTeX produced an empty bibliography")
-        standalone = source.replace(marker, bbl)
-        Path("main-submission.tex").write_text(standalone, encoding="utf-8")
-        Path("main-reading.tex").write_text(reading_copy(standalone), encoding="utf-8")
-    else:
-        raise SystemExit("Expected bib or tex")
+def main(bib, manuscript, target):
+    body = re.sub(r"(?<!\\)%.*", "", manuscript.read_text(encoding="utf-8"))
+    groups = re.findall(r"\\cite\w*\*?(?:\[[^]]*\])*\{([^}]+)\}", body)
+    keys = list(dict.fromkeys(k.strip() for g in groups for k in g.split(",")))
+    refs = list(entries(bib.read_text(encoding="utf-8-sig")))
+    if not keys or len(refs) != len(keys) or set(keys) != {k for _, k, _ in refs}:
+        raise ValueError("Check missing, unused or duplicate references")
+    paths = [d / "Definitions/mdpi.bst" for d in (target.parent, manuscript.parent, bib.parent)]
+    bst = os.environ.get("MDPI_BST") or next((p for p in paths if p.is_file()), None)
+    if not bst:
+        raise FileNotFoundError("Missing Definitions/mdpi.bst; set MDPI_BST to its path.")
+    with TemporaryDirectory(dir=target.parent) as dirname:
+        tmp = Path(dirname)
+        shutil.copyfile(bst, tmp / "mdpi.bst")
+        aux = "\n".join(r"\citation{" + k + "}" for k in keys)
+        (tmp / "refs.aux").write_text(aux + "\n\\bibstyle{mdpi}\n\\bibdata{refs}\n", encoding="utf-8")
+        (tmp / "refs.bib").write_text("\n\n".join(for_mdpi(*entry) for entry in refs), encoding="utf-8")
+        subprocess.run([os.environ.get("BIBTEX", "bibtex"), "refs"], cwd=tmp, check=True)
+        bbl = (tmp / "refs.bbl").read_text(encoding="utf-8")
+    # Keep the same numeric-only \bibitem syntax as the inline ACS template.
+    bbl = re.sub(r"(?m)^\\bibitem\[[^\]]*\](?=\{)", r"\\bibitem", bbl)
+    parts = re.split(r"\\bibitem\{([^}]+)\}", bbl)
+    if parts[1::2] != keys:
+        raise ValueError("Bibliography does not follow first citation order")
+    by_key = dict(zip(parts[1::2], parts[2::2]))
+    for _, key, f in refs:
+        for field in ("title", "pages", "year", "doi", "url"):
+            if field in f and f[field] not in by_key[key]:
+                raise ValueError(f"Lost {field} in {key}")
+    target.write_text(bbl, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    main(*map(Path, sys.argv[1:]))
