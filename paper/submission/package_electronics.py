@@ -1,4 +1,4 @@
-"""Assemble only the English files for Symmetry, keeping the private proof outside."""
+"""Assemble only the English files for Electronics, keeping the private proof outside."""
 import argparse
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -6,7 +6,7 @@ import shutil
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-STEM = "DieLineDiff-Symmetry"
+STEM = "DieLineDiff-Electronics"
 SUPPLEMENTS = ["Text_S1.docx", *(f"Table_S{i}.xlsx" for i in range(1, 5)),
                "Figure_S1.tif", "Figure_S2.pdf", "Figure_S3.tif", "Data_S1.zip"]
 

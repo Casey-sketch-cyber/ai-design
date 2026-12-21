@@ -1,4 +1,4 @@
-"""Build the Symmetry manuscript, a standalone source ZIP and optional Chinese proof."""
+"""Build the Electronics manuscript, a standalone source ZIP and optional Chinese proof."""
 import argparse
 import hashlib
 import os
@@ -69,9 +69,9 @@ def build(work, out, bilingual):
         subprocess.run(proof, check=True)
         compile_tex(work, "main-reading-zh", "xelatex")
         subprocess.run(proof + ["--check"], check=True)
-        shutil.copyfile(work / "main-reading-zh.pdf", out / "DieLineDiff-Symmetry-ZH.pdf")
-    shutil.copyfile(work / "main.pdf", out / "DieLineDiff-Symmetry.pdf")
-    with ZipFile(out / "DieLineDiff-Symmetry-LaTeX.zip", "w", compression=ZIP_DEFLATED) as z:
+        shutil.copyfile(work / "main-reading-zh.pdf", out / "DieLineDiff-Electronics-ZH.pdf")
+    shutil.copyfile(work / "main.pdf", out / "DieLineDiff-Electronics.pdf")
+    with ZipFile(out / "DieLineDiff-Electronics-LaTeX.zip", "w", compression=ZIP_DEFLATED) as z:
         for name in SOURCE:
             z.write(work / name, name)
 
@@ -83,5 +83,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=out, prefix=".symmetry-") as work:
+    with tempfile.TemporaryDirectory(dir=out, prefix=".electronics-") as work:
         build(Path(work), out, args.bilingual)
