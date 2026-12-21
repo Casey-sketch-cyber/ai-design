@@ -1,22 +1,24 @@
-# Cover Letter — Symmetry
+# Cover Letter — Electronics
 
-December 17, 2026
+December 21, 2026
 
-Dear Editors of *Symmetry*,
+Dear Editors of *Electronics*,
 
-We submit our original research article **“DieLineDiff: Print-constrained diffusion for seam and bleed continuity in foldable packaging”** for consideration in *Symmetry*.
+We submit our original research article **“DieLineDiff: Print-constrained diffusion for seam and bleed continuity in foldable packaging”** for consideration in *Electronics*.
 
-Carton artwork must align across panels that meet only after folding and extend beyond the cut edges for printing. Planar image generators often break the artwork at these seams. Methods that paint a folded mesh leave little artwork in the print bleed.
+Two edges that lie far apart on a printed sheet can meet when the carton is folded. A planar image generator may miss that connection. A 3D texturing model sees the seam but typically leaves the print bleed beyond the cut edges unfilled.
 
-The study will interest readers of *Symmetry* because it tests how an asymmetric generation order affects continuity across paired edges. DieLineDiff first generates the four side panels as a continuous ring. It then holds the ring fixed while completing the top and bottom panels to match the adjacent edges. The method requires no additional training.
+For *Electronics* readers working on computer vision and industrial applications of AI, DieLineDiff shows how to encode both constraints in a pretrained diffusion model without retraining it. Circular padding joins the four side panels into a ring. The model uses that ring as a fixed boundary when completing the top and bottom panels, while open buffers let the artwork extend beyond the cut edges.
 
-Across 40 held-out agricultural packaging briefs, DieLineDiff reduced the seam discontinuity ratio from 4.93 to 1.84 and increased bleed fill from 33.1% to 52.0% compared with a planar baseline given identical prompts. Generation took 54.7 seconds per carton on a single consumer GPU.
+Across 40 held-out packaging briefs, DieLineDiff reduced the seam discontinuity ratio from 4.93 to 1.84 and increased bleed fill from 33.1% to 52.0% compared with a planar baseline given identical prompts. Generation took 54.7 seconds per carton on a single consumer GPU. The data, images and code are available on [Zenodo](https://zenodo.org/records/25077557) (DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557)).
 
-The supporting files include the briefs, measurements and statistical results. The full benchmark, image archive and reproduction code are publicly available on [Zenodo](https://zenodo.org/records/25077557) (DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557)).
+We previously submitted this manuscript to *Symmetry*, which declined it before external peer review.
 
-We confirm that neither the manuscript nor any parts of its content are currently under consideration for publication with or published in another journal. All authors have approved the manuscript and agree with its submission to *Symmetry*.
+We confirm that neither the manuscript nor any parts of its content are currently under consideration for publication with or published in another journal. All authors have approved the manuscript and agree with its submission to *Electronics*.
 
-We received no specific funding for this work and declare no competing interests. Because this computational study involves no human participants or animal subjects, institutional ethics approval is not applicable.
+The Shenzhen Polytechnic University Postdoctoral Fund (grant 6026331014K) funds both the research and the article processing charge. We declare no competing interests.
+
+During the preparation of this work the authors used GPT-6 in order to undertake the translation and polishing of part of the text. After using this tool, the authors have reviewed and edited the content as needed and take full responsibility for the content of the published article.
 
 Thank you for your consideration.
 

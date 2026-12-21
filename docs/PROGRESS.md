@@ -4,9 +4,14 @@
 
 ## 当前状态
 
-拟投期刊为 *Symmetry*。[英文主稿](../paper/latex/main.tex)采用官方 MDPI ACS 模板，正文、公式、数据和作者指定的 GPT-6 声明均沿用 12 月 16 日定稿。
-[编译说明](../paper/latex/README.md)提供双语带图核对稿。中文 PDF 只在对话中交付，不公开。英文投稿文件见[清单](../paper/submission/README.md)。
-[Zenodo 数据集 1.0.0](https://zenodo.org/records/25077557) 已于 2026-12-17 公开。版本 DOI 为 `10.5281/zenodo.25077557`，核验时解析器仍返回 404，保留记录页直链。论文尚未向期刊提交。
+当前拟投 *Electronics*，尚未提交。[英文主稿](../paper/latex/main.tex)采用 MDPI ACS 模板，投稿文件见[清单](../paper/submission/README.md)。[中文核对 PDF](../paper/latex/README.md#作者核对稿)仅本地交付。
+[Zenodo 数据集 1.0.0](https://zenodo.org/records/25077557) 已公开。投稿前需核实[披露范围和资助方角色](../paper/submission/CHECKLIST.md)，原稿号只在投稿系统中填写。
+
+### 2026-12-21 · Codex · 整理 Electronics 转投包
+
+- 使用公开 Zenodo 版本作为底稿，切换文档类，摘要精简至 195 词，更新中文核对稿和一页投稿信。保留原 AI 声明及实验内容。
+- 作者确认深圳职业技术大学博士后科研启动基金 6026331014K 支持研究与 APC，已同步正文、中文稿和投稿信。投稿信说明既往投稿。
+- 中英文稿各 18 页，24 个图表和公式页码一致。投稿包 12 件，九件补充材料未改，源码解包后独立重编译，18 页文字和渲染像素全部一致。
 
 ### 2026-12-17 · Codex · 发布 Zenodo 数据集并同步数据可用性声明
 

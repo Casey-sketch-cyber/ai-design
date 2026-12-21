@@ -1,7 +1,7 @@
 # 论文中文阅读版（仅供作者审阅，不用于投稿）
 
 > **重要说明**：本目录中的中文稿件与补充信息**仅供作者阅读和内容核对使用，不用于期刊投稿**。所有表述、数字、统计量、图表与格式规范均以英文投稿定稿为准：
-> - [最新构建说明](../latex/README.md)提供 Symmetry 带图英文稿和本地中文核对稿的生成方式。
+> - [最新构建说明](../latex/README.md)提供 Electronics 带图英文稿和本地中文核对稿的生成方式。
 > - 英文正文唯一源文件 [paper/latex/main.tex](../latex/main.tex) 与文献库 [paper/latex/references.bib](../latex/references.bib)
 > - 英文补充信息源文件：[paper/supporting-information.md](../supporting-information.md)
 > - 投稿系统声明（资助、利益冲突、作者贡献 CRediT、数据可用性与投稿核对清单）：[paper/submission/CHECKLIST.md](../submission/CHECKLIST.md)
@@ -10,7 +10,7 @@
 
 ## 双语核对
 
-作者核对时使用同次编译的英文 `DieLineDiff-Symmetry.pdf` 和中文 `DieLineDiff-Symmetry-ZH.pdf`，两份均含原图，图内标注保留英文，中文稿配中文图注。按[构建说明](../latex/README.md#作者核对稿)运行 `bash paper/latex/build.sh --bilingual`。当前构建沿用既有译文，按 Symmetry 调整关键词、声明、附件编号和排列次序，参考文献与英文版共享。中文版只供作者核对，修改正文时以 [main.tex](../latex/main.tex) 为准，并同步更新译文。
+作者核对时使用同次编译的英文 `DieLineDiff-Electronics.pdf` 和中文 `DieLineDiff-Electronics-ZH.pdf`，两份均含原图，图内标注保留英文，中文稿配中文图注。按[构建说明](../latex/README.md#作者核对稿)运行 `bash paper/latex/build.sh --bilingual`。转投稿同步了摘要和经费信息，GPT-6 声明译文不变，参考文献与英文版共享。中文版只供作者核对，修改正文时以 [main.tex](../latex/main.tex) 为准，并同步更新译文。
 
 ## 目录文件
 
@@ -54,6 +54,6 @@
 | 跨缝感知距离 | cross-seam perceptual distance (`LPIPS`) |
 | 双准则出血填充率 | dual-criterion bleed fill (`M3`) |
 | 单侧折痕条带指数 | one-sided crease strip index (`v1`) |
-| 描述性双侧折痕对称性指标 / 近折痕模糊率 | descriptive two-sided crease symmetry ($d = \|\log(E/R)\|$) / near-crease blur rate ($E/R < 0.5$) |
+| 描述性双侧折痕对称性指标 / 近折痕模糊率 | descriptive two-sided crease electronics ($d = \|\log(E/R)\|$) / near-crease blur rate ($E/R < 0.5$) |
 | 观测级聚合 / 盒均值聚合 | observation-level aggregation (O) / box-averaged aggregation (B) |
 | 学习型偏好代理分数 | learned preference proxy scores (`HPS v2`, `ImageReward`) |

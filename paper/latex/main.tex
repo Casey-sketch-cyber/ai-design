@@ -1,5 +1,5 @@
-% Symmetry | MDPI ACS template, submission mode
-\documentclass[symmetry,article,submit,moreauthors]{Definitions/mdpi}
+% Electronics | MDPI ACS template, submission mode
+\documentclass[electronics,article,submit,moreauthors]{Definitions/mdpi}
 \usepackage{xurl}
 \setlength{\headheight}{20pt}
 \addtolength{\topmargin}{-8pt}
@@ -28,15 +28,14 @@
 \affiliation{3}{Institute of Ultrasonic Technology, Shenzhen Polytechnic University, Shenzhen 518055, China}}
 \corres{Correspondence: liangzhantu@szpu.edu.cn}
 
-\abstract{Folding cartons are printed as flat die-lines: six panels whose artwork must continue across the seams formed after folding and extend into a 3 mm print bleed.
-Planar diffusion models treat the die-line as an ordinary image, so the artwork breaks at seams whose two sides lie apart on the flat sheet and stops short of the bleed.
-Multi-view 3D texturing respects 3D adjacency but leaves most of the flat bleed unfilled and takes about twice as long.
-We present DieLineDiff, a training-free method built on frozen Stable Diffusion XL that generates artwork directly in die-line coordinates while following the folding topology.
-It first generates the four side panels as one continuous ring with circular padding and open bleed buffers.
-It then inpaints the top and bottom panels against the frozen ring, using a texture-preserving initialization and guidance, and pulls colors toward the printable CMYK gamut.
-On 40 held-out agricultural packaging briefs, DieLineDiff lowers the seam discontinuity ratio over the seven non-native seams from 4.93 to 1.84 against a planar baseline given identical prompts and raises print-bleed fill from 33.1\% to 52.0\%.
-It outperforms six planar and multi-view baselines on all primary seam and bleed metrics and generates a box in 55 s on one consumer GPU.
-Thirteen single-factor ablations show that circular padding, frozen-ring cap generation and open bleed buffers account for most of these gains.}
+\abstract{Carton artwork must align across panels that meet only after folding and extend 3 mm beyond the cut edges for printing.
+Planar diffusion models often break the artwork at these seams, while multi-view 3D texturing leaves most of the print bleed unfilled.
+We present DieLineDiff, a training-free method that incorporates folding topology into a frozen Stable Diffusion XL model while generating artwork on the flat die-line.
+Circular padding connects the four side panels into a continuous ring, and open buffers let the artwork extend into the bleed.
+DieLineDiff then holds the ring fixed while generating the top and bottom panels to match their adjacent edges. A late projection guides colors toward the printable CMYK gamut.
+On 40 held-out agricultural packaging briefs, DieLineDiff reduced the seam discontinuity ratio across seven non-native seams from 4.93 to 1.84 and increased bleed fill from 33.1\% to 52.0\% relative to a planar baseline given identical prompts.
+It outperformed six planar and multi-view baselines on all primary seam and bleed metrics and generated a carton in 54.7 s on a single consumer GPU.
+Thirteen ablations traced most gains to circular padding, cap generation with the ring fixed and open bleed buffers.}
 \keyword{foldable packaging; diffusion models; die-line; seam continuity; print bleed; circular padding; image outpainting}
 
 \begin{document}
@@ -586,7 +585,7 @@ Ring-phase regularization and a softer uplift mask are natural next steps, as is
 
 \authorcontributions{Conceptualization, Z.L.; methodology, T.Z. and Z.L.; writing---original draft preparation, T.Z.; writing---review and editing, T.Z. All authors have read and agreed to the published version of the manuscript.}
 
-\funding{This research received no external funding.}
+\funding{This research was funded by the Shenzhen Polytechnic University Postdoctoral Fund, grant number 6026331014K. The APC was funded by the same grant.}
 \institutionalreview{Not applicable.}
 \informedconsent{Not applicable.}
 \dataavailability{The benchmark data, images and reproduction code are publicly available on \href{https://zenodo.org/records/25077557}{Zenodo} (DOI \href{https://doi.org/10.5281/zenodo.25077557}{10.5281/zenodo.25077557}).
