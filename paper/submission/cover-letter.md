@@ -12,8 +12,6 @@ For *Electronics* readers working on computer vision and industrial applications
 
 Across 40 held-out packaging briefs, DieLineDiff reduced the seam discontinuity ratio from 4.93 to 1.84 and increased bleed fill from 33.1% to 52.0% compared with a planar baseline given identical prompts. Generation took 54.7 seconds per carton on a single consumer GPU. The data, images and code are available on [Zenodo](https://zenodo.org/records/25077557) (DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557)).
 
-We previously submitted this manuscript to *Symmetry*, which declined it before external peer review.
-
 We confirm that neither the manuscript nor any parts of its content are currently under consideration for publication with or published in another journal. All authors have approved the manuscript and agree with its submission to *Electronics*.
 
 The Shenzhen Polytechnic University Postdoctoral Fund (grant 6026331014K) funds both the research and the article processing charge. We declare no competing interests.
