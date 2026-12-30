@@ -7,6 +7,12 @@
 当前拟投 *Electronics*，尚未提交。[英文主稿](../paper/latex/main.tex)采用 MDPI ACS 模板，投稿文件见[清单](../paper/submission/README.md)。[中文核对 PDF](../paper/latex/README.md#作者核对稿)仅本地交付。
 [Zenodo 数据集 1.0.0](https://zenodo.org/records/25077557) 已公开。投稿前需核实[披露范围和资助方角色](../paper/submission/CHECKLIST.md)，原稿号只在投稿系统中填写。
 
+### 2026-12-30 · Codex · 非 MDPI 全开放获取期刊调研
+
+- 本轮整理 43 本期刊的 550 篇公开稿件历史。在[期刊时间对照](JOURNAL-TIMES-2026-12.md)中记录 6 本重点期刊的 146 篇样本及 DOI，另列仅限 2026 年录用的统计。
+- 区分初次决定、外审后决定和录用。IEEE Access 的出版记录只显示最终获录用那次投稿的收稿日。未逐刊核实实时 On Hold 状态。
+- 本次仅作选刊调研，未变更投稿目标、论文或投稿包。
+
 ### 2026-12-21 · Codex · 整理 Electronics 转投包
 
 - 使用公开 Zenodo 版本作为底稿，切换文档类，摘要精简至 195 词，更新中文核对稿和一页投稿信。保留原 AI 声明及实验内容。
