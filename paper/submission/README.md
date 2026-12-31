@@ -22,4 +22,4 @@
 python paper/submission/package_symmetry.py --supplements "$SI_DIR" --output "$OUT_DIR"
 ```
 
-本次交付外层 ZIP 为 23,743,951 字节。投稿前请核对[作者确认项](CHECKLIST.md)。[原期刊格式审计](PLOS-FORMAT-AUDIT.md)仅留作历史记录。
+2026 年 12 月 17 日已更新[公开数据集](https://zenodo.org/records/25077557)的访问说明。外层 ZIP 共 12 件，23,744,634 字节。投稿前请核对[作者确认项](CHECKLIST.md)。[原期刊格式审计](PLOS-FORMAT-AUDIT.md)仅留作历史记录。

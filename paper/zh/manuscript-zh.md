@@ -283,7 +283,7 @@ DieLineDiff 表明，只要围绕折叠拓扑来组织冻结的文生图模型�
 
 ## 数据可用性
 
-Zenodo 已为基准数据与复现代码预留 DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557)，记录将在论文发表时公开。[归档源代码](https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff)标明了归档所用的确切版本。模型版本、校验值、配置与运行命令记录在仓库的 `code/README.md` 中。
+基准数据、图像与复现代码已在 [Zenodo](https://zenodo.org/records/25077557) 公开（DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557)）。[归档源代码](https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff)标明了归档所用的确切版本。模型版本、校验值、配置与运行命令记录在仓库的 `code/README.md` 中。
 
 ## 致谢
 
@@ -359,7 +359,7 @@ Zenodo 已为基准数据与复现代码预留 DOI [10.5281/zenodo.25077557](htt
 
 **S4 Table. 折痕诊断：七个对比方法与三组消融的单侧 `v1` 与双侧折痕平衡、分组能量比、探索性配对比较、折线主导、压力测试中位数与事后分带能量分解。**
 
-**S1 Data. 最小底层数据集：60 份结构化简报、逐盒与逐折线侧评测表、配对统计输出以及事后分带能量分解表。** 数据集预留 DOI 为 [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557)。
+**S1 Data. 最小底层数据集：60 份结构化简报、逐盒与逐折线侧评测表、配对统计输出以及事后分带能量分解表。** 完整归档见 [Zenodo](https://zenodo.org/records/25077557)（DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557)）。
 
 【S1 Fig：70 × 45 × 160 mm RTE 刀版到 1280 × 1024 px 侧环画布与 2× 盖面画布的坐标配准。】
 > 图件链接：[Release PNG 预览（paper-figures-v2）](https://github.com/Casey-sketch-cyber/ai-design/releases/download/paper-figures-v2/S1_Fig.png)
