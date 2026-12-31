@@ -102,12 +102,10 @@ CLAIMS = [  # words in the paper -> is it true?
     ("reduces the break at the seams by 63%", round(100 - 100 * ratio("full", FLAT, SEAM)) == 63),
     ("this reduces the seam break by 63%", round(100 - 100 * ratio("full", FLAT, SEAM)) == 63),
     ("raises the filled share of the bleed from one third to one half", near(M(FLAT, BLEED), 33.3, 1) and near(M("full", BLEED), 50, 2.5)),
-    ("Its seams are smoother in all 40 designs", ev.better_on("full", FLAT, SEAM) == 40),
-    ("It needs 55 s per carton", round(M("full", TIME)) == 55),
-    ("take about twice as long, and their seams break more than four times as strongly", all(near(ratio(m, "full", TIME), 2, 0.1) and ratio(m, "full", SEAM) > 4 for m in SOLID)),
-    ("the only seam that breaks is the one that closes the ring", ratio("a1", "full", WRAP) > 3 and near(ratio("a1", "full", CAP), 1, 0.01)),
-    ("moved just 3 mm away from their neighbors, only the seams around them break", ratio("a7", "full", CAP) > 2 and near(ratio("a7", "full", WRAP), 1, 0.001)),
-    ("ten product categories that played no part in the development", len({b["category"] for b in NEW}) == 10 and not {b["category"] for b in NEW} & {b["category"] for b in OLD}),
+    ("When we take one neighbor away, only the seams that depend on it break", ratio("a1", "full", WRAP) > 3 and near(ratio("a1", "full", CAP), 1, 0.01)
+     and ratio("a7", "full", CAP) > 2 and near(ratio("a7", "full", WRAP), 1, 0.001)),
+    ("The gains carry over to ten new product categories", len({b["category"] for b in NEW}) == 10 and not {b["category"] for b in NEW} & {b["category"] for b in OLD}
+     and ratio("full", FLAT, SEAM, "stress") < 1 < ratio("full", FLAT, BLEED, "stress")),
     ("lie 230 mm apart on the sheet", edge("B", "right")[0] - edge("L", "left")[0] == 230),
     ("about 3 mm past every cut line", BoxSpec().bleed == 3),
     ("and six other ways to draw them", len(OTHERS) == 6),
