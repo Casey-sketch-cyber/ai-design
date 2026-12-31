@@ -5,7 +5,14 @@
 ## 当前状态
 
 目标期刊为 *Computers, Materials & Continua*（CMC），尚未提交。[英文主稿](../paper/latex/main.tex)使用期刊官方 LaTeX 模板，共 15 页。投稿文件见[投稿包说明](../paper/submission/README.md)，投稿前需要作者确认的事项见[核对清单](../paper/submission/CHECKLIST.md)。正文以外的全部结果在[实验细节](EXPERIMENT_DETAILS.md)。中文核对 PDF 只在本地交给作者。
-[Zenodo 数据集 1.0.0](https://zenodo.org/records/25077557) 已公开。
+[Zenodo 数据集 1.0.0](https://zenodo.org/records/25077557) 和 [DieLineDiff 代码](https://github.com/ZTL-SZPU/DieLineDiff)均已公开。投稿版本见[固定提交](https://github.com/ZTL-SZPU/DieLineDiff/tree/dfb9c56ad797296b6c8450854f4d4535002f21ba)。
+
+### 2026-12-31 · Codex · 公开 DieLineDiff 代码并更新 CMC 投稿包
+
+- 按作者指定，将独立代码仓库首次推送到 `ZTL-SZPU/DieLineDiff` 的 `main` 分支。337 份归档源码、配置和测试与原研究提交一致，另附运行示例、简报、分数表和复算脚本。未上传投稿稿件、开发历史或模型权重。
+- 匿名重新克隆并检查了 GitHub 网页、原始文件和 Zenodo DOI。4,940 条观测和全部统计结果复算吻合。代码测试通过 286 项，Windows 跳过 1 项 POSIX 权限检查。核对了常规和压力测试各一个样本的配置及几何，未重跑 GPU 生成。
+- 英文稿、中文核对稿、Word 投稿信和投稿说明都指向相同的[源代码](https://github.com/ZTL-SZPU/DieLineDiff/tree/dfb9c56ad797296b6c8450854f4d4535002f21ba)和[实验细节](https://github.com/ZTL-SZPU/DieLineDiff/blob/dfb9c56ad797296b6c8450854f4d4535002f21ba/docs/EXPERIMENT_DETAILS.md)。打包时检查版本和可点击链接。独立代码库的提交号需在该库中验证。
+- 正文测试通过 99 项。更新了本地投稿 ZIP 和解压目录，英文稿 15 页，中文核对稿 12 页，投稿信 1 页。源文件解压重编后文字和画面逐页一致。图片和 Zenodo 记录未改，中文稿仍只在本地交付。
 
 ### 2026-12-30 · Claude · 按 CMC 重写论文并生成投稿包
 

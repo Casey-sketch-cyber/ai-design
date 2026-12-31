@@ -12,7 +12,7 @@ The manuscript is an original work. It has not been published before, in whole o
 
 This research was funded by the Shenzhen Polytechnic University Postdoctoral Fund, grant number 6026331014K. We commit to paying the article processing charge (APC).
 
-The data are openly available on Zenodo ([https://doi.org/10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557)), and the [source code](https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff) is openly available on GitHub.
+The data are openly available on Zenodo ([https://doi.org/10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557)). The [source code](https://github.com/ZTL-SZPU/DieLineDiff/tree/dfb9c56ad797296b6c8450854f4d4535002f21ba) and [experiment details](https://github.com/ZTL-SZPU/DieLineDiff/blob/dfb9c56ad797296b6c8450854f4d4535002f21ba/docs/EXPERIMENT_DETAILS.md) are available at [https://github.com/ZTL-SZPU/DieLineDiff](https://github.com/ZTL-SZPU/DieLineDiff).
 
 During the preparation of this work the authors used GPT-6 in order to undertake the translation and polishing of part of the text. After using this tool, the authors have reviewed and edited the content as needed and take full responsibility for the content of the published article.
 

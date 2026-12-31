@@ -23,8 +23,9 @@ from docx.oxml.ns import qn
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LATEX = os.path.join(HERE, "..", "latex")
-sys.path.insert(0, LATEX)
+sys.path[:0] = [HERE, LATEX]
 import build_pdf  # noqa: E402
+import release_links  # noqa: E402
 
 STEM = "DieLineDiff-CMC"
 FIGURES = [f"Fig{i}" for i in range(1, 6)]
@@ -53,6 +54,7 @@ def letter(target):
                 run.bold, run.italic = part.startswith("**") or None, (part[0] == "*" and part[1] != "*") or None
     doc.core_properties.author, doc.core_properties.title = "Zhantu Liang", "Cover letter"
     doc.save(target)
+    release_links.check_letter(target)
 
 
 def compile_folder(folder):
@@ -69,9 +71,7 @@ def pages(path):
 
 
 def package(figures, output):
-    main = open(os.path.join(LATEX, "main.tex"), encoding="utf-8").read()
-    if "PINNEDCOMMIT" in main:
-        raise SystemExit("main.tex still lacks the commit of the experiment details")
+    release_links.check_sources()
     os.makedirs(output, exist_ok=True)
     out = {ext: os.path.join(output, STEM + ext) for ext in (".pdf", "-LaTeX.zip", ".zip")}
     cover = os.path.join(output, "Cover-Letter.docx")

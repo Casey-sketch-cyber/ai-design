@@ -7,7 +7,6 @@ Every number in the text is tied to a check against the result files, the settin
 import json
 import os
 import re
-import subprocess
 import sys
 from unittest import mock
 
@@ -16,8 +15,9 @@ import pytest
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, "latex")]
+sys.path[:0] = [HERE, os.path.join(HERE, "latex"), os.path.join(HERE, "submission")]
 import evidence as ev  # noqa: E402
+import release_links  # noqa: E402
 import make_details  # noqa: E402
 import make_sources  # noqa: E402
 from dielinediff.dieline.geometry import BoxSpec, build_geometry  # noqa: E402
@@ -271,8 +271,8 @@ def test_statements_and_links():
                   "\\funding{This research was funded by the Shenzhen Polytechnic University Postdoctoral Fund, grant number 6026331014K.}",
                   "https://doi.org/10.5281/zenodo.25077557", "Print-Constrained Diffusion for Seam and Bleed Continuity in Foldable Packaging"):
         assert words in TEX
-    commits = set(re.findall(r"blob/(\w+)/docs/EXPERIMENT_DETAILS\.md", TEX))
-    assert len(commits) == 1
-    shown = subprocess.run(["git", "show", f"{commits.pop()}:docs/EXPERIMENT_DETAILS.md"], cwd=ev.REPO, capture_output=True)
-    assert shown.returncode == 0, "the linked version of the details document does not exist"
-    assert shown.stdout.decode("utf-8").replace("\r\n", "\n") == open(make_details.OUT, encoding="utf-8").read()
+    release_links.check_sources()
+
+
+def test_cover_letter_hyperlinks():
+    release_links.check_letter(release_links.HERE / "cover-letter.docx")

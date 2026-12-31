@@ -389,7 +389,7 @@ The unit is the design. The three runs of a design are averaged first, which lea
 | Agreement with the prompts | Flat, one prompt, corrected | 0.681 | 0.695 | 17 of 40 | < 0.001 |
 | Agreement with the prompts | Flat, one prompt | 0.681 | 0.695 | 16 of 40 | < 0.001 |
 
-Every test, with effect sizes, both corrections and all intervals, is in [`step2-stats.json`](experiments/E02/step2-stats.json). The values of every run are in [`results-step2.csv`](experiments/E02/results-step2.csv).
+Every test, with effect sizes, both corrections and all intervals, is in [`step2-stats.json`](experiments/E02/step2-stats.json). The [results directory](experiments/E02) contains the per-run scores in `results-step2.csv`.
 
 ## 12 How the pictures were chosen
 

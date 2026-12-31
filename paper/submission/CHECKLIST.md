@@ -38,5 +38,6 @@
 - **Author contributions**: Conceptualization, Zhantu Liang; methodology, Tianhua Zhao and Zhantu Liang; writing—original draft preparation, Tianhua Zhao; writing—review and editing, Tianhua Zhao.
 - **Funding**: This research was funded by the Shenzhen Polytechnic University Postdoctoral Fund, grant number 6026331014K.
 - **Data**: https://doi.org/10.5281/zenodo.25077557
+- **Code**: https://github.com/ZTL-SZPU/DieLineDiff · [投稿版本](https://github.com/ZTL-SZPU/DieLineDiff/tree/dfb9c56ad797296b6c8450854f4d4535002f21ba) · [实验细节](https://github.com/ZTL-SZPU/DieLineDiff/blob/dfb9c56ad797296b6c8450854f4d4535002f21ba/docs/EXPERIMENT_DETAILS.md)
 - **Ethics approval**: Not applicable.
 - **Conflicts of interest**: The authors declare no conflicts of interest to report regarding the present study.
