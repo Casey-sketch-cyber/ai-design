@@ -21,7 +21,7 @@
 python paper/submission/build_package.py --figures <图件目录> --output <交付目录>
 ```
 
-`<图件目录>` 放 Fig1 至 Fig5 的 PNG 和 TIFF，由 [build_figures.py](../figures/claude/build_figures.py) 生成。脚本从 [cover-letter.md](cover-letter.md) 重建投稿信，编译英文稿，再把 LaTeX ZIP 解到空目录里重新编译，逐页比对文字和画面，不一致就停止。
+`<图件目录>` 放 Fig1 至 Fig5 的 PNG 和 TIFF，由 [build_figures.py](../figures/claude/build_figures.py) 生成。脚本从 [cover-letter.md](cover-letter.md) 重建投稿信，编译英文稿，再把 LaTeX ZIP 解到空目录里重新编译，逐页比对文字和画面，不一致就停止。加 `--letter-only` 只更新本目录的 `cover-letter.docx`。
 
 ## 早先的文件
 

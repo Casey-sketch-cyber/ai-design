@@ -78,7 +78,7 @@ We test this idea on a standard tuck-end carton, with 40 designs for farm produc
 
 \subsection{Image Generators for Packaging and Graphic Design} \label{sect:related1}
 
-Text-to-image models have been used to develop packaging for tea \cite{gao2025tea}, clay-sculpture crafts \cite{song2025stingray}, kumis \cite{zhao2026kumis} and biscuits \cite{liu2026biscuit}, and a related study predicts how much attention a package attracts \cite{wu2025fuzzy}. Other systems lay out posters \cite{hsu2023posterlayout}, write readable text into images \cite{tuo2024anytext,tuo2024anytext2,gao2025postermaker} or produce transparent layers \cite{zhang2024layerdiffusion}, and generated designs can be audited automatically \cite{wu2026designcritic}. This work is about the picture itself. Which edges of a print sheet will meet on the box is left to the designer. A study of generated urban designs describes a similar gap: pictures that look right can still break spatial rules \cite{jung2026twolevel}.
+Text-to-image models have been used to develop packaging for tea \cite{gao2025tea}, clay-sculpture crafts \cite{song2025stingray}, kumis \cite{zhao2026kumis} and biscuits \cite{liu2026biscuit}, and a related study predicts how much attention a package attracts \cite{wu2025fuzzy}. Other systems lay out posters \cite{hsu2023posterlayout}, write readable text into images \cite{tuo2024anytext,tuo2024anytext2,gao2025postermaker} or produce transparent layers \cite{zhang2024layerdiffusion}, and generated designs can be audited automatically \cite{wu2026designcritic}. All of this work is about the picture itself. Which edges of a print sheet will meet on the box is left to the designer. A study of generated urban designs describes a similar gap: pictures that look right can still break spatial rules \cite{jung2026twolevel}.
 
 \subsection{Making a Picture Continue across a Border} \label{sect:related2}
 
@@ -212,7 +212,7 @@ F = \frac{100\%}{|\Omega|} \sum_{u \in \Omega} \bigl[u \text{ is not white}\bigr
 \end{equation}
 Here, $\Omega$ is the bleed, $\dE(u)$ is the color difference between $u$ and the nearest pixel of the panel, and a bracket is 1 if its condition holds and 0 otherwise.
 
-\textbf{Runs and statistics.} All methods run on one NVIDIA RTX 3090 graphics card. We average the three runs of a design and compare the methods design by design, with paired Wilcoxon tests \cite{wilcoxon1945individual} at the 0.05 level and a correction for multiple testing \cite{holm1979simple}. Error bars in all figures show 95\% confidence intervals \cite{efron1987bca}. Settings, all test results, further variants of our method and additional measures are documented in the \href{https://github.com/Casey-sketch-cyber/ai-design/blob/PINNEDCOMMIT/docs/EXPERIMENT_DETAILS.md}{code repository}.
+\textbf{Runs and statistics.} All methods run on one NVIDIA RTX 3090 graphics card. We average the three runs of a design and compare the methods design by design, with paired Wilcoxon tests \cite{wilcoxon1945individual} at the 0.05 level and a correction for multiple testing \cite{holm1979simple}. Error bars in all figures show 95\% confidence intervals \cite{efron1987bca}. Settings, all test results, further variants of our method and additional measures are documented in the \href{https://github.com/Casey-sketch-cyber/ai-design/blob/09f4d1b1602094faa55611bb349ad723f6d39ba6/docs/EXPERIMENT_DETAILS.md}{code repository}.
 
 \subsection{The Seams Close and the Bleed Fills Up} \label{sect:main}
 
@@ -314,7 +314,7 @@ How can a generator draw a sheet whose artwork still fits together after cutting
 
 \authorcontributions{The authors confirm contribution to the paper as follows: Conceptualization, Zhantu Liang; methodology, Tianhua Zhao and Zhantu Liang; writing---original draft preparation, Tianhua Zhao; writing---review and editing, Tianhua Zhao. All authors reviewed the results and approved the final version of the manuscript.}
 
-\availabilityofdataandmaterials{The data that support the findings of this study are openly available in Zenodo at \url{https://doi.org/10.5281/zenodo.25077557} \cite{zhao2026dielinediff}. The \href{https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff}{source code} is openly available on GitHub. Detailed results and further variants are documented in the \href{https://github.com/Casey-sketch-cyber/ai-design/blob/PINNEDCOMMIT/docs/EXPERIMENT_DETAILS.md}{code repository}.}
+\availabilityofdataandmaterials{The data that support the findings of this study are openly available in Zenodo at \url{https://doi.org/10.5281/zenodo.25077557} \cite{zhao2026dielinediff}. The \href{https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff}{source code} is openly available on GitHub. Detailed results and further variants are documented in the \href{https://github.com/Casey-sketch-cyber/ai-design/blob/09f4d1b1602094faa55611bb349ad723f6d39ba6/docs/EXPERIMENT_DETAILS.md}{code repository}.}
 
 \ethicsapproval{Not applicable.}
 

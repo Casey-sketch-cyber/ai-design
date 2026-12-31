@@ -1,7 +1,7 @@
 """Build the submission package for Computers, Materials & Continua and check it.
 
     python paper/submission/build_package.py --figures <folder with Fig1-5 as .png and .tif> --output <folder>
-    python paper/submission/build_package.py --letter-only
+    python paper/submission/build_package.py --letter-only      write cover-letter.docx in this folder
 
 The package holds the PDF, one ZIP with all LaTeX sources, the figures as TIFF and the cover letter.
 The LaTeX ZIP is unpacked into an empty folder and compiled again, and the pages must look the same.
@@ -112,6 +112,7 @@ if __name__ == "__main__":
     p.add_argument("--output")
     p.add_argument("--letter-only", action="store_true")
     a = p.parse_args()
-    letter(os.path.join(HERE, "cover-letter.docx"))
-    if not a.letter_only:
+    if a.letter_only:
+        letter(os.path.join(HERE, "cover-letter.docx"))
+    else:
         package(a.figures, a.output)
