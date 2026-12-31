@@ -268,7 +268,7 @@ def test_figure_files(n):
 
 def test_statements_and_links():
     for words in ("the authors used GPT-6 in order to undertake the translation and polishing of part of the text",
-                  "This research was funded by the Shenzhen Polytechnic University Postdoctoral Fund, grant number 6026331014K. The APC was funded by the same grant.",
+                  "\\funding{This research was funded by the Shenzhen Polytechnic University Postdoctoral Fund, grant number 6026331014K.}",
                   "https://doi.org/10.5281/zenodo.25077557", "Print-Constrained Diffusion for Seam and Bleed Continuity in Foldable Packaging"):
         assert words in TEX
     commits = set(re.findall(r"blob/(\w+)/docs/EXPERIMENT_DETAILS\.md", TEX))

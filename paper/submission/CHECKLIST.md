@@ -9,7 +9,8 @@
 - [ ] **投稿信日期。** 现为 2026 年 12 月 30 日，晚几天投稿时请改。
 - [ ] **作者声明。** 两位作者都读过定稿，同意投给本刊，对内容负责，并且稿件没有同时投给别的期刊。投稿信和正文都这样写。
 - [ ] **AI 工具说明。** 致谢和投稿信保留同一段 GPT-6 说明。请对照[期刊的 AI 政策](https://www.techscience.com/cmc/info/auth_instru)确认披露范围。
-- [ ] **资助方。** 研究和文章处理费由同一项目支持。若系统询问资助方是否参与研究或发表决定，请按实际情况填写。
+- [ ] **作者单位。** 现列沈阳工学院和深圳职业技术大学。期刊要求列出作者的现单位，以及完成大部分研究的单位，录用后一般不接受修改。
+- [ ] **资助方。** 若系统询问资助方是否参与研究或发表决定，或者文章处理费由谁支付，请按实际情况填写。
 - [ ] **推荐审稿人。** 可以不填。若填写，需要单位邮箱，并且与两位作者没有利益关系。
 - [ ] **系统里的其他问题。** 按实际情况回答。
 
@@ -31,12 +32,11 @@
 - **Title**: DieLineDiff: Print-Constrained Diffusion for Seam and Bleed Continuity in Foldable Packaging
 - **Article type**: Article
 - **Keywords**: Packaging design; folding carton; die-line; diffusion model; text-to-image generation; seam continuity; print bleed; image inpainting
-- **Authors**: Tianhua Zhao¹（第一作者），Zhantu Liang²,³（通讯作者，liangzhantu@szpu.edu.cn）
+- **Authors**: Tianhua Zhao¹（第一作者），Zhantu Liang²（通讯作者，liangzhantu@szpu.edu.cn）
   - ¹ College of Arts and Media, Shenyang Institute of Technology, Fushun, 113122, China
-  - ² Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences, Shenzhen, 518055, China
-  - ³ Institute of Ultrasonic Technology, Shenzhen Polytechnic University, Shenzhen, 518055, China
+  - ² Institute of Ultrasonic Technology, Shenzhen Polytechnic University, Shenzhen, 518055, China
 - **Author contributions**: Conceptualization, Zhantu Liang; methodology, Tianhua Zhao and Zhantu Liang; writing—original draft preparation, Tianhua Zhao; writing—review and editing, Tianhua Zhao.
-- **Funding**: This research was funded by the Shenzhen Polytechnic University Postdoctoral Fund, grant number 6026331014K. The APC was funded by the same grant.
+- **Funding**: This research was funded by the Shenzhen Polytechnic University Postdoctoral Fund, grant number 6026331014K.
 - **Data**: https://doi.org/10.5281/zenodo.25077557
 - **Ethics approval**: Not applicable.
 - **Conflicts of interest**: The authors declare no conflicts of interest to report regarding the present study.

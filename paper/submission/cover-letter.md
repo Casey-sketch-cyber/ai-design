@@ -10,7 +10,7 @@ On 40 test designs, DieLineDiff reduces the break at the seams by 63% and raises
 
 The manuscript is an original work. It has not been published before, in whole or in part, and it is not being considered for publication elsewhere. All authors have read the final manuscript, have approved its submission to the journal, and accept full responsibility for its delivery and contents. The study involved no human participants or animals. The authors declare no conflicts of interest.
 
-This research was funded by the Shenzhen Polytechnic University Postdoctoral Fund, grant number 6026331014K. We commit to paying the article processing charge (APC), which is funded by the same grant.
+This research was funded by the Shenzhen Polytechnic University Postdoctoral Fund, grant number 6026331014K. We commit to paying the article processing charge (APC).
 
 The data are openly available on Zenodo ([https://doi.org/10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557)), and the [source code](https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff) is openly available on GitHub.
 
@@ -21,7 +21,6 @@ Thank you for your consideration.
 Sincerely,
 
 Zhantu Liang (Corresponding Author)
-Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences, Shenzhen 518055, China
 Institute of Ultrasonic Technology, Shenzhen Polytechnic University, Shenzhen 518055, China
 E-mail: liangzhantu@szpu.edu.cn
 
