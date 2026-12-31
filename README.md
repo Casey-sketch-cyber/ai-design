@@ -8,12 +8,14 @@
 
 ## 论文正文与投稿文件
 
-英文正文只维护 [paper/latex/main.tex](paper/latex/main.tex)，文献只维护 [paper/latex/references.bib](paper/latex/references.bib)。修改后在仓库根目录运行 `bash paper/latex/build.sh`，详见[编译说明](paper/latex/README.md)。2026-12-15 的[页码补全记录](paper/latex/reference-pages.md)和[修订版 S1 Data](paper/supplement/README.md#build-s1-data)对应本次构建。
+目标期刊为 *Computers, Materials & Continua*（CMC）。
 
-- `main.pdf` 含表格、图注和参考文献。初投时五张主图与九项补充材料分别上传，文件见[投稿清单](paper/submission/README.md)。
-- `main-reading.pdf` 含五张主图，供作者通读。另有[中文阅读稿](paper/zh/README.md)。
-- `main-submission.tex` 已内联参考文献。定稿时重新编译，并提供同一版本的投稿 PDF。
-- [补充材料](paper/supporting-information.md) 和[投稿信](paper/submission/cover-letter.md) 各自维护。[投稿前核对清单](paper/submission/CHECKLIST.md)列出需要作者确认的事项。
+- 英文正文只维护 [paper/latex/main.tex](paper/latex/main.tex)，文献只维护 [paper/latex/references.bib](paper/latex/references.bib)。修改和编译见[编译说明](paper/latex/README.md)。
+- 正文放不下的设置、全部结果和检验在[实验细节](docs/EXPERIMENT_DETAILS.md)，由脚本从结果文件生成。
+- 正文每个数字由[测试](paper/test_manuscript.py)从结果文件重算。改动正文后先跑测试。
+- 论文为什么这样写见[论文故事](docs/PAPER_STORY.md)，自审记录见[自审](paper/self-review.md)。
+- 投稿文件和作者确认事项见[投稿包说明](paper/submission/README.md)和[核对清单](paper/submission/CHECKLIST.md)。
+- [补充材料](paper/supporting-information.md)、[中文阅读稿](paper/zh/README.md)和[逐数字核对表](paper/number-check.md)属于上一稿，与现行正文的图表编号不同。
 
 ## 历次任务指令
 
