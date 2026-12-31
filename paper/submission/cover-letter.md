@@ -1,20 +1,18 @@
-# Cover Letter — Electronics
+December 30, 2026
 
-December 21, 2026
+Dear Editors of *Computers, Materials & Continua*,
 
-Dear Editors of *Electronics*,
+We submit our original research article **“DieLineDiff: Print-Constrained Diffusion for Seam and Bleed Continuity in Foldable Packaging”** for publication in *Computers, Materials & Continua*.
 
-We submit our original research article **“DieLineDiff: Print-constrained diffusion for seam and bleed continuity in foldable packaging”** for consideration in *Electronics*.
+A folding carton is printed flat and used folded. Edges that lie far apart on the printed sheet meet at the seams of the finished box, and image generators leave the artwork broken there. We find a simple reason: while the generator draws one edge, nothing tells it that this edge has a neighbor elsewhere on the sheet. DieLineDiff therefore draws a carton in the order in which it folds. It draws the four side panels as one closed ring, draws the top and the bottom against the finished ring, and leaves the area beyond the cut lines open for the print bleed. It works with a ready-made diffusion model and needs no training.
 
-Two edges that lie far apart on a printed sheet can meet when the carton is folded. A planar image generator may miss that connection. A 3D texturing model sees the seam but typically leaves the print bleed beyond the cut edges unfilled.
+On 40 test designs, DieLineDiff reduces the break at the seams by 63% and raises the filled share of the bleed from one third to one half, compared with a generator that paints the flat sheet with the same model and the same prompts. One carton takes 55 s on a consumer graphics card. When we take one neighbor away, the seam that depends on it breaks. We hope that this will interest readers who work on artificial intelligence, multimedia, and design and manufacturing.
 
-For *Electronics* readers working on computer vision and industrial applications of AI, DieLineDiff shows how to encode both constraints in a pretrained diffusion model without retraining it. Circular padding joins the four side panels into a ring. The model uses that ring as a fixed boundary when completing the top and bottom panels, while open buffers let the artwork extend beyond the cut edges.
+The manuscript is an original work. It has not been published before, in whole or in part, and it is not being considered for publication elsewhere. All authors have read the final manuscript, have approved its submission to the journal, and accept full responsibility for its delivery and contents. The study involved no human participants or animals. The authors declare no conflicts of interest.
 
-Across 40 held-out packaging briefs, DieLineDiff reduced the seam discontinuity ratio from 4.93 to 1.84 and increased bleed fill from 33.1% to 52.0% compared with a planar baseline given identical prompts. Generation took 54.7 seconds per carton on a single consumer GPU. The data, images and code are available on [Zenodo](https://zenodo.org/records/25077557) (DOI [10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557)).
+This research was funded by the Shenzhen Polytechnic University Postdoctoral Fund, grant number 6026331014K. We commit to paying the article processing charge (APC).
 
-We confirm that neither the manuscript nor any parts of its content are currently under consideration for publication with or published in another journal. All authors have approved the manuscript and agree with its submission to *Electronics*.
-
-The Shenzhen Polytechnic University Postdoctoral Fund (grant 6026331014K) funds both the research and the article processing charge. We declare no competing interests.
+The data are openly available on Zenodo ([https://doi.org/10.5281/zenodo.25077557](https://doi.org/10.5281/zenodo.25077557)), and the [source code](https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff) is openly available on GitHub.
 
 During the preparation of this work the authors used GPT-6 in order to undertake the translation and polishing of part of the text. After using this tool, the authors have reviewed and edited the content as needed and take full responsibility for the content of the published article.
 
@@ -23,7 +21,6 @@ Thank you for your consideration.
 Sincerely,
 
 Zhantu Liang (Corresponding Author)
-Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences, Shenzhen 518055, China
 Institute of Ultrasonic Technology, Shenzhen Polytechnic University, Shenzhen 518055, China
 E-mail: liangzhantu@szpu.edu.cn
 

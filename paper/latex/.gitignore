@@ -1,5 +1,5 @@
 output/
 __pycache__/
 *.pdf
-.symmetry-*/
-.plos-build.*/
+!Definitions/*.pdf
+Fig*.png

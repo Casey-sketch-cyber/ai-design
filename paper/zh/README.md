@@ -1,5 +1,7 @@
 # 论文中文阅读版（仅供作者审阅，不用于投稿）
 
+> **本目录对应 Electronics 稿和更早版本。** 2026-12-30 起正文按 CMC 重写，图表、公式和文献编号都已改变。现行稿的中文核对 PDF 只在本地交给作者，不放进仓库。以下说明保留作记录，其中的编译命令见[提交 f5ea7cb](https://github.com/Casey-sketch-cyber/ai-design/tree/f5ea7cb/paper/latex)。
+
 > **重要说明**：本目录中的中文稿件与补充信息**仅供作者阅读和内容核对使用，不用于期刊投稿**。所有表述、数字、统计量、图表与格式规范均以英文投稿定稿为准：
 > - [最新构建说明](../latex/README.md)提供 Electronics 带图英文稿和本地中文核对稿的生成方式。
 > - 英文正文唯一源文件 [paper/latex/main.tex](../latex/main.tex) 与文献库 [paper/latex/references.bib](../latex/references.bib)

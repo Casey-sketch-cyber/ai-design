@@ -1,0 +1,5 @@
+# Written by the figure scripts; the previews and the small PowerPoint sources stay in the repository.
+fig*/*.png
+!fig*/fig*-preview.png
+fig4/fig4.pptx
+__pycache__/

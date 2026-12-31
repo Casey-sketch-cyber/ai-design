@@ -4,8 +4,20 @@
 
 ## 当前状态
 
-当前拟投 *Electronics*，尚未提交。[英文主稿](../paper/latex/main.tex)采用 MDPI ACS 模板，投稿文件见[清单](../paper/submission/README.md)。[中文核对 PDF](../paper/latex/README.md#作者核对稿)仅本地交付。
-[Zenodo 数据集 1.0.0](https://zenodo.org/records/25077557) 已公开。投稿前需核实[披露范围和资助方角色](../paper/submission/CHECKLIST.md)，原稿号只在投稿系统中填写。
+目标期刊为 *Computers, Materials & Continua*（CMC），尚未提交。[英文主稿](../paper/latex/main.tex)使用期刊官方 LaTeX 模板，共 15 页。投稿文件见[投稿包说明](../paper/submission/README.md)，投稿前需要作者确认的事项见[核对清单](../paper/submission/CHECKLIST.md)。正文以外的全部结果在[实验细节](EXPERIMENT_DETAILS.md)。中文核对 PDF 只在本地交给作者。
+[Zenodo 数据集 1.0.0](https://zenodo.org/records/25077557) 已公开。
+
+### 2026-12-30 · Claude · 按 CMC 重写论文并生成投稿包
+
+- 按 [paperwrite](https://github.com/Casey-sketch-cyber/paperwrite) 的五条规则重写正文，只讲一个论点：每个面在画的时候要看得见将来的邻居。故事先经作者确认，见[论文故事](PAPER_STORY.md)。题目和 GPT-6 声明不变，没有补实验，没有新增论文。
+- 五张图全部重画，表格合并为一张。离开正文的 7 个变体、其余指标和检验细节写进[实验细节](EXPERIMENT_DETAILS.md)，由脚本从结果文件生成，其中也写明折线限值没有达到、四种盒型的扩展和多人目视检查没有做。
+- 新增[正文测试](../paper/test_manuscript.py)，从结果文件重算正文每个数字，并检查图例选取规则、用词、摘要字数和文献编号。
+- 更正两处：三篇 ICLR 论文的页码按官网论文集改；折线处多出的纹理能量由 46% 改为 45%，原值为 45.4977。
+- 投稿包、独立 TIFF 图件和中文核对 PDF 只在本地交付，没有发布 GitHub Release。主图约 15 MB，不进仓库，重画方法见[图件说明](../paper/figures/claude/README.md)。
+- 作者看过后觉得摘要偏长，由 357 词压到 246 词。三维方法的耗时对比、单盒耗时和逐个拿掉邻居的细节只留在正文第 4.2、4.3 节，结论不变。中文核对稿和投稿包同步重建。
+- 作者觉得疑问句偏多，英文正文由 12 处减到 4 处，只留引言的研究问题和第 4 节开头的三个实验问题，其余改成直接给出结论的陈述句。
+- 按作者要求，Zhantu Liang 只保留深圳职业技术大学一个单位，资助声明删去文章处理费一句，投稿信同步。
+- 坑：期刊模板编译时固定给出三条警告（`\include` 的位置、列类型 C 重名、页眉高度），不影响结果，编译脚本会照样列出。Electronics 稿的构建脚本已随模板替换，旧文件见提交 f5ea7cb。
 
 ### 2026-12-21 · Codex · 整理 Electronics 转投包
 

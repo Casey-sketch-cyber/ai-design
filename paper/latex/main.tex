@@ -1,602 +1,421 @@
-% Electronics | MDPI ACS template, submission mode
-\documentclass[electronics,article,submit,moreauthors]{Definitions/mdpi}
-\usepackage{xurl}
-\setlength{\headheight}{20pt}
-\addtolength{\topmargin}{-8pt}
-\setlength{\emergencystretch}{1.5em}
+%% DieLineDiff, manuscript for Computers, Materials & Continua (Tech Science Press, official LaTeX template)
+\documentclass[cmc,article,submit,moreauthors,pdftex]{Definitions/tsp}
+\input{Definitions/package}
+\include{Definitions/unicode}
+\usepackage[noend]{algpseudocode}
+\graphicspath{{./}{./Definitions/}}
 
+\continuouspages{yes}
 \firstpage{1}
 \makeatletter
 \setcounter{page}{\@firstpage}
 \makeatother
-\MSidnumber{0}
 \pubvolume{1}
-\articlenumber{0}
+\issuenum{1}
+\articlenumber{12345}
 \pubyear{2026}
 \copyrightyear{2026}
-\datereceived{}
-\datedecision{ }
-\dateaccepted{}
-\datepublished{}
+\datereceived{Day Month Year}
+\dateaccepted{Day Month Year}
+\datepublished{Day Month Year}
 
-\Title{DieLineDiff: Print-constrained diffusion for seam and bleed continuity in foldable packaging}
-\Author{Tianhua Zhao \authormark{1} and Zhantu Liang \authormark{2,3,*}}
+%% Algorithm with the look of the journal: rules above and below, bold label
+\newcounter{alg}
+\newenvironment{algobox}[2]{\refstepcounter{alg}\label{#2}\noindent\begin{minipage}{\textwidth}%
+  \hrule height 0.8pt\vspace{3pt}\noindent\textbf{Algorithm \thealg:} #1\vspace{3pt}\hrule height 0.4pt\vspace{3pt}\small}%
+  {\vspace{3pt}\hrule height 0.8pt\end{minipage}}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\newcommand{\dE}{\Delta E_{00}}
+\newcommand{\est}{\hat{x}}
+
+\Title{DieLineDiff: Print-Constrained Diffusion for Seam and Bleed Continuity in Foldable Packaging}
+
+\Author{Tianhua Zhao\textsuperscript{1} and Zhantu Liang\textsuperscript{2,*}}
 \AuthorNames{Tianhua Zhao and Zhantu Liang}
 \address{%
-\affiliation{1}{College of Arts and Media, Shenyang Institute of Technology, Fushun 113122, China}
-\affiliation{2}{Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences, Shenzhen 518055, China}
-\affiliation{3}{Institute of Ultrasonic Technology, Shenzhen Polytechnic University, Shenzhen 518055, China}}
-\corres{Correspondence: liangzhantu@szpu.edu.cn}
+\textsuperscript{1}College of Arts and Media, Shenyang Institute of Technology, Fushun, 113122, China
 
-\abstract{Carton artwork must align across panels that meet only after folding and extend 3 mm beyond the cut edges for printing.
-Planar diffusion models often break the artwork at these seams, while multi-view 3D texturing leaves most of the print bleed unfilled.
-We present DieLineDiff, a training-free method that incorporates folding topology into a frozen Stable Diffusion XL model while generating artwork on the flat die-line.
-Circular padding connects the four side panels into a continuous ring, and open buffers let the artwork extend into the bleed.
-DieLineDiff then holds the ring fixed while generating the top and bottom panels to match their adjacent edges. A late projection guides colors toward the printable CMYK gamut.
-On 40 held-out agricultural packaging briefs, DieLineDiff reduced the seam discontinuity ratio across seven non-native seams from 4.93 to 1.84 and increased bleed fill from 33.1\% to 52.0\% relative to a planar baseline given identical prompts.
-It outperformed six planar and multi-view baselines on all primary seam and bleed metrics and generated a carton in 54.7 s on a single consumer GPU.
-Thirteen ablations traced most gains to circular padding, cap generation with the ring fixed and open bleed buffers.}
-\keyword{foldable packaging; diffusion models; die-line; seam continuity; print bleed; circular padding; image outpainting}
+\textsuperscript{2}Institute of Ultrasonic Technology, Shenzhen Polytechnic University, Shenzhen, 518055, China
+}
+\corres{Corresponding Author: Zhantu Liang. Email: liangzhantu@szpu.edu.cn}
+
+\abstract{A folding carton is printed flat and used folded. Edges that lie far apart on the sheet meet at the seams of the box, so the artwork has to continue across them. It also has to run a few millimeters past every cut line, a margin called the bleed. Image generators fail at exactly these places. Neither better prompts nor painting a three-dimensional model of the box closes the seams. The reason is simple: while the generator draws one edge, nothing tells it that this edge has a neighbor elsewhere on the sheet. We therefore propose DieLineDiff, which draws a carton in the order in which it folds. It draws the four side panels as one closed ring, draws the top and the bottom against the finished ring, and leaves the area beyond the cut lines open for the bleed. It uses a ready-made diffusion model without any training. We test it on a standard tuck-end carton with 40 designs for farm products, against a generator that paints the flat sheet with the same model and prompts. DieLineDiff reduces the break at the seams by 63\% and raises the filled share of the bleed from one third to one half. When we take one neighbor away, only the seams that depend on it break. The gains carry over to ten new product categories. If the artwork is to line up on the folded box, let every panel see its future neighbor while it is being drawn.}
+
+\keyword{Packaging design; folding carton; die-line; diffusion model; text-to-image generation; seam continuity; print bleed; image inpainting}
 
 \begin{document}
 
-\section{Introduction}
+\section{Introduction} \label{sect:intro}
 
-Folding cartons such as reverse-tuck-end (RTE) boxes are the standard primary packaging for retail food, including rural agricultural products, and their graphics strongly shape how buyers recognize and choose a product \cite{silayoi2007importance,rundh2009packaging}.
-Generative artificial intelligence (AI) is increasingly used to draft such packaging \cite{gao2025tea,liu2026biscuit,zhao2026kumis}.
-Printing, however, needs more than an attractive mockup.
-The press prints a flat die-line: six panels laid out on one sheet, a 3 mm print bleed beyond the cut lines, a white glue flap, plain tuck and dust flaps, and colors inside the cyan–magenta–yellow–key (CMYK) gamut of offset printing.
-Once the sheet is folded, panels that lie far apart on it meet along seams, and the artwork must continue across them.
+The look of a package influences what people buy \cite{silayoi2007importance,rundh2009packaging}, and image generators now offer designers a quick way to draft it \cite{gao2025tea,song2025stingray,zhao2026kumis,liu2026biscuit}. On the screen, such drafts look convincing. A folding carton, however, is printed flat and used folded (\fig{fig:1}A,B). In our test carton, the left edge of the first panel and the right edge of the last panel lie 230~mm apart on the sheet. On the box, they are one and the same corner. We call such a place, where two distant edges meet, a seam. The artwork must continue across this seam and across those around the top and the bottom. It must also run about 3~mm past every cut line, because no cut is perfectly exact. Printers call this margin the bleed. How can a generator draw a sheet whose artwork still fits together after cutting and folding?
 
-Current generators fail at exactly these points (Figure~\ref{fig1}).
-Text-to-image diffusion models such as Stable Diffusion XL (SDXL) \cite{rombach2022ldm,podell2024sdxl} treat the die-line as a flat image.
-They keep neighboring panels consistent, but a seam whose two sides lie apart on the sheet is never seen as one edge, so the artwork breaks there.
-This affects the wraparound seam that closes the four-panel sleeve and the six seams around the top and bottom caps.
-The bleed is also cut off at the panel border.
-Multi-region and panoramic samplers \cite{bartal2023multidiffusion,kalischek2025cubediff} provide continuity only on flat or periodic canvases.
-Multi-view 3D texturing \cite{zeng2024paint3d,liu2024syncmvd} respects 3D adjacency but produces no flat bleed, blurs the texture next to the creases and takes about twice as long per box.
-The root cause is the same in each case: the coordinates in which the image is generated do not follow the folding topology of the carton.
+Two answers suggest themselves. The first is to paint the whole flat sheet at once. Modern diffusion models follow detailed prompts \cite{rombach2022ldm,podell2024sdxl}, keep to a given outline \cite{zhang2023controlnet} and accept a separate prompt for every region \cite{bartal2023multidiffusion,jimenez2023mixture,kim2023densediffusion}. A strong model with a good prompt for each panel should therefore deliver a good sheet. The second answer is to paint a three-dimensional (3D) model of the box and to unfold the result. Such methods look at the object from several sides and keep the views consistent \cite{liu2024syncmvd,zeng2024paint3d}, so the box should come out in one piece.
 
-\begin{figure}[H]
-\begin{adjustwidth}{-\extralength}{0cm}
+Neither answer holds up once the box is folded (\fig{fig:1}C). The flat sheet looks rich and coherent, but on the box, the picture is cut at the corner and along the edges of the top. Better prompts do not help. The breaks remain when the flat generator receives exactly the prompts of our method. Painting in 3D leaves visible steps at the same edges. It is not made for the bleed either, because the surface of a box ends at its edges.
+
+\begin{figure}[!htb]
 \centering
-\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{Fig1.png}
-\end{adjustwidth}
-\caption{Die-line topology and the failures DieLineDiff addresses. Left: reverse-tuck-end die-line with the seven non-native seams (orange), the five native folds (dashed) and the 3 mm print bleed (light blue). Center: folded rendering of a DieLineDiff output for held-out brief E01-012 (seed 42). Right: crops of the L–B wraparound seam (left column) and the bleed edge (right column) from the same brief for the prompt-matched planar baseline B2-regional-M (top), the 3D texturing method Paint3D (middle) and DieLineDiff (bottom); ticks and crosses mark whether the seam and bleed are continuous.\label{fig1}}
+\includegraphics[width=\textwidth]{Fig1.png}
+\caption{Edges that are far apart on the sheet become one corner of the box. (\textbf{A}) Flat sheet of the test carton. Orange lines meet only after folding, dashed lines are folds, and light blue is the bleed. (\textbf{B}) Folded box, seen from the back left. The two thick orange lines of (\textbf{A}) are now one corner. (\textbf{C}) This corner (top row) and the cut edge of the left panel (bottom row) for one test design, drawn in three ways. Orange triangles point to the corner, and blue triangles point to the cut line, with the bleed to its left. Crosses mark artwork that breaks, and check marks mark artwork that continues}
+\label{fig:1}
 \end{figure}
 
-We present \textbf{DieLineDiff}, a training-free method on frozen SDXL that generates the die-line in print coordinates while following the folding topology (Figure~\ref{fig2}).
-Our key idea is to generate the carton in the order in which its panels connect.
-Stage 1 generates the four side panels as one ring and replaces the zero padding of every convolution with horizontal circular padding, so the wraparound seam is generated like any interior region.
-The ring canvas extends past the cut lines, so the artwork continues into the bleed.
-Stage 2 keeps the ring fixed and inpaints each cap directly against strips copied from it, so every cap seam is conditioned on the panel it must match.
-A harmonic-plus-high-pass initialization and a texture guidance term keep the caps as detailed as the sides, and a late projection pulls colors into the printable gamut.
+The reason becomes clear if we watch the generator at work on the last panel. Near the right edge, it sees its own artwork on the left and blank cardboard on the right. On the finished box, another panel will stand there, but nothing tells the generator so. It therefore draws something plausible that ends at the edge. At the other end of the sheet, it draws the first panel in the same way. Each edge is fine by itself. Only together are they wrong.
 
-\begin{figure}[H]
-\begin{adjustwidth}{-\extralength}{0cm}
-\centering
-\includegraphics[width=\linewidth,height=.47\textheight,keepaspectratio]{Fig2.png}
-\end{adjustwidth}
-\caption{Overview of DieLineDiff. All models are frozen (snowflake icons). A structured brief provides per-face prompts for F, L/R and B. Stage 1 generates the four side panels as one ring with horizontal circular padding (blue arrow), per-face regional cross-attention and open bleed buffers (light blue). Stage 2 keeps the ring fixed (padlock icons) and inpaints each cap at \(2\times\) resolution directly against strips copied from the ring, using harmonic-plus-high-pass initialization, the margin-sparsity gate and cap texture uplift; the dashed rectangle marks the 3.0 mm band beside the creases that the uplift leaves unchanged. The results are assembled into the flat die-line, with late CMYK projection during denoising and a shared prepress step (preflight) at export.\label{fig2}}
-\end{figure}
+This turns the question around. Instead of asking for a better picture of the sheet, we ask in which order the panels must be drawn so that every edge sees its future neighbor. The carton itself gives the answer: in the order in which it folds. On the box, the four side panels form a ring. Our method, DieLineDiff, therefore draws them as a closed ring, in which the last panel is followed by the first. The top and the bottom close this ring, so they are drawn afterwards, directly against the finished side panels. The area beyond the cut lines stays open for the bleed. The image model is ready-made and remains unchanged, so no training is needed.
 
-On 40 held-out agricultural packaging briefs, DieLineDiff lowers the seam discontinuity ratio over the seven non-native seams from 4.93 to 1.84 against a planar baseline given identical prompts, and raises print-bleed fill from 33.1\% to 52.0\%, in 54.7 s per box on one consumer graphics processing unit (GPU).
-Our contributions are:
-
-\begin{enumerate}
-\item \textbf{DieLineDiff}, a training-free generation method that aligns a frozen diffusion model with carton folding topology through circular ring padding and frozen-ring cap inpainting (Section 3).
-\item \textbf{A physical prepress benchmark} of 60 structured packaging briefs with metrics for seam continuity, bleed fill and crease fidelity on a 4 px/mm grid, released with code and generated outputs (Section 4.1).
-\item \textbf{A component analysis} with 13 single-factor ablations, which shows that circular padding, frozen-ring cap generation and open bleed buffers drive the gains, while StyleAligned and SEGA guidance do not help (Section 4.3).
+We test this idea on a standard tuck-end carton, with 40 designs for farm products and six other ways to draw them. Our contributions are as follows:
+\begin{enumerate}[label=$\bullet$]
+\item \textbf{A finding.} The artwork of a carton breaks where two edges will meet that do not see each other while they are drawn. We test this directly by taking one neighbor away at a time. The seam that depends on this neighbor breaks, and the other seams stay as they were.
+\item \textbf{A method.} DieLineDiff draws a carton in the order in which it folds. It works with an existing image model on one consumer graphics card.
+\item \textbf{Evidence.} The seams fit better and the bleed is filled further than with all six alternatives. Both gains carry over to products that played no part in the development.
 \end{enumerate}
 
-\section{Related work}
+\section{Related Work} \label{sect:related}
 
-\subsection{Generative design for packaging and graphics}
+\subsection{Image Generators for Packaging and Graphic Design} \label{sect:related1}
 
-Recent studies apply text-to-image models to packaging ideation for regional products such as tea \cite{gao2025tea}, biscuits \cite{liu2026biscuit}, clay-sculpture crafts \cite{song2025stingray} and kumis \cite{zhao2026kumis}, and model how packaging graphics draw consumer attention \cite{wu2025fuzzy}.
-Graphic-design systems generate poster layouts \cite{hsu2023posterlayout}, render multilingual text in images \cite{tuo2024anytext,tuo2024anytext2,gao2025postermaker} and produce transparent layers \cite{zhang2024layerdiffusion}.
-These systems build on latent diffusion \cite{rombach2022ldm,podell2024sdxl} and structural conditioning such as ControlNet \cite{zhang2023controlnet}, and all of them output a single flat image or a perspective mockup.
-A two-level assessment of AI-generated urban designs found that outputs that look right often break the underlying spatial rules \cite{jung2026twolevel}, and packaging shows the same gap between a convincing mockup and a printable die-line.
-DieLineDiff instead generates the print die-line itself and makes folding topology and bleed part of the generation problem.
+Text-to-image models have been used to develop packaging for tea \cite{gao2025tea}, clay-sculpture crafts \cite{song2025stingray}, kumis \cite{zhao2026kumis} and biscuits \cite{liu2026biscuit}, and a related study predicts how much attention a package attracts \cite{wu2025fuzzy}. Other systems lay out posters \cite{hsu2023posterlayout}, write readable text into images \cite{tuo2024anytext,tuo2024anytext2,gao2025postermaker} or produce transparent layers \cite{zhang2024layerdiffusion}, and generated designs can be audited automatically \cite{wu2026designcritic}. All of this work is about the picture itself. Which edges of a print sheet will meet on the box is left to the designer. A study of generated urban designs describes a similar gap: pictures that look right can still break spatial rules \cite{jung2026twolevel}.
 
-\subsection{Region-controlled and seamless diffusion}
+\subsection{Making a Picture Continue across a Border} \label{sect:related2}
 
-Multi-region samplers place several prompts on one canvas.
-MultiDiffusion fuses overlapping denoising paths \cite{bartal2023multidiffusion}, Mixture of Diffusers blends regional diffusion processes \cite{jimenez2023mixture}, and DenseDiffusion modulates attention by region \cite{kim2023densediffusion}.
-They control what appears where on a flat image, but averaging overlapping windows blurs the transition zones, and nothing tells them which edges of a flat sheet meet after folding.
-Panoramic and tileable generation addresses wraparound continuity directly, for \(360^\circ\) panoramas \cite{feng2023diffusion360,zhang2024taming360,frolov2025spotdiffusion}, cube-map panoramas \cite{kalischek2025cubediff} and seamless tiles \cite{madar2025tiled}, whose tileability can be measured with TexTile \cite{rodriguezpardo2024textile}.
-These methods assume a homogeneous scene or a periodic texture.
-A carton instead combines a four-panel sleeve with two orthogonal caps, each with its own content, plus an exterior bleed.
-DieLineDiff applies circular continuity only to the sleeve and generates the caps by conditioned inpainting against it.
+Several methods let a picture continue where it would normally end. Panorama generators join the left and the right border of an image \cite{feng2023diffusion360,zhang2024taming360,frolov2025spotdiffusion} or draw the six faces of a cube together \cite{kalischek2025cubediff}. Tiling methods make a texture repeat without a visible edge \cite{madar2025tiled}, and this property can be measured \cite{rodriguezpardo2024textile}. We borrow their central tool, the wrapped border. What differs is what has to meet what. A panorama is one scene whose two ends meet, and a tile is one pattern that meets itself. A carton is a ring of four different panels, closed by two more panels that each touch all four, with a bleed around them. Wrapping solves only the ring.
 
-\subsection{Inpainting and training-free guidance}
+For the top and the bottom, we use inpainting, which fills a hole in a picture so that it fits its surroundings \cite{lugmayr2022repaint,avrahami2023blended}. This tool is known as well. What matters here is to give it the right surroundings. Other methods place several prompts on one canvas, either by averaging overlapping windows \cite{bartal2023multidiffusion,jimenez2023mixture} or by steering attention \cite{kim2023densediffusion}. We also give each panel its own prompt. Averaging windows, however, does not close the seams of a carton, as \cref{sect:cause} shows.
 
-Diffusion inpainting fills a masked region so that it agrees with its surroundings, either by resampling the known region during denoising \cite{lugmayr2022repaint} or by blending in latent space \cite{avrahami2023blended}.
-SDEdit starts denoising from a noised guide image and so trades faithfulness to the guide against realism \cite{meng2022sdedit}.
-Classical image blending provides the tools we use to build such a guide: Poisson editing for smooth fills \cite{perez2003poisson} and multiresolution splines for fine detail \cite{burt1983spline}.
-Training-free guidance can also steer generation at inference time, for example by sharing attention across images \cite{hertz2024stylealigned} or by semantic guidance directions \cite{brack2023sega}.
-Our cap stage combines these ideas: a harmonic-plus-high-pass guide image initializes SDEdit inpainting, and a guidance term on texture statistics keeps each cap as detailed as the ring.
-We test StyleAligned and SEGA as candidate additions in our ablations.
+\subsection{Painting Three-Dimensional Objects} \label{sect:related3}
 
-\subsection{Text-guided 3D texturing and evaluation}
+TEXTure and Text2Tex paint a 3D model view by view \cite{richardson2023texture,chen2023text2tex}. TexFusion, SyncMVD, TexPainter and MVPaint combine several views while the picture is generated \cite{cao2023texfusion,liu2024syncmvd,zhang2024texpainter,cheng2025mvpaint}, and Paint3D completes and refines the texture map itself \cite{zeng2024paint3d}. These methods know which panels of a box meet. At the edges, however, the panels turn away from each other, and a view that sees one of them well sees the other at a slant. The methods were also made for objects on a screen, which need no artwork beyond their surface. A carton needs the bleed.
 
-Mesh texturing methods paint a 3D surface from rendered views.
-TEXTure and Text2Tex inpaint the texture view by view \cite{richardson2023texture,chen2023text2tex}, TexFusion aggregates views during denoising \cite{cao2023texfusion}, Paint3D generates lighting-less texture maps \cite{zeng2024paint3d}, and SyncMVD, TexPainter and MVPaint enforce consistency across views during generation \cite{liu2024syncmvd,zhang2024texpainter,cheng2025mvpaint}.
-On a carton mesh these methods respect 3D adjacency by construction, but they texture only the folded surface and have no flat bleed region.
-Common image metrics such as Learned Perceptual Image Patch Similarity (LPIPS), CLIPScore, Human Preference Score v2 (HPS v2) and ImageReward \cite{zhang2018lpips,hessel2021clipscore,wu2023hpsv2,xu2023imagereward} and design-auditing tools \cite{wu2026designcritic} do not measure whether a folded seam lines up or whether the artwork continues into the bleed.
-We therefore also define physical prepress metrics (Section 4.1.3).
+\section{Drawing a Carton in the Order in Which It Folds} \label{sect:method}
 
-\section{Method}
+\subsection{The Carton and the Usual Way to Draw It} \label{sect:problem}
 
-\subsection{Problem formulation}
+We use a standard reverse-tuck carton of 70~mm $\times$ 45~mm $\times$ 160~mm (\fig{fig:1}A). Its flat outline is called the die-line. It holds six printed panels: left, front, right and back in a row, the top above the front, and the bottom below the back. We call the top and the bottom the \emph{caps}. On the folded box, the panels meet along 12 edges. At five of them, the \emph{folds}, the two panels already touch on the sheet. At the other seven, the \emph{seams}, they lie apart. One of them, the wraparound seam, joins the back to the left side. The other six join the caps to the side panels.
 
-\textbf{Die-line and folding topology.} We use a standard RTE carton of \(70 \times 45 \times 160\) mm made of 0.45 mm board (\hyperref[S1_Fig]{Figure~S1}).
-Its die-line contains six printable panels \(\mathcal{P} = \{L, F, R, B, T, Btm\}\) (left, front, right, back, top and bottom), a 12 mm glue flap, 12 mm tuck flaps, 20 mm dust flaps and a 3.0 mm outer bleed.
-When the carton is folded, the panels meet along a set \(\mathcal{E}\) of 12 edges.
-Five of them are \emph{native folds}, \(\mathcal{N} = \{F{-}L,\ F{-}R,\ B{-}R,\ F{-}T,\ B{-}Btm\}\), whose two panels already share a border on the flat sheet.
-The other seven are \emph{non-native seams}, \(\mathcal{S} = \mathcal{E} \setminus \mathcal{N}\): the wraparound seam \(L{-}B\) that closes the sleeve, and six seams that join \(T\) to \(L\), \(R\) and \(B\) and join \(Btm\) to \(L\), \(R\) and \(F\).
-
-\textbf{Task.} Given a structured brief with prompts for each face and a primary color, we generate a die-line image \(x\) in which every edge is continuous after folding.
-For an edge \(e \in \mathcal{E}\) between panels \(p\) and \(q\), let \(x_p^{e}\) and \(x_q^{e}\) be the strips of \(x\) along \(e\) on each panel, and let \(\pi_e\) be the rotation and translation on the sheet that places \(x_q^{e}\) next to \(x_p^{e}\) as in the folded box.
-We require
-
+The artwork has to continue across all 12 edges. To write this down, let $x$ be the picture on the sheet, and let $x_p^e$ be the strip of panel $p$ along edge $e$. We cut out the strip $x_q^e$ of the neighboring panel $q$ and put it where it will be on the box. We write $\pi_e$ for this move. The artwork continues over the whole box if
 \begin{equation}
-  x_p^{e} \approx \pi_e\!\left(x_q^{e}\right) \quad \text{for all } e \in \mathcal{E}.
-  \label{eq:seam}
+x_p^e \approx \pi_e\bigl(x_q^e\bigr) \quad \text{for every edge } e \text{ between two panels } p \text{ and } q.
+\label{eq:goal}
 \end{equation}
+In words, the two sides of every edge must look like one picture. At a fold, nothing has to be moved, and Eq.~(\ref{eq:goal}) only asks for an ordinary smooth picture. At a seam, the two strips lie far apart.
 
-For a native fold, \(\pi_e\) is the identity and Eq~(\ref{eq:seam}) reduces to ordinary image smoothness, which any image generator provides.
-For a non-native seam, the two strips are far apart on the sheet, so a generator that works in sheet coordinates has no signal that they must match.
-In addition, the artwork must continue from each panel into the bleed, the glue flap must stay white, the tuck and dust flaps must stay plain, and all colors must be printable.
+The usual way is to hand the whole sheet to a diffusion model. Such a model starts from random noise and removes it in small steps until a picture appears \cite{rombach2022ldm,song2021ddim}. In every step, it treats two places as neighbors if they are neighbors on the sheet. At a seam, they are not, so no step asks for Eq.~(\ref{eq:goal}). Some layers of the model also compare distant places. This keeps the style even, but it does not tell the model which edges will meet. Nor does a prompt, which only says what to draw.
 
-\subsection{Overview}
+\subsection{Overview} \label{sect:overview}
 
-DieLineDiff solves this task in two stages with frozen SDXL weights and no training (Figure~\ref{fig2}).
-Stage 1 generates the four side panels as one ring, which makes the wraparound seam an interior region of the canvas (Section 3.3).
-Stage 2 keeps the ring fixed and inpaints the two caps one at a time against strips copied from the ring, which conditions each cap seam on the panel it must match (Section 3.4).
-A late color projection and a shared prepress step make the output printable (Section 3.5).
+DieLineDiff keeps the model and changes its neighborhood (\fig{fig:2}, Algorithm~\ref{alg:1}). It draws the side panels as one closed ring and then draws each cap against the finished ring. The input is a short design brief with a prompt for the front, a prompt for the sides and a main color. The output is a print sheet with bleed. We use SDXL \cite{podell2024sdxl}, an open image model, and leave all its weights as they are. All settings were chosen on ten designs that are not part of the tests.
 
-\subsection{Side-ring generation with circular padding}
-
-A standard convolution pads the left and right borders of its input with zeros.
-A planar model therefore treats the left border of panel \(L\) and the right border of panel \(B\) as unrelated image edges, although they meet at the wraparound seam.
-We place \(L\), \(F\), \(R\) and \(B\) side by side on one canvas of \(1280 \times 1024\) px (\(160 \times 128\) latent cells), with open buffers of 10–12 mm above and below the panels for the bleed (\hyperref[S1_Fig]{Figure~S1}).
-During Stage 1, every convolution of the frozen UNet and variational autoencoder (VAE) that pads horizontally uses circular padding instead.
-For an input feature map \(X\) of width \(W\) with horizontal padding \((p_l, p_r)\), the padded map is
-
-\begin{equation}
-  X'_{:,:,j} = X_{:,:,\,(j - p_l) \bmod W}, \qquad j = 0, \dots, W + p_l + p_r - 1,
-  \label{eq:padding}
-\end{equation}
-
-so the left margin repeats the rightmost columns and the right margin repeats the leftmost ones.
-The top and bottom keep zero padding.
-In the downsampling layers, which append one zero column before a strided convolution, that column is replaced by the first column of the input.
-VAE tiling is switched off so that the whole ring is encoded and decoded as one image.
-
-Each face receives its own prompt through regional cross-attention.
-For a latent position \(u\) in face \(f(u)\), the attention output is
-
-\begin{equation}
-  \mathrm{CA}(u) = \mathrm{softmax}\!\left(\frac{Q_u K_{f(u)}^{\top}}{\sqrt{d_k}}\right) V_{f(u)},
-  \label{eq:attention}
-\end{equation}
-
-where \(Q_u\) is the query at \(u\), \(K_f\) and \(V_f\) are the key and value projections of the prompt for face \(f\), and \(d_k\) is the key dimension.
-The front prompt of the brief drives \(F\), its side prompt drives \(L\) and \(R\), and \(B\) receives the side prompt with a request for a calm background that leaves room for product information.
-
-With circular padding, every layer sees \(L\) and \(B\) as neighbors, so the wraparound seam is generated like any interior region and no parameters are added.
-Because the buffers above and below the panels remain open rather than clamped to white, patterns continue past the cut lines into the bleed.
-
-\subsection{Cap generation against the frozen ring}
-
-\subsubsection{Frozen-ring cap canvas}
-
-Each cap must continue the artwork of the four side panels it touches.
-Generating the caps together with the ring by window averaging blurs the seams and costs time, whereas leaving an unconditioned gap around each cap lets the cap drift away from its neighbors.
-DieLineDiff therefore freezes the Stage 1 ring, as both image and latent, and generates each cap (\(T\) and \(Btm\)) on its own canvas of \(1408 \times 1152\) px at twice the Stage 1 resolution (\hyperref[S1_Fig]{Figure~S1}).
-On this canvas the cap core directly abuts four 16-latent strips copied and rotated from the frozen ring, with no gap.
-When the flat sheet is assembled, the 3.0 mm bleed beyond each non-native cap edge is cropped at native resolution from the side panel that meets this edge in the folded box.
-Each cap seam is thus conditioned on the exact pixels it must match, and the ring is never overwritten.
-
-\subsubsection{Texture initialization and margin-sparsity gate}
-
-Inpainting from random noise, or from a smooth color fill alone, tends to leave the cap interior plainer than the sides.
-We therefore build a guide image \(P\) for the cap core \(\Omega\) from the four frozen strips \(S_e\), where \(e\) indexes the four cap edges.
-First, a harmonic fill \(H\) carries the colors of the strips smoothly across the core \cite{perez2003poisson}:
-
-\begin{equation}
-  \nabla^2 H = 0 \ \text{in } \Omega, \qquad H = S \ \text{on } \partial\Omega.
-  \label{eq:harmonic}
-\end{equation}
-
-Second, we keep only the fine detail of each strip \cite{burt1983spline},
-
-\begin{equation}
-  D_e = S_e - G_\sigma * S_e,
-  \label{eq:residual}
-\end{equation}
-
-where \(G_\sigma\) is a Gaussian kernel with \(\sigma = 28\) px at the \(2\times\) scale.
-Each detail layer is extended into the core by reflection; beyond 16 px from the edge, its sampling position also shifts gradually along the edge so that the interior does not mirror the border.
-The four extended layers \(\tilde{D}_e\) are blended with weights that decay with the distance \(d_e\) (in pixels) from edge \(e\):
-
-\begin{equation}
-  D = \frac{\sum_e w_e \tilde{D}_e}{\sqrt{\sum_e w_e^2}}, \qquad w_e = \frac{1}{d_e + 1}.
-  \label{eq:blend}
-\end{equation}
-
-Normalizing by \(\sqrt{\sum_e w_e^2}\) keeps the detail as strong as in the strips.
-Beyond 16 px from the edges, the low-frequency part of \(D\) is removed and \(D\) is clipped to the largest magnitude among the \(\tilde{D}_e\), so that it adds only fine detail.
-The guide image is
-
-\begin{equation}
-  P = \operatorname{clip}\!\left(H + A \odot D,\ 0,\ 1\right),
-  \label{eq:initialization}
-\end{equation}
-
-where the cosine-squared envelope \(A\) falls from 1.0 at the cap edges to 0.6 at the center. \(P\) initializes the frozen 9-channel SDXL inpainting model through SDEdit at strength 0.85 \cite{meng2022sdedit}.
-
-Some designs, however, leave a deliberately plain margin, and forcing texture into such a cap creates spurious patches.
-A margin-sparsity gate detects these designs before denoising.
-We measure texture as the mean squared difference between neighboring pixels,
-
-\begin{equation}
-  \mathcal{T}(\Omega') = \frac{1}{3\lvert \Omega' \rvert} \sum_{u \in \Omega'} \left\lVert x_{u+\delta} - x_u \right\rVert_2^2,
-  \label{eq:texture}
-\end{equation}
-
-where \(x_u\) is the RGB color at pixel \(u\) scaled to [0, 1], and \(\delta\) is a one-pixel step parallel to the nearest panel edge (horizontal inside the side panels).
-The gate compares the ring bands within 5 mm of the cap, \(\Omega_{\text{margin}}\), with the side-panel interiors, \(\Omega_{\text{ring}}\):
-
-\begin{equation}
-  \rho = \frac{\mathcal{T}(\Omega_{\text{margin}})}{\mathcal{T}(\Omega_{\text{ring}})}.
-  \label{eq:gate}
-\end{equation}
-
-A cap with \(\rho < 0.15\) receives a prompt that continues a plain border, and the texture uplift of Section 3.4.3 is switched off for it.
-Every cap also receives a negative prompt listing ten layout terms, such as “frame”, “border” and “label”, which stop it from drawing a framed label; a term that the brief itself uses is removed from this list.
-
-\subsubsection{Cap texture uplift}
-
-Even from a textured start, repeated inpainting steps smooth the cap interior.
-On cap denoising steps 6, 8, \ldots{}, 22, we therefore compare the texture of the cap with that of the frozen ring and raise it where it falls short.
-At step \(t\), the UNet predicts the noise \(\epsilon_\theta\), from which we estimate the clean latent
-
-\begin{equation}
-  \hat{x}_0 = \frac{z_t - \sigma_t\,\epsilon_\theta(z_t, t, c)}{\alpha_t},
-  \label{eq:denoised}
-\end{equation}
-
-where \(z_t\) is the noisy latent, \(c\) the prompt, \(\alpha_t = \sqrt{\bar{\alpha}_t}\) and \(\sigma_t = \sqrt{1 - \bar{\alpha}_t}\).
-Let \(h\) be the high-frequency part of \(\hat{x}_0\) (the latent minus its local average over a 1.5 mm radius), and let \(\bar{h}\) and \(\sigma_{\text{loc}}\) be the local mean and standard deviation of \(h\) over a 3.0 mm radius.
-The target \(\tau\) is the standard deviation, per latent channel, of the same high-frequency part on the 9–12 mm band of the side panels that border the cap.
-We compute the update
-
-\begin{equation}
-  \Delta\hat{x}_0 = \gamma\, M \odot \max\!\left(\tau - \sigma_{\text{loc}},\ 0\right) \odot \frac{h - \bar{h}}{\max(\sigma_{\text{loc}}, 10^{-6})},
-  \label{eq:uplift}
-\end{equation}
-
-with \(\gamma = 0.40\), where the mask \(M\) selects cap cells that lie more than 3.0 mm from every cap edge and whose \(\sigma_{\text{loc}}\) is below \(\tau\).
-We then subtract the mean of \(\Delta\hat{x}_0\) over these cells in each channel, so the update adds detail without shifting the average color.
-The update is converted back into a noise prediction,
-
-\begin{equation}
-  \tilde{\epsilon} = \epsilon_\theta - \frac{\alpha_t}{\sigma_t}\,\Delta\hat{x}_0,
-  \label{eq:noise}
-\end{equation}
-
-so that the DDIM step uses the clean-latent estimate \(\hat{x}_0 + \Delta\hat{x}_0\).
-The update amplifies detail that the cap already has, by an amount set by the ring.
-It never lowers texture, leaves cells that are already as detailed as the ring unchanged, and never modifies the frozen ring or the 3.0 mm band beside each crease.
-
-\subsection{Print-aware color projection and prepress normalization}
-
-A diffusion model working in red–green–blue (RGB) color can produce colors that offset printing cannot reproduce.
-We convert a \(33 \times 33 \times 33\) grid of RGB colors to CMYK and back with the International Color Consortium (ICC) profile ISOcoated\_v2\_eci.icc (FOGRA39), using relative colorimetric intent with black-point compensation \cite{eci_isocoated_v2}.
-The result is a lookup table \(\mathrm{LUT}(\cdot)\) that maps each RGB color to its in-gamut counterpart.
-During the last 30\% of denoising steps, on every third step, we decode the clean-latent estimate, project its colors, encode the result and move the estimate part of the way toward it:
-
-\begin{equation}
-  \hat{x}_0 \leftarrow (1-\lambda)\,\hat{x}_0 + \lambda\,\mathcal{E}\!\left(\mathrm{LUT}\!\left(\mathcal{D}(\hat{x}_0)\right)\right), \qquad \lambda = 0.20,
-  \label{eq:projection}
-\end{equation}
-
-where \(\mathcal{D}\) and \(\mathcal{E}\) are the VAE decoder and encoder.
-The corrected estimate is converted back into a noise prediction as in Eq~(\ref{eq:noise}).
-Projecting late and only partially moves colors toward the printable range without disturbing the early composition.
-
-At export, every evaluated method passes through the same deterministic prepress step (preflight).
-It sets the sheet background and the glue flap to white, fills the tuck and dust flaps with the brief’s primary color, and leaves the six panels and the bleed unchanged.
-Because preflight treats all methods identically, differences between methods come only from the panels and the bleed.
-We keep both the generated (raw) and normalized (preflight) outputs.
-
-\section{Experiments}
-
-\subsection{Experimental setup}
-
-\subsubsection{Benchmark}
-
-The benchmark consists of structured packaging briefs for rural agricultural products (\hyperref[S1_Data]{Data~S1}).
-Each brief defines a product category, a regional visual style, a primary color, prompts for the front, side and top faces, and a flag for whether the design should wrap continuously around the sides.
-Ten briefs (E01-001 to E01-010) formed the development set used while the method was designed.
-The preregistered split reserved the other 40 briefs (E01-011 to E01-050) for testing: four in each of 10 categories (tea, millet, rice, honey, shiitake mushroom, dried fruit, mixed grain, peppercorn, buckwheat and chestnut), split evenly into 20 continuous and 20 non-continuous designs.
-Each test brief is run with seeds 42, 1234 and 2026, giving 120 box-seed runs per method.
-To test generalization, we also run 10 briefs from unseen food categories with darker, higher-contrast artwork (S2-001 to S2-010; cold-chain seafood, rice wine, aged vinegar, herbal tonic, soy sauce, camellia oil, fermented tofu, lotus-root starch, cured meat and dried kelp) once with seed 7777.
-
-\subsubsection{Baselines and ablations}
-
-We compare DieLineDiff with six baselines that use the same seeds and the same preflight step.
-Three planar baselines generate the flat die-line directly: B2-post combines flat SDXL and Canny ControlNet \cite{zhang2023controlnet} with a post-hoc CMYK projection; B2-regional adds per-face regional cross-attention to flat SDXL; and the prompt-matched baseline B2-regional-M receives exactly the same positive and negative prompts as DieLineDiff, so that any difference comes from geometry and sampling rather than wording.
-Three further baselines broaden the comparison: flat SDXL with ControlNet and no projection (B2), and the 3D texturing methods SyncMVD \cite{liu2024syncmvd} and Paint3D \cite{zeng2024paint3d}.
-
-Thirteen single-factor ablations (A1–A13) each change one component on all 40 test briefs and three seeds.
-Five change the side ring or the overall pipeline: they remove circular padding (A1), generate the caps together with the ring by MultiDiffusion window averaging instead of against the frozen ring (A2), use the front prompt for all four side panels (A3), clamp the bleed buffers to white (A4) or remove the late CMYK projection (A5).
-Six change the cap stage: they restore a 3.0 mm gap around each cap (A7), initialize the caps with the harmonic fill alone (A8), revert to an earlier cap prompt template without the layout terms (A9), remove the cap texture uplift (A10), remove the margin-sparsity gate (A12) or apply the prompt cleanup of sparse-margin caps to all caps (A13).
-Two add candidate training-free modules: StyleAligned attention sharing between ring and caps (A6) \cite{hertz2024stylealigned} and SEGA semantic guidance (A11) \cite{brack2023sega}.
-
-\subsubsection{Evaluation metrics}
-
-All physical metrics are computed on the die-line resampled to 4.0 px/mm.
-
-\textbf{Seam continuity.} For each seam \(e\), the seam step \(\Delta E_{00}^{(e)}\) is the mean CIEDE2000 color difference \cite{sharma2005ciede2000} between corresponding pixels of the 0.5 mm strips on its two sides, and \(\Delta E_{00}^{\text{in}}\) is the mean color difference between neighboring pixels inside the six panels.
-The seam discontinuity ratio over a seam set \(\mathcal{S}'\) is
-
-\begin{equation}
-  \mathrm{SDR} = \frac{1}{\lvert \mathcal{S}' \rvert} \sum_{e \in \mathcal{S}'} \frac{\Delta E_{00}^{(e)}}{\max\!\left(\Delta E_{00}^{\text{in}},\ 1.0\right)},
-  \label{eq:sdr}
-\end{equation}
-
-so an SDR of 1 means that the seams are no more visible than ordinary detail inside a panel.
-We report SDR over the seven non-native seams (“7-seam”, \(\mathcal{S}' = \mathcal{S}\)) and, as a check, over all 12 edges.
-We also report LPIPS v0.1 (AlexNet backbone) \cite{zhang2018lpips} between the 5.0 mm strips on either side of each seam, the seam step itself for the wraparound seam (L–B \(\Delta E_{00}\)) and the six cap seams (Cap 6 \(\Delta E_{00}\)), and salient edge continuity M2, which scores how well strong luminance edges keep their direction and strength across a seam within a 4.0 mm band.
-
-\textbf{Print bleed and printability.} The primary bleed metric M3 is the share of 3.0 mm bleed pixels that continue the adjacent panel.
-A bleed pixel passes if it is not white, lies within \(\Delta E_{00} = 9.0\) of the nearest panel pixel and, beside a textured panel edge, continues that texture outward instead of repeating one flat color.
-We also report the share of white bleed pixels (white halo), the single-criterion bleed fill, the share of printable raw pixels whose color moves by more than \(\Delta E_{00} = 2.0\) in an sRGB–CMYK–sRGB round trip (out-of-gamut, OOG), the mean round-trip color change, and pattern-edge leakage on the tuck and dust flaps.
-
-\textbf{Crease fidelity.} On each side of the five native folds, we compute the texture energy of Eq~(\ref{eq:texture}) along the fold direction in the near-crease band 0–3 mm from the fold (\(E\)) and in the reference band 9–12 mm from the fold (\(R\)).
-Each fold side scores \(s = 1 + \max(0, E - R)/\bigl(R + (3/255)^2\bigr)\), and the one-sided crease strip index of a box is
-
-\begin{equation}
-  v_1 = \max_{n \in \mathcal{N}} \tfrac{1}{2}\left(s_n^{(1)} + s_n^{(2)}\right),
-  \label{eq:strip}
-\end{equation}
-
-where \(s_n^{(1)}\) and \(s_n^{(2)}\) are the scores of the two sides of fold \(n\). v1 penalizes texture crowding at a crease (\(E > R\)) but gives a faded side (\(E < R\)) the best score.
-To capture fading as well, we report the two-sided imbalance
-
-\begin{equation}
-  d = \left\lvert \ln \frac{E}{R} \right\rvert,
-  \label{eq:balance}
-\end{equation}
-
-averaged over the 10 fold sides of a box, and the blur rate, the share of fold sides with \(E/R < 0.5\).
-
-\textbf{Prompt adherence, aesthetics and cost.} Prompt adherence is measured with CLIPScore \cite{hessel2021clipscore}, with a non-inferiority margin of \(-0.05\).
-HPS v2 \cite{wu2023hpsv2} and ImageReward \cite{xu2023imagereward} give learned aesthetic scores.
-Inter-face repetition M4 is the mean cosine similarity of DINOv2-small embeddings \cite{oquab2023dinov2} among the side panels and between the two halves of the front panel.
-We record wall-clock time and peak GPU memory (VRAM) per box.
-
-\subsubsection{Implementation details and statistical analysis}
-
-Stage 1 uses SDXL 1.0 base (fp16) \cite{podell2024sdxl}, Stage 2 uses the 9-channel SDXL 1.0 inpainting UNet, and both use the fp16-safe SDXL VAE \cite{bohan2023sdxlvaefix}; all weights are frozen.
-Every stage uses 30 deterministic denoising diffusion implicit model (DDIM) steps \cite{song2021ddim} with classifier-free guidance scale 5.0.
-All methods run on one NVIDIA RTX 3090 (24 GB).
-Model revisions with SHA-256 checksums, configurations and the full implementation are available in the public code repository (see Data availability).
-
-The unit of analysis is the brief (\(N = 40\) boxes).
-We average the three seed runs of each box and pair methods on the same brief; no box or seed was excluded.
-Most of the variance of paired differences (84.3\%–100.0\%) lies between seeds within a box (\hyperref[S2_Table]{Table~S2}), which supports averaging seeds before testing.
-We analyzed the data with Python 3.12.3, NumPy 2.1.3 and SciPy 1.17.1 using the preregistered \href{https://github.com/Casey-sketch-cyber/ai-design/blob/c90327c98be6a73d16955a8bc23dd82086066288/code/dielinediff/analysis/step2_k3_stats.py}{code/\allowbreak{}dielinediff/\allowbreak{}analysis/\allowbreak{}step2\_\allowbreak{}k3\_\allowbreak{}stats.py} script.
-Comparisons use paired Wilcoxon signed-rank tests \cite{wilcoxon1945individual} with Holm correction \cite{holm1979simple} at \(\alpha = 0.05\) within prespecified families.
-The main families cover the three primary planar baselines (one-sided tests for lower SDR and LPIPS and higher bleed fill; two-sided tests for v1), the three further baselines, the CLIPScore non-inferiority tests and the ablations (two-sided); \hyperref[S1_Data]{Data~S1} lists every family.
-The blinded collage indicator was missing for one comparison each in A9, A11 and A12.
-We applied Holm correction to the 53 available \(p\)-values using the prespecified family size of 56.
-Ten thousand paired sign flips corroborate each test \cite{phipson2010permutation,dror2018hitchhiker}.
-We report paired mean differences and Hodges–Lehmann shifts \cite{hodges1963estimates} with box-level bias-corrected and accelerated (BCa) 95\% confidence intervals (CIs) \cite{efron1987bca}.
-CLIPScore is non-inferior when the lower 95\% bound of the paired difference exceeds \(-0.05\). v1 is non-inferior when the DieLineDiff mean and its upper 95\% bound are at most 1.2 times the lowest baseline mean (1.343, from B2-regional-M at 1.119).
-Comparisons of the two-sided crease metrics in \hyperref[S4_Table]{Table~S4} are exploratory and unadjusted. \hyperref[S1_Data]{Data~S1} contains all test statistics and full-precision adjusted \(p\)-values.
-
-\subsection{Comparison with baselines}
-
-DieLineDiff produces the most continuous seams and the most complete print bleed of all seven methods (Table~\ref{table1}, Figure~\ref{fig3}).
-Against the prompt-matched planar baseline B2-regional-M, the seven-seam SDR falls from 4.93 to 1.84 and is lower on every one of the 40 test boxes (mean difference \(-3.09\), BCa 95\% CI [\(-3.37\), \(-2.84\)], Holm \(p = 1.1 \times 10^{-11}\)).
-Seam LPIPS falls from 0.391 to 0.365, and bleed fill rises from 33.1\% to 52.0\%.
-All nine primary comparisons with the three planar baselines are significant after Holm correction, and they remain significant under the 12-seam and single-criterion bleed definitions (\hyperref[S1_Table]{Table~S1}).
-Because B2-regional-M receives identical prompts, these gains come from generating in the folding topology rather than from prompt wording.
-
-\begin{table}[H]
-\caption{Comparison with six planar and 3D baselines on the held-out test set (\(N = 40\) briefs, three seeds averaged per box; preflight outputs except raw OOG).\label{table1}}
-\begin{adjustwidth}{-\extralength}{0cm}
+\begin{figure}[!htb]
 \centering
-\setlength{\tabcolsep}{6.8pt}
-\renewcommand{\arraystretch}{1.14}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lrrrrrrr@{}}
-\toprule
-\textbf{Metric} & \textbf{DieLineDiff} & \textbf{B2-regional-M} & \textbf{B2-regional} & \textbf{B2-post} & \textbf{B2} & \textbf{Paint3D} & \textbf{SyncMVD} \\
-\midrule
-7-seam SDR \(\downarrow\) & \textbf{1.84} & 4.93* & \underline{4.91}* & 6.78* & 6.76* & 8.06* & 17.19* \\
-7-seam LPIPS \(\downarrow\) & \textbf{0.365} & \underline{0.391}* & 0.395* & 0.458* & 0.458* & 0.430* & 0.478* \\
-M3 Bleed (\%) \(\uparrow\) & \textbf{52.0} & 33.1* & 32.5* & \underline{44.7}* & 44.6* & 33.2* & 6.5* \\
-M2 Edge \(\uparrow\) & \textbf{0.310} & 0.083 & 0.081* & \underline{0.115}* & \underline{0.115}* & 0.040* & 0.063* \\
-L–B \(\Delta E_{00}\) \(\downarrow\) & \textbf{4.35} & 15.06 & 14.85* & 14.78* & 14.83* & \underline{12.94}* & 35.24* \\
-Cap 6 \(\Delta E_{00}\) \(\downarrow\) & \textbf{5.29} & 14.28 & 14.02* & 14.67* & 14.72* & \underline{11.74}* & 18.02* \\
-One-sided v1 \(\downarrow\) & 1.455 & \textbf{1.119} & \underline{1.136} & 1.297 & 1.298 & 1.189 & 1.358 \\
-CLIPScore \(\uparrow\) & 0.681 & 0.639 & 0.645 & \underline{0.695} & \textbf{0.695} & 0.690 & 0.649* \\
-HPS v2 \(\uparrow\) & \underline{0.234} & 0.231 & 0.232 & \textbf{0.239} & \textbf{0.239} & 0.225 & 0.222* \\
-ImageReward \(\uparrow\) & \(-1.616\) & \(-1.772\) & \(-1.719\) & \underline{\(-1.470\)} & \textbf{\(\boldsymbol{-1.467}\)} & \(-1.677\) & \(-1.933\)* \\
-M4 Repeat \(\downarrow\) & 0.798 & 0.853 & 0.853* & 0.787 & 0.787 & \underline{0.702} & \textbf{0.686} \\
-Raw OOG (\%) \(\downarrow\) & \underline{0.015} & 0.120 & 0.115 & \textbf{0.000} & 1.805* & 2.897* & 0.030 \\
-Time (s) \(\downarrow\) & 54.7 & 43.1 & 43.1 & \underline{14.2} & \textbf{14.0} & 105.7* & 110.2* \\
-VRAM (GiB) \(\downarrow\) & 10.27 & 10.21 & 10.21 & 9.70 & 9.70 & \textbf{4.12} & \underline{4.89} \\
-\bottomrule
-\end{tabular}}
-\end{adjustwidth}
-\tablefooter{\emph{Notes:} Bold marks the best value in each row and underlining the second best.
-Asterisks mark baselines that are significantly worse than DieLineDiff (Holm-adjusted paired Wilcoxon test, \(p < 0.05\), \(N = 40\)); the secondary metrics of B2-regional-M were not tested.
-All methods have 0.0\% flap pattern-edge leakage after preflight (\hyperref[S1_Table]{Table~S1}).}
-\end{table}
-
-\begin{figure}[H]
-\begin{adjustwidth}{-\extralength}{0cm}
-\centering
-\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{Fig3.png}
-\end{adjustwidth}
-\caption{Seam, bleed and runtime comparison on the held-out test set (\(N = 40\) briefs). (A) Seven-seam SDR (lower is better). (B) Seven-seam LPIPS (lower is better). (C) Dual-criterion bleed fill M3 (higher is better). (D) Runtime per box on one RTX 3090 (lower is better). Bars show means over the 40 boxes (three seeds averaged per box), DieLineDiff in color and baselines in gray; error bars show box-level BCa 95\% CIs. Asterisks mark baselines that are significantly worse than DieLineDiff (Holm-adjusted Wilcoxon test, \(p < 0.05\)).\label{fig3}}
+\includegraphics[width=\textwidth]{Fig2.png}
+\caption{DieLineDiff draws a carton in the order in which it folds. The colored lines of the brief stand for the prompts of the side panels. (\textbf{A}) The side panels are drawn as one closed ring (orange arrow) with an open margin for the bleed (light blue). (\textbf{B}) Each cap is drawn directly against strips of all four side panels. The pale strips come from the finished ring and are not changed any more. (\textbf{C}) Print sheet with the flaps in the main color, and the folded box seen from the back left}
+\label{fig:2}
 \end{figure}
 
-Multi-view 3D texturing breaks the carton seams and cannot fill the flat bleed.
-Paint3D and SyncMVD reach seven-seam SDRs of 8.06 and 17.19, about four and nine times that of DieLineDiff (Figure~\ref{fig4}, \hyperref[S2_Fig]{Figure~S2}).
-Because 3D projection has no flat bleed region, their bleed fill drops to 33.2\% and 6.5\%.
-Cross-seam edge continuity shows the same pattern: M2 is 0.310 for DieLineDiff and at most 0.115 for any baseline.
-DieLineDiff is also about twice as fast as both 3D methods (54.7 s against 105.7 s and 110.2 s per box).
-
-\begin{figure}[H]
-\begin{adjustwidth}{-\extralength}{0cm}
-\centering
-\includegraphics[width=\linewidth,height=.68\textheight,keepaspectratio]{Fig4.png}
-\end{adjustwidth}
-\caption{Seam, bleed and crease crops from four held-out briefs. Crops from E01-012 and E01-014 (continuous wraparound) and E01-011 and E01-013 (non-continuous), seed 42, compare DieLineDiff, B2-regional-M, B2-post, Paint3D and SyncMVD in four 18 mm windows: the L–B wraparound seam, the R–T cap seam, the 3 mm bleed edge and the B–R native fold. All crops are shown at the same physical scale without interpolation; tick marks indicate the seam, fold or trim line.\label{fig4}}
+\begin{figure}[!htb]
+\begin{algobox}{Drawing one carton}{alg:1}
+\begin{algorithmic}[1]
+\Require design brief; image model and its inpainting version, both unchanged
+\Ensure print sheet with bleed
+\State start from noise on a canvas with the left, front, right and back panels and an open margin
+\For{each of the 30 steps}
+  \State remove part of the noise, with joined ends (Eq.~(\ref{eq:ring})) and one prompt per panel (Eq.~(\ref{eq:prompt}))
+\EndFor
+\For{each cap (top, bottom)}
+  \State place strips of the four finished side panels around the empty cap, without a gap
+  \State build the start picture from these strips (Eqs.~(\ref{eq:harmonic})--(\ref{eq:start})) and add noise to it
+  \For{each remaining step}
+    \State remove part of the noise and, in nine middle steps, restore faint detail (Eq.~(\ref{eq:detail}))
+  \EndFor
+\EndFor
+\State place all panels on the sheet and take the bleed at each seam from the panel that will stand there
+\State \Return the sheet
+\end{algorithmic}
+\end{algobox}
 \end{figure}
 
-These gains do not cost prompt adherence or printability.
-DieLineDiff passes all three CLIPScore non-inferiority tests (0.681), repeats itself across faces less than the planar regional baselines (M4 0.798 against 0.853), and keeps raw out-of-gamut pixels at 0.015\%, against 1.8\% for B2 and 2.9\% for Paint3D.
-Its HPS v2 and ImageReward scores exceed those of both regional baselines and both 3D methods but trail B2-post and B2.
-The seam and bleed advantage holds for both continuous and non-continuous designs (\hyperref[S2_Table]{Table~S2}).
+\subsection{The Side Panels as a Closed Ring} \label{sect:ring}
 
-DieLineDiff does worse on one metric, the one-sided crease index v1: it scores 1.455 against 1.119 for B2-regional-M and misses the prespecified non-inferiority margin of 1.343.
-The score is most often set by slightly denser texture next to the B–R fold (34.2\% of box-seed runs).
-Because v1 does not count faded creases, \hyperref[S1_Text]{Text~S1} also measures fading.
-DieLineDiff blurs the fewest fold sides of the seven methods: 9.3\%, against 15.8\% for B2-regional-M and 56.3\% and 67.8\% for SyncMVD and Paint3D.
+We place the left, front, right and back panels side by side on one canvas of 1280 $\times$ 1024~pixels. The two ends of this strip are the edges that will meet at the wraparound seam. To the model, however, they lie far apart. Much of its work is done by convolutions, which compute each value from the values around it. At the border of the canvas, some of these values are missing, and the model fills in zeros. We fill in the values from the opposite end instead. For a convolution that needs $p_l$ extra columns on the left and $p_r$ on the right of an input $X$ with $W$ columns, column $j$ of the extended input is
+\begin{equation}
+X'_{j} = X_{(j-p_l) \bmod W}, \qquad j = 0, 1, \dots, W+p_l+p_r-1.
+\label{eq:ring}
+\end{equation}
+In words, the column before the first one is the last one, and the column after the last one is the first one. We do this in every convolution of the image model and of the network that turns its result into pixels. The strip no longer has ends, and the wraparound seam is drawn like any place inside a panel. The upper and lower borders stay as they are.
 
-\subsection{Ablation study}
+Each panel also needs its own content. The prompt reaches the picture through attention layers. We let every place $u$ read only the prompt of its own panel $f(u)$:
+\begin{equation}
+A(u) = \mathrm{softmax}\!\left(\frac{Q_u K_{f(u)}^{\top}}{\sqrt{d}}\right) V_{f(u)}.
+\label{eq:prompt}
+\end{equation}
+Here, $Q_u$ is the query of place $u$, $K_{f(u)}$ and $V_{f(u)}$ are the keys and values computed from the prompt of its panel, and $d$ is their dimension. The front reads the front prompt, and the two sides read the side prompt. The back reads the side prompt with a request for a calm area for product information.
 
-Three components account for most of the seam and bleed gains (Table~\ref{table2}, Figure~\ref{fig5}).
-Removing circular padding (A1) more than triples the color step across the wraparound seam, from 4.35 to 14.78 \(\Delta E_{00}\).
-Replacing frozen-ring cap generation with MultiDiffusion window averaging (A2) raises the seven-seam SDR from 1.84 to 6.52 and adds 37.0 s per box.
-Clamping the bleed buffers to white (A4) lowers bleed fill from 52.0\% to 29.4\%.
-Each of these effects appears on at least 39 of the 40 test boxes.
+The canvas leaves about 11~mm open above and below the panels. We let the model paint this margin instead of keeping it blank, so that the artwork runs on past the cut lines.
 
-\begin{figure}[H]
-\begin{adjustwidth}{-\extralength}{0cm}
-\centering
-\includegraphics[width=\linewidth,height=.63\textheight,keepaspectratio]{Fig5.png}
-\end{adjustwidth}
-\caption{Ablation results on the held-out test set (\(N = 40\) briefs). (A) Seven-seam SDR (lower is better). (B) Dual-criterion bleed fill M3 (higher is better). (C) Cap six-seam \(\Delta E_{00}\) (lower is better). Each bar is the mean over the 40 boxes for DieLineDiff (colored) or one single-factor variant A1–A13 (gray); error bars show BCa 95\% CIs, and the dashed line marks the DieLineDiff value. Asterisks mark differences from DieLineDiff that are significant after Holm correction among the prespecified ablation tests (\hyperref[S3_Table]{Table~S3}).\label{fig5}}
-\end{figure}
+\subsection{The Caps against the Finished Ring} \label{sect:caps}
 
-\begin{table}[H]
-\caption{Single-factor ablations on the held-out test set (\(N = 40\) briefs). Each row changes one component of DieLineDiff and reports the metric that this component targets.\label{table2}}
-\begin{adjustwidth}{-\extralength}{0cm}
-\centering
+Each cap touches all four side panels. Since the ring is finished, these neighbors are known, and drawing a cap becomes a familiar task: filling a hole in a picture. We take the adjoining 23~mm of every side panel, turn them as on the box, and place them directly at the edges of the empty cap (\fig{fig:2}B). The inpainting version of SDXL then fills the hole. The strips show the model what it has to match, while the ring itself is not changed any more. The prompt of the cap repeats the motif of the side panels and asks for an even pattern over the whole surface. We draw the cap at twice the scale of the ring and reduce it afterwards.
+
+A hole can be filled with a picture that fits at the edges and is empty in the middle. To avoid this, we do not start from pure noise but from a start picture that is built from the strips. Its first part, $H$, carries the colors of the strips smoothly across the cap. It is the smoothest picture that agrees with the strips $S$ at the edges \cite{perez2003poisson}:
+\begin{equation}
+\nabla^2 H = 0 \ \text{ inside the cap}, \qquad H = S \ \text{ on its edges}.
+\label{eq:harmonic}
+\end{equation}
+Its second part, $D$, carries the fine detail. We subtract a blurred copy from each strip \cite{burt1983spline}, mirror the detail that remains into the cap as $\tilde{D}_e$, and mix the contributions of the four edges $e$:
+\begin{equation}
+D = \frac{\sum_e w_e \tilde{D}_e}{\sqrt{\sum_e w_e^2}}, \qquad w_e = \frac{1}{d_e+1},
+\label{eq:mix}
+\end{equation}
+where $d_e$ is the distance to edge $e$ in pixels. The nearest strip counts most, and the square root keeps the detail as strong as in the strips. The start picture is
+\begin{equation}
+P = \mathrm{clip}\bigl(H + a\,D,\ 0,\ 1\bigr),
+\label{eq:start}
+\end{equation}
+where the factor $a$ falls from 1 at the edges to 0.6 at the center. We add noise to $P$ and remove it again \cite{meng2022sdedit}, which turns the rough start picture into proper artwork.
+
+Repeated removal of noise still smooths the cap. In nine of the middle steps, we therefore compare its fine detail with that of the side panels and strengthen it where it is too weak:
+\begin{equation}
+\Delta\est = \gamma\, m \,\max(\tau - s,\ 0)\, \frac{h-\bar{h}}{\max(s, \varepsilon)}.
+\label{eq:detail}
+\end{equation}
+Here, $\est$ is the current estimate of the finished cap and $h$ is its fine detail, with local mean $\bar{h}$ and local strength $s$. The target $\tau$ is the strength of the same detail in the side panels beside the cap. The mask $m$ leaves out the outer 3~mm of the cap, $\varepsilon$ only prevents a division by zero, and $\gamma = 0.4$. In words, existing detail is amplified in proportion to what is missing, and a cap that is detailed enough stays as it is. Some designs keep a plain margin next to a cap. There, the cap receives a prompt for a plain margin, and Eq.~(\ref{eq:detail}) is skipped.
+
+\subsection{Bleed, Colors and Print Sheet} \label{sect:sheet}
+
+The bleed follows the same idea as the seams. Beyond the edges of a cap, and beyond the free end of the ring, the sheet shows 3~mm of the panel that will stand there on the box. If a cut is slightly off, the strip that becomes visible belongs to the right picture. Along the upper and lower edges of the side panels, the bleed shows the open margin of the ring canvas.
+
+Printing inks cannot reproduce every color of a screen. As a safeguard, every third of the late steps moves the colors of the ring and the caps one fifth of the way to their printable version. This version comes from a standard profile for offset printing on coated paper \cite{eci_isocoated_v2}. At export, the glue flap becomes white and the other flaps take the main color of the brief. We apply this export to all methods in our comparison.
+
+\section{Experiments} \label{sect:experiments}
+
+The experiments answer three questions. Do the seams close, and is the bleed filled (\cref{sect:main})? Is it really the view of the neighbor that closes a seam (\cref{sect:cause})? Does the gain carry over to new products, and what does it cost (\cref{sect:new})?
+
+\subsection{Setup} \label{sect:setup}
+
+\textbf{Designs.} We wrote 50 design briefs for farm products. Ten of them served to develop the method. The other 40 form the test set, with four designs for each of ten products, from tea and rice to honey and chestnuts. In half of the designs, a panorama runs around the box. In the other half, the sides carry quiet patterns. We draw every test design three times from different random noise and leave out no result. Ten further designs, drawn once each, have darker artwork and stronger contrast. They cover products that played no part in the development, among them seafood, rice wine and soy sauce.
+
+\textbf{Compared methods.} Our main rival is a \emph{flat generator}. It paints the whole sheet with the same SDXL model, the same prompts for every panel and the panel outlines as a guide \cite{zhang2023controlnet}. Model and prompts are thus the same, and what differs is how the sheet is drawn. Three more versions use an earlier wording of the cap prompts, one prompt for the whole sheet, or one prompt followed by a color correction for print. The versions with one prompt work at the usual picture size of the model. SyncMVD \cite{liu2024syncmvd} and Paint3D \cite{zeng2024paint3d} represent the 3D route. They paint a 3D model of the same carton with the image model that they were published with.
+
+\textbf{Measures.} The \emph{seam break} tells how much a seam stands out. For each seam $e$, we take the mean color difference $\dE$ \cite{sharma2005ciede2000} between its two sides, on strips that are 0.5~mm wide. We divide it by the mean color difference between neighboring pixels inside the panels and average over the seven seams:
+\begin{equation}
+B = \frac{1}{7} \sum_{e=1}^{7} \frac{\dE^{(e)}}{\max\bigl(\dE^{\mathrm{inside}},\ 1\bigr)}.
+\label{eq:break}
+\end{equation}
+At $B = 1$, a seam is as smooth as the inside of a panel. At $B = 5$, the color jumps five times as much. We also report the color step $\dE^{(e)}$ itself, once for the wraparound seam and once for the six cap seams. The perceptual distance (LPIPS \cite{zhang2018lpips}) compares a strip that runs across a seam, 5~mm to each side, with equally wide strips inside the two panels. The \emph{bleed fill} is the share of the bleed that continues the neighboring panel. A pixel $u$ counts if it is not white, if its color is close to that of the panel edge, and if it does not put a flat color next to a textured panel:
+\begin{equation}
+F = \frac{100\%}{|\Omega|} \sum_{u \in \Omega} \bigl[u \text{ is not white}\bigr]\,\bigl[\dE(u) \le 9\bigr]\,\bigl[\text{texture continues at } u\bigr].
+\label{eq:fill}
+\end{equation}
+Here, $\Omega$ is the bleed, $\dE(u)$ is the color difference between $u$ and the nearest pixel of the panel, and a bracket is 1 if its condition holds and 0 otherwise.
+
+\textbf{Runs and statistics.} All methods run on one NVIDIA RTX 3090 graphics card. We average the three runs of a design and compare the methods design by design, with paired Wilcoxon tests \cite{wilcoxon1945individual} at the 0.05 level and a correction for multiple testing \cite{holm1979simple}. Error bars in all figures show 95\% confidence intervals \cite{efron1987bca}. Settings, all test results, further variants of our method and additional measures are documented in the \href{https://github.com/Casey-sketch-cyber/ai-design/blob/09f4d1b1602094faa55611bb349ad723f6d39ba6/docs/EXPERIMENT_DETAILS.md}{code repository}.
+
+\subsection{The Seams Close and the Bleed Fills Up} \label{sect:main}
+
+DieLineDiff leaves the smoothest seams of all seven methods (\tabref{tab:1}, \fig{fig:3}A). The flat generator, with the same model and the same prompts, breaks them 2.7 times as strongly. On its sheets, the color jumps almost five times as much at a seam as inside a panel. On ours, it jumps less than twice as much. A few bad designs cannot explain this gap (\fig{fig:3}D). It appears in all 40 designs, and our worst design still closes its seams better than the best design of the flat generator. The wording does not explain it either, since the earlier prompts give the same result.
+
+\begin{table}[!htb]
+\tablesize{\footnotesize}
+\caption{Results for the 40 test designs and for ten new product categories. The wraparound step and the cap step are color steps in $\dE$. Arrows show whether lower or higher values are better}
+\label{tab:1}
+\newcolumntype{C}[1]{>{\hsize=#1\hsize\centering\arraybackslash}X}
 \setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.26}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lllrrrrl@{}}
+\begin{tabularx}{\textwidth}{lC{0.8}C{1.3}C{0.9}C{1.15}C{1.0}C{0.85}}
 \toprule
-\textbf{Ablation} & \textbf{Change to DieLineDiff} & \textbf{Metric} & \textbf{Ablation} & \textbf{DieLineDiff} & \textbf{Mean shift [BCa 95\% CI]} & \textbf{Holm \(p\)} & \textbf{Outcome} \\
+\textbf{Method} & \textbf{Seam break} $\downarrow$ & \textbf{Wraparound step} $\downarrow$ & \textbf{Cap step} $\downarrow$ & \textbf{Perceptual distance} $\downarrow$ & \textbf{Bleed fill (\%)} $\uparrow$ & \textbf{Time (s)} $\downarrow$ \\
 \midrule
-A1 & Remove circular padding & L–B \(\Delta E_{00}\) \(\downarrow\) & 14.78 & \textbf{4.35} & +10.43 [+9.11, +11.58] & \(1.2 \times 10^{-10}\) & Retained \\
-A2 & MultiDiffusion windows & 7-seam SDR \(\downarrow\) & 6.52 & \textbf{1.84} & +4.68 [+4.44, +4.96] & \(1.0 \times 10^{-10}\) & Retained \\
-A3 & One front prompt on the ring & Side CLIPScore \(\uparrow\) & \textbf{0.706} & 0.695 & +0.011 [\(-0.001\), +0.023] & 1.000 & Neutral \\
-A4 & Clamp bleed buffers to white & M3 Bleed (\%) \(\uparrow\) & 29.4 & \textbf{52.0} & \(-22.7\) [\(-23.9\), \(-21.5\)] & \(1.0 \times 10^{-10}\) & Retained \\
-A5 & Remove late CMYK projection & Raw OOG (\%) \(\downarrow\) & 0.018 & \textbf{0.015} & +0.003 [+0.000, +0.010] & 1.000 & Neutral \\
-A6 & Add StyleAligned sharing & Cap 6 \(\Delta E_{00}\) \(\downarrow\) & 5.99 & \textbf{5.29} & +0.70 [+0.61, +0.81] & \(1.0 \times 10^{-10}\) & Excluded \\
-A7 & Restore 3 mm cap gaps & Cap 6 \(\Delta E_{00}\) \(\downarrow\) & 11.17 & \textbf{5.29} & +5.89 [+5.36, +6.43] & \(1.0 \times 10^{-10}\) & Retained \\
-A8 & Harmonic fill only & One-sided v1 \(\downarrow\) & 1.834 & \textbf{1.455} & +0.379 [+0.297, +0.479] & \(1.2 \times 10^{-10}\) & Retained \\
-A9 & No layout terms in cap prompts & Cap 6 \(\Delta E_{00}\) \(\downarrow\) & 5.46 & \textbf{5.29} & +0.17 [+0.14, +0.20] & \(2.9 \times 10^{-9}\) & Retained \\
-A10 & Remove cap texture uplift & Top cap/ring ratio (\(\rightarrow 1\)) & 0.740 & \textbf{1.050} & \(-0.310\) [\(-0.333\), \(-0.288\)] & \(1.0 \times 10^{-10}\) & Retained \\
-A11 & Add SEGA guidance & Time (s/box) \(\downarrow\) & 56.6 & \textbf{54.7} & +1.9 [+1.9, +2.0] & \(1.0 \times 10^{-10}\) & Excluded \\
-A12 & Remove margin-sparsity gate & 7-seam LPIPS \(\downarrow\) & 0.367 & \textbf{0.365} & +0.003 [+0.001, +0.007] & 0.297 & Localized \\
-A13 & Word cleanup on un-gated caps & One-sided v1 \(\downarrow\) & 1.462 & \textbf{1.455} & +0.007 [+0.000, +0.032] & 1.000 & Neutral \\
+\multicolumn{7}{l}{\emph{Test designs}} \\
+%% BEGIN TABLE1
+DieLineDiff & \textbf{1.84} & \textbf{4.35} & \textbf{5.29} & \textbf{0.365} & \textbf{52.0} & 54.7 \\
+Flat, same prompts & 4.93 & 15.06 & 14.28 & \underline{0.391} & 33.1 & 43.1 \\
+Flat, earlier prompts & \underline{4.91} & 14.85 & 14.02 & 0.395 & 32.5 & 43.1 \\
+Flat, one prompt, corrected & 6.78 & 14.78 & 14.67 & 0.458 & \underline{44.7} & \underline{14.2} \\
+Flat, one prompt & 6.76 & 14.83 & 14.72 & 0.458 & 44.6 & \textbf{14.0} \\
+Paint3D & 8.06 & \underline{12.94} & \underline{11.74} & 0.430 & 33.2 & 105.7 \\
+SyncMVD & 17.19 & 35.24 & 18.02 & 0.478 & 6.5 & 110.2 \\
+%% END TABLE1
+\midrule
+\multicolumn{7}{l}{\emph{New product categories}} \\
+%% BEGIN TABLE2
+DieLineDiff & \textbf{1.54} & \textbf{4.90} & \textbf{4.69} & \textbf{0.408} & \textbf{51.2} & 54.6 \\
+Flat, same prompts & \underline{6.07} & 18.35 & 20.91 & \underline{0.423} & 9.8 & \underline{43.1} \\
+Flat, earlier prompts & \underline{6.07} & 15.83 & 21.03 & 0.433 & 9.0 & \underline{43.1} \\
+Flat, one prompt, corrected & 6.63 & \underline{11.79} & \underline{13.40} & 0.466 & \underline{45.1} & \textbf{14.1} \\
+%% END TABLE2
 \bottomrule
-\end{tabular}}
-\end{adjustwidth}
-\tablefooter{\emph{Notes:} Bold marks the better of the two means.
-Shifts are ablation minus DieLineDiff.
-The top cap/ring ratio divides the texture energy of the top cap by that of the side panels; values near 1 mean that the cap is as detailed as the sides.
-Outcome: \emph{Retained}, the component is part of DieLineDiff and removing it hurts the target metric; \emph{Excluded}, the candidate addition hurts or does not help and is not used; \emph{Neutral}, no significant effect; \emph{Localized}, the effect is confined to the boxes where the component is active. \hyperref[S3_Table]{Table~S3} gives every tested metric of every ablation.}
+\end{tabularx}
+\noindent{\footnotesize{``Flat'' stands for the flat generator. In each block, bold marks the best value of a column, and underlining marks the second best. On the test designs, DieLineDiff differs from all six other methods in seam break, perceptual distance and bleed fill (paired Wilcoxon tests with Holm correction, $n = 40$ designs, $\alpha = 0.05$; $p = 0.0016$ for the perceptual distance to ``Flat, same prompts'', $p < 0.001$ for all others)}}
 \end{table}
 
-Within the cap stage, abutting the frozen ring, high-pass initialization and texture uplift each matter.
-Restoring a 3 mm gap around the caps (A7) more than doubles the cap-seam color step, from 5.29 to 11.17 \(\Delta E_{00}\).
-Initializing the caps with the harmonic fill alone (A8) removes about four-fifths of the cap interior texture and raises v1 from 1.455 to 1.834.
-Without texture uplift (A10), the top cap keeps 74\% of the side-panel texture instead of 105\%.
-Cap prompts without the layout terms (A9) have a smaller but consistent effect on the cap seams (+0.17 \(\Delta E_{00}\)).
-
-The remaining variants show which additions do not help.
-Sharing attention between ring and caps with StyleAligned (A6) worsens the cap seams on every box and adds 6.0 s and about 1 GiB of memory per box.
-SEGA guidance (A11) adds 1.9 s per box without a measurable benefit.
-Removing the late CMYK projection (A5) barely changes the out-of-gamut share, because the agricultural briefs already specify printable palettes.
-The margin-sparsity gate (A12) affects only the seven boxes in which it triggers, and a single ring prompt (A3) and word cleanup on un-gated caps (A13) have no significant effect.
-
-\subsection{Generalization to unseen product categories}
-
-DieLineDiff keeps its seam and bleed advantages on ten unseen food categories with darker, higher-contrast artwork (Table~\ref{table3}).
-Its seven-seam SDR stays at 1.54, against more than 6.0 for the planar baselines, and its bleed fill stays at 51.2\%, at an unchanged 54.6 s per box.
-The weak point is the crease next to the caps.
-Under these high-contrast prompts the cap-side fold sides fade (blur rate 90.0\% on F–T(T) and 70.0\% on B–Btm(Btm); \hyperref[S4_Table]{Table~S4}), which raises the two-sided crease imbalance \(d\) to 1.028, against 0.566 for B2-regional-M.
-
-\begin{table}[H]
-\caption{Results on 10 briefs from unseen food categories (S2-001 to S2-010, seed 7777, preflight outputs; descriptive).\label{table3}}
-\begin{adjustwidth}{-\extralength}{0cm}
+\begin{figure}[!htb]
 \centering
-\setlength{\tabcolsep}{5.2pt}
-\renewcommand{\arraystretch}{1.26}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lrrrrrrrr@{}}
-\toprule
-\textbf{Method} & \textbf{\shortstack[r]{7-seam\\SDR \(\downarrow\)}} & \textbf{\shortstack[r]{7-seam\\LPIPS \(\downarrow\)}} & \textbf{\shortstack[r]{M3\\Bleed (\%) \(\uparrow\)}} & \textbf{\shortstack[r]{One-sided\\v1 \(\downarrow\)}} & \textbf{Mean \(d\) \(\downarrow\)} & \textbf{\shortstack[r]{Blur\\Rate (\%) \(\downarrow\)}} & \textbf{CLIPScore \(\uparrow\)} & \textbf{Time (s) \(\downarrow\)} \\
-\midrule
-DieLineDiff & \textbf{1.54} & \textbf{0.408} & \textbf{51.2} & 1.690 & 1.028 & \underline{31.0} & \underline{0.641} & 54.6 \\
-B2-regional-M & \underline{6.07} & \underline{0.423} & 9.8 & \textbf{1.024} & \textbf{0.566} & \textbf{30.0} & 0.582 & \underline{43.1} \\
-B2-regional & \underline{6.07} & 0.433 & 9.0 & \underline{1.040} & \underline{0.621} & \underline{31.0} & 0.586 & \underline{43.1} \\
-B2-post & 6.63 & 0.466 & \underline{45.1} & 1.097 & 1.324 & 58.0 & \textbf{0.683} & \textbf{14.1} \\
-\bottomrule
-\end{tabular}}
-\end{adjustwidth}
-\tablefooter{\emph{Notes:} Bold marks the best value in each column and underlining the second best. \hyperref[S4_Table]{Table~S4} gives the per-fold crease medians.}
-\end{table}
+\includegraphics[width=\textwidth]{Fig3.png}
+\caption{DieLineDiff closes the seams and fills more of the bleed. (\textbf{A}) Seam break, lower is better. (\textbf{B}) Bleed fill, higher is better. (\textbf{C}) Time per carton. Bars show means over 40 test designs with 95\% confidence intervals. ``Flat'' stands for the flat generator, and ``corrected'' for a color correction for print. (\textbf{D}) Seam break of each test design, sorted by the value of the flat generator. At the dashed line, a seam is as smooth as the inside of a panel}
+\label{fig:3}
+\end{figure}
 
-\section{Conclusion}
+The difference is easy to see on the folded box. \fig{fig:4} shows the corner where the back, the left side and the top meet, for three designs that were picked by a fixed rule. With the flat generator, hills, trees and colors stop at the corner, because another picture begins there. With DieLineDiff, the artwork turns the corner and continues onto the top. It is not perfect: in \fig{fig:4}A, one band of color still ends at the corner.
 
-DieLineDiff shows that carton artwork can be generated directly in print coordinates by arranging a frozen text-to-image model around the folding topology: the side panels as one circular ring, the caps against that frozen ring, and the bleed as open canvas.
-On 40 held-out briefs this removes most seam discontinuities and raises bleed fill by about 19 percentage points over a planar baseline given identical prompts.
-The ablations attribute these gains to circular padding, frozen-ring cap generation and open bleed buffers, and show that adding StyleAligned or SEGA guidance does not help.
-Because the method needs no training and runs in under a minute and 10.3 GiB of memory per box, rural cooperatives and small design studios can draft registered die-lines on a single desktop GPU.
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{Fig4.png}
+\caption{The artwork of DieLineDiff turns the corner of the box. Each view shows the upper back left corner of a folded box, where all three edges are seams. Orange triangles point to the wraparound seam. (\textbf{A}) Rice. (\textbf{B}) Shiitake. (\textbf{C}) Tea. The three runs lie at the 25th, 50th and 75th percentile of the gain in seam break over the flat generator, which uses the same prompts. Characters in the images are invented by the image models and have no meaning}
+\label{fig:4}
+\end{figure}
 
-Two weaknesses remain, both at creases.
-Texture is slightly denser next to the B–R fold, which raises the one-sided crease index v1, and the cap-side creases fade under high-contrast prompts, most likely because of the texture step between the uplifted cap interior and its protected 3 mm band (\hyperref[S1_Text]{Text~S1}).
-Ring-phase regularization and a softer uplift mask are natural next steps, as is extending the ring-and-cap decomposition to other carton structures such as auto-bottom and gable-top boxes.
+Painting the box in 3D does not solve the problem. SyncMVD and Paint3D know the shape of the box, yet their seams break more than four times as strongly as ours. They tend to treat each panel as a separate picture with its own margin, and thin lines remain at the edges (\fig{fig:4}).
 
-\vspace{6pt}
-\supplementary{\phantomsection\label{S1_Text}\textbf{Text~S1.} Crease diagnostics: why DieLineDiff does not meet the one-sided v1 margin. Fold dominance, two-sided crease balance, cap-side fading and a post-hoc v1 sensitivity sweep.
-\phantomsection\label{S1_Table}\textbf{Table~S1.} Full raw and preflight results for all 20 evaluated methods (DieLineDiff, six baselines and A1–A13) on the held-out test set (\(N = 40\) briefs).
-\phantomsection\label{S2_Table}\textbf{Table~S2.} Seed-level results, results for continuous and non-continuous designs, and variance decomposition on the held-out test set.
-\phantomsection\label{S3_Table}\textbf{Table~S3.} Statistics for all 13 ablations (A1–A13) and cap-to-ring texture ratios on the held-out test set.
-\phantomsection\label{S4_Table}\textbf{Table~S4.} Crease diagnostics: one-sided v1 and two-sided crease balance for the seven compared methods and three ablations, grouped energy ratios, exploratory paired comparisons, fold dominance, stress-test medians and the post-hoc band-energy decomposition.
-\phantomsection\label{S1_Data}\textbf{Data~S1.} Minimal underlying dataset: the 60 structured briefs, per-box and per-fold-side evaluation tables, paired statistical outputs and the post-hoc band-energy decomposition tables. The full archive is available on \href{https://zenodo.org/records/25077557}{Zenodo} (DOI \href{https://doi.org/10.5281/zenodo.25077557}{10.5281/zenodo.25077557}).
-\phantomsection\label{S1_Fig}\textbf{Figure~S1.} Coordinate registration of the \(70 \times 45 \times 160\) mm RTE die-line onto the \(1280 \times 1024\) px side-ring canvas and the \(2\times\) cap canvases.
-\phantomsection\label{S2_Fig}\textbf{Figure~S2.} Additional seam and bleed crops. Held-out briefs E01-015, E01-016 and the sparse-margin brief E01-047 (seed 42), and stress briefs S2-001 and S2-002 (seed 7777), shown as in Figure~\ref{fig4}.
-\phantomsection\label{S3_Fig}\textbf{Figure~S3.} Crease diagnostics. (A) Share of blurred fold sides (\(E/R < 0.5\)) on the side panels and on the caps for the seven compared methods (\(N = 40\) held-out briefs). (B, C) Post-hoc v1 sensitivity sweep on eight held-out briefs (seed 42; no swept setting was adopted). (B) Mean v1 of the unguided control, the eight guidance schedules and the endpoint-only control. (C) Paired change in the RMS texture amplitude of the reference band (\(R\)) and the near-crease band (\(E\)) for the eight schedules.}
+The bleed fills up as well (\fig{fig:3}B). DieLineDiff fills about half of it, and the flat generator with the same prompts one third. The versions with one prompt come closest with 45\%, but among the flat generators, they break the seams most. Half is an improvement and not yet a solution. Most of the remaining bleed is not white but changes its color too much at the cut line. The pictures themselves still show what the prompts ask for. Their agreement with the prompts (CLIPScore \cite{hessel2021clipscore}) stays within the margin of 0.05 to the flat generators that we had fixed before the tests. The gains are also cheap. DieLineDiff needs 55~s per carton, which is 12~s more than the flat generator with the same prompts and about half the time of the 3D methods.
 
-\authorcontributions{Conceptualization, Z.L.; methodology, T.Z. and Z.L.; writing---original draft preparation, T.Z.; writing---review and editing, T.Z. All authors have read and agreed to the published version of the manuscript.}
+\subsection{Each Seam Depends on Its Own Neighbor} \label{sect:cause}
 
-\funding{This research was funded by the Shenzhen Polytechnic University Postdoctoral Fund, grant number 6026331014K. The APC was funded by the same grant.}
-\institutionalreview{Not applicable.}
-\informedconsent{Not applicable.}
-\dataavailability{The benchmark data, images and reproduction code are publicly available on \href{https://zenodo.org/records/25077557}{Zenodo} (DOI \href{https://doi.org/10.5281/zenodo.25077557}{10.5281/zenodo.25077557}).
-The \href{https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff}{archived source code} identifies the exact revision used for the archive.
-Model revisions, checksums, configurations and run commands are documented in code/README.md of the repository.}
+We claim that a seam fits if the generator sees the neighbor while it draws the edge. If this is right, taking away one neighbor must break the seam that depends on it, and no other. We test this inside DieLineDiff, with the same prompts and noise (\fig{fig:5}).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{Fig5.png}
+\caption{When one neighbor is taken away, the seam that depends on it breaks. (\textbf{A}--\textbf{D}) The same chestnut design at the upper back left corner of the folded box. Orange triangles point to the seams that break: the wraparound seam in (\textbf{B}), the cap seams in (\textbf{C}), and both in (\textbf{D}). (\textbf{E}) Color step at the wraparound seam, (\textbf{F}) color step at the cap seams and (\textbf{G}) bleed fill, as means over 40 test designs with 95\% confidence intervals. Orange bars are worse than DieLineDiff in at least 36 of the 40 designs. The flat generator uses the same prompts}
+\label{fig:5}
+\end{figure}
+
+First, we leave the ring open, so that its two ends see zeros instead of each other. The color step at the wraparound seam more than triples and reaches the level of the flat generator (\fig{fig:5}E). The cap seams do not change. Next, we close the ring again and move the caps 3~mm away from their neighbors. The strips still surround the cap, but a narrow gap lies between them. Now the cap seams break. Their color step doubles, and it grows in each of the 40 designs (\fig{fig:5}F). The wraparound seam belongs to the ring and stays as it was.
+
+The bleed follows the same rule (\fig{fig:5}G). When the area beyond the cut lines is kept blank during drawing, the bleed fill drops from one half to less than one third, and the cap seams suffer as well. Leaving the ring open also costs bleed. The bleed at the free end of the ring shows the panel from the other side of the seam, and this panel no longer fits. The model, the prompts and the noise are the same in all these runs. What decides is whether an edge sees its future neighbor, and a gap of 3~mm is enough to lose it.
+
+Averaging two pictures where they meet does not close a seam. An earlier version of our method drew the carton in overlapping windows that were folded across the seams, and averaged the results as MultiDiffusion does \cite{bartal2023multidiffusion}. Its seams break even more than those of the flat generator (6.52 against 4.93), and it takes 92~s per carton. The likely reason is that each window follows its own picture, and an average of two pictures fits neither. A neighbor helps when it is part of the same picture, as in the ring, or when it is finished, as for the caps.
+
+Finally, the two steps that keep the caps from fading do their job. With both, the caps have as much fine detail as the side panels. Without the detail in the start picture, less than one fifth is left, and without Eq.~(\ref{eq:detail}) about 70\%.
+
+\subsection{New Products and a Price at the Folds} \label{sect:new}
+
+The gain carries over to products that we had not looked at. On the ten new product categories, DieLineDiff keeps its smooth seams and its bleed fill (\tabref{tab:1}, lower block). The flat generator finds the dark, contrasting artwork harder. With the same prompts, it now breaks the seams almost four times as strongly as our method and fills only one tenth of the bleed.
+
+The gain has a price at the five folds, where the panels already touch on the sheet. Within 3~mm of the most affected fold of a box, the fine texture of DieLineDiff carries on average 45\% more energy than further inside the panel. For the flat generator, the value is 12\%, and we miss the limit of 34\% that we had fixed before the tests. On the dark new designs, the texture on the cap side of a fold also tends to fade. We therefore advise users to look at the folds before printing.
+
+\section{Discussion} \label{sect:discussion}
+
+An image generator joins what lies side by side. On a sheet of cardboard, the wrong things lie side by side. This is why better prompts and painting in 3D did not help in our tests, while a change of neighborhood did. We expect the same wherever flat pieces are joined later, for example in bags, in labels that run around a bottle or in sewing patterns.
+
+The method is easy to add to an existing image model. First, list which edges will meet. Draw the panels that form a ring as a ring, and then draw the panels that close it against the finished ring. Leave the margin beyond the cut lines open. This pays off for quiet side patterns almost as much as for a panorama around the box. The result is a draft at 6.4~pixels per millimeter. Before offset printing, it must be enlarged, and a designer adds the product name, the legal text and the barcode.
+
+Two things were beyond our means. We did not print, cut and fold the cartons. A run on an offset press with a cutting die would show how much bleed a machine needs. We also did not ask buyers or designers for their judgment. A blind study with a paid panel would show how much a closed seam changes the impression of quality. With a printing partner and funds, both come next.
+
+\section{Conclusion} \label{sect:conclusion}
+
+To draw a sheet whose artwork still fits together after cutting and folding, a generator should draw the panels in the order in which they fold. DieLineDiff draws the side panels as one closed ring, draws the top and the bottom against the finished ring, and leaves the bleed open. For a standard tuck-end carton, this reduces the seam break by 63\% and raises the filled share of the bleed from one third to one half. It needs no training and takes less than one minute on a consumer graphics card. When one neighbor is taken away, the seam that depends on it breaks, and 3~mm of distance are enough. If the artwork is to line up on the folded box, let every panel see its future neighbor while it is being drawn.
+
 \acknowledgments{During the preparation of this work the authors used GPT-6 in order to undertake the translation and polishing of part of the text. After using this tool, the authors have reviewed and edited the content as needed and take full responsibility for the content of the published article.}
-\conflictsofinterest{The authors declare no conflicts of interest.}
 
-\begin{adjustwidth}{-\extralength}{0cm}
+\funding{This research was funded by the Shenzhen Polytechnic University Postdoctoral Fund, grant number 6026331014K.}
+
+\authorcontributions{The authors confirm contribution to the paper as follows: Conceptualization, Zhantu Liang; methodology, Tianhua Zhao and Zhantu Liang; writing---original draft preparation, Tianhua Zhao; writing---review and editing, Tianhua Zhao. All authors reviewed the results and approved the final version of the manuscript.}
+
+\availabilityofdataandmaterials{The data that support the findings of this study are openly available in Zenodo at \url{https://doi.org/10.5281/zenodo.25077557} \cite{zhao2026dielinediff}. The \href{https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff}{source code} is openly available on GitHub. Detailed results and further variants are documented in the \href{https://github.com/Casey-sketch-cyber/ai-design/blob/09f4d1b1602094faa55611bb349ad723f6d39ba6/docs/EXPERIMENT_DETAILS.md}{code repository}.}
+
+\ethicsapproval{Not applicable.}
+
+\conflictsofinterest{The authors declare no conflicts of interest to report regarding the present study.}
+
 \reftitle{References}
-\input{references.tex}
-\PublishersNote{}
-\end{adjustwidth}
+%% BEGIN REFERENCES
+\begin{thebibliography}{999}
+\bibitem{silayoi2007importance}
+Silayoi P, Speece M. The importance of packaging attributes: a conjoint analysis approach. Eur J Mark. 2007;41(11/12):1495--517. [\href{https://doi.org/10.1108/03090560710821279}{CrossRef}]
+\bibitem{rundh2009packaging}
+Rundh B. Packaging design: creating competitive advantage with product packaging. Br Food J. 2009;111(9):988--1002. [\href{https://doi.org/10.1108/00070700910992880}{CrossRef}]
+\bibitem{gao2025tea}
+Gao Z, Li Z. A tea packaging design method based on artificial intelligence generated content. J Eng Des. 2026;37(2):339--71. [\href{https://doi.org/10.1080/09544828.2025.2489647}{CrossRef}]
+\bibitem{song2025stingray}
+Song Q, Bai Z. Sustainable application and evaluation of the novel Stingray model in non-heritage packaging: the case of clay sculptures in Joon County. Appl Sci. 2025;15(11):6033. [\href{https://doi.org/10.3390/app15116033}{CrossRef}]
+\bibitem{zhao2026kumis}
+Zhao Z, Wang X, Wang M, Zhang X, Song W. Research on the application and evaluation of Mongolian saddle culture in kumis packaging design based on AIGC. Humanit Soc Sci Commun. 2026;13(1):649. [\href{https://doi.org/10.1057/s41599-026-06948-z}{CrossRef}]
+\bibitem{liu2026biscuit}
+Liu X, Liu C, Guo K, Chen Z. An AI-based human--computer collaborative packaging design method: a case study of biscuit packaging. IEEE Access. 2026;14:128072--99. [\href{https://doi.org/10.1109/access.2026.3723820}{CrossRef}]
+\bibitem{rombach2022ldm}
+Rombach R, Blattmann A, Lorenz D, Esser P, Ommer B. High-resolution image synthesis with latent diffusion models. In: Proceedings of the 2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); 2022 Jun 18--24; New Orleans, LA, USA. Piscataway, NJ, USA: IEEE; 2022. p.~10674--85. [\href{https://doi.org/10.1109/cvpr52688.2022.01042}{CrossRef}]
+\bibitem{podell2024sdxl}
+Podell D, English Z, Lacey K, Blattmann A, Dockhorn T, Müller J, et al. SDXL: improving latent diffusion models for high-resolution image synthesis. In: Proceedings of the Twelfth International Conference on Learning Representations (ICLR); 2024 May 7--11; Vienna, Austria. p.~1862--74.
+\bibitem{zhang2023controlnet}
+Zhang L, Rao A, Agrawala M. Adding conditional control to text-to-image diffusion models. In: Proceedings of the 2023 IEEE/CVF International Conference on Computer Vision (ICCV); 2023 Oct 1--6; Paris, France. Piscataway, NJ, USA: IEEE; 2023. p.~3813--24. [\href{https://doi.org/10.1109/iccv51070.2023.00355}{CrossRef}]
+\bibitem{bartal2023multidiffusion}
+Bar-Tal O, Yariv L, Lipman Y, Dekel T. MultiDiffusion: fusing diffusion paths for controlled image generation. In: Proceedings of the 40th International Conference on Machine Learning (ICML); 2023 Jul 23--29; Honolulu, HI, USA. PMLR; 2023. p.~1737--52.
+\bibitem{jimenez2023mixture}
+Barbero Jiménez Á. Mixture of Diffusers for scene composition and high resolution image generation. \href{https://doi.org/10.48550/arXiv.2302.02412}{arXiv:2302.02412}. 2023.
+\bibitem{kim2023densediffusion}
+Kim Y, Lee J, Kim JH, Ha JW, Zhu JY. Dense text-to-image generation with attention modulation. In: Proceedings of the 2023 IEEE/CVF International Conference on Computer Vision (ICCV); 2023 Oct 1--6; Paris, France. Piscataway, NJ, USA: IEEE; 2023. p.~7667--77. [\href{https://doi.org/10.1109/iccv51070.2023.00708}{CrossRef}]
+\bibitem{liu2024syncmvd}
+Liu Y, Xie M, Liu H, Wong TT. Text-guided texturing by synchronized multi-view diffusion. In: Proceedings of the SIGGRAPH Asia 2024 Conference Papers; 2024 Dec 3--6; Tokyo, Japan. New York, NY, USA: ACM; 2024. p.~1--11. [\href{https://doi.org/10.1145/3680528.3687621}{CrossRef}]
+\bibitem{zeng2024paint3d}
+Zeng X, Chen X, Qi Z, Liu W, Zhao Z, Wang Z, et al. Paint3D: paint anything 3D with lighting-less texture diffusion models. In: Proceedings of the 2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); 2024 Jun 16--22; Seattle, WA, USA. Piscataway, NJ, USA: IEEE; 2024. p.~4252--62. [\href{https://doi.org/10.1109/cvpr52733.2024.00407}{CrossRef}]
+\bibitem{wu2025fuzzy}
+Wu H. Fuzzy logic and deep learning for brand attention: a consumer-centric approach to product packaging design. IEEE Access. 2025;13:139696--703. [\href{https://doi.org/10.1109/access.2025.3596858}{CrossRef}]
+\bibitem{hsu2023posterlayout}
+Hsu H, He X, Peng Y, Kong H, Zhang Q. PosterLayout: a new benchmark and approach for content-aware visual-textual presentation layout. In: Proceedings of the 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); 2023 Jun 17--24; Vancouver, BC, Canada. Piscataway, NJ, USA: IEEE; 2023. p.~6018--26. [\href{https://doi.org/10.1109/cvpr52729.2023.00583}{CrossRef}]
+\bibitem{tuo2024anytext}
+Tuo Y, Xiang W, He JY, Geng Y, Xie X. AnyText: multilingual visual text generation and editing. In: Proceedings of the Twelfth International Conference on Learning Representations (ICLR); 2024 May 7--11; Vienna, Austria. p.~56783--99.
+\bibitem{tuo2024anytext2}
+Tuo Y, Geng Y, Bo L. AnyText2: visual text generation and editing with customizable attributes. \href{https://doi.org/10.48550/arXiv.2411.15245}{arXiv:2411.15245}. 2024.
+\bibitem{gao2025postermaker}
+Gao Y, Lin Z, Liu C, Zhou M, Ge T, Zheng B, et al. PosterMaker: towards high-quality product poster generation with accurate text rendering. In: Proceedings of the 2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); 2025 Jun 10--17; Nashville, TN, USA. Piscataway, NJ, USA: IEEE; 2025. p.~8083--93. [\href{https://doi.org/10.1109/cvpr52734.2025.00757}{CrossRef}]
+\bibitem{zhang2024layerdiffusion}
+Zhang L, Agrawala M. Transparent image layer diffusion using latent transparency. ACM Trans Graph. 2024;43(4):1--15. [\href{https://doi.org/10.1145/3658150}{CrossRef}]
+\bibitem{wu2026designcritic}
+Wu Z, Song JS. DesignCritic: confidence-banded calibration and principle-aware auditing for AI-generated graphic design evaluation. IEEE Access. 2026;14:155812--29. [\href{https://doi.org/10.1109/access.2026.3730226}{CrossRef}]
+\bibitem{jung2026twolevel}
+Jung S. Visually sustainable but spatially broken? A two-level assessment of how generative AI encodes sustainable urban design principles. Sustainability. 2026;18(6):2943. [\href{https://doi.org/10.3390/su18062943}{CrossRef}]
+\bibitem{feng2023diffusion360}
+Feng M, Liu J, Cui M, Xie X. Diffusion360: seamless 360 degree panoramic image generation based on diffusion models. \href{https://doi.org/10.48550/arXiv.2311.13141}{arXiv:2311.13141}. 2023.
+\bibitem{zhang2024taming360}
+Zhang C, Wu Q, Gambardella CC, Huang X, Phung D, Ouyang W, et al. Taming Stable Diffusion for text to 360$^\circ$ panorama image generation. In: Proceedings of the 2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); 2024 Jun 16--22; Seattle, WA, USA. Piscataway, NJ, USA: IEEE; 2024. p.~6347--57. [\href{https://doi.org/10.1109/cvpr52733.2024.00607}{CrossRef}]
+\bibitem{frolov2025spotdiffusion}
+Frolov S, Moser BB, Dengel A. SpotDiffusion: a fast approach for seamless panorama generation over time. In: Proceedings of the 2025 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV); 2025 Feb 26--Mar 6; Tucson, AZ, USA. Piscataway, NJ, USA: IEEE; 2025. p.~2073--81. [\href{https://doi.org/10.1109/wacv61041.2025.00208}{CrossRef}]
+\bibitem{kalischek2025cubediff}
+Kalischek N, Oechsle M, Manhardt F, Henzler P, Schindler K, Tombari F. CubeDiff: repurposing diffusion-based image models for panorama generation. In: Proceedings of the Thirteenth International Conference on Learning Representations (ICLR); 2025 Apr 24--28; Singapore. p.~81169--81.
+\bibitem{madar2025tiled}
+Madar O, Fried O. Tiled diffusion. In: Proceedings of the 2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); 2025 Jun 10--17; Nashville, TN, USA. Piscataway, NJ, USA: IEEE; 2025. p.~7795--804. [\href{https://doi.org/10.1109/cvpr52734.2025.00730}{CrossRef}]
+\bibitem{rodriguezpardo2024textile}
+Rodriguez-Pardo C, Casas D, Garces E, Lopez-Moreno J. TexTile: a differentiable metric for texture tileability. In: Proceedings of the 2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); 2024 Jun 16--22; Seattle, WA, USA. Piscataway, NJ, USA: IEEE; 2024. p.~4439--49. [\href{https://doi.org/10.1109/cvpr52733.2024.00425}{CrossRef}]
+\bibitem{lugmayr2022repaint}
+Lugmayr A, Danelljan M, Romero A, Yu F, Timofte R, Van Gool L. RePaint: inpainting using denoising diffusion probabilistic models. In: Proceedings of the 2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); 2022 Jun 18--24; New Orleans, LA, USA. Piscataway, NJ, USA: IEEE; 2022. p.~11451--61. [\href{https://doi.org/10.1109/cvpr52688.2022.01117}{CrossRef}]
+\bibitem{avrahami2023blended}
+Avrahami O, Fried O, Lischinski D. Blended latent diffusion. ACM Trans Graph. 2023;42(4):1--11. [\href{https://doi.org/10.1145/3592450}{CrossRef}]
+\bibitem{richardson2023texture}
+Richardson E, Metzer G, Alaluf Y, Giryes R, Cohen-Or D. TEXTure: text-guided texturing of 3D shapes. In: Proceedings of the ACM SIGGRAPH 2023 Conference; 2023 Aug 6--10; Los Angeles, CA, USA. New York, NY, USA: ACM; 2023. p.~1--11. [\href{https://doi.org/10.1145/3588432.3591503}{CrossRef}]
+\bibitem{chen2023text2tex}
+Chen DZ, Siddiqui Y, Lee HY, Tulyakov S, Nießner M. Text2Tex: text-driven texture synthesis via diffusion models. In: Proceedings of the 2023 IEEE/CVF International Conference on Computer Vision (ICCV); 2023 Oct 1--6; Paris, France. Piscataway, NJ, USA: IEEE; 2023. p.~18512--22. [\href{https://doi.org/10.1109/iccv51070.2023.01701}{CrossRef}]
+\bibitem{cao2023texfusion}
+Cao T, Kreis K, Fidler S, Sharp N, Yin K. TexFusion: synthesizing 3D textures with text-guided image diffusion models. In: Proceedings of the 2023 IEEE/CVF International Conference on Computer Vision (ICCV); 2023 Oct 1--6; Paris, France. Piscataway, NJ, USA: IEEE; 2023. p.~4146--58. [\href{https://doi.org/10.1109/iccv51070.2023.00385}{CrossRef}]
+\bibitem{zhang2024texpainter}
+Zhang H, Pan Z, Zhang C, Zhu L, Gao X. TexPainter: generative mesh texturing with multi-view consistency. In: Proceedings of the ACM SIGGRAPH 2024 Conference Papers; 2024 Jul 28--Aug 1; Denver, CO, USA. New York, NY, USA: ACM; 2024. p.~1--11. [\href{https://doi.org/10.1145/3641519.3657494}{CrossRef}]
+\bibitem{cheng2025mvpaint}
+Cheng W, Mu J, Zeng X, Chen X, Pang A, Zhang C, et al. MVPaint: synchronized multi-view diffusion for painting anything 3D. In: Proceedings of the 2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); 2025 Jun 10--17; Nashville, TN, USA. Piscataway, NJ, USA: IEEE; 2025. p.~585--94. [\href{https://doi.org/10.1109/cvpr52734.2025.00063}{CrossRef}]
+\bibitem{song2021ddim}
+Song J, Meng C, Ermon S. Denoising diffusion implicit models. In: Proceedings of the Ninth International Conference on Learning Representations (ICLR); 2021 May 3--7; Virtual [cited 2026 Dec 30]. Available from: \url{https://iclr.cc/virtual/2021/poster/2804}.
+\bibitem{perez2003poisson}
+Pérez P, Gangnet M, Blake A. Poisson image editing. ACM Trans Graph. 2003;22(3):313--8. [\href{https://doi.org/10.1145/882262.882269}{CrossRef}]
+\bibitem{burt1983spline}
+Burt PJ, Adelson EH. A multiresolution spline with application to image mosaics. ACM Trans Graph. 1983;2(4):217--36. [\href{https://doi.org/10.1145/245.247}{CrossRef}]
+\bibitem{meng2022sdedit}
+Meng C, He Y, Song Y, Song J, Wu J, Zhu JY, et al. SDEdit: guided image synthesis and editing with stochastic differential equations. In: Proceedings of the Tenth International Conference on Learning Representations (ICLR); 2022 Apr 25--29; Virtual [cited 2026 Dec 30]. Available from: \url{https://iclr.cc/virtual/2022/poster/6268}.
+\bibitem{eci_isocoated_v2}
+European Color Initiative. ISOcoated\_v2\_eci.icc: offset printing profile for coated paper [Internet]. 2007 [cited 2026 Dec 30]. Available from: \url{https://eci.org/}.
+\bibitem{sharma2005ciede2000}
+Sharma G, Wu W, Dalal EN. The CIEDE2000 color-difference formula: implementation notes, supplementary test data, and mathematical observations. Color Res Appl. 2005;30(1):21--30. [\href{https://doi.org/10.1002/col.20070}{CrossRef}]
+\bibitem{zhang2018lpips}
+Zhang R, Isola P, Efros AA, Shechtman E, Wang O. The unreasonable effectiveness of deep features as a perceptual metric. In: Proceedings of the 2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR); 2018 Jun 18--23; Salt Lake City, UT, USA. Piscataway, NJ, USA: IEEE; 2018. p.~586--95. [\href{https://doi.org/10.1109/cvpr.2018.00068}{CrossRef}]
+\bibitem{wilcoxon1945individual}
+Wilcoxon F. Individual comparisons by ranking methods. Biom Bull. 1945;1(6):80--3. [\href{https://doi.org/10.2307/3001968}{CrossRef}]
+\bibitem{holm1979simple}
+Holm S. A simple sequentially rejective multiple test procedure. Scand J Stat. 1979;6(2):65--70.
+\bibitem{efron1987bca}
+Efron B. Better bootstrap confidence intervals. J Am Stat Assoc. 1987;82(397):171--85. [\href{https://doi.org/10.1080/01621459.1987.10478410}{CrossRef}]
+\bibitem{hessel2021clipscore}
+Hessel J, Holtzman A, Forbes M, Le Bras R, Choi Y. CLIPScore: a reference-free evaluation metric for image captioning. In: Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing (EMNLP); 2021 Nov 7--11; Online and Punta Cana, Dominican Republic. Stroudsburg, PA, USA: Association for Computational Linguistics; 2021. p.~7514--28. [\href{https://doi.org/10.18653/v1/2021.emnlp-main.595}{CrossRef}]
+\bibitem{zhao2026dielinediff}
+Zhao T, Liang Z. DieLineDiff: benchmark data and reproduction code for print-constrained diffusion for seam and bleed continuity in foldable packaging [Dataset]. Zenodo; 2026. \href{https://doi.org/10.5281/zenodo.25077557}{doi:10.5281/zenodo.25077557}.
+\end{thebibliography}
+%% END REFERENCES
+
 \end{document}
