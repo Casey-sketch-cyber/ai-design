@@ -116,6 +116,7 @@ CLAIMS = [  # words in the paper -> is it true?
     # The carton and the method
     ("carton of 70 mm × 45 mm × 160 mm", (BoxSpec().length, BoxSpec().width, BoxSpec().height) == (70, 45, 160)),
     ("the panels meet along 12 edges", len(JOINTS) == 12),
+    ("continue across all 12 edges", len(JOINTS) == 12),
     ("At five of them, the folds, the two panels already touch on the sheet", len(TOUCHING) == 5),
     ("At the other seven, the seams, they lie apart", len(JOINTS) - len(TOUCHING) == 7),
     ("The other six join the caps to the side panels", sum({"T", "Btm"} & {a["face"], b["face"]} != set() for a, b in JOINTS if (a, b) not in TOUCHING) == 6),

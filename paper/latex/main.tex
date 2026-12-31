@@ -63,7 +63,7 @@ Neither answer holds up once the box is folded (\fig{fig:1}C). The flat sheet lo
 \label{fig:1}
 \end{figure}
 
-Why does this happen? Imagine the generator at work on the last panel. Near the right edge, it sees its own artwork on the left and blank cardboard on the right. On the finished box, another panel will stand there, but nothing tells the generator so. It therefore draws something plausible that ends at the edge. At the other end of the sheet, it draws the first panel in the same way. Each edge is fine by itself. Only together are they wrong.
+The reason becomes clear if we watch the generator at work on the last panel. Near the right edge, it sees its own artwork on the left and blank cardboard on the right. On the finished box, another panel will stand there, but nothing tells the generator so. It therefore draws something plausible that ends at the edge. At the other end of the sheet, it draws the first panel in the same way. Each edge is fine by itself. Only together are they wrong.
 
 This turns the question around. Instead of asking for a better picture of the sheet, we ask in which order the panels must be drawn so that every edge sees its future neighbor. The carton itself gives the answer: in the order in which it folds. On the box, the four side panels form a ring. Our method, DieLineDiff, therefore draws them as a closed ring, in which the last panel is followed by the first. The top and the bottom close this ring, so they are drawn afterwards, directly against the finished side panels. The area beyond the cut lines stays open for the bleed. The image model is ready-made and remains unchanged, so no training is needed.
 
@@ -96,7 +96,7 @@ TEXTure and Text2Tex paint a 3D model view by view \cite{richardson2023texture,c
 
 We use a standard reverse-tuck carton of 70~mm $\times$ 45~mm $\times$ 160~mm (\fig{fig:1}A). Its flat outline is called the die-line. It holds six printed panels: left, front, right and back in a row, the top above the front, and the bottom below the back. We call the top and the bottom the \emph{caps}. On the folded box, the panels meet along 12 edges. At five of them, the \emph{folds}, the two panels already touch on the sheet. At the other seven, the \emph{seams}, they lie apart. One of them, the wraparound seam, joins the back to the left side. The other six join the caps to the side panels.
 
-What do we ask of the artwork? Let $x$ be the picture on the sheet, and let $x_p^e$ be the strip of panel $p$ along edge $e$. We cut out the strip $x_q^e$ of the neighboring panel $q$ and put it where it will be on the box. We write $\pi_e$ for this move. The artwork continues over the whole box if
+The artwork has to continue across all 12 edges. To write this down, let $x$ be the picture on the sheet, and let $x_p^e$ be the strip of panel $p$ along edge $e$. We cut out the strip $x_q^e$ of the neighboring panel $q$ and put it where it will be on the box. We write $\pi_e$ for this move. The artwork continues over the whole box if
 \begin{equation}
 x_p^e \approx \pi_e\bigl(x_q^e\bigr) \quad \text{for every edge } e \text{ between two panels } p \text{ and } q.
 \label{eq:goal}
@@ -140,7 +140,7 @@ DieLineDiff keeps the model and changes its neighborhood (\fig{fig:2}, Algorithm
 
 \subsection{The Side Panels as a Closed Ring} \label{sect:ring}
 
-We place the left, front, right and back panels side by side on one canvas of 1280 $\times$ 1024~pixels. The two ends of this strip are the edges that will meet at the wraparound seam. How can the model know that they are neighbors? Much of its work is done by convolutions, which compute each value from the values around it. At the border of the canvas, some of these values are missing, and the model fills in zeros. We fill in the values from the opposite end instead. For a convolution that needs $p_l$ extra columns on the left and $p_r$ on the right of an input $X$ with $W$ columns, column $j$ of the extended input is
+We place the left, front, right and back panels side by side on one canvas of 1280 $\times$ 1024~pixels. The two ends of this strip are the edges that will meet at the wraparound seam. To the model, however, they lie far apart. Much of its work is done by convolutions, which compute each value from the values around it. At the border of the canvas, some of these values are missing, and the model fills in zeros. We fill in the values from the opposite end instead. For a convolution that needs $p_l$ extra columns on the left and $p_r$ on the right of an input $X$ with $W$ columns, column $j$ of the extended input is
 \begin{equation}
 X'_{j} = X_{(j-p_l) \bmod W}, \qquad j = 0, 1, \dots, W+p_l+p_r-1.
 \label{eq:ring}
@@ -258,7 +258,7 @@ Flat, one prompt, corrected & 6.63 & \underline{11.79} & \underline{13.40} & 0.4
 \label{fig:3}
 \end{figure}
 
-What do these numbers look like? \fig{fig:4} shows the corner where the back, the left side and the top meet, for three designs that were picked by a fixed rule. With the flat generator, hills, trees and colors stop at the corner, because another picture begins there. With DieLineDiff, the artwork turns the corner and continues onto the top. It is not perfect: in \fig{fig:4}A, one band of color still ends at the corner.
+The difference is easy to see on the folded box. \fig{fig:4} shows the corner where the back, the left side and the top meet, for three designs that were picked by a fixed rule. With the flat generator, hills, trees and colors stop at the corner, because another picture begins there. With DieLineDiff, the artwork turns the corner and continues onto the top. It is not perfect: in \fig{fig:4}A, one band of color still ends at the corner.
 
 \begin{figure}[!htb]
 \centering
@@ -273,7 +273,7 @@ The bleed fills up as well (\fig{fig:3}B). DieLineDiff fills about half of it, a
 
 \subsection{Each Seam Depends on Its Own Neighbor} \label{sect:cause}
 
-Why do the seams close? We claim that a seam fits if the generator sees the neighbor while it draws the edge. If this is right, taking away one neighbor must break the seam that depends on it, and no other. We test this inside DieLineDiff, with the same prompts and noise (\fig{fig:5}).
+We claim that a seam fits if the generator sees the neighbor while it draws the edge. If this is right, taking away one neighbor must break the seam that depends on it, and no other. We test this inside DieLineDiff, with the same prompts and noise (\fig{fig:5}).
 
 \begin{figure}[!htb]
 \centering
@@ -286,13 +286,13 @@ First, we leave the ring open, so that its two ends see zeros instead of each ot
 
 The bleed follows the same rule (\fig{fig:5}G). When the area beyond the cut lines is kept blank during drawing, the bleed fill drops from one half to less than one third, and the cap seams suffer as well. Leaving the ring open also costs bleed. The bleed at the free end of the ring shows the panel from the other side of the seam, and this panel no longer fits. The model, the prompts and the noise are the same in all these runs. What decides is whether an edge sees its future neighbor, and a gap of 3~mm is enough to lose it.
 
-Must the neighbor belong to the same picture, or can two pictures be averaged where they meet? An earlier version of our method drew the carton in overlapping windows that were folded across the seams, and averaged the results as MultiDiffusion does \cite{bartal2023multidiffusion}. Its seams break even more than those of the flat generator (6.52 against 4.93), and it takes 92~s per carton. The likely reason is that each window follows its own picture, and an average of two pictures fits neither. A neighbor helps when it is part of the same picture, as in the ring, or when it is finished, as for the caps.
+Averaging two pictures where they meet does not close a seam. An earlier version of our method drew the carton in overlapping windows that were folded across the seams, and averaged the results as MultiDiffusion does \cite{bartal2023multidiffusion}. Its seams break even more than those of the flat generator (6.52 against 4.93), and it takes 92~s per carton. The likely reason is that each window follows its own picture, and an average of two pictures fits neither. A neighbor helps when it is part of the same picture, as in the ring, or when it is finished, as for the caps.
 
 Finally, the two steps that keep the caps from fading do their job. With both, the caps have as much fine detail as the side panels. Without the detail in the start picture, less than one fifth is left, and without Eq.~(\ref{eq:detail}) about 70\%.
 
 \subsection{New Products and a Price at the Folds} \label{sect:new}
 
-Does the gain carry over to products that we had not looked at? On the ten new product categories, DieLineDiff keeps its smooth seams and its bleed fill (\tabref{tab:1}, lower block). The flat generator finds the dark, contrasting artwork harder. With the same prompts, it now breaks the seams almost four times as strongly as our method and fills only one tenth of the bleed.
+The gain carries over to products that we had not looked at. On the ten new product categories, DieLineDiff keeps its smooth seams and its bleed fill (\tabref{tab:1}, lower block). The flat generator finds the dark, contrasting artwork harder. With the same prompts, it now breaks the seams almost four times as strongly as our method and fills only one tenth of the bleed.
 
 The gain has a price at the five folds, where the panels already touch on the sheet. Within 3~mm of the most affected fold of a box, the fine texture of DieLineDiff carries on average 45\% more energy than further inside the panel. For the flat generator, the value is 12\%, and we miss the limit of 34\% that we had fixed before the tests. On the dark new designs, the texture on the cap side of a fold also tends to fade. We therefore advise users to look at the folds before printing.
 
@@ -306,7 +306,7 @@ Two things were beyond our means. We did not print, cut and fold the cartons. A 
 
 \section{Conclusion} \label{sect:conclusion}
 
-How can a generator draw a sheet whose artwork still fits together after cutting and folding? It can do so by drawing the panels in the order in which they fold. DieLineDiff draws the side panels as one closed ring, draws the top and the bottom against the finished ring, and leaves the bleed open. For a standard tuck-end carton, this reduces the seam break by 63\% and raises the filled share of the bleed from one third to one half. It needs no training and takes less than one minute on a consumer graphics card. When one neighbor is taken away, the seam that depends on it breaks, and 3~mm of distance are enough. If the artwork is to line up on the folded box, let every panel see its future neighbor while it is being drawn.
+To draw a sheet whose artwork still fits together after cutting and folding, a generator should draw the panels in the order in which they fold. DieLineDiff draws the side panels as one closed ring, draws the top and the bottom against the finished ring, and leaves the bleed open. For a standard tuck-end carton, this reduces the seam break by 63\% and raises the filled share of the bleed from one third to one half. It needs no training and takes less than one minute on a consumer graphics card. When one neighbor is taken away, the seam that depends on it breaks, and 3~mm of distance are enough. If the artwork is to line up on the folded box, let every panel see its future neighbor while it is being drawn.
 
 \acknowledgments{During the preparation of this work the authors used GPT-6 in order to undertake the translation and polishing of part of the text. After using this tool, the authors have reviewed and edited the content as needed and take full responsibility for the content of the published article.}
 
