@@ -4,10 +4,15 @@
 
 ## 当前状态
 
-正文核对默认交付同一次编译的中英带图 PDF，见[双语构建说明](../paper/latex/README.md#作者核对稿)；中文 PDF 只在对话中交付，不公开。
-目标期刊为 *PLOS ONE*。五章正文只维护 [main.tex](../paper/latex/main.tex) 和 [references.bib](../paper/latex/references.bib)，编译及逐段核对结果见[说明](../paper/latex/README.md)。[图件](../paper/figures/README.md)与[补充表](../paper/supplement/README.md)已更新。
-2026-12-15 Claude 审查并合并 PR #63、#64、#68、#69、#70、#71、#72 和 paperwrite PR #1；#66、#67 随 #68 合入，#65 由 #70 取代后关闭。2026-12-16 按作者要求仅保留 GPT-6 声明，重新打包。文件见[投稿清单](../paper/submission/README.md)。
-[23 条页码](../paper/latex/reference-pages.md)已核实，S1 Data 已重建。Zenodo 已保存草稿，预留 DOI `10.5281/zenodo.25077557`，尚未发布。已核对 30/30 件，共 14,474,284,542 字节。待作者确认后发布。投稿信和归档说明见[审计](../paper/submission/PLOS-FORMAT-AUDIT.md)。
+拟投期刊为 *Symmetry*。[英文主稿](../paper/latex/main.tex)采用官方 MDPI ACS 模板，正文、公式、数据和作者指定的 GPT-6 声明均沿用 12 月 16 日定稿。
+[编译说明](../paper/latex/README.md)提供双语带图核对稿。中文 PDF 只在对话中交付，不公开。英文投稿文件见[清单](../paper/submission/README.md)。
+Zenodo 草稿保留 30/30 件和预留 DOI `10.5281/zenodo.25077557`。尚未向期刊提交或公开数据，提交前核对[作者确认项](../paper/submission/CHECKLIST.md)。
+
+### 2026-12-17 · Codex · Symmetry 模板迁移及投稿包
+
+- 从 12 月 16 日定稿迁移五章正文，核对 8 个图表标题、277 个表格单元格、16 个公式和 55 条参考文献。更新投稿信及附件编号。
+- 中英文均为 18 页，图、表、公式的页码全部对齐。在空目录关闭 shell escape 重编译英文源码包，18 页文本及渲染像素全部一致。
+- 本地投稿包共 12 件，补充表 2,508 个数字未变。中文核对稿、旧稿和过程文件不入包。保留原摘要并记录期刊建议字数和工作簿打印设置差异。
 
 ## 待办
 

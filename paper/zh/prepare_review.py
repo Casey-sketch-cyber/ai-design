@@ -6,16 +6,15 @@ import re
 import subprocess
 
 HERE = Path(__file__).resolve().parent
-# Anchors are headings, floats or the last equation on the preceding English page.
-# The Chinese copy can use different line spacing while preserving the same page turns.
+# Each anchor starts a page at a heading, equation, table or figure.
 PAGE = {
-    "1.": (11.5, 18), "fig2": (11.5, 17), "2.2": (11.5, 17),
-    "after1": (11.5, 16), "3.4.2": (11, 14.2), "after10": (11.5, 17),
-    "4.1.2": (11, 15.5), "after16": (12.5, 20), "fig3": (11.5, 17),
-    "table1": (12, 19), "fig4": (12, 19), "4.3": (12, 18),
-    "table2": (10.5, 14), "5.": (11.5, 17),
+    "fig1": (13.2, 21), "fig2": (12, 18), "2.2": (12, 18),
+    "before1": (12.5, 20), "3.4": (11.8, 17.5), "before9": (11.5, 16),
+    "4.": (12.2, 19), "before14": (11.4, 16.8), "analysis": (11, 15),
+    "fig3": (12.5, 20), "fig4": (11.5, 17), "4.3": (12, 18),
+    "table2": (11.3, 17), "table3": (11, 15), "作者贡献": (11, 15),
 }
-FIG_HEIGHT = {1: .35, 2: .39, 3: .8, 4: .59, 5: .68}
+FIG_HEIGHT = {1: .43, 2: .39, 3: .70, 4: .645, 5: .66}
 
 
 def page(key):
@@ -81,7 +80,7 @@ def check_tables(english, chinese):
 def table(rows, number, tex):
     cols = "lllrrrcc" if number == 2 else "l" + "r" * (len(rows[0])-1)
     out = [r"\begingroup\setlength{\tabcolsep}{4pt}",
-           r"\renewcommand{\arraystretch}{" + ("1.65" if number == 1 else "1.35") + "}",
+           r"\renewcommand{\arraystretch}{" + ("1.36" if number == 1 else "1.35") + "}",
            r"\resizebox{\linewidth}{!}{\begin{tabular}{@{}" + cols + r"@{}}\toprule"]
     for i, row in enumerate(rows):
         if len(row) != len(cols):
@@ -98,28 +97,63 @@ def table(rows, number, tex):
 
 def bibliography(bbl):
     chunks = bbl.split(r"\bibitem")
-    out = [r"\pdfbookmark[0]{参考文献}{refs}\begingroup\reviewsize{10.5}{13}\raggedright",
-           chunks[0], r"\setlength{\itemsep}{5pt}"]
+    out = [r"\pdfbookmark[0]{参考文献}{refs}\begingroup\reviewsize{8.8}{10.4}\raggedright",
+           chunks[0], r"\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}"]
     for n, item in enumerate(chunks[1:], 1):
-        if n in (7, 21, 37, 52):
+        if n in (13, 38):
             out.append(r"\clearpage")
         out.append(r"\bibitem" + item)
     out.append(r"\endgroup\bigskip\reviewsize{12}{19}")
     return "\n".join(out)
 
 
+def format_review(md):
+    """Apply the journal headings to the existing private review translation at build time."""
+    md = re.sub(r"短题名：.*?\n\n", "", md)
+    keywords = "**关键词**　折叠包装、扩散模型、刀版、接缝连续性、印刷出血、循环填充、图像外扩"
+    md = md.replace("## 1. 引言", keywords + "\n\n## 1. 引言")
+    main, tail = md.split("## 数据可用性")
+    statements, si = tail.split("## 补充信息")
+    statements = statements.split("## 参考文献")[0]
+    md = main + "## 补充材料" + si + """
+## 作者贡献
+
+研究构思由 Z.L. 负责，方法设计由 T.Z. 和 Z.L. 共同完成，初稿撰写、审阅与修订由 T.Z. 负责。全体作者均已阅读并同意论文的发表版本。
+
+## 经费来源
+
+本研究未获得外部资助。
+
+## 伦理审查声明
+
+不适用。
+
+## 知情同意声明
+
+不适用。
+
+## 数据可用性""" + statements + """## 利益冲突
+
+作者声明不存在利益冲突。
+
+## 参考文献
+"""
+    return re.sub(r"\b(S[1-4]) (Text|Fig|Table|Data)\b",
+                  lambda m: ("Figure" if m[2] == "Fig" else m[2]) + " " + m[1], md)
+
+
 def prepare(work):
     md = (HERE / "manuscript-zh.md").read_text(encoding="utf-8")
+    md = format_review(md)
     english = (HERE.parent / "latex/main.tex").read_text(encoding="utf-8")
-    bbl = (work / "main.bbl").read_text(encoding="utf-8")
+    bbl = (work / "references.tex").read_text(encoding="utf-8")
     keys = re.findall(r"\\bibitem\{([^}]+)\}", bbl)
     equations = re.findall(r"\\begin\{equation\}.*?\\end\{equation\}", english, re.S)
     # The English BibTeX run and figure files are shared by both PDFs.
-    md = re.sub(r"## 参考文献.*?## 补充信息", "## 参考文献\n\n## 补充信息", md, flags=re.S)
     md = re.sub(r"^> 图件链接：.*$", "", md, flags=re.M)
     figures = {int(n): cap for n, cap in re.findall(r"^【图 (\d+)：(.*)】$", md, re.M)}
     md = re.sub(r"^【图 \d+：.*】$", "", md, flags=re.M)
-    md = re.sub(r"^【(S\d+ Fig)：(.*)】$", r"**\1.** \2", md, flags=re.M)
+    md = re.sub(r"^【(Figure S\d+)：(.*)】$", r"**\1.** \2", md, flags=re.M)
     blocks = re.split(r"\n\s*\n", md.strip())
     fields, tables = [], {}
     for block in blocks:
@@ -135,17 +169,19 @@ def prepare(work):
         elif not block.startswith(("#", "$$")):
             fields.append(block)
     tex = inlines(fields + list(figures.values()), keys, english)
-    title, short, name, *affiliations = blocks[:7]
+    title, name, *affiliations = blocks[:6]
     out = [r"\vspace*{12pt}{\sffamily\bfseries\reviewsize{20}{29}" +
            title.removeprefix("# ").replace("：", r"\\", 1) + r"\par}",
-           r"{\color{muted}\reviewsize{11}{16}" + tex[short] + r"\par}\bigskip",
            r"{\reviewsize{14}{19}" + tex[name] + r"\par}\smallskip",
            r"{\reviewsize{11.5}{17}" + r"\\{}".join(tex[a] for a in affiliations) + r"\par}",
-           r"\bigskip\reviewsize{13.5}{22}"]
+           r"\bigskip\reviewsize{11.5}{17}"]
     eq = num = 0
-    for i, block in enumerate(blocks[7:]):
+    for i, block in enumerate(blocks[6:]):
         if block == "## 参考文献":
             out.append(bibliography(bbl))
+        elif block in ("## 作者贡献", "## 经费来源", "## 伦理审查声明", "## 知情同意声明", "## 数据可用性", "## 致谢", "## 利益冲突"):
+            text = block.removeprefix("## ")
+            out.extend([page(text), rf"\pdfbookmark[0]{{{text}}}{{section.{i}}}\textbf{{{text}}}\quad%"])
         elif block.startswith("#"):
             prefix, text = block.split(" ", 1)
             depth = len(prefix)-2
@@ -157,7 +193,7 @@ def prepare(work):
             body = formula.split(r"\begin{equation}")[1].split(r"\label")[0]
             if "".join(block[2:-2].split()) != "".join(body.split()) + rf"\qquad({eq})":
                 raise ValueError(f"Equation {eq} differs from main.tex")
-            out.extend([formula, page(f"after{eq}")])
+            out.extend([page(f"before{eq}"), formula])
         elif block.startswith("1. "):
             out.append(r"\begin{enumerate}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}")
             out.extend(r"\item " + tex[s.split(". ", 1)[1]] for s in block.splitlines())
@@ -172,16 +208,15 @@ def prepare(work):
             out.append(table(tables[block], num, tex))
         elif block.startswith("*注*"):
             out.append(r"{\reviewsize{9.5}{12.5}" + tex[block] + r"\par}\medskip")
+            if num == 1:
+                out.extend([page("fig3"), rf"\illustration{{3}}{{{FIG_HEIGHT[3]}}}{{{tex[figures.pop(3)]}}}"])
         else:
+            if block.startswith("分析单位是简报"):
+                out.append(page("analysis"))
             out.append(tex[block] + r"\par")
             for n in list(figures):
-                if f"**图 {n}**" in block:
-                    out.append(page(f"fig{n}"))
-                    if n == 3:
-                        out.append(r"\vspace*{\fill}")
-                    out.append(rf"\illustration{{{n}}}{{{FIG_HEIGHT[n]}}}{{{tex[figures.pop(n)]}}}")
-                    if n == 3:
-                        out.append(r"\vfill")
+                if n != 3 and f"**图 {n}**" in block:
+                    out.extend([page(f"fig{n}"), rf"\illustration{{{n}}}{{{FIG_HEIGHT[n]}}}{{{tex[figures.pop(n)]}}}"])
     if figures or eq != len(equations) or num != len(tables):
         raise ValueError("Unplaced figure, equation or table in the Chinese manuscript.")
     template = (HERE / "review-template.tex").read_text(encoding="utf-8")
@@ -195,7 +230,7 @@ def check(work):
         aux = (work / (stem + ".aux")).read_text(encoding="utf-8")
         return dict(re.findall(r"\\newlabel\{(eq:[^}]+|fig\d+|table\d+|LastPage|endpage)\}"
                                r"\{\{[^{}]*\}\{(\d+)\}", aux))
-    en, zh = locations("main-reading"), locations("main-reading-zh")
+    en, zh = locations("main"), locations("main-reading-zh")
     zh["LastPage"] = zh.pop("endpage")
     if en != zh:
         diff = [(k, en.get(k), zh.get(k)) for k in sorted(en.keys() | zh.keys()) if en.get(k) != zh.get(k)]

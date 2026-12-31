@@ -1,124 +1,34 @@
-% PLOS template 3.8 (April 2026). The unmodified source is plos_latex_template.tex.
-\documentclass[10pt,letterpaper]{article}
-\usepackage[top=0.85in,left=2.75in,footskip=0.75in]{geometry}
+% Symmetry | MDPI ACS template, submission mode
+\documentclass[symmetry,article,submit,moreauthors]{Definitions/mdpi}
+\usepackage{xurl}
+\setlength{\headheight}{20pt}
+\addtolength{\topmargin}{-8pt}
+\setlength{\emergencystretch}{1.5em}
 
-% amsmath and amssymb packages, useful for mathematical formulas and symbols
-\usepackage{amsmath,amssymb}
-
-% Use adjustwidth environment to exceed column width (see example table in text)
-\usepackage{changepage}
-
-% textcomp package and marvosym package for additional characters
-\usepackage{textcomp,marvosym}
-
-% cite package, to clean up citations in the main text. Do not remove.
-\usepackage{cite}
-
-% Use nameref to cite supporting information files (see Supporting Information section for more info)
-\usepackage{nameref,hyperref}
-
-% line numbers
-\usepackage[right]{lineno}
-
-% ligatures disabled
-\usepackage[nopatch=eqnum]{microtype}
-\DisableLigatures[f]{encoding = *, family = * }
-
-% color can be used to apply background shading to table cells only
-\usepackage[table]{xcolor}
-
-% array package and thick rules for tables
-\usepackage{array}
-
-% create "+" rule type for thick vertical lines
-\newcolumntype{+}{!{\vrule width 2pt}}
-
-% create \thickcline for thick horizontal lines of variable length
-\newlength\savedwidth
-\newcommand\thickcline[1]{%
-  \noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
-  \cline{#1}%
-  \noalign{\vskip\arrayrulewidth}%
-  \noalign{\global\arrayrulewidth\savedwidth}%
-}
-
-% \thickhline command for thick horizontal lines that span the table
-\newcommand\thickhline{\noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
-\hline
-\noalign{\global\arrayrulewidth\savedwidth}}
-
-% Remove comment for double spacing
-%\usepackage{setspace}
-%\doublespacing
-
-% Text layout
-\raggedright
-\setlength{\parindent}{0.5cm}
-\textwidth 5.25in
-\textheight 8.75in
-
-% Bold the 'Figure #' in the caption and separate it from the title/caption with a period
-% Captions will be left justified
-\usepackage[aboveskip=1pt,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=off]{caption}
-\renewcommand{\figurename}{Fig}
-
-% Please use the included `plos2025.bst` as your BibTeX style
-\bibliographystyle{plos2025}
-
-% Remove brackets from numbering in List of References
+\firstpage{1}
 \makeatletter
-\renewcommand{\@biblabel}[1]{\quad#1.}
+\setcounter{page}{\@firstpage}
 \makeatother
+\MSidnumber{0}
+\pubvolume{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{}
+\datedecision{ }
+\dateaccepted{}
+\datepublished{}
 
-% Header and Footer with logo
-\usepackage{lastpage,fancyhdr,graphicx}
-\usepackage{epstopdf}
-%\pagestyle{myheadings}
-\pagestyle{fancy}
-\fancyhf{}
-%\setlength{\headheight}{27.023pt}
-\rfoot{\thepage/\pageref{LastPage}}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrule}{\hrule height 2pt \vspace{2mm}}
-\fancyheadoffset[L]{2.25in}
-\fancyfootoffset[L]{2.25in}
-\lfoot{\today}
+\Title{DieLineDiff: Print-constrained diffusion for seam and bleed continuity in foldable packaging}
+\Author{Tianhua Zhao \authormark{1} and Zhantu Liang \authormark{2,3,*}}
+\AuthorNames{Tianhua Zhao and Zhantu Liang}
+\address{%
+\affiliation{1}{College of Arts and Media, Shenyang Institute of Technology, Fushun 113122, China}
+\affiliation{2}{Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences, Shenzhen 518055, China}
+\affiliation{3}{Institute of Ultrasonic Technology, Shenzhen Polytechnic University, Shenzhen 518055, China}}
+\corres{Correspondence: liangzhantu@szpu.edu.cn}
 
-%% Include all user-defined macros below
-
-\newcommand{\lorem}{\textbf{LOREM}}
-\newcommand{\ipsum}{\textbf{IPSUM}}
-
-%% END MACROS SECTION
-
-\usepackage{float}
-\hypersetup{hidelinks}
-
-\begin{document}
-\vspace*{0.2in}
-\begin{flushleft}
-{\Large\textbf{DieLineDiff: Print-constrained diffusion for seam and bleed continuity in foldable packaging}\par}
-\smallskip
-Short title: DieLineDiff: Seam and bleed continuity in foldable packaging
-
-\bigskip
-Tianhua Zhao\textsuperscript{1}, Zhantu Liang\textsuperscript{2,3,*}
-
-\smallskip
-\textsuperscript{1} College of Arts and Media, Shenyang Institute of Technology, Fushun 113122, China
-
-\textsuperscript{2} Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences, Shenzhen 518055, China
-
-\textsuperscript{3} Institute of Ultrasonic Technology, Shenzhen Polytechnic University, Shenzhen 518055, China
-
-\smallskip
-* Corresponding author. E-mail: liangzhantu@szpu.edu.cn
-
-\end{flushleft}
-
-\section*{Abstract}
-
-Folding cartons are printed as flat die-lines: six panels whose artwork must continue across the seams formed after folding and extend into a 3 mm print bleed.
+\abstract{Folding cartons are printed as flat die-lines: six panels whose artwork must continue across the seams formed after folding and extend into a 3 mm print bleed.
 Planar diffusion models treat the die-line as an ordinary image, so the artwork breaks at seams whose two sides lie apart on the flat sheet and stops short of the bleed.
 Multi-view 3D texturing respects 3D adjacency but leaves most of the flat bleed unfilled and takes about twice as long.
 We present DieLineDiff, a training-free method built on frozen Stable Diffusion XL that generates artwork directly in die-line coordinates while following the folding topology.
@@ -126,12 +36,12 @@ It first generates the four side panels as one continuous ring with circular pad
 It then inpaints the top and bottom panels against the frozen ring, using a texture-preserving initialization and guidance, and pulls colors toward the printable CMYK gamut.
 On 40 held-out agricultural packaging briefs, DieLineDiff lowers the seam discontinuity ratio over the seven non-native seams from 4.93 to 1.84 against a planar baseline given identical prompts and raises print-bleed fill from 33.1\% to 52.0\%.
 It outperforms six planar and multi-view baselines on all primary seam and bleed metrics and generates a box in 55 s on one consumer GPU.
-Thirteen single-factor ablations show that circular padding, frozen-ring cap generation and open bleed buffers account for most of these gains.
+Thirteen single-factor ablations show that circular padding, frozen-ring cap generation and open bleed buffers account for most of these gains.}
+\keyword{foldable packaging; diffusion models; die-line; seam continuity; print bleed; circular padding; image outpainting}
 
-\clearpage
-\newgeometry{top=0.85in,left=1in,right=1in,footskip=0.75in}
-\linenumbers
-\section*{1. Introduction}
+\begin{document}
+
+\section{Introduction}
 
 Folding cartons such as reverse-tuck-end (RTE) boxes are the standard primary packaging for retail food, including rural agricultural products, and their graphics strongly shape how buyers recognize and choose a product \cite{silayoi2007importance,rundh2009packaging}.
 Generative artificial intelligence (AI) is increasingly used to draft such packaging \cite{gao2025tea,liu2026biscuit,zhao2026kumis}.
@@ -139,7 +49,7 @@ Printing, however, needs more than an attractive mockup.
 The press prints a flat die-line: six panels laid out on one sheet, a 3 mm print bleed beyond the cut lines, a white glue flap, plain tuck and dust flaps, and colors inside the cyan–magenta–yellow–key (CMYK) gamut of offset printing.
 Once the sheet is folded, panels that lie far apart on it meet along seams, and the artwork must continue across them.
 
-Current generators fail at exactly these points (\textbf{Fig~\ref{fig1}}).
+Current generators fail at exactly these points (Figure~\ref{fig1}).
 Text-to-image diffusion models such as Stable Diffusion XL (SDXL) \cite{rombach2022ldm,podell2024sdxl} treat the die-line as a flat image.
 They keep neighboring panels consistent, but a seam whose two sides lie apart on the sheet is never seen as one edge, so the artwork breaks there.
 This affects the wraparound seam that closes the four-panel sleeve and the six seams around the top and bottom caps.
@@ -149,11 +59,14 @@ Multi-view 3D texturing \cite{zeng2024paint3d,liu2024syncmvd} respects 3D adjace
 The root cause is the same in each case: the coordinates in which the image is generated do not follow the folding topology of the carton.
 
 \begin{figure}[H]
-\caption{\textbf{Die-line topology and the failures DieLineDiff addresses.} Left: reverse-tuck-end die-line with the seven non-native seams (orange), the five native folds (dashed) and the 3 mm print bleed (light blue). Center: folded rendering of a DieLineDiff output for held-out brief E01-012 (seed 42). Right: crops of the L–B wraparound seam (left column) and the bleed edge (right column) from the same brief for the prompt-matched planar baseline B2-regional-M (top), the 3D texturing method Paint3D (middle) and DieLineDiff (bottom); ticks and crosses mark whether the seam and bleed are continuous.}
-\label{fig1}
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{Fig1.png}
+\end{adjustwidth}
+\caption{Die-line topology and the failures DieLineDiff addresses. Left: reverse-tuck-end die-line with the seven non-native seams (orange), the five native folds (dashed) and the 3 mm print bleed (light blue). Center: folded rendering of a DieLineDiff output for held-out brief E01-012 (seed 42). Right: crops of the L–B wraparound seam (left column) and the bleed edge (right column) from the same brief for the prompt-matched planar baseline B2-regional-M (top), the 3D texturing method Paint3D (middle) and DieLineDiff (bottom); ticks and crosses mark whether the seam and bleed are continuous.\label{fig1}}
 \end{figure}
 
-We present \textbf{DieLineDiff}, a training-free method on frozen SDXL that generates the die-line in print coordinates while following the folding topology (\textbf{Fig~\ref{fig2}}).
+We present \textbf{DieLineDiff}, a training-free method on frozen SDXL that generates the die-line in print coordinates while following the folding topology (Figure~\ref{fig2}).
 Our key idea is to generate the carton in the order in which its panels connect.
 Stage 1 generates the four side panels as one ring and replaces the zero padding of every convolution with horizontal circular padding, so the wraparound seam is generated like any interior region.
 The ring canvas extends past the cut lines, so the artwork continues into the bleed.
@@ -161,8 +74,11 @@ Stage 2 keeps the ring fixed and inpaints each cap directly against strips copie
 A harmonic-plus-high-pass initialization and a texture guidance term keep the caps as detailed as the sides, and a late projection pulls colors into the printable gamut.
 
 \begin{figure}[H]
-\caption{\textbf{Overview of DieLineDiff.} All models are frozen (snowflake icons). A structured brief provides per-face prompts for F, L/R and B. Stage 1 generates the four side panels as one ring with horizontal circular padding (blue arrow), per-face regional cross-attention and open bleed buffers (light blue). Stage 2 keeps the ring fixed (padlock icons) and inpaints each cap at \(2\times\) resolution directly against strips copied from the ring, using harmonic-plus-high-pass initialization, the margin-sparsity gate and cap texture uplift; the dashed rectangle marks the 3.0 mm band beside the creases that the uplift leaves unchanged. The results are assembled into the flat die-line, with late CMYK projection during denoising and a shared prepress step (preflight) at export.}
-\label{fig2}
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth,height=.47\textheight,keepaspectratio]{Fig2.png}
+\end{adjustwidth}
+\caption{Overview of DieLineDiff. All models are frozen (snowflake icons). A structured brief provides per-face prompts for F, L/R and B. Stage 1 generates the four side panels as one ring with horizontal circular padding (blue arrow), per-face regional cross-attention and open bleed buffers (light blue). Stage 2 keeps the ring fixed (padlock icons) and inpaints each cap at \(2\times\) resolution directly against strips copied from the ring, using harmonic-plus-high-pass initialization, the margin-sparsity gate and cap texture uplift; the dashed rectangle marks the 3.0 mm band beside the creases that the uplift leaves unchanged. The results are assembled into the flat die-line, with late CMYK projection during denoising and a shared prepress step (preflight) at export.\label{fig2}}
 \end{figure}
 
 On 40 held-out agricultural packaging briefs, DieLineDiff lowers the seam discontinuity ratio over the seven non-native seams from 4.93 to 1.84 against a planar baseline given identical prompts, and raises print-bleed fill from 33.1\% to 52.0\%, in 54.7 s per box on one consumer graphics processing unit (GPU).
@@ -174,9 +90,9 @@ Our contributions are:
 \item \textbf{A component analysis} with 13 single-factor ablations, which shows that circular padding, frozen-ring cap generation and open bleed buffers drive the gains, while StyleAligned and SEGA guidance do not help (Section 4.3).
 \end{enumerate}
 
-\section*{2. Related work}
+\section{Related work}
 
-\subsection*{2.1 Generative design for packaging and graphics}
+\subsection{Generative design for packaging and graphics}
 
 Recent studies apply text-to-image models to packaging ideation for regional products such as tea \cite{gao2025tea}, biscuits \cite{liu2026biscuit}, clay-sculpture crafts \cite{song2025stingray} and kumis \cite{zhao2026kumis}, and model how packaging graphics draw consumer attention \cite{wu2025fuzzy}.
 Graphic-design systems generate poster layouts \cite{hsu2023posterlayout}, render multilingual text in images \cite{tuo2024anytext,tuo2024anytext2,gao2025postermaker} and produce transparent layers \cite{zhang2024layerdiffusion}.
@@ -184,7 +100,7 @@ These systems build on latent diffusion \cite{rombach2022ldm,podell2024sdxl} and
 A two-level assessment of AI-generated urban designs found that outputs that look right often break the underlying spatial rules \cite{jung2026twolevel}, and packaging shows the same gap between a convincing mockup and a printable die-line.
 DieLineDiff instead generates the print die-line itself and makes folding topology and bleed part of the generation problem.
 
-\subsection*{2.2 Region-controlled and seamless diffusion}
+\subsection{Region-controlled and seamless diffusion}
 
 Multi-region samplers place several prompts on one canvas.
 MultiDiffusion fuses overlapping denoising paths \cite{bartal2023multidiffusion}, Mixture of Diffusers blends regional diffusion processes \cite{jimenez2023mixture}, and DenseDiffusion modulates attention by region \cite{kim2023densediffusion}.
@@ -194,7 +110,7 @@ These methods assume a homogeneous scene or a periodic texture.
 A carton instead combines a four-panel sleeve with two orthogonal caps, each with its own content, plus an exterior bleed.
 DieLineDiff applies circular continuity only to the sleeve and generates the caps by conditioned inpainting against it.
 
-\subsection*{2.3 Inpainting and training-free guidance}
+\subsection{Inpainting and training-free guidance}
 
 Diffusion inpainting fills a masked region so that it agrees with its surroundings, either by resampling the known region during denoising \cite{lugmayr2022repaint} or by blending in latent space \cite{avrahami2023blended}.
 SDEdit starts denoising from a noised guide image and so trades faithfulness to the guide against realism \cite{meng2022sdedit}.
@@ -203,7 +119,7 @@ Training-free guidance can also steer generation at inference time, for example 
 Our cap stage combines these ideas: a harmonic-plus-high-pass guide image initializes SDEdit inpainting, and a guidance term on texture statistics keeps each cap as detailed as the ring.
 We test StyleAligned and SEGA as candidate additions in our ablations.
 
-\subsection*{2.4 Text-guided 3D texturing and evaluation}
+\subsection{Text-guided 3D texturing and evaluation}
 
 Mesh texturing methods paint a 3D surface from rendered views.
 TEXTure and Text2Tex inpaint the texture view by view \cite{richardson2023texture,chen2023text2tex}, TexFusion aggregates views during denoising \cite{cao2023texfusion}, Paint3D generates lighting-less texture maps \cite{zeng2024paint3d}, and SyncMVD, TexPainter and MVPaint enforce consistency across views during generation \cite{liu2024syncmvd,zhang2024texpainter,cheng2025mvpaint}.
@@ -211,11 +127,11 @@ On a carton mesh these methods respect 3D adjacency by construction, but they te
 Common image metrics such as Learned Perceptual Image Patch Similarity (LPIPS), CLIPScore, Human Preference Score v2 (HPS v2) and ImageReward \cite{zhang2018lpips,hessel2021clipscore,wu2023hpsv2,xu2023imagereward} and design-auditing tools \cite{wu2026designcritic} do not measure whether a folded seam lines up or whether the artwork continues into the bleed.
 We therefore also define physical prepress metrics (Section 4.1.3).
 
-\section*{3. Method}
+\section{Method}
 
-\subsection*{3.1 Problem formulation}
+\subsection{Problem formulation}
 
-\textbf{Die-line and folding topology.} We use a standard RTE carton of \(70 \times 45 \times 160\) mm made of 0.45 mm board (\textbf{\nameref{S1_Fig}}).
+\textbf{Die-line and folding topology.} We use a standard RTE carton of \(70 \times 45 \times 160\) mm made of 0.45 mm board (\hyperref[S1_Fig]{Figure~S1}).
 Its die-line contains six printable panels \(\mathcal{P} = \{L, F, R, B, T, Btm\}\) (left, front, right, back, top and bottom), a 12 mm glue flap, 12 mm tuck flaps, 20 mm dust flaps and a 3.0 mm outer bleed.
 When the carton is folded, the panels meet along a set \(\mathcal{E}\) of 12 edges.
 Five of them are \emph{native folds}, \(\mathcal{N} = \{F{-}L,\ F{-}R,\ B{-}R,\ F{-}T,\ B{-}Btm\}\), whose two panels already share a border on the flat sheet.
@@ -234,18 +150,18 @@ For a native fold, \(\pi_e\) is the identity and Eq~(\ref{eq:seam}) reduces to o
 For a non-native seam, the two strips are far apart on the sheet, so a generator that works in sheet coordinates has no signal that they must match.
 In addition, the artwork must continue from each panel into the bleed, the glue flap must stay white, the tuck and dust flaps must stay plain, and all colors must be printable.
 
-\subsection*{3.2 Overview}
+\subsection{Overview}
 
-DieLineDiff solves this task in two stages with frozen SDXL weights and no training (\textbf{Fig~\ref{fig2}}).
+DieLineDiff solves this task in two stages with frozen SDXL weights and no training (Figure~\ref{fig2}).
 Stage 1 generates the four side panels as one ring, which makes the wraparound seam an interior region of the canvas (Section 3.3).
 Stage 2 keeps the ring fixed and inpaints the two caps one at a time against strips copied from the ring, which conditions each cap seam on the panel it must match (Section 3.4).
 A late color projection and a shared prepress step make the output printable (Section 3.5).
 
-\subsection*{3.3 Side-ring generation with circular padding}
+\subsection{Side-ring generation with circular padding}
 
 A standard convolution pads the left and right borders of its input with zeros.
 A planar model therefore treats the left border of panel \(L\) and the right border of panel \(B\) as unrelated image edges, although they meet at the wraparound seam.
-We place \(L\), \(F\), \(R\) and \(B\) side by side on one canvas of \(1280 \times 1024\) px (\(160 \times 128\) latent cells), with open buffers of 10–12 mm above and below the panels for the bleed (\textbf{\nameref{S1_Fig}}).
+We place \(L\), \(F\), \(R\) and \(B\) side by side on one canvas of \(1280 \times 1024\) px (\(160 \times 128\) latent cells), with open buffers of 10–12 mm above and below the panels for the bleed (\hyperref[S1_Fig]{Figure~S1}).
 During Stage 1, every convolution of the frozen UNet and variational autoencoder (VAE) that pads horizontally uses circular padding instead.
 For an input feature map \(X\) of width \(W\) with horizontal padding \((p_l, p_r)\), the padded map is
 
@@ -273,18 +189,18 @@ The front prompt of the brief drives \(F\), its side prompt drives \(L\) and \(R
 With circular padding, every layer sees \(L\) and \(B\) as neighbors, so the wraparound seam is generated like any interior region and no parameters are added.
 Because the buffers above and below the panels remain open rather than clamped to white, patterns continue past the cut lines into the bleed.
 
-\subsection*{3.4 Cap generation against the frozen ring}
+\subsection{Cap generation against the frozen ring}
 
-\subsubsection*{3.4.1 Frozen-ring cap canvas}
+\subsubsection{Frozen-ring cap canvas}
 
 Each cap must continue the artwork of the four side panels it touches.
 Generating the caps together with the ring by window averaging blurs the seams and costs time, whereas leaving an unconditioned gap around each cap lets the cap drift away from its neighbors.
-DieLineDiff therefore freezes the Stage 1 ring, as both image and latent, and generates each cap (\(T\) and \(Btm\)) on its own canvas of \(1408 \times 1152\) px at twice the Stage 1 resolution (\textbf{\nameref{S1_Fig}}).
+DieLineDiff therefore freezes the Stage 1 ring, as both image and latent, and generates each cap (\(T\) and \(Btm\)) on its own canvas of \(1408 \times 1152\) px at twice the Stage 1 resolution (\hyperref[S1_Fig]{Figure~S1}).
 On this canvas the cap core directly abuts four 16-latent strips copied and rotated from the frozen ring, with no gap.
 When the flat sheet is assembled, the 3.0 mm bleed beyond each non-native cap edge is cropped at native resolution from the side panel that meets this edge in the folded box.
 Each cap seam is thus conditioned on the exact pixels it must match, and the ring is never overwritten.
 
-\subsubsection*{3.4.2 Texture initialization and margin-sparsity gate}
+\subsubsection{Texture initialization and margin-sparsity gate}
 
 Inpainting from random noise, or from a smooth color fill alone, tends to leave the cap interior plainer than the sides.
 We therefore build a guide image \(P\) for the cap core \(\Omega\) from the four frozen strips \(S_e\), where \(e\) indexes the four cap edges.
@@ -342,7 +258,7 @@ The gate compares the ring bands within 5 mm of the cap, \(\Omega_{\text{margin}
 A cap with \(\rho < 0.15\) receives a prompt that continues a plain border, and the texture uplift of Section 3.4.3 is switched off for it.
 Every cap also receives a negative prompt listing ten layout terms, such as “frame”, “border” and “label”, which stop it from drawing a framed label; a term that the brief itself uses is removed from this list.
 
-\subsubsection*{3.4.3 Cap texture uplift}
+\subsubsection{Cap texture uplift}
 
 Even from a textured start, repeated inpainting steps smooth the cap interior.
 On cap denoising steps 6, 8, \ldots{}, 22, we therefore compare the texture of the cap with that of the frozen ring and raise it where it falls short.
@@ -376,7 +292,7 @@ so that the DDIM step uses the clean-latent estimate \(\hat{x}_0 + \Delta\hat{x}
 The update amplifies detail that the cap already has, by an amount set by the ring.
 It never lowers texture, leaves cells that are already as detailed as the ring unchanged, and never modifies the frozen ring or the 3.0 mm band beside each crease.
 
-\subsection*{3.5 Print-aware color projection and prepress normalization}
+\subsection{Print-aware color projection and prepress normalization}
 
 A diffusion model working in red–green–blue (RGB) color can produce colors that offset printing cannot reproduce.
 We convert a \(33 \times 33 \times 33\) grid of RGB colors to CMYK and back with the International Color Consortium (ICC) profile ISOcoated\_v2\_eci.icc (FOGRA39), using relative colorimetric intent with black-point compensation \cite{eci_isocoated_v2}.
@@ -397,20 +313,20 @@ It sets the sheet background and the glue flap to white, fills the tuck and dust
 Because preflight treats all methods identically, differences between methods come only from the panels and the bleed.
 We keep both the generated (raw) and normalized (preflight) outputs.
 
-\section*{4. Experiments}
+\section{Experiments}
 
-\subsection*{4.1 Experimental setup}
+\subsection{Experimental setup}
 
-\subsubsection*{4.1.1 Benchmark}
+\subsubsection{Benchmark}
 
-The benchmark consists of structured packaging briefs for rural agricultural products (\textbf{\nameref{S1_Data}}).
+The benchmark consists of structured packaging briefs for rural agricultural products (\hyperref[S1_Data]{Data~S1}).
 Each brief defines a product category, a regional visual style, a primary color, prompts for the front, side and top faces, and a flag for whether the design should wrap continuously around the sides.
 Ten briefs (E01-001 to E01-010) formed the development set used while the method was designed.
 The preregistered split reserved the other 40 briefs (E01-011 to E01-050) for testing: four in each of 10 categories (tea, millet, rice, honey, shiitake mushroom, dried fruit, mixed grain, peppercorn, buckwheat and chestnut), split evenly into 20 continuous and 20 non-continuous designs.
 Each test brief is run with seeds 42, 1234 and 2026, giving 120 box-seed runs per method.
 To test generalization, we also run 10 briefs from unseen food categories with darker, higher-contrast artwork (S2-001 to S2-010; cold-chain seafood, rice wine, aged vinegar, herbal tonic, soy sauce, camellia oil, fermented tofu, lotus-root starch, cured meat and dried kelp) once with seed 7777.
 
-\subsubsection*{4.1.2 Baselines and ablations}
+\subsubsection{Baselines and ablations}
 
 We compare DieLineDiff with six baselines that use the same seeds and the same preflight step.
 Three planar baselines generate the flat die-line directly: B2-post combines flat SDXL and Canny ControlNet \cite{zhang2023controlnet} with a post-hoc CMYK projection; B2-regional adds per-face regional cross-attention to flat SDXL; and the prompt-matched baseline B2-regional-M receives exactly the same positive and negative prompts as DieLineDiff, so that any difference comes from geometry and sampling rather than wording.
@@ -421,7 +337,7 @@ Five change the side ring or the overall pipeline: they remove circular padding 
 Six change the cap stage: they restore a 3.0 mm gap around each cap (A7), initialize the caps with the harmonic fill alone (A8), revert to an earlier cap prompt template without the layout terms (A9), remove the cap texture uplift (A10), remove the margin-sparsity gate (A12) or apply the prompt cleanup of sparse-margin caps to all caps (A13).
 Two add candidate training-free modules: StyleAligned attention sharing between ring and caps (A6) \cite{hertz2024stylealigned} and SEGA semantic guidance (A11) \cite{brack2023sega}.
 
-\subsubsection*{4.1.3 Evaluation metrics}
+\subsubsection{Evaluation metrics}
 
 All physical metrics are computed on the die-line resampled to 4.0 px/mm.
 
@@ -464,7 +380,7 @@ HPS v2 \cite{wu2023hpsv2} and ImageReward \cite{xu2023imagereward} give learned 
 Inter-face repetition M4 is the mean cosine similarity of DINOv2-small embeddings \cite{oquab2023dinov2} among the side panels and between the two halves of the front panel.
 We record wall-clock time and peak GPU memory (VRAM) per box.
 
-\subsubsection*{4.1.4 Implementation details and statistical analysis}
+\subsubsection{Implementation details and statistical analysis}
 
 Stage 1 uses SDXL 1.0 base (fp16) \cite{podell2024sdxl}, Stage 2 uses the 9-channel SDXL 1.0 inpainting UNet, and both use the fp16-safe SDXL VAE \cite{bohan2023sdxlvaefix}; all weights are frozen.
 Every stage uses 30 deterministic denoising diffusion implicit model (DDIM) steps \cite{song2021ddim} with classifier-free guidance scale 5.0.
@@ -473,43 +389,36 @@ Model revisions with SHA-256 checksums, configurations and the full implementati
 
 The unit of analysis is the brief (\(N = 40\) boxes).
 We average the three seed runs of each box and pair methods on the same brief; no box or seed was excluded.
-Most of the variance of paired differences (84.3\%–100.0\%) lies between seeds within a box (\textbf{\nameref{S2_Table}}), which supports averaging seeds before testing.
+Most of the variance of paired differences (84.3\%–100.0\%) lies between seeds within a box (\hyperref[S2_Table]{Table~S2}), which supports averaging seeds before testing.
 We analyzed the data with Python 3.12.3, NumPy 2.1.3 and SciPy 1.17.1 using the preregistered \href{https://github.com/Casey-sketch-cyber/ai-design/blob/c90327c98be6a73d16955a8bc23dd82086066288/code/dielinediff/analysis/step2_k3_stats.py}{code/\allowbreak{}dielinediff/\allowbreak{}analysis/\allowbreak{}step2\_\allowbreak{}k3\_\allowbreak{}stats.py} script.
 Comparisons use paired Wilcoxon signed-rank tests \cite{wilcoxon1945individual} with Holm correction \cite{holm1979simple} at \(\alpha = 0.05\) within prespecified families.
-The main families cover the three primary planar baselines (one-sided tests for lower SDR and LPIPS and higher bleed fill; two-sided tests for v1), the three further baselines, the CLIPScore non-inferiority tests and the ablations (two-sided); \textbf{\nameref{S1_Data}} lists every family.
+The main families cover the three primary planar baselines (one-sided tests for lower SDR and LPIPS and higher bleed fill; two-sided tests for v1), the three further baselines, the CLIPScore non-inferiority tests and the ablations (two-sided); \hyperref[S1_Data]{Data~S1} lists every family.
 The blinded collage indicator was missing for one comparison each in A9, A11 and A12.
 We applied Holm correction to the 53 available \(p\)-values using the prespecified family size of 56.
 Ten thousand paired sign flips corroborate each test \cite{phipson2010permutation,dror2018hitchhiker}.
 We report paired mean differences and Hodges–Lehmann shifts \cite{hodges1963estimates} with box-level bias-corrected and accelerated (BCa) 95\% confidence intervals (CIs) \cite{efron1987bca}.
 CLIPScore is non-inferior when the lower 95\% bound of the paired difference exceeds \(-0.05\). v1 is non-inferior when the DieLineDiff mean and its upper 95\% bound are at most 1.2 times the lowest baseline mean (1.343, from B2-regional-M at 1.119).
-Comparisons of the two-sided crease metrics in \textbf{\nameref{S4_Table}} are exploratory and unadjusted. \textbf{\nameref{S1_Data}} contains all test statistics and full-precision adjusted \(p\)-values.
+Comparisons of the two-sided crease metrics in \hyperref[S4_Table]{Table~S4} are exploratory and unadjusted. \hyperref[S1_Data]{Data~S1} contains all test statistics and full-precision adjusted \(p\)-values.
 
-\subsection*{4.2 Comparison with baselines}
+\subsection{Comparison with baselines}
 
-DieLineDiff produces the most continuous seams and the most complete print bleed of all seven methods (\textbf{Table~\ref{table1}}, \textbf{Fig~\ref{fig3}}).
+DieLineDiff produces the most continuous seams and the most complete print bleed of all seven methods (Table~\ref{table1}, Figure~\ref{fig3}).
 Against the prompt-matched planar baseline B2-regional-M, the seven-seam SDR falls from 4.93 to 1.84 and is lower on every one of the 40 test boxes (mean difference \(-3.09\), BCa 95\% CI [\(-3.37\), \(-2.84\)], Holm \(p = 1.1 \times 10^{-11}\)).
 Seam LPIPS falls from 0.391 to 0.365, and bleed fill rises from 33.1\% to 52.0\%.
-All nine primary comparisons with the three planar baselines are significant after Holm correction, and they remain significant under the 12-seam and single-criterion bleed definitions (\textbf{\nameref{S1_Table}}).
+All nine primary comparisons with the three planar baselines are significant after Holm correction, and they remain significant under the 12-seam and single-criterion bleed definitions (\hyperref[S1_Table]{Table~S1}).
 Because B2-regional-M receives identical prompts, these gains come from generating in the folding topology rather than from prompt wording.
 
-\begin{figure}[H]
-\caption{\textbf{Seam, bleed and runtime comparison on the held-out test set (\(N = 40\) briefs).} (A) Seven-seam SDR (lower is better). (B) Seven-seam LPIPS (lower is better). (C) Dual-criterion bleed fill M3 (higher is better). (D) Runtime per box on one RTX 3090 (lower is better). Bars show means over the 40 boxes (three seeds averaged per box), DieLineDiff in color and baselines in gray; error bars show box-level BCa 95\% CIs. Asterisks mark baselines that are significantly worse than DieLineDiff (Holm-adjusted Wilcoxon test, \(p < 0.05\)).}
-\label{fig3}
-\end{figure}
-
 \begin{table}[H]
-\begin{adjustwidth}{0pt}{0pt}
+\caption{Comparison with six planar and 3D baselines on the held-out test set (\(N = 40\) briefs, three seeds averaged per box; preflight outputs except raw OOG).\label{table1}}
+\begin{adjustwidth}{-\extralength}{0cm}
 \centering
-\caption{\textbf{Comparison with six planar and 3D baselines on the held-out test set (\(N = 40\) briefs, three seeds averaged per box; preflight outputs except raw OOG).}}
-\label{table1}
-\footnotesize
-\setlength{\tabcolsep}{5.7pt}
-\renewcommand{\arraystretch}{1.4}
-\smallskip
+\setlength{\tabcolsep}{6.8pt}
+\renewcommand{\arraystretch}{1.14}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lrrrrrrr@{}}
-\hline
+\toprule
 \textbf{Metric} & \textbf{DieLineDiff} & \textbf{B2-regional-M} & \textbf{B2-regional} & \textbf{B2-post} & \textbf{B2} & \textbf{Paint3D} & \textbf{SyncMVD} \\
-\hline
+\midrule
 7-seam SDR \(\downarrow\) & \textbf{1.84} & 4.93* & \underline{4.91}* & 6.78* & 6.76* & 8.06* & 17.19* \\
 7-seam LPIPS \(\downarrow\) & \textbf{0.365} & \underline{0.391}* & 0.395* & 0.458* & 0.458* & 0.430* & 0.478* \\
 M3 Bleed (\%) \(\uparrow\) & \textbf{52.0} & 33.1* & 32.5* & \underline{44.7}* & 44.6* & 33.2* & 6.5* \\
@@ -524,62 +433,73 @@ M4 Repeat \(\downarrow\) & 0.798 & 0.853 & 0.853* & 0.787 & 0.787 & \underline{0
 Raw OOG (\%) \(\downarrow\) & \underline{0.015} & 0.120 & 0.115 & \textbf{0.000} & 1.805* & 2.897* & 0.030 \\
 Time (s) \(\downarrow\) & 54.7 & 43.1 & 43.1 & \underline{14.2} & \textbf{14.0} & 105.7* & 110.2* \\
 VRAM (GiB) \(\downarrow\) & 10.27 & 10.21 & 10.21 & 9.70 & 9.70 & \textbf{4.12} & \underline{4.89} \\
-\hline
-\end{tabular}
-\par\medskip
-\footnotesize\raggedright \emph{Notes:} Bold marks the best value in each row and underlining the second best.
-Asterisks mark baselines that are significantly worse than DieLineDiff (Holm-adjusted paired Wilcoxon test, \(p < 0.05\), \(N = 40\)); the secondary metrics of B2-regional-M were not tested.
-All methods have 0.0\% flap pattern-edge leakage after preflight (\textbf{\nameref{S1_Table}}).
+\bottomrule
+\end{tabular}}
 \end{adjustwidth}
+\tablefooter{\emph{Notes:} Bold marks the best value in each row and underlining the second best.
+Asterisks mark baselines that are significantly worse than DieLineDiff (Holm-adjusted paired Wilcoxon test, \(p < 0.05\), \(N = 40\)); the secondary metrics of B2-regional-M were not tested.
+All methods have 0.0\% flap pattern-edge leakage after preflight (\hyperref[S1_Table]{Table~S1}).}
 \end{table}
 
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{Fig3.png}
+\end{adjustwidth}
+\caption{Seam, bleed and runtime comparison on the held-out test set (\(N = 40\) briefs). (A) Seven-seam SDR (lower is better). (B) Seven-seam LPIPS (lower is better). (C) Dual-criterion bleed fill M3 (higher is better). (D) Runtime per box on one RTX 3090 (lower is better). Bars show means over the 40 boxes (three seeds averaged per box), DieLineDiff in color and baselines in gray; error bars show box-level BCa 95\% CIs. Asterisks mark baselines that are significantly worse than DieLineDiff (Holm-adjusted Wilcoxon test, \(p < 0.05\)).\label{fig3}}
+\end{figure}
+
 Multi-view 3D texturing breaks the carton seams and cannot fill the flat bleed.
-Paint3D and SyncMVD reach seven-seam SDRs of 8.06 and 17.19, about four and nine times that of DieLineDiff (\textbf{Fig~\ref{fig4}}, \textbf{\nameref{S2_Fig}}).
+Paint3D and SyncMVD reach seven-seam SDRs of 8.06 and 17.19, about four and nine times that of DieLineDiff (Figure~\ref{fig4}, \hyperref[S2_Fig]{Figure~S2}).
 Because 3D projection has no flat bleed region, their bleed fill drops to 33.2\% and 6.5\%.
 Cross-seam edge continuity shows the same pattern: M2 is 0.310 for DieLineDiff and at most 0.115 for any baseline.
 DieLineDiff is also about twice as fast as both 3D methods (54.7 s against 105.7 s and 110.2 s per box).
 
 \begin{figure}[H]
-\caption{\textbf{Seam, bleed and crease crops from four held-out briefs.} Crops from E01-012 and E01-014 (continuous wraparound) and E01-011 and E01-013 (non-continuous), seed 42, compare DieLineDiff, B2-regional-M, B2-post, Paint3D and SyncMVD in four 18 mm windows: the L–B wraparound seam, the R–T cap seam, the 3 mm bleed edge and the B–R native fold. All crops are shown at the same physical scale without interpolation; tick marks indicate the seam, fold or trim line.}
-\label{fig4}
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth,height=.68\textheight,keepaspectratio]{Fig4.png}
+\end{adjustwidth}
+\caption{Seam, bleed and crease crops from four held-out briefs. Crops from E01-012 and E01-014 (continuous wraparound) and E01-011 and E01-013 (non-continuous), seed 42, compare DieLineDiff, B2-regional-M, B2-post, Paint3D and SyncMVD in four 18 mm windows: the L–B wraparound seam, the R–T cap seam, the 3 mm bleed edge and the B–R native fold. All crops are shown at the same physical scale without interpolation; tick marks indicate the seam, fold or trim line.\label{fig4}}
 \end{figure}
 
 These gains do not cost prompt adherence or printability.
 DieLineDiff passes all three CLIPScore non-inferiority tests (0.681), repeats itself across faces less than the planar regional baselines (M4 0.798 against 0.853), and keeps raw out-of-gamut pixels at 0.015\%, against 1.8\% for B2 and 2.9\% for Paint3D.
 Its HPS v2 and ImageReward scores exceed those of both regional baselines and both 3D methods but trail B2-post and B2.
-The seam and bleed advantage holds for both continuous and non-continuous designs (\textbf{\nameref{S2_Table}}).
+The seam and bleed advantage holds for both continuous and non-continuous designs (\hyperref[S2_Table]{Table~S2}).
 
 DieLineDiff does worse on one metric, the one-sided crease index v1: it scores 1.455 against 1.119 for B2-regional-M and misses the prespecified non-inferiority margin of 1.343.
 The score is most often set by slightly denser texture next to the B–R fold (34.2\% of box-seed runs).
-Because v1 does not count faded creases, \textbf{\nameref{S1_Text}} also measures fading.
+Because v1 does not count faded creases, \hyperref[S1_Text]{Text~S1} also measures fading.
 DieLineDiff blurs the fewest fold sides of the seven methods: 9.3\%, against 15.8\% for B2-regional-M and 56.3\% and 67.8\% for SyncMVD and Paint3D.
 
-\subsection*{4.3 Ablation study}
+\subsection{Ablation study}
 
-Three components account for most of the seam and bleed gains (\textbf{Table~\ref{table2}}, \textbf{Fig~\ref{fig5}}).
+Three components account for most of the seam and bleed gains (Table~\ref{table2}, Figure~\ref{fig5}).
 Removing circular padding (A1) more than triples the color step across the wraparound seam, from 4.35 to 14.78 \(\Delta E_{00}\).
 Replacing frozen-ring cap generation with MultiDiffusion window averaging (A2) raises the seven-seam SDR from 1.84 to 6.52 and adds 37.0 s per box.
 Clamping the bleed buffers to white (A4) lowers bleed fill from 52.0\% to 29.4\%.
 Each of these effects appears on at least 39 of the 40 test boxes.
 
 \begin{figure}[H]
-\caption{\textbf{Ablation results on the held-out test set (\(N = 40\) briefs).} (A) Seven-seam SDR (lower is better). (B) Dual-criterion bleed fill M3 (higher is better). (C) Cap six-seam \(\Delta E_{00}\) (lower is better). Each bar is the mean over the 40 boxes for DieLineDiff (colored) or one single-factor variant A1–A13 (gray); error bars show BCa 95\% CIs, and the dashed line marks the DieLineDiff value. Asterisks mark differences from DieLineDiff that are significant after Holm correction among the prespecified ablation tests (\textbf{\nameref{S3_Table}}).}
-\label{fig5}
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth,height=.63\textheight,keepaspectratio]{Fig5.png}
+\end{adjustwidth}
+\caption{Ablation results on the held-out test set (\(N = 40\) briefs). (A) Seven-seam SDR (lower is better). (B) Dual-criterion bleed fill M3 (higher is better). (C) Cap six-seam \(\Delta E_{00}\) (lower is better). Each bar is the mean over the 40 boxes for DieLineDiff (colored) or one single-factor variant A1–A13 (gray); error bars show BCa 95\% CIs, and the dashed line marks the DieLineDiff value. Asterisks mark differences from DieLineDiff that are significant after Holm correction among the prespecified ablation tests (\hyperref[S3_Table]{Table~S3}).\label{fig5}}
 \end{figure}
 
 \begin{table}[H]
-\begin{adjustwidth}{-0.48in}{-0.48in}
+\caption{Single-factor ablations on the held-out test set (\(N = 40\) briefs). Each row changes one component of DieLineDiff and reports the metric that this component targets.\label{table2}}
+\begin{adjustwidth}{-\extralength}{0cm}
 \centering
-\caption{\textbf{Single-factor ablations on the held-out test set (\(N = 40\) briefs). Each row changes one component of DieLineDiff and reports the metric that this component targets.}}
-\label{table2}
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\renewcommand{\arraystretch}{1.4}
-\smallskip
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.26}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lllrrrrl@{}}
-\hline
+\toprule
 \textbf{Ablation} & \textbf{Change to DieLineDiff} & \textbf{Metric} & \textbf{Ablation} & \textbf{DieLineDiff} & \textbf{Mean shift [BCa 95\% CI]} & \textbf{Holm \(p\)} & \textbf{Outcome} \\
-\hline
+\midrule
 A1 & Remove circular padding & L–B \(\Delta E_{00}\) \(\downarrow\) & 14.78 & \textbf{4.35} & +10.43 [+9.11, +11.58] & \(1.2 \times 10^{-10}\) & Retained \\
 A2 & MultiDiffusion windows & 7-seam SDR \(\downarrow\) & 6.52 & \textbf{1.84} & +4.68 [+4.44, +4.96] & \(1.0 \times 10^{-10}\) & Retained \\
 A3 & One front prompt on the ring & Side CLIPScore \(\uparrow\) & \textbf{0.706} & 0.695 & +0.011 [\(-0.001\), +0.023] & 1.000 & Neutral \\
@@ -593,14 +513,13 @@ A10 & Remove cap texture uplift & Top cap/ring ratio (\(\rightarrow 1\)) & 0.740
 A11 & Add SEGA guidance & Time (s/box) \(\downarrow\) & 56.6 & \textbf{54.7} & +1.9 [+1.9, +2.0] & \(1.0 \times 10^{-10}\) & Excluded \\
 A12 & Remove margin-sparsity gate & 7-seam LPIPS \(\downarrow\) & 0.367 & \textbf{0.365} & +0.003 [+0.001, +0.007] & 0.297 & Localized \\
 A13 & Word cleanup on un-gated caps & One-sided v1 \(\downarrow\) & 1.462 & \textbf{1.455} & +0.007 [+0.000, +0.032] & 1.000 & Neutral \\
-\hline
-\end{tabular}
-\par\medskip
-\footnotesize\raggedright \emph{Notes:} Bold marks the better of the two means.
+\bottomrule
+\end{tabular}}
+\end{adjustwidth}
+\tablefooter{\emph{Notes:} Bold marks the better of the two means.
 Shifts are ablation minus DieLineDiff.
 The top cap/ring ratio divides the texture energy of the top cap by that of the side panels; values near 1 mean that the cap is as detailed as the sides.
-Outcome: \emph{Retained}, the component is part of DieLineDiff and removing it hurts the target metric; \emph{Excluded}, the candidate addition hurts or does not help and is not used; \emph{Neutral}, no significant effect; \emph{Localized}, the effect is confined to the boxes where the component is active. \textbf{\nameref{S3_Table}} gives every tested metric of every ablation.
-\end{adjustwidth}
+Outcome: \emph{Retained}, the component is part of DieLineDiff and removing it hurts the target metric; \emph{Excluded}, the candidate addition hurts or does not help and is not used; \emph{Neutral}, no significant effect; \emph{Localized}, the effect is confined to the boxes where the component is active. \hyperref[S3_Table]{Table~S3} gives every tested metric of every ablation.}
 \end{table}
 
 Within the cap stage, abutting the frozen ring, high-pass initialization and texture uplift each matter.
@@ -615,38 +534,35 @@ SEGA guidance (A11) adds 1.9 s per box without a measurable benefit.
 Removing the late CMYK projection (A5) barely changes the out-of-gamut share, because the agricultural briefs already specify printable palettes.
 The margin-sparsity gate (A12) affects only the seven boxes in which it triggers, and a single ring prompt (A3) and word cleanup on un-gated caps (A13) have no significant effect.
 
-\subsection*{4.4 Generalization to unseen product categories}
+\subsection{Generalization to unseen product categories}
 
-DieLineDiff keeps its seam and bleed advantages on ten unseen food categories with darker, higher-contrast artwork (\textbf{Table~\ref{table3}}).
+DieLineDiff keeps its seam and bleed advantages on ten unseen food categories with darker, higher-contrast artwork (Table~\ref{table3}).
 Its seven-seam SDR stays at 1.54, against more than 6.0 for the planar baselines, and its bleed fill stays at 51.2\%, at an unchanged 54.6 s per box.
 The weak point is the crease next to the caps.
-Under these high-contrast prompts the cap-side fold sides fade (blur rate 90.0\% on F–T(T) and 70.0\% on B–Btm(Btm); \textbf{\nameref{S4_Table}}), which raises the two-sided crease imbalance \(d\) to 1.028, against 0.566 for B2-regional-M.
+Under these high-contrast prompts the cap-side fold sides fade (blur rate 90.0\% on F–T(T) and 70.0\% on B–Btm(Btm); \hyperref[S4_Table]{Table~S4}), which raises the two-sided crease imbalance \(d\) to 1.028, against 0.566 for B2-regional-M.
 
 \begin{table}[H]
-\begin{adjustwidth}{-0.48in}{-0.48in}
+\caption{Results on 10 briefs from unseen food categories (S2-001 to S2-010, seed 7777, preflight outputs; descriptive).\label{table3}}
+\begin{adjustwidth}{-\extralength}{0cm}
 \centering
-\caption{\textbf{Results on 10 briefs from unseen food categories (S2-001 to S2-010, seed 7777, preflight outputs; descriptive).}}
-\label{table3}
-\scriptsize
-\setlength{\tabcolsep}{3.2pt}
-\renewcommand{\arraystretch}{1.4}
-\smallskip
+\setlength{\tabcolsep}{5.2pt}
+\renewcommand{\arraystretch}{1.26}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lrrrrrrrr@{}}
-\hline
-\textbf{Method} & \textbf{7-seam SDR \(\downarrow\)} & \textbf{7-seam LPIPS \(\downarrow\)} & \textbf{M3 Bleed (\%) \(\uparrow\)} & \textbf{One-sided v1 \(\downarrow\)} & \textbf{Mean \(d\) \(\downarrow\)} & \textbf{Blur Rate (\%) \(\downarrow\)} & \textbf{CLIPScore \(\uparrow\)} & \textbf{Time (s) \(\downarrow\)} \\
-\hline
+\toprule
+\textbf{Method} & \textbf{\shortstack[r]{7-seam\\SDR \(\downarrow\)}} & \textbf{\shortstack[r]{7-seam\\LPIPS \(\downarrow\)}} & \textbf{\shortstack[r]{M3\\Bleed (\%) \(\uparrow\)}} & \textbf{\shortstack[r]{One-sided\\v1 \(\downarrow\)}} & \textbf{Mean \(d\) \(\downarrow\)} & \textbf{\shortstack[r]{Blur\\Rate (\%) \(\downarrow\)}} & \textbf{CLIPScore \(\uparrow\)} & \textbf{Time (s) \(\downarrow\)} \\
+\midrule
 DieLineDiff & \textbf{1.54} & \textbf{0.408} & \textbf{51.2} & 1.690 & 1.028 & \underline{31.0} & \underline{0.641} & 54.6 \\
 B2-regional-M & \underline{6.07} & \underline{0.423} & 9.8 & \textbf{1.024} & \textbf{0.566} & \textbf{30.0} & 0.582 & \underline{43.1} \\
 B2-regional & \underline{6.07} & 0.433 & 9.0 & \underline{1.040} & \underline{0.621} & \underline{31.0} & 0.586 & \underline{43.1} \\
 B2-post & 6.63 & 0.466 & \underline{45.1} & 1.097 & 1.324 & 58.0 & \textbf{0.683} & \textbf{14.1} \\
-\hline
-\end{tabular}
-\par\medskip
-\footnotesize\raggedright \emph{Notes:} Bold marks the best value in each column and underlining the second best. \textbf{\nameref{S4_Table}} gives the per-fold crease medians.
+\bottomrule
+\end{tabular}}
 \end{adjustwidth}
+\tablefooter{\emph{Notes:} Bold marks the best value in each column and underlining the second best. \hyperref[S4_Table]{Table~S4} gives the per-fold crease medians.}
 \end{table}
 
-\section*{5. Conclusion}
+\section{Conclusion}
 
 DieLineDiff shows that carton artwork can be generated directly in print coordinates by arranging a frozen text-to-image model around the folding topology: the side panels as one circular ring, the caps against that frozen ring, and the bleed as open canvas.
 On 40 held-out briefs this removes most seam discontinuities and raises bleed fill by about 19 percentage points over a planar baseline given identical prompts.
@@ -654,60 +570,35 @@ The ablations attribute these gains to circular padding, frozen-ring cap generat
 Because the method needs no training and runs in under a minute and 10.3 GiB of memory per box, rural cooperatives and small design studios can draft registered die-lines on a single desktop GPU.
 
 Two weaknesses remain, both at creases.
-Texture is slightly denser next to the B–R fold, which raises the one-sided crease index v1, and the cap-side creases fade under high-contrast prompts, most likely because of the texture step between the uplifted cap interior and its protected 3 mm band (\textbf{\nameref{S1_Text}}).
+Texture is slightly denser next to the B–R fold, which raises the one-sided crease index v1, and the cap-side creases fade under high-contrast prompts, most likely because of the texture step between the uplifted cap interior and its protected 3 mm band (\hyperref[S1_Text]{Text~S1}).
 Ring-phase regularization and a softer uplift mask are natural next steps, as is extending the ring-and-cap decomposition to other carton structures such as auto-bottom and gable-top boxes.
 
-\section*{Data availability}
+\vspace{6pt}
+\supplementary{\phantomsection\label{S1_Text}\textbf{Text~S1.} Crease diagnostics: why DieLineDiff does not meet the one-sided v1 margin. Fold dominance, two-sided crease balance, cap-side fading and a post-hoc v1 sensitivity sweep.
+\phantomsection\label{S1_Table}\textbf{Table~S1.} Full raw and preflight results for all 20 evaluated methods (DieLineDiff, six baselines and A1–A13) on the held-out test set (\(N = 40\) briefs).
+\phantomsection\label{S2_Table}\textbf{Table~S2.} Seed-level results, results for continuous and non-continuous designs, and variance decomposition on the held-out test set.
+\phantomsection\label{S3_Table}\textbf{Table~S3.} Statistics for all 13 ablations (A1–A13) and cap-to-ring texture ratios on the held-out test set.
+\phantomsection\label{S4_Table}\textbf{Table~S4.} Crease diagnostics: one-sided v1 and two-sided crease balance for the seven compared methods and three ablations, grouped energy ratios, exploratory paired comparisons, fold dominance, stress-test medians and the post-hoc band-energy decomposition.
+\phantomsection\label{S1_Data}\textbf{Data~S1.} Minimal underlying dataset: the 60 structured briefs, per-box and per-fold-side evaluation tables, paired statistical outputs and the post-hoc band-energy decomposition tables. The reserved dataset DOI is \href{https://doi.org/10.5281/zenodo.25077557}{10.5281/zenodo.25077557}.
+\phantomsection\label{S1_Fig}\textbf{Figure~S1.} Coordinate registration of the \(70 \times 45 \times 160\) mm RTE die-line onto the \(1280 \times 1024\) px side-ring canvas and the \(2\times\) cap canvases.
+\phantomsection\label{S2_Fig}\textbf{Figure~S2.} Additional seam and bleed crops. Held-out briefs E01-015, E01-016 and the sparse-margin brief E01-047 (seed 42), and stress briefs S2-001 and S2-002 (seed 7777), shown as in Figure~\ref{fig4}.
+\phantomsection\label{S3_Fig}\textbf{Figure~S3.} Crease diagnostics. (A) Share of blurred fold sides (\(E/R < 0.5\)) on the side panels and on the caps for the seven compared methods (\(N = 40\) held-out briefs). (B, C) Post-hoc v1 sensitivity sweep on eight held-out briefs (seed 42; no swept setting was adopted). (B) Mean v1 of the unguided control, the eight guidance schedules and the endpoint-only control. (C) Paired change in the RMS texture amplitude of the reference band (\(R\)) and the near-crease band (\(E\)) for the eight schedules.}
 
-Zenodo has reserved DOI \href{https://doi.org/10.5281/zenodo.25077557}{10.5281/zenodo.25077557} for the benchmark data and reproduction code.
+\authorcontributions{Conceptualization, Z.L.; methodology, T.Z. and Z.L.; writing---original draft preparation, T.Z.; writing---review and editing, T.Z. All authors have read and agreed to the published version of the manuscript.}
+
+\funding{This research received no external funding.}
+\institutionalreview{Not applicable.}
+\informedconsent{Not applicable.}
+\dataavailability{Zenodo has reserved DOI \href{https://doi.org/10.5281/zenodo.25077557}{10.5281/zenodo.25077557} for the benchmark data and reproduction code.
 The record will be made public upon publication.
 The \href{https://github.com/Casey-sketch-cyber/ai-design/tree/a62274c45e1225a3b532b4e77222d70b0aafb9ff}{archived source code} identifies the exact revision used for the archive.
-Model revisions, checksums, configurations and run commands are documented in code/README.md of the repository.
+Model revisions, checksums, configurations and run commands are documented in code/README.md of the repository.}
+\acknowledgments{During the preparation of this work the authors used GPT-6 in order to undertake the translation and polishing of part of the text. After using this tool, the authors have reviewed and edited the content as needed and take full responsibility for the content of the published article.}
+\conflictsofinterest{The authors declare no conflicts of interest.}
 
-\section*{Acknowledgments}
-
-During the preparation of this work the authors used GPT-6 in order to undertake the translation and polishing of part of the text. After using this tool, the authors have reviewed and edited the content as needed and take full responsibility for the content of the published article.
-
-\nolinenumbers
-\bibliography{references}
-
-\linenumbers
-\section*{Supporting information}
-
-\paragraph*{S1 Text.}
-\label{S1_Text}
-\textbf{Crease diagnostics: why DieLineDiff does not meet the one-sided v1 margin.} Fold dominance, two-sided crease balance, cap-side fading and a post-hoc v1 sensitivity sweep.
-
-\paragraph*{S1 Table.}
-\label{S1_Table}
-\textbf{Full raw and preflight results for all 20 evaluated methods (DieLineDiff, six baselines and A1–A13) on the held-out test set (\(N = 40\) briefs).}
-
-\paragraph*{S2 Table.}
-\label{S2_Table}
-\textbf{Seed-level results, results for continuous and non-continuous designs, and variance decomposition on the held-out test set.}
-
-\paragraph*{S3 Table.}
-\label{S3_Table}
-\textbf{Statistics for all 13 ablations (A1–A13) and cap-to-ring texture ratios on the held-out test set.}
-
-\paragraph*{S4 Table.}
-\label{S4_Table}
-\textbf{Crease diagnostics: one-sided v1 and two-sided crease balance for the seven compared methods and three ablations, grouped energy ratios, exploratory paired comparisons, fold dominance, stress-test medians and the post-hoc band-energy decomposition.}
-
-\paragraph*{S1 Data.}
-\label{S1_Data}
-\textbf{Minimal underlying dataset: the 60 structured briefs, per-box and per-fold-side evaluation tables, paired statistical outputs and the post-hoc band-energy decomposition tables.} The reserved dataset DOI is \href{https://doi.org/10.5281/zenodo.25077557}{10.5281/zenodo.25077557}.
-
-\paragraph*{S1 Fig.}
-\label{S1_Fig}
-\textbf{Coordinate registration of the \(70 \times 45 \times 160\) mm RTE die-line onto the \(1280 \times 1024\) px side-ring canvas and the \(2\times\) cap canvases.}
-
-\paragraph*{S2 Fig.}
-\label{S2_Fig}
-\textbf{Additional seam and bleed crops.} Held-out briefs E01-015, E01-016 and the sparse-margin brief E01-047 (seed 42), and stress briefs S2-001 and S2-002 (seed 7777), shown as in Fig~\ref{fig4}.
-
-\paragraph*{S3 Fig.}
-\label{S3_Fig}
-\textbf{Crease diagnostics.} (A) Share of blurred fold sides (\(E/R < 0.5\)) on the side panels and on the caps for the seven compared methods (\(N = 40\) held-out briefs). (B, C) Post-hoc v1 sensitivity sweep on eight held-out briefs (seed 42; no swept setting was adopted). (B) Mean v1 of the unguided control, the eight guidance schedules and the endpoint-only control. (C) Paired change in the RMS texture amplitude of the reference band (\(R\)) and the near-crease band (\(E\)) for the eight schedules.
-
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\input{references.tex}
+\PublishersNote{}
+\end{adjustwidth}
 \end{document}

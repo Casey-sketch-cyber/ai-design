@@ -1,4 +1,4 @@
-"""Prepare five figure previews from the release assets listed in the paper manifest."""
+"""Prepare five full-resolution figures from the release assets listed in the paper manifest."""
 
 import argparse
 import csv
@@ -18,8 +18,7 @@ def prepare(output, source):
     output.mkdir(parents=True, exist_ok=True)
     for number in range(1, 6):
         stem = f"Fig{number}"
-        # The Claude release supplies TIFF and PPTX. The data-figure releases include PNG.
-        name = stem + (".tif" if number <= 2 else ".png")
+        name = stem + ".tif"
         row = assets[name]
         destination = output / name
         if source:
@@ -35,11 +34,10 @@ def prepare(output, source):
 
         if destination.stat().st_size != int(row["bytes"]) or hashlib.sha256(destination.read_bytes()).hexdigest() != row["sha256"]:
             raise ValueError(f"Release size or SHA-256 differs for {name}")
-        if name.endswith(".tif"):
-            with Image.open(destination) as original:
-                if original.mode != "RGB" or original.n_frames != 1:
-                    raise ValueError(f"Expected one RGB image in {name}")
-                original.save(output / f"{stem}.png", format="PNG", compress_level=9)
+        with Image.open(destination) as original:
+            if original.mode != "RGB" or original.n_frames != 1:
+                raise ValueError(f"Expected one RGB image in {name}")
+            original.save(output / f"{stem}.png", format="PNG", compress_level=7, dpi=(600, 600))
         print(f"{stem}: {name}, SHA-256 {row['sha256']}")
 
 
