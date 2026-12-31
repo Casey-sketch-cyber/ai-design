@@ -22,7 +22,7 @@ python -m pytest -q paper/test_manuscript.py     # 正文每个数字都从结�
 ```
 
 - 正文目前 15 页。期刊对超过 15 页的部分每页加收 100 美元，加内容前先看页数。
-- 正文链接的[实验细节](../../docs/EXPERIMENT_DETAILS.md)指向一个固定的提交。这份文件改动后，先提交，再把 `main.tex` 中两处链接换成新的提交号，否则测试不通过。
+- 正文和投稿信引用独立的 [DieLineDiff 代码仓库](https://github.com/ZTL-SZPU/DieLineDiff)，源代码与两处[实验细节](../../docs/EXPERIMENT_DETAILS.md)链接固定在同一提交。更新实验细节时，先在代码仓库提交并验证，再同步 `main.tex`、`cover-letter.md`、[投稿包说明](../submission/README.md)、[清单](../submission/CHECKLIST.md)和 [release_links.py](../submission/release_links.py) 的提交号与实验细节 SHA-256（UTF-8、LF）。运行 `python paper/submission/build_package.py --letter-only` 重建投稿信。设置环境变量 `DIELINEDIFF_RELEASE_REPO` 为独立仓库的本地目录后，测试还会直接读取该提交，核对实验细节全文和生成代码。
 - 投稿文件由[打包脚本](../submission/build_package.py)生成，见[投稿包说明](../submission/README.md)。
 
 ## 早先的文件
